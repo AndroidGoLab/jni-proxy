@@ -59,6 +59,9 @@
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.BODY_SENSORS" />
 
+    <!-- Battery/power diagnostics (development permission; grant via `pm grant`) -->
+    <uses-permission android:name="android.permission.BATTERY_STATS" />
+
     <!-- All hardware features optional -->
     <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
     <uses-feature android:name="android.hardware.bluetooth_le" android:required="false" />
