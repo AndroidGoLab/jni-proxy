@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/AndroidGoLab/jni"
+	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/jni_raw"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
@@ -17,6 +18,11 @@ import (
 // dynamic proxy and forwards method invocations to the gRPC client as
 // CallbackEvent messages. The client responds with CallbackResponse
 // messages that are dispatched back to the blocked JVM callback thread.
+//
+// The proxy handle and callback argument handles belong to the stream's
+// handle scope. Cleanups registered with RegisterCleanupRequest run when
+// the stream ends for any reason, last registered first, before the proxy
+// is torn down.
 func (s *Server) Proxy(stream pb.JNIService_ProxyServer) error {
 	// 1. Read the first message -- must be CreateProxyRequest.
 	firstMsg, err := stream.Recv()
@@ -41,8 +47,13 @@ func (s *Server) Proxy(stream pb.JNIService_ProxyServer) error {
 
 	// 3. Callback forwarding state. stream.Send may be called concurrently
 	// from multiple JVM callback threads, and response-requiring callbacks need
-	// a pending callback_id -> response channel map.
-	forwarder := newProxyCallbackForwarder(s.Handles, stream)
+	// a pending callback_id -> response channel map. Handles created for
+	// this stream live in the stream scope.
+	streamHandles := scopedHandleStore{
+		HandleStore: s.Handles,
+		scope:       handlestore.ScopeFrom(stream.Context()),
+	}
+	forwarder := newProxyCallbackForwarder(streamHandles, stream)
 
 	// 4. Cache for void return type detection (used only for interface proxies).
 	var detector voidDetector
@@ -91,7 +102,7 @@ func (s *Server) Proxy(stream pb.JNIService_ProxyServer) error {
 			}
 			// Store in HandleStore within the same VM.Do — local refs are
 			// thread-local and invalid across VM.Do boundaries.
-			proxyHandle = s.Handles.Put(env, proxyObj)
+			proxyHandle = streamHandles.Put(env, proxyObj)
 			return nil
 		}); err != nil {
 			return jniStatus(fmt.Errorf("creating interface proxy: %w", err))
@@ -170,7 +181,7 @@ func (s *Server) Proxy(stream pb.JNIService_ProxyServer) error {
 			proxyObj = adapterObj
 			// Store in HandleStore within the same VM.Do — local refs are
 			// thread-local and invalid across VM.Do boundaries.
-			proxyHandle = s.Handles.Put(env, adapterObj)
+			proxyHandle = streamHandles.Put(env, adapterObj)
 			return nil
 		}); err != nil {
 			jni.UnregisterProxyHandler(handlerID)
@@ -182,6 +193,15 @@ func (s *Server) Proxy(stream pb.JNIService_ProxyServer) error {
 		}
 	}
 	defer proxyCleanup()
+	// Registered stream-end cleanups run before proxyCleanup and after the
+	// pending callbacks below are closed.
+	var cleanups []*pinnedCleanup
+	defer func() {
+		runStreamCleanups(s.VM, cleanups, func(env *jni.Env, c *pinnedCleanup) error {
+			_, err := s.callMethod(stream.Context(), env, c.obj, c.methodID, c.returnType, c.args)
+			return err
+		})
+	}()
 	defer func() {
 		// Release the voidDetector's cached JNI global ref (Void.TYPE).
 		_ = s.VM.Do(func(env *jni.Env) error {
@@ -212,7 +232,8 @@ func (s *Server) Proxy(stream pb.JNIService_ProxyServer) error {
 		return err
 	}
 
-	// 7. Receive loop: read CallbackResponse messages and dispatch.
+	// 7. Receive loop: dispatch CallbackResponse messages and register
+	// cleanups.
 	for {
 		msg, recvErr := stream.Recv()
 		if errors.Is(recvErr, io.EOF) {
@@ -222,11 +243,27 @@ func (s *Server) Proxy(stream pb.JNIService_ProxyServer) error {
 			return recvErr
 		}
 
-		resp := msg.GetCallbackResponse()
-		if resp == nil {
-			continue
+		switch m := msg.GetMsg().(type) {
+		case *pb.ProxyClientMessage_CallbackResponse:
+			forwarder.receiveResponse(m.CallbackResponse)
+		case *pb.ProxyClientMessage_RegisterCleanup:
+			ack := &pb.CleanupRegistered{}
+			if err := s.VM.Do(func(env *jni.Env) error {
+				c, err := pinCleanup(env, streamHandles, m.RegisterCleanup)
+				if err != nil {
+					return err
+				}
+				cleanups = append(cleanups, c)
+				return nil
+			}); err != nil {
+				ack.Error = err.Error()
+			}
+			if err := forwarder.send(&pb.ProxyServerMessage{
+				Msg: &pb.ProxyServerMessage_CleanupRegistered{CleanupRegistered: ack},
+			}); err != nil {
+				return err
+			}
 		}
-		forwarder.receiveResponse(resp)
 	}
 }
 

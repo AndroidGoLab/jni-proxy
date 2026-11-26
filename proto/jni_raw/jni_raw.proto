@@ -356,6 +356,7 @@ message ProxyClientMessage {
   oneof msg {
     CreateProxyRequest create = 1;
     CallbackResponse callback_response = 2;
+    RegisterCleanupRequest register_cleanup = 3;
   }
 }
 
@@ -363,6 +364,7 @@ message ProxyServerMessage {
   oneof msg {
     CreateProxyResponse created = 1;
     CallbackEvent callback = 2;
+    CleanupRegistered cleanup_registered = 3;
   }
 }
 
@@ -385,4 +387,24 @@ message CallbackResponse {
   int64 callback_id = 1;
   int64 result_handle = 2;
   string error = 3;
+}
+
+// RegisterCleanupRequest asks the server to call
+// object.method(args...) when this Proxy stream ends, for whatever reason,
+// including client disconnect. Cleanups run last registered first, before
+// the proxy is torn down. The server pins the object and object arguments
+// with its own references, so the client may release its handles at any
+// time. Example: SensorManager.unregisterListener(proxy).
+message RegisterCleanupRequest {
+  int64 object_handle = 1;
+  int64 method_id = 2;
+  JType return_type = 3;
+  repeated JValue args = 4;
+}
+
+// CleanupRegistered acknowledges one RegisterCleanupRequest, in order.
+// A client must wait for it before relying on the cleanup, e.g. before
+// registering the listener the cleanup undoes. error is empty on success.
+message CleanupRegistered {
+  string error = 1;
 }
