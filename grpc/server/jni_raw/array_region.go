@@ -197,3 +197,139 @@ func setPrimitiveArrayRegion(
 		env.SetDoubleArrayRegion((*jni.DoubleArray)(unsafe.Pointer(obj)), start, int32(len(values.doubles)), unsafe.Pointer(&values.doubles[0]))
 	}
 }
+
+func newPrimitiveArrayRegionBuffer(elementType pb.JType, length int32) (primitiveArrayRegionValues, error) {
+	var values primitiveArrayRegionValues
+	switch elementType {
+	case pb.JType_BOOLEAN:
+		values.booleans = make([]uint8, length)
+	case pb.JType_BYTE:
+		values.bytes = make([]int8, length)
+	case pb.JType_CHAR:
+		values.chars = make([]uint16, length)
+	case pb.JType_SHORT:
+		values.shorts = make([]int16, length)
+	case pb.JType_INT:
+		values.ints = make([]int32, length)
+	case pb.JType_LONG:
+		values.longs = make([]int64, length)
+	case pb.JType_FLOAT:
+		values.floats = make([]float32, length)
+	case pb.JType_DOUBLE:
+		values.doubles = make([]float64, length)
+	default:
+		return primitiveArrayRegionValues{}, fmt.Errorf("unsupported array element type %s", elementType)
+	}
+	return values, nil
+}
+
+func (v primitiveArrayRegionValues) jValues(elementType pb.JType) []*pb.JValue {
+	out := make([]*pb.JValue, 0, v.len(elementType))
+	switch elementType {
+	case pb.JType_BOOLEAN:
+		for _, value := range v.booleans {
+			out = append(out, &pb.JValue{Value: &pb.JValue_Z{Z: value != 0}})
+		}
+	case pb.JType_BYTE:
+		for _, value := range v.bytes {
+			out = append(out, &pb.JValue{Value: &pb.JValue_B{B: int32(value)}})
+		}
+	case pb.JType_CHAR:
+		for _, value := range v.chars {
+			out = append(out, &pb.JValue{Value: &pb.JValue_C{C: uint32(value)}})
+		}
+	case pb.JType_SHORT:
+		for _, value := range v.shorts {
+			out = append(out, &pb.JValue{Value: &pb.JValue_S{S: int32(value)}})
+		}
+	case pb.JType_INT:
+		for _, value := range v.ints {
+			out = append(out, &pb.JValue{Value: &pb.JValue_I{I: value}})
+		}
+	case pb.JType_LONG:
+		for _, value := range v.longs {
+			out = append(out, &pb.JValue{Value: &pb.JValue_J{J: value}})
+		}
+	case pb.JType_FLOAT:
+		for _, value := range v.floats {
+			out = append(out, &pb.JValue{Value: &pb.JValue_F{F: value}})
+		}
+	case pb.JType_DOUBLE:
+		for _, value := range v.doubles {
+			out = append(out, &pb.JValue{Value: &pb.JValue_D{D: value}})
+		}
+	}
+	return out
+}
+
+// checkArrayRegionBounds reports whether [start, start+length) lies within
+// an array of arrayLength elements, so JNI never raises
+// ArrayIndexOutOfBoundsException for a region read.
+func checkArrayRegionBounds(start, length, arrayLength int32) error {
+	if int64(start)+int64(length) > int64(arrayLength) {
+		return fmt.Errorf("region [%d, %d) exceeds array length %d", start, int64(start)+int64(length), arrayLength)
+	}
+	return nil
+}
+
+func (s *Server) GetArrayRegion(_ context.Context, req *pb.GetArrayRegionRequest) (*pb.GetArrayRegionResponse, error) {
+	obj, err := s.requireObject(req.GetArrayHandle())
+	if err != nil {
+		return nil, err
+	}
+	if req.GetStart() < 0 {
+		return nil, status.Errorf(codes.InvalidArgument, "start must be non-negative")
+	}
+	if req.GetLength() < 0 {
+		return nil, status.Errorf(codes.InvalidArgument, "length must be non-negative")
+	}
+	values, err := newPrimitiveArrayRegionBuffer(req.GetElementType(), req.GetLength())
+	if err != nil {
+		return nil, status.Errorf(codes.InvalidArgument, "%v", err)
+	}
+
+	var boundsErr error
+	if err := s.withEnv(func(env *jni.Env) error {
+		arrayLength := env.GetArrayLength((*jni.Array)(unsafe.Pointer(obj)))
+		if boundsErr = checkArrayRegionBounds(req.GetStart(), req.GetLength(), arrayLength); boundsErr != nil {
+			return nil
+		}
+		if req.GetLength() > 0 {
+			getPrimitiveArrayRegion(env, obj, req.GetStart(), req.GetElementType(), values)
+		}
+		return nil
+	}); err != nil {
+		return nil, status.Errorf(codes.Internal, "%v", err)
+	}
+	if boundsErr != nil {
+		return nil, status.Errorf(codes.OutOfRange, "%v", boundsErr)
+	}
+	return &pb.GetArrayRegionResponse{Elements: values.jValues(req.GetElementType())}, nil
+}
+
+func getPrimitiveArrayRegion(
+	env *jni.Env,
+	obj *jni.Object,
+	start int32,
+	elementType pb.JType,
+	values primitiveArrayRegionValues,
+) {
+	switch elementType {
+	case pb.JType_BOOLEAN:
+		env.GetBooleanArrayRegion((*jni.BooleanArray)(unsafe.Pointer(obj)), start, int32(len(values.booleans)), unsafe.Pointer(&values.booleans[0]))
+	case pb.JType_BYTE:
+		env.GetByteArrayRegion((*jni.ByteArray)(unsafe.Pointer(obj)), start, int32(len(values.bytes)), unsafe.Pointer(&values.bytes[0]))
+	case pb.JType_CHAR:
+		env.GetCharArrayRegion((*jni.CharArray)(unsafe.Pointer(obj)), start, int32(len(values.chars)), unsafe.Pointer(&values.chars[0]))
+	case pb.JType_SHORT:
+		env.GetShortArrayRegion((*jni.ShortArray)(unsafe.Pointer(obj)), start, int32(len(values.shorts)), unsafe.Pointer(&values.shorts[0]))
+	case pb.JType_INT:
+		env.GetIntArrayRegion((*jni.IntArray)(unsafe.Pointer(obj)), start, int32(len(values.ints)), unsafe.Pointer(&values.ints[0]))
+	case pb.JType_LONG:
+		env.GetLongArrayRegion((*jni.LongArray)(unsafe.Pointer(obj)), start, int32(len(values.longs)), unsafe.Pointer(&values.longs[0]))
+	case pb.JType_FLOAT:
+		env.GetFloatArrayRegion((*jni.FloatArray)(unsafe.Pointer(obj)), start, int32(len(values.floats)), unsafe.Pointer(&values.floats[0]))
+	case pb.JType_DOUBLE:
+		env.GetDoubleArrayRegion((*jni.DoubleArray)(unsafe.Pointer(obj)), start, int32(len(values.doubles)), unsafe.Pointer(&values.doubles[0]))
+	}
+}
