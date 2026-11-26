@@ -116,7 +116,7 @@ func Java_center_dx_jni_jniservice_JNIServiceForeground_setAppContext(
 		// capi.Object (= C.jobject from capi's CGO). Both are C pointer types
 		// so unsafe conversion is safe.
 		obj := jni.ObjectFromRef(*(*jni.CAPIObject)(unsafe.Pointer(&ctx)))
-		handle := globalHandles.Put(goEnv, obj)
+		handle := globalHandles.PutScoped(goEnv, obj, handlestore.ServiceScope)
 		if globalJNIServer != nil {
 			globalJNIServer.AppContextHandle = handle
 		}
@@ -143,7 +143,7 @@ func Java_center_dx_jni_jniservice_JNIServiceForeground_setAppContext(
 		if clObj == nil || clObj.Ref() == 0 {
 			return fmt.Errorf("application ClassLoader is null")
 		}
-		clHandle := globalHandles.Put(goEnv, clObj)
+		clHandle := globalHandles.PutScoped(goEnv, clObj, handlestore.ServiceScope)
 		if globalJNIServer != nil {
 			globalJNIServer.AppClassLoader = clHandle
 		}
@@ -514,7 +514,7 @@ func initAndroidContext(vm *jni.VM, handles *handlestore.HandleStore) int64 {
 			if appObj == nil || appObj.Ref() == 0 {
 				return fmt.Errorf("currentApplication returned null")
 			}
-			contextHandle = handles.Put(env, appObj)
+			contextHandle = handles.PutScoped(env, appObj, handlestore.ServiceScope)
 
 		default:
 			// app_process mode: no ActivityThread. Create one.
@@ -591,7 +591,7 @@ func initAndroidContext(vm *jni.VM, handles *handlestore.HandleStore) int64 {
 				fmt.Fprintf(os.Stderr, "jniservice: using com.android.shell package context (uid=%d)\n", os.Getuid())
 			}
 
-			contextHandle = handles.Put(env, ctxObj)
+			contextHandle = handles.PutScoped(env, ctxObj, handlestore.ServiceScope)
 		}
 
 		return nil
