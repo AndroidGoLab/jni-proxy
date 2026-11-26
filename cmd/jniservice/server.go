@@ -317,15 +317,20 @@ func runServer(cvm *C.JavaVM) {
 
 	// Build the interceptor chains. The Looper interceptor runs first
 	// (pins the goroutine to an OS thread and attaches to the JVM).
+	// The scope interceptor follows: it refuses calls whose client already
+	// gave up and gives each call or stream a handle scope under the
+	// connection scope created by the ConnScopeHandler.
 	// When running as root (uid 0), the Binder interceptor sets the
 	// calling identity to system_server (uid 1000) on each gRPC worker
 	// thread so Android API calls pass CallerIdentity checks. Auth runs
 	// last.
 	unaryInterceptors := []grpc.UnaryServerInterceptor{
 		server.UnaryLooperInterceptor(vm),
+		handlestore.UnaryScopeInterceptor(vm, handles),
 	}
 	streamInterceptors := []grpc.StreamServerInterceptor{
 		server.StreamLooperInterceptor(vm),
+		handlestore.StreamScopeInterceptor(vm, handles),
 	}
 	if os.Getuid() == 0 {
 		unaryInterceptors = append(unaryInterceptors, server.UnaryBinderInterceptor(vm))
@@ -339,6 +344,7 @@ func runServer(cvm *C.JavaVM) {
 		grpc.Creds(credentials.NewTLS(tlsConfig)),
 		grpc.ChainUnaryInterceptor(unaryInterceptors...),
 		grpc.ChainStreamInterceptor(streamInterceptors...),
+		grpc.StatsHandler(&handlestore.ConnScopeHandler{VM: vm, Handles: handles}),
 		grpc.MaxRecvMsgSize(maxGRPCMsgSize),
 		grpc.MaxSendMsgSize(maxGRPCMsgSize),
 	}
