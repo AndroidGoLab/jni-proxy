@@ -128,7 +128,7 @@ func (s *Server) GetVersion(_ context.Context, _ *pb.GetVersionRequest) (*pb.Get
 		version = env.GetVersion()
 		return nil
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	return &pb.GetVersionResponse{Version: version}, nil
 }
@@ -178,7 +178,7 @@ func (s *Server) GetAppContext(_ context.Context, _ *pb.GetAppContextRequest) (*
 			handle = s.Handles.Put(env, obj)
 			return nil
 		}); err != nil {
-			return 0, status.Errorf(codes.Internal, "GetAppContext: %v", err)
+			return 0, jniStatus(fmt.Errorf("GetAppContext: %w", err))
 		}
 		return handle, nil
 	})
@@ -240,7 +240,7 @@ func (s *Server) FindClass(_ context.Context, req *pb.FindClassRequest) (*pb.Fin
 		handle = s.putObject(env, classObj)
 		return nil
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "FindClass: %v", err)
+		return nil, jniStatus(fmt.Errorf("FindClass: %w", err))
 	}
 	return &pb.FindClassResponse{ClassHandle: handle}, nil
 }
@@ -258,7 +258,7 @@ func (s *Server) GetSuperclass(_ context.Context, req *pb.GetSuperclassRequest) 
 		}
 		return nil
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	return &pb.GetSuperclassResponse{ClassHandle: handle}, nil
 }
@@ -277,7 +277,7 @@ func (s *Server) IsAssignableFrom(_ context.Context, req *pb.IsAssignableFromReq
 		result = env.IsAssignableFrom(c1, c2)
 		return nil
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	return &pb.IsAssignableFromResponse{Result: result}, nil
 }
@@ -298,7 +298,7 @@ func (s *Server) AllocObject(_ context.Context, req *pb.AllocObjectRequest) (*pb
 		handle = s.putObject(env, obj)
 		return nil
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	return &pb.AllocObjectResponse{ObjectHandle: handle}, nil
 }
@@ -318,7 +318,7 @@ func (s *Server) NewObject(_ context.Context, req *pb.NewObjectRequest) (*pb.New
 		handle = s.putObject(env, obj)
 		return nil
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	return &pb.NewObjectResponse{ObjectHandle: handle}, nil
 }
@@ -334,7 +334,7 @@ func (s *Server) GetObjectClass(_ context.Context, req *pb.GetObjectClassRequest
 		handle = s.putObject(env, &cls.Object)
 		return nil
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	return &pb.GetObjectClassResponse{ClassHandle: handle}, nil
 }
@@ -353,7 +353,7 @@ func (s *Server) IsInstanceOf(_ context.Context, req *pb.IsInstanceOfRequest) (*
 		result = env.IsInstanceOf(obj, cls)
 		return nil
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	return &pb.IsInstanceOfResponse{Result: result}, nil
 }
@@ -372,7 +372,7 @@ func (s *Server) IsSameObject(_ context.Context, req *pb.IsSameObjectRequest) (*
 		result = env.IsSameObject(o1, o2)
 		return nil
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	return &pb.IsSameObjectResponse{Result: result}, nil
 }
@@ -387,7 +387,7 @@ func (s *Server) GetObjectRefType(_ context.Context, req *pb.GetObjectRefTypeReq
 		refType = int32(env.GetObjectRefType(obj))
 		return nil
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	return &pb.GetObjectRefTypeResponse{RefType: refType}, nil
 }
@@ -408,7 +408,7 @@ func (s *Server) DeleteGlobalRef(_ context.Context, req *pb.DeleteGlobalRefReque
 		s.Handles.Release(env, handle)
 		return nil
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "DeleteGlobalRef: %v", err)
+		return nil, jniStatus(fmt.Errorf("DeleteGlobalRef: %w", err))
 	}
 
 	return &pb.DeleteGlobalRefResponse{}, nil
@@ -430,7 +430,7 @@ func (s *Server) GetMethodID(_ context.Context, req *pb.GetMethodIDRequest) (*pb
 		id = methodIDToInt64(mid)
 		return nil
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	return &pb.GetMethodIDResponse{MethodId: id}, nil
 }
@@ -449,7 +449,7 @@ func (s *Server) GetStaticMethodID(_ context.Context, req *pb.GetStaticMethodIDR
 		id = methodIDToInt64(mid)
 		return nil
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	return &pb.GetStaticMethodIDResponse{MethodId: id}, nil
 }
@@ -468,7 +468,7 @@ func (s *Server) GetFieldID(_ context.Context, req *pb.GetFieldIDRequest) (*pb.G
 		id = fieldIDToInt64(fid)
 		return nil
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	return &pb.GetFieldIDResponse{FieldId: id}, nil
 }
@@ -487,7 +487,7 @@ func (s *Server) GetStaticFieldID(_ context.Context, req *pb.GetStaticFieldIDReq
 		id = fieldIDToInt64(fid)
 		return nil
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	return &pb.GetStaticFieldIDResponse{FieldId: id}, nil
 }
@@ -507,7 +507,7 @@ func (s *Server) CallMethod(_ context.Context, req *pb.CallMethodRequest) (*pb.C
 		result, err = s.callMethod(env, obj, mid, req.GetReturnType(), args)
 		return err
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	return &pb.CallMethodResponse{Result: result}, nil
 }
@@ -525,7 +525,7 @@ func (s *Server) CallStaticMethod(_ context.Context, req *pb.CallStaticMethodReq
 		result, err = s.callStaticMethod(env, cls, mid, req.GetReturnType(), args)
 		return err
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	return &pb.CallStaticMethodResponse{Result: result}, nil
 }
@@ -547,7 +547,7 @@ func (s *Server) CallNonvirtualMethod(_ context.Context, req *pb.CallNonvirtualM
 		result, err = s.callNonvirtualMethod(env, obj, cls, mid, req.GetReturnType(), args)
 		return err
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	return &pb.CallNonvirtualMethodResponse{Result: result}, nil
 }
@@ -712,7 +712,7 @@ func (s *Server) NewStringUTF(_ context.Context, req *pb.NewStringUTFRequest) (*
 		handle = s.putObject(env, &str.Object)
 		return nil
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	return &pb.NewStringUTFResponse{StringHandle: handle}, nil
 }
@@ -728,7 +728,7 @@ func (s *Server) GetStringUTFChars(_ context.Context, req *pb.GetStringUTFCharsR
 		value = env.GoString(str)
 		return nil
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	return &pb.GetStringUTFCharsResponse{Value: value}, nil
 }
@@ -744,7 +744,7 @@ func (s *Server) GetStringLength(_ context.Context, req *pb.GetStringLengthReque
 		length = env.GetStringLength(str)
 		return nil
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	return &pb.GetStringLengthResponse{Length: length}, nil
 }
@@ -757,7 +757,7 @@ func (s *Server) ExceptionCheck(_ context.Context, _ *pb.ExceptionCheckRequest) 
 		has = env.ExceptionCheck()
 		return nil
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	return &pb.ExceptionCheckResponse{HasException: has}, nil
 }
@@ -767,7 +767,7 @@ func (s *Server) ExceptionClear(_ context.Context, _ *pb.ExceptionClearRequest) 
 		env.ExceptionClear()
 		return nil
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	return &pb.ExceptionClearResponse{}, nil
 }
@@ -777,7 +777,7 @@ func (s *Server) ExceptionDescribe(_ context.Context, _ *pb.ExceptionDescribeReq
 		env.ExceptionDescribe()
 		return nil
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	return &pb.ExceptionDescribeResponse{}, nil
 }
@@ -791,7 +791,7 @@ func (s *Server) ExceptionOccurred(_ context.Context, _ *pb.ExceptionOccurredReq
 		}
 		return nil
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	return &pb.ExceptionOccurredResponse{ThrowableHandle: handle}, nil
 }
@@ -804,7 +804,7 @@ func (s *Server) Throw(_ context.Context, req *pb.ThrowRequest) (*pb.ThrowRespon
 	if err := s.withEnv(func(env *jni.Env) error {
 		return env.Throw((*jni.Throwable)(unsafe.Pointer(obj)))
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	return &pb.ThrowResponse{}, nil
 }
@@ -817,7 +817,7 @@ func (s *Server) ThrowNew(_ context.Context, req *pb.ThrowNewRequest) (*pb.Throw
 	if err := s.withEnv(func(env *jni.Env) error {
 		return env.ThrowNew(cls, req.GetMessage())
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	return &pb.ThrowNewResponse{}, nil
 }
@@ -832,7 +832,7 @@ func (s *Server) MonitorEnter(_ context.Context, req *pb.MonitorEnterRequest) (*
 	if err := s.withEnv(func(env *jni.Env) error {
 		return env.MonitorEnter(obj)
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	return &pb.MonitorEnterResponse{}, nil
 }
@@ -845,7 +845,7 @@ func (s *Server) MonitorExit(_ context.Context, req *pb.MonitorExitRequest) (*pb
 	if err := s.withEnv(func(env *jni.Env) error {
 		return env.MonitorExit(obj)
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	return &pb.MonitorExitResponse{}, nil
 }
@@ -856,7 +856,7 @@ func (s *Server) PushLocalFrame(_ context.Context, req *pb.PushLocalFrameRequest
 	if err := s.withEnv(func(env *jni.Env) error {
 		return env.PushLocalFrame(req.GetCapacity())
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	return &pb.PushLocalFrameResponse{}, nil
 }
@@ -870,7 +870,7 @@ func (s *Server) PopLocalFrame(_ context.Context, req *pb.PopLocalFrameRequest) 
 		}
 		return nil
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	return &pb.PopLocalFrameResponse{ResultHandle: handle}, nil
 }
@@ -879,7 +879,7 @@ func (s *Server) EnsureLocalCapacity(_ context.Context, req *pb.EnsureLocalCapac
 	if err := s.withEnv(func(env *jni.Env) error {
 		return env.EnsureLocalCapacity(req.GetCapacity())
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	return &pb.EnsureLocalCapacityResponse{}, nil
 }
@@ -897,7 +897,7 @@ func (s *Server) FromReflectedMethod(_ context.Context, req *pb.FromReflectedMet
 		id = methodIDToInt64(mid)
 		return nil
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	return &pb.FromReflectedMethodResponse{MethodId: id}, nil
 }
@@ -913,7 +913,7 @@ func (s *Server) FromReflectedField(_ context.Context, req *pb.FromReflectedFiel
 		id = fieldIDToInt64(fid)
 		return nil
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	return &pb.FromReflectedFieldResponse{FieldId: id}, nil
 }
@@ -931,7 +931,7 @@ func (s *Server) ToReflectedMethod(_ context.Context, req *pb.ToReflectedMethodR
 		}
 		return nil
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	return &pb.ToReflectedMethodResponse{MethodObject: handle}, nil
 }
@@ -949,7 +949,7 @@ func (s *Server) ToReflectedField(_ context.Context, req *pb.ToReflectedFieldReq
 		}
 		return nil
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	return &pb.ToReflectedFieldResponse{FieldObject: handle}, nil
 }
@@ -966,7 +966,7 @@ func (s *Server) GetArrayLength(_ context.Context, req *pb.GetArrayLengthRequest
 		length = env.GetArrayLength((*jni.Array)(unsafe.Pointer(obj)))
 		return nil
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	return &pb.GetArrayLengthResponse{Length: length}, nil
 }
@@ -989,7 +989,7 @@ func (s *Server) NewObjectArray(_ context.Context, req *pb.NewObjectArrayRequest
 		handle = s.putObject(env, &arr.Object)
 		return nil
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	return &pb.NewObjectArrayResponse{ArrayHandle: handle}, nil
 }
@@ -1011,7 +1011,7 @@ func (s *Server) GetObjectArrayElement(_ context.Context, req *pb.GetObjectArray
 		}
 		return nil
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	return &pb.GetObjectArrayElementResponse{ElementHandle: handle}, nil
 }
@@ -1029,7 +1029,7 @@ func (s *Server) SetObjectArrayElement(_ context.Context, req *pb.SetObjectArray
 		}
 		return env.SetObjectArrayElement(arr, req.GetIndex(), elem)
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	return &pb.SetObjectArrayElementResponse{}, nil
 }
@@ -1067,7 +1067,7 @@ func (s *Server) NewPrimitiveArray(_ context.Context, req *pb.NewPrimitiveArrayR
 		}
 		return nil
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	return &pb.NewPrimitiveArrayResponse{ArrayHandle: handle}, nil
 }
@@ -1090,7 +1090,7 @@ func (s *Server) GetByteArrayData(_ context.Context, req *pb.GetByteArrayDataReq
 		}
 		return nil
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	return &pb.GetByteArrayDataResponse{Data: data}, nil
 }
@@ -1109,7 +1109,7 @@ func (s *Server) GetField(_ context.Context, req *pb.GetFieldValueRequest) (*pb.
 		result, err = s.getFieldValue(env, obj, fid, req.GetFieldType())
 		return err
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	return &pb.GetFieldValueResponse{Result: result}, nil
 }
@@ -1127,7 +1127,7 @@ func (s *Server) SetField(_ context.Context, req *pb.SetFieldValueRequest) (*pb.
 		fid := fieldID(req.GetFieldId())
 		return s.setFieldValue(env, obj, fid, val)
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	return &pb.SetFieldValueResponse{}, nil
 }
@@ -1144,7 +1144,7 @@ func (s *Server) GetStaticField(_ context.Context, req *pb.GetStaticFieldValueRe
 		result, err = s.getStaticFieldValue(env, cls, fid, req.GetFieldType())
 		return err
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	return &pb.GetStaticFieldValueResponse{Result: result}, nil
 }
@@ -1162,7 +1162,7 @@ func (s *Server) SetStaticField(_ context.Context, req *pb.SetStaticFieldValueRe
 		fid := fieldID(req.GetFieldId())
 		return s.setStaticFieldValue(env, cls, fid, val)
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	return &pb.SetStaticFieldValueResponse{}, nil
 }

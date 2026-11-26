@@ -72,7 +72,7 @@ func (s *Server) Proxy(stream pb.JNIService_ProxyServer) error {
 		isInterface = ret != 0
 		return nil
 	}); err != nil {
-		return status.Errorf(codes.Internal, "checking isInterface: %v", err)
+		return jniStatus(fmt.Errorf("checking isInterface: %w", err))
 	}
 
 	switch {
@@ -94,7 +94,7 @@ func (s *Server) Proxy(stream pb.JNIService_ProxyServer) error {
 			proxyHandle = s.Handles.Put(env, proxyObj)
 			return nil
 		}); err != nil {
-			return status.Errorf(codes.Internal, "creating interface proxy: %v", err)
+			return jniStatus(fmt.Errorf("creating interface proxy: %w", err))
 		}
 
 	default:
@@ -103,7 +103,7 @@ func (s *Server) Proxy(stream pb.JNIService_ProxyServer) error {
 		if err := s.VM.Do(func(env *jni.Env) error {
 			return jni.EnsureProxyInit(env)
 		}); err != nil {
-			return status.Errorf(codes.Internal, "proxy init: %v", err)
+			return jniStatus(fmt.Errorf("proxy init: %w", err))
 		}
 
 		// Register a basic ProxyHandler, find the generated adapter class,
@@ -174,7 +174,7 @@ func (s *Server) Proxy(stream pb.JNIService_ProxyServer) error {
 			return nil
 		}); err != nil {
 			jni.UnregisterProxyHandler(handlerID)
-			return status.Errorf(codes.Internal, "creating abstract class proxy: %v", err)
+			return jniStatus(fmt.Errorf("creating abstract class proxy: %w", err))
 		}
 
 		proxyCleanup = func() {

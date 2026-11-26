@@ -166,7 +166,7 @@ func (s *Server) SetArrayRegion(_ context.Context, req *pb.SetArrayRegionRequest
 		setPrimitiveArrayRegion(env, obj, req.GetStart(), req.GetElementType(), values)
 		return nil
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	return &pb.SetArrayRegionResponse{}, nil
 }
@@ -299,7 +299,7 @@ func (s *Server) GetArrayRegion(_ context.Context, req *pb.GetArrayRegionRequest
 		}
 		return nil
 	}); err != nil {
-		return nil, status.Errorf(codes.Internal, "%v", err)
+		return nil, jniStatus(err)
 	}
 	if boundsErr != nil {
 		return nil, status.Errorf(codes.OutOfRange, "%v", boundsErr)
