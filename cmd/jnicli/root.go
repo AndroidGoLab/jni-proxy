@@ -105,7 +105,7 @@ func init() {
 		"addr",
 		"a",
 		"localhost:50051",
-		"gRPC server address (jniservice requires a private IPv4 HOST:PORT)",
+		"gRPC server address (jniservice requires a private IPv4 or loopback HOST:PORT)",
 	)
 	rootCmd.PersistentFlags().StringVar(&flagAuthority, "authority", "", "TLS server name and gRPC :authority override")
 	rootCmd.PersistentFlags().BoolVar(&flagInsecure, "insecure", false, "skip TLS server certificate chain and hostname verification")
@@ -117,27 +117,28 @@ func init() {
 	rootCmd.PersistentFlags().StringVar(&flagProfile, "profile", "", "credential profile below ~/.jnicli (for example: pixel8pro)")
 }
 
-// validateDirectLANAddress accepts a private IPv4 address with a valid TCP port.
+// validateDirectLANAddress accepts a private IPv4 or loopback address with a
+// valid TCP port. Loopback ("localhost" or 127.0.0.0/8) covers USB
+// `adb forward` endpoints; TLS still verifies the jniservice authority.
 //
 // Example: validateDirectLANAddress("192.168.0.242:50051") accepts a phone LAN endpoint.
 func validateDirectLANAddress(address string) error {
 	host, port, err := net.SplitHostPort(address)
 	if err != nil {
-		return fmt.Errorf("--addr %q must be a private IPv4 HOST:PORT: %w", address, err)
+		return fmt.Errorf("--addr %q must be a private IPv4 or loopback HOST:PORT: %w", address, err)
 	}
 
-	ip, err := netip.ParseAddr(host)
-	if err != nil || !ip.Is4() {
-		return fmt.Errorf("--addr host %q must be a literal private IPv4 address", host)
-	}
-	if ip.IsLoopback() {
-		return fmt.Errorf("--addr host %q must not be loopback", host)
-	}
-	if ip.IsUnspecified() {
-		return fmt.Errorf("--addr host %q must not be unspecified", host)
-	}
-	if !ip.IsPrivate() {
-		return fmt.Errorf("--addr host %q must be in an RFC 1918 private IPv4 range", host)
+	if host != "localhost" {
+		ip, err := netip.ParseAddr(host)
+		if err != nil || !ip.Is4() {
+			return fmt.Errorf("--addr host %q must be localhost or a literal private IPv4 address", host)
+		}
+		if ip.IsUnspecified() {
+			return fmt.Errorf("--addr host %q must not be unspecified", host)
+		}
+		if !ip.IsLoopback() && !ip.IsPrivate() {
+			return fmt.Errorf("--addr host %q must be loopback or in an RFC 1918 private IPv4 range", host)
+		}
 	}
 
 	if port == "" {
