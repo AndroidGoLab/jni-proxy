@@ -39,6 +39,7 @@ if [ -f "$APK" ]; then
             android.permission.BLUETOOTH_SCAN \
             android.permission.BLUETOOTH_ADVERTISE \
             android.permission.POST_NOTIFICATIONS \
+            android.permission.BATTERY_STATS \
         ; do
             pm grant "$PKG" "$perm" 2>/dev/null
         done

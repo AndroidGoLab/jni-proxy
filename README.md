@@ -119,6 +119,13 @@ adb install build/jniservice-arm64-v8a.apk
 
 Open "jniservice" from the launcher once to start the service and register the boot receiver.
 
+For per-app power diagnostics (`BatteryStatsManager`), grant the
+development permission once over adb; the Magisk module grants it on install:
+
+```bash
+adb shell pm grant center.dx.jni.jniservice android.permission.BATTERY_STATS
+```
+
 The APK reads `jniservice.env` from
 `/data/data/center.dx.jni.jniservice/files/jniservice/jniservice.env`. A
 registered, already-approved `jnicli` identity with permission to use the raw
