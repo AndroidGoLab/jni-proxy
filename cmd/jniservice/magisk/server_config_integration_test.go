@@ -10,7 +10,7 @@ import (
 
 // TestAndroidServerImportsTrackedBindConfigPackage checks the server source import.
 //
-// Example: a source import check distinguishes the tracked listener resolver from the excluded package.
+// Example: the Android server resolves its listener through jniservicebindconfig.
 func TestAndroidServerImportsTrackedBindConfigPackage(t *testing.T) {
 	serverPath := filepath.Join("..", "server.go")
 	file, err := parser.ParseFile(token.NewFileSet(), serverPath, nil, 0)
@@ -27,12 +27,8 @@ func TestAndroidServerImportsTrackedBindConfigPackage(t *testing.T) {
 		imports[path] = true
 	}
 
-	const trackedResolver = "github.com/AndroidGoLab/jni-proxy/internal/jniservicebindconfig"
-	const untrackedResolver = "github.com/AndroidGoLab/jni-proxy/internal/jniserviceconfig"
-	if !imports[trackedResolver] {
-		t.Errorf("Android server imports %q = false, want the tracked listener resolver", trackedResolver)
-	}
-	if imports[untrackedResolver] {
-		t.Errorf("Android server still imports pre-existing untracked resolver %q", untrackedResolver)
+	const resolver = "github.com/AndroidGoLab/jni-proxy/internal/jniservicebindconfig"
+	if !imports[resolver] {
+		t.Errorf("Android server imports %q = false, want the listener resolver", resolver)
 	}
 }

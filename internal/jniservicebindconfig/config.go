@@ -9,14 +9,13 @@ import (
 	"bytes"
 	"errors"
 	"fmt"
-	"net/netip"
 	"os"
 	"strings"
 )
 
 // Config contains the jniservice listener host and port.
 //
-// Example: Config{Listen: "127.0.0.1", Port: "50051"} represents the safe defaults.
+// Example: Config{Listen: "0.0.0.0", Port: "50051"} is the default.
 type Config struct {
 	Listen string
 	Port   string
@@ -51,9 +50,6 @@ func Parse(data []byte) (Config, error) {
 		}
 		switch key {
 		case "JNISERVICE_LISTEN":
-			if err := validateListenerAddress(value); err != nil {
-				return Config{}, fmt.Errorf("line %d: %w", lineNumber, err)
-			}
 			config.Listen = value
 		case "JNISERVICE_PORT":
 			config.Port = value
@@ -65,7 +61,7 @@ func Parse(data []byte) (Config, error) {
 	return config, nil
 }
 
-// Load applies safe defaults, the selected config file, the optional staged
+// Load applies the defaults, the selected config file, the optional staged
 // launch config, and then nonempty listener environment overrides. Only missing
 // files are optional; other read and parse errors stop startup so the service
 // cannot silently bind to an unintended address.
@@ -79,11 +75,6 @@ func Load(path string, env map[string]string) (Config, error) {
 	launch, err := readOptionalConfigFile(env["JNISERVICE_LAUNCH_CONFIG"])
 	if err != nil {
 		return Config{}, err
-	}
-	if value := env["JNISERVICE_LISTEN"]; value != "" {
-		if err := validateListenerAddress(value); err != nil {
-			return Config{}, fmt.Errorf("invalid JNISERVICE_LISTEN environment value: %w", err)
-		}
 	}
 	launchEnv := map[string]string{
 		"JNISERVICE_LISTEN": launch.Listen,
@@ -114,28 +105,17 @@ func readOptionalConfigFile(path string) (Config, error) {
 	}
 }
 
-// validateListenerAddress rejects IP literals that bind every local interface so
-// the service remains explicitly scoped to selected addresses.
-//
-// Example: validateListenerAddress("0.0.0.0") errors, while a concrete interface IP is accepted.
-func validateListenerAddress(address string) error {
-	host := address
-	if len(host) >= 2 && host[0] == '[' && host[len(host)-1] == ']' {
-		host = host[1 : len(host)-1]
-	}
-	parsed, err := netip.ParseAddr(host)
-	if err == nil && parsed.WithZone("").Unmap().IsUnspecified() {
-		return fmt.Errorf("unspecified listener address %q is not allowed", address)
-	}
-	return nil
-}
-
-// Merge combines the loopback defaults, file values, and nonempty environment
-// overrides in that order. Only listener keys are consulted.
+// Merge combines the defaults, file values, and nonempty environment
+// overrides in that order. Only listener keys are consulted. The default
+// listens on every interface: a non-debuggable phone without root has no
+// supported way to write the APK's private config files, so a default that
+// needs such a file to reach the service from the LAN cannot be changed on
+// it; every RPC is still gated by mTLS and the per-method ACL. Set
+// JNISERVICE_LISTEN (e.g. 127.0.0.1) to restrict it.
 //
 // Example: Merge(env, Config{Port: "50052"}) applies the file port before environment overrides.
 func Merge(env map[string]string, file Config) Config {
-	result := Config{Listen: "127.0.0.1", Port: "50051"}
+	result := Config{Listen: "0.0.0.0", Port: "50051"}
 	if file.Listen != "" {
 		result.Listen = file.Listen
 	}

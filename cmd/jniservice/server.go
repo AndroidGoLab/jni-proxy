@@ -12,7 +12,7 @@
 // file, the optional APK launch override file, then nonempty environment values:
 //
 //	JNISERVICE_PORT   TCP port (default "50051")
-//	JNISERVICE_LISTEN Listen address (default "127.0.0.1")
+//	JNISERVICE_LISTEN Listen address (default "0.0.0.0", every interface)
 package main
 
 /*

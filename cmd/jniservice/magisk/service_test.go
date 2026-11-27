@@ -89,8 +89,8 @@ func TestMagiskLauncherClearsAPKOverridesWhenEnvironmentIsRemoved(t *testing.T) 
 			wantDurable:   true,
 		},
 		{
-			name:        "safe defaults",
-			wantBase:    jniservicebindconfig.Config{Listen: "127.0.0.1", Port: "50051"},
+			name:        "defaults",
+			wantBase:    jniservicebindconfig.Config{Listen: "0.0.0.0", Port: "50051"},
 			wantDurable: false,
 		},
 	}

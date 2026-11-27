@@ -98,8 +98,8 @@ func TestLoadEmptyLaunchConfigFallsBackToDurableConfigOrDefaults(t *testing.T) {
 			want:          Config{Listen: "192.168.1.42", Port: "50052"},
 		},
 		{
-			name: "safe defaults",
-			want: Config{Listen: "127.0.0.1", Port: "50051"},
+			name: "defaults",
+			want: Config{Listen: "0.0.0.0", Port: "50051"},
 		},
 	}
 	for _, testCase := range tests {
@@ -126,94 +126,59 @@ func TestLoadEmptyLaunchConfigFallsBackToDurableConfigOrDefaults(t *testing.T) {
 	}
 }
 
-// TestLoadUsesLoopbackDefaultsWhenFileIsAbsent verifies the safe fallback.
+// TestLoadUsesAllInterfacesDefaultWhenFileIsAbsent verifies the default
+// listener when nothing is configured.
 //
-// Example: a missing optional file resolves to 127.0.0.1:50051.
-func TestLoadUsesLoopbackDefaultsWhenFileIsAbsent(t *testing.T) {
+// Example: a missing optional file resolves to 0.0.0.0:50051.
+func TestLoadUsesAllInterfacesDefaultWhenFileIsAbsent(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "missing.env")
 	got, err := Load(path, nil)
 	if err != nil {
 		t.Fatalf("load absent optional config: %v", err)
 	}
-	if want := (Config{Listen: "127.0.0.1", Port: "50051"}); got != want {
+	if want := (Config{Listen: "0.0.0.0", Port: "50051"}); got != want {
 		t.Fatalf("config = %+v, want %+v", got, want)
 	}
 }
 
-// TestLoadRejectsUnspecifiedListenerAddressesFromFile verifies file values cannot request wildcard binds.
+// TestLoadAcceptsListenerAddressesFromFile verifies a file can select any
+// listener address, including the unspecified (all-interfaces) ones.
 //
-// Example: JNISERVICE_LISTEN=0.0.0.0 in jniservice.env returns an error.
-func TestLoadRejectsUnspecifiedListenerAddressesFromFile(t *testing.T) {
-	for _, address := range []string{
-		"0.0.0.0",
-		"::",
-		"::ffff:0.0.0.0",
-		"[0.0.0.0]",
-		"[::]",
-		"[::%lo]",
-	} {
+// Example: JNISERVICE_LISTEN=127.0.0.1 in jniservice.env restricts to loopback.
+func TestLoadAcceptsListenerAddressesFromFile(t *testing.T) {
+	for _, address := range []string{"0.0.0.0", "::", "[::]", "127.0.0.1", "192.168.0.242"} {
 		t.Run(address, func(t *testing.T) {
 			path := filepath.Join(t.TempDir(), "jniservice.env")
-			data := []byte("JNISERVICE_LISTEN=" + address + "\n")
-			if err := os.WriteFile(path, data, 0o600); err != nil {
+			if err := os.WriteFile(path, []byte("JNISERVICE_LISTEN="+address+"\n"), 0o600); err != nil {
 				t.Fatalf("write config: %v", err)
 			}
 
-			if got, err := Load(path, nil); err == nil || !strings.Contains(err.Error(), "unspecified") {
-				t.Fatalf("load wildcard listener = %+v, error %v; want unspecified-address error", got, err)
+			got, err := Load(path, nil)
+			if err != nil {
+				t.Fatalf("load %q: %v", address, err)
+			}
+			if want := (Config{Listen: address, Port: "50051"}); got != want {
+				t.Fatalf("config = %+v, want %+v", got, want)
 			}
 		})
 	}
 }
 
-// TestLoadRejectsUnspecifiedListenerAddressesFromEnvironment verifies environment overrides cannot request wildcard binds.
+// TestLoadAcceptsListenerAddressesFromEnvironment verifies an environment
+// listener, unspecified or not, overrides the default.
 //
-// Example: JNISERVICE_LISTEN=:: in the service environment returns an error.
-func TestLoadRejectsUnspecifiedListenerAddressesFromEnvironment(t *testing.T) {
-	for _, address := range []string{
-		"0.0.0.0",
-		"::",
-		"::ffff:0.0.0.0",
-		"[0.0.0.0]",
-		"[::]",
-		"[::%lo]",
-	} {
+// Example: JNISERVICE_LISTEN=127.0.0.1 restricts the service to loopback.
+func TestLoadAcceptsListenerAddressesFromEnvironment(t *testing.T) {
+	for _, address := range []string{"::", "127.0.0.1", "192.168.0.242"} {
 		t.Run(address, func(t *testing.T) {
-			if got, err := Load("", map[string]string{"JNISERVICE_LISTEN": address}); err == nil || !strings.Contains(err.Error(), "unspecified") {
-				t.Fatalf("load wildcard listener = %+v, error %v; want unspecified-address error", got, err)
+			got, err := Load("", map[string]string{"JNISERVICE_LISTEN": address})
+			if err != nil {
+				t.Fatalf("load %q: %v", address, err)
+			}
+			if want := (Config{Listen: address, Port: "50051"}); got != want {
+				t.Fatalf("config = %+v, want %+v", got, want)
 			}
 		})
-	}
-}
-
-// TestLoadAcceptsExplicitInterfaceAddress verifies a concrete interface address remains configurable.
-//
-// Example: JNISERVICE_LISTEN=192.168.0.242 resolves to that specific host.
-func TestLoadAcceptsExplicitInterfaceAddress(t *testing.T) {
-	path := filepath.Join(t.TempDir(), "jniservice.env")
-	if err := os.WriteFile(path, []byte("JNISERVICE_LISTEN=192.168.0.242\n"), 0o600); err != nil {
-		t.Fatalf("write config: %v", err)
-	}
-
-	got, err := Load(path, nil)
-	if err != nil {
-		t.Fatalf("load explicit interface address: %v", err)
-	}
-	if want := (Config{Listen: "192.168.0.242", Port: "50051"}); got != want {
-		t.Fatalf("config = %+v, want %+v", got, want)
-	}
-}
-
-// TestLoadAcceptsExplicitInterfaceAddressFromEnvironment verifies an explicit environment bind remains configurable.
-//
-// Example: JNISERVICE_LISTEN=192.168.0.242 overrides the loopback default.
-func TestLoadAcceptsExplicitInterfaceAddressFromEnvironment(t *testing.T) {
-	got, err := Load("", map[string]string{"JNISERVICE_LISTEN": "192.168.0.242"})
-	if err != nil {
-		t.Fatalf("load explicit interface address: %v", err)
-	}
-	if want := (Config{Listen: "192.168.0.242", Port: "50051"}); got != want {
-		t.Fatalf("config = %+v, want %+v", got, want)
 	}
 }
 
