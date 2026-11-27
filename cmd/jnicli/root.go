@@ -42,9 +42,9 @@ var rootCmd = &cobra.Command{
 		case "help", "completion", "list-commands":
 			return nil
 		}
-		// Keep private-IPv4 enforcement on the K80 direct-LAN service route only.
+		// Restrict the jniservice route to private-IPv4 (LAN) or loopback (adb forward) endpoints.
 		if flagAuthority == "jniservice" {
-			if err := validateDirectLANAddress(flagAddr); err != nil {
+			if err := validateServiceAddress(flagAddr); err != nil {
 				return err
 			}
 		}
@@ -117,12 +117,13 @@ func init() {
 	rootCmd.PersistentFlags().StringVar(&flagProfile, "profile", "", "credential profile below ~/.jnicli (for example: pixel8pro)")
 }
 
-// validateDirectLANAddress accepts a private IPv4 or loopback address with a
-// valid TCP port. Loopback ("localhost" or 127.0.0.0/8) covers USB
-// `adb forward` endpoints; TLS still verifies the jniservice authority.
+// validateServiceAddress accepts the jniservice endpoints jnicli may dial:
+// a private IPv4 address (direct LAN) or a loopback address (USB
+// `adb forward`: "localhost" or 127.0.0.0/8), with a valid TCP port. TLS still
+// verifies the jniservice authority on either route.
 //
-// Example: validateDirectLANAddress("192.168.0.242:50051") accepts a phone LAN endpoint.
-func validateDirectLANAddress(address string) error {
+// Example: validateServiceAddress("192.168.0.242:50051") accepts a phone LAN endpoint.
+func validateServiceAddress(address string) error {
 	host, port, err := net.SplitHostPort(address)
 	if err != nil {
 		return fmt.Errorf("--addr %q must be a private IPv4 or loopback HOST:PORT: %w", address, err)

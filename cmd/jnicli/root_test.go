@@ -201,10 +201,10 @@ func invokeJNICLIWithAuthorityForTest(
 	return errors.Join(invokeErr, conn.Close())
 }
 
-// TestValidateDirectLANAddress accepts RFC 1918 IPv4 and loopback host-port endpoints only.
+// TestValidateServiceAddress accepts RFC 1918 IPv4 and loopback host-port endpoints only.
 //
 // Example: a phone at 192.168.0.242:50051, or localhost:50051 via adb forward, is valid.
-func TestValidateDirectLANAddress(t *testing.T) {
+func TestValidateServiceAddress(t *testing.T) {
 	for _, address := range []string{
 		"10.2.3.4:1",
 		"172.16.0.1:50051",
@@ -214,8 +214,8 @@ func TestValidateDirectLANAddress(t *testing.T) {
 		"127.0.0.1:50051",
 		"127.5.6.7:50051",
 	} {
-		if err := validateDirectLANAddress(address); err != nil {
-			t.Errorf("validateDirectLANAddress(%q) = %v, want nil", address, err)
+		if err := validateServiceAddress(address); err != nil {
+			t.Errorf("validateServiceAddress(%q) = %v, want nil", address, err)
 		}
 	}
 
@@ -231,8 +231,8 @@ func TestValidateDirectLANAddress(t *testing.T) {
 		"192.168.0.1:65536",
 		"192.168.0.1",
 	} {
-		if err := validateDirectLANAddress(address); err == nil {
-			t.Errorf("validateDirectLANAddress(%q) = nil, want rejection", address)
+		if err := validateServiceAddress(address); err == nil {
+			t.Errorf("validateServiceAddress(%q) = nil, want rejection", address)
 		}
 	}
 }

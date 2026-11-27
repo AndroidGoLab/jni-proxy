@@ -12,18 +12,29 @@ import (
 
 const (
 	// Domain is the ErrorInfo domain of jni-proxy Java exceptions.
+	//
+	// Example: FromStatus matches only ErrorInfo with this Domain.
 	Domain = "github.com/AndroidGoLab/jni-proxy"
-	// Reason is the ErrorInfo reason of jni-proxy Java exceptions.
+	// Reason is the ErrorInfo reason of jni-proxy Java exceptions; UPPER_SNAKE_CASE
+	// as ErrorInfo requires, so the class name travels in metadata instead.
+	//
+	// Example: ErrorInfo(...).Reason == "JAVA_EXCEPTION".
 	Reason = "JAVA_EXCEPTION"
 	// MetadataClassName is the ErrorInfo metadata key holding the
 	// fully qualified Java exception class name.
+	//
+	// Example: Metadata["className"] == "java.lang.SecurityException".
 	MetadataClassName = "className"
 	// MetadataMessage is the ErrorInfo metadata key holding the
 	// exception's getMessage() text.
+	//
+	// Example: Metadata["message"] == "denied".
 	MetadataMessage = "message"
 )
 
 // Exception is a Java exception decoded from a gRPC status.
+//
+// Example: Exception{ClassName: "java.lang.SecurityException", Message: "denied"}.
 type Exception struct {
 	ClassName string
 	Message   string
@@ -32,7 +43,10 @@ type Exception struct {
 // ErrorInfo builds the status detail describing a Java exception.
 //
 // Example: ErrorInfo("java.lang.SecurityException", "denied").
-func ErrorInfo(className, message string) *errdetails.ErrorInfo {
+func ErrorInfo(
+	className string,
+	message string,
+) *errdetails.ErrorInfo {
 	return &errdetails.ErrorInfo{
 		Reason: Reason,
 		Domain: Domain,
@@ -43,7 +57,10 @@ func ErrorInfo(className, message string) *errdetails.ErrorInfo {
 	}
 }
 
-// FromStatus returns the Java exception carried by st, if any.
+// FromStatus returns the Java exception carried by st, if any. It ignores
+// ErrorInfo details from other domains or reasons.
+//
+// Example: exc, ok := FromStatus(status.Convert(err)) on a client RPC error.
 func FromStatus(st *status.Status) (Exception, bool) {
 	if st == nil {
 		return Exception{}, false
