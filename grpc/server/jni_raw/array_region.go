@@ -171,7 +171,7 @@ func arrayRegionValueError(
 //
 // Example: SetArrayRegion(ctx, &pb.SetArrayRegionRequest{ArrayHandle: h, ElementType: pb.JType_INT, Elements: vs}).
 //
-// TODO(C2-6): check the array's element type (IsInstanceOf, as
+// TODO(array-type-check): check the array's element type (IsInstanceOf, as
 // GetArrayRegion does) before writing; ART aborts the whole service on a
 // wrong-typed handle.
 func (s *Server) SetArrayRegion(

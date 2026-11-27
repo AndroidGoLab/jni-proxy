@@ -271,6 +271,9 @@ func (s *Server) Proxy(stream pb.JNIService_ProxyServer) error {
 // name (e.g. "center.dx.jni.generated.FooAdapter") using the server's
 // AppClassLoader. This is necessary because native threads attach to
 // BootClassLoader which cannot see APK classes.
+//
+// Example: the abstract-class Proxy path loads
+// "center.dx.jni.generated.CameraDeviceStateCallbackAdapter".
 func (s *Server) loadClassViaAppClassLoader(
 	ctx context.Context,
 	env *jni.Env,

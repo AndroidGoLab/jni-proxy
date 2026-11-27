@@ -69,7 +69,7 @@ func (s *Server) requireObject(
 ) (*jni.Object, error) {
 	obj := s.borrowObject(ctx, handle)
 	if obj == nil {
-		// TODO(C2-13): give handles released by their scope a distinct
+		// TODO(released-handle-reason): give handles released by their scope a distinct
 		// ErrorInfo reason so clients can tell them from never-issued ones.
 		return nil, status.Errorf(codes.NotFound, "handle %d not found", handle)
 	}
@@ -187,7 +187,10 @@ func (s *Server) GetVersion(_ context.Context, _ *pb.GetVersionRequest) (*pb.Get
 //
 // Example: jnictl's Session.AppContext calls GetAppContext once and adopts
 // the returned handle.
-func (s *Server) GetAppContext(ctx context.Context, _ *pb.GetAppContextRequest) (*pb.GetAppContextResponse, error) {
+func (s *Server) GetAppContext(
+	ctx context.Context,
+	_ *pb.GetAppContextRequest,
+) (*pb.GetAppContextResponse, error) {
 	if s.AppContextHandle == 0 {
 		return nil, status.Error(codes.FailedPrecondition, "app context not available")
 	}
@@ -207,7 +210,15 @@ func (s *Server) GetAppContext(ctx context.Context, _ *pb.GetAppContextRequest) 
 
 // ---- Class ----
 
-func (s *Server) FindClass(ctx context.Context, req *pb.FindClassRequest) (*pb.FindClassResponse, error) {
+// FindClass serves JNIService.FindClass: the JNIEnv operation of the same
+// name, with request object handles borrowed by the call and any
+// returned object stored in the call scope.
+//
+// Example: client.FindClass(ctx, &pb.FindClassRequest{...}).
+func (s *Server) FindClass(
+	ctx context.Context,
+	req *pb.FindClassRequest,
+) (*pb.FindClassResponse, error) {
 	var handle int64
 	if err := s.withEnv(func(env *jni.Env) error {
 		cls, err := env.FindClass(req.GetName())
@@ -262,7 +273,15 @@ func (s *Server) FindClass(ctx context.Context, req *pb.FindClassRequest) (*pb.F
 	return &pb.FindClassResponse{ClassHandle: handle}, nil
 }
 
-func (s *Server) GetSuperclass(ctx context.Context, req *pb.GetSuperclassRequest) (*pb.GetSuperclassResponse, error) {
+// GetSuperclass serves JNIService.GetSuperclass: the JNIEnv operation of the same
+// name, with request object handles borrowed by the call and any
+// returned object stored in the call scope.
+//
+// Example: client.GetSuperclass(ctx, &pb.GetSuperclassRequest{...}).
+func (s *Server) GetSuperclass(
+	ctx context.Context,
+	req *pb.GetSuperclassRequest,
+) (*pb.GetSuperclassResponse, error) {
 	cls, err := s.requireClass(ctx, req.GetClassHandle())
 	if err != nil {
 		return nil, err
@@ -280,7 +299,15 @@ func (s *Server) GetSuperclass(ctx context.Context, req *pb.GetSuperclassRequest
 	return &pb.GetSuperclassResponse{ClassHandle: handle}, nil
 }
 
-func (s *Server) IsAssignableFrom(ctx context.Context, req *pb.IsAssignableFromRequest) (*pb.IsAssignableFromResponse, error) {
+// IsAssignableFrom serves JNIService.IsAssignableFrom: the JNIEnv operation of the same
+// name, with request object handles borrowed by the call and any
+// returned object stored in the call scope.
+//
+// Example: client.IsAssignableFrom(ctx, &pb.IsAssignableFromRequest{...}).
+func (s *Server) IsAssignableFrom(
+	ctx context.Context,
+	req *pb.IsAssignableFromRequest,
+) (*pb.IsAssignableFromResponse, error) {
 	c1, err := s.requireClass(ctx, req.GetClass1())
 	if err != nil {
 		return nil, err
@@ -301,7 +328,15 @@ func (s *Server) IsAssignableFrom(ctx context.Context, req *pb.IsAssignableFromR
 
 // ---- Object ----
 
-func (s *Server) AllocObject(ctx context.Context, req *pb.AllocObjectRequest) (*pb.AllocObjectResponse, error) {
+// AllocObject serves JNIService.AllocObject: the JNIEnv operation of the same
+// name, with request object handles borrowed by the call and any
+// returned object stored in the call scope.
+//
+// Example: client.AllocObject(ctx, &pb.AllocObjectRequest{...}).
+func (s *Server) AllocObject(
+	ctx context.Context,
+	req *pb.AllocObjectRequest,
+) (*pb.AllocObjectResponse, error) {
 	cls, err := s.requireClass(ctx, req.GetClassHandle())
 	if err != nil {
 		return nil, err
@@ -320,7 +355,15 @@ func (s *Server) AllocObject(ctx context.Context, req *pb.AllocObjectRequest) (*
 	return &pb.AllocObjectResponse{ObjectHandle: handle}, nil
 }
 
-func (s *Server) NewObject(ctx context.Context, req *pb.NewObjectRequest) (*pb.NewObjectResponse, error) {
+// NewObject serves JNIService.NewObject: the JNIEnv operation of the same
+// name, with request object handles borrowed by the call and any
+// returned object stored in the call scope.
+//
+// Example: client.NewObject(ctx, &pb.NewObjectRequest{...}).
+func (s *Server) NewObject(
+	ctx context.Context,
+	req *pb.NewObjectRequest,
+) (*pb.NewObjectResponse, error) {
 	cls, err := s.requireClass(ctx, req.GetClassHandle())
 	if err != nil {
 		return nil, err
@@ -340,7 +383,15 @@ func (s *Server) NewObject(ctx context.Context, req *pb.NewObjectRequest) (*pb.N
 	return &pb.NewObjectResponse{ObjectHandle: handle}, nil
 }
 
-func (s *Server) GetObjectClass(ctx context.Context, req *pb.GetObjectClassRequest) (*pb.GetObjectClassResponse, error) {
+// GetObjectClass serves JNIService.GetObjectClass: the JNIEnv operation of the same
+// name, with request object handles borrowed by the call and any
+// returned object stored in the call scope.
+//
+// Example: client.GetObjectClass(ctx, &pb.GetObjectClassRequest{...}).
+func (s *Server) GetObjectClass(
+	ctx context.Context,
+	req *pb.GetObjectClassRequest,
+) (*pb.GetObjectClassResponse, error) {
 	obj, err := s.requireObject(ctx, req.GetObjectHandle())
 	if err != nil {
 		return nil, err
@@ -356,7 +407,15 @@ func (s *Server) GetObjectClass(ctx context.Context, req *pb.GetObjectClassReque
 	return &pb.GetObjectClassResponse{ClassHandle: handle}, nil
 }
 
-func (s *Server) IsInstanceOf(ctx context.Context, req *pb.IsInstanceOfRequest) (*pb.IsInstanceOfResponse, error) {
+// IsInstanceOf serves JNIService.IsInstanceOf: the JNIEnv operation of the same
+// name, with request object handles borrowed by the call and any
+// returned object stored in the call scope.
+//
+// Example: client.IsInstanceOf(ctx, &pb.IsInstanceOfRequest{...}).
+func (s *Server) IsInstanceOf(
+	ctx context.Context,
+	req *pb.IsInstanceOfRequest,
+) (*pb.IsInstanceOfResponse, error) {
 	obj, err := s.requireObject(ctx, req.GetObjectHandle())
 	if err != nil {
 		return nil, err
@@ -375,7 +434,15 @@ func (s *Server) IsInstanceOf(ctx context.Context, req *pb.IsInstanceOfRequest) 
 	return &pb.IsInstanceOfResponse{Result: result}, nil
 }
 
-func (s *Server) IsSameObject(ctx context.Context, req *pb.IsSameObjectRequest) (*pb.IsSameObjectResponse, error) {
+// IsSameObject serves JNIService.IsSameObject: the JNIEnv operation of the same
+// name, with request object handles borrowed by the call and any
+// returned object stored in the call scope.
+//
+// Example: client.IsSameObject(ctx, &pb.IsSameObjectRequest{...}).
+func (s *Server) IsSameObject(
+	ctx context.Context,
+	req *pb.IsSameObjectRequest,
+) (*pb.IsSameObjectResponse, error) {
 	o1, err := s.requireObject(ctx, req.GetObject1())
 	if err != nil {
 		return nil, err
@@ -394,7 +461,15 @@ func (s *Server) IsSameObject(ctx context.Context, req *pb.IsSameObjectRequest) 
 	return &pb.IsSameObjectResponse{Result: result}, nil
 }
 
-func (s *Server) GetObjectRefType(ctx context.Context, req *pb.GetObjectRefTypeRequest) (*pb.GetObjectRefTypeResponse, error) {
+// GetObjectRefType serves JNIService.GetObjectRefType: the JNIEnv operation of the same
+// name, with request object handles borrowed by the call and any
+// returned object stored in the call scope.
+//
+// Example: client.GetObjectRefType(ctx, &pb.GetObjectRefTypeRequest{...}).
+func (s *Server) GetObjectRefType(
+	ctx context.Context,
+	req *pb.GetObjectRefTypeRequest,
+) (*pb.GetObjectRefTypeResponse, error) {
 	obj, err := s.requireObject(ctx, req.GetObjectHandle())
 	if err != nil {
 		return nil, err
@@ -433,7 +508,15 @@ func (s *Server) DeleteGlobalRef(_ context.Context, req *pb.DeleteGlobalRefReque
 
 // ---- Method/Field ID lookup ----
 
-func (s *Server) GetMethodID(ctx context.Context, req *pb.GetMethodIDRequest) (*pb.GetMethodIDResponse, error) {
+// GetMethodID serves JNIService.GetMethodID: the JNIEnv operation of the same
+// name, with request object handles borrowed by the call and any
+// returned object stored in the call scope.
+//
+// Example: client.GetMethodID(ctx, &pb.GetMethodIDRequest{...}).
+func (s *Server) GetMethodID(
+	ctx context.Context,
+	req *pb.GetMethodIDRequest,
+) (*pb.GetMethodIDResponse, error) {
 	cls, err := s.requireClass(ctx, req.GetClassHandle())
 	if err != nil {
 		return nil, err
@@ -452,7 +535,15 @@ func (s *Server) GetMethodID(ctx context.Context, req *pb.GetMethodIDRequest) (*
 	return &pb.GetMethodIDResponse{MethodId: id}, nil
 }
 
-func (s *Server) GetStaticMethodID(ctx context.Context, req *pb.GetStaticMethodIDRequest) (*pb.GetStaticMethodIDResponse, error) {
+// GetStaticMethodID serves JNIService.GetStaticMethodID: the JNIEnv operation of the same
+// name, with request object handles borrowed by the call and any
+// returned object stored in the call scope.
+//
+// Example: client.GetStaticMethodID(ctx, &pb.GetStaticMethodIDRequest{...}).
+func (s *Server) GetStaticMethodID(
+	ctx context.Context,
+	req *pb.GetStaticMethodIDRequest,
+) (*pb.GetStaticMethodIDResponse, error) {
 	cls, err := s.requireClass(ctx, req.GetClassHandle())
 	if err != nil {
 		return nil, err
@@ -471,7 +562,15 @@ func (s *Server) GetStaticMethodID(ctx context.Context, req *pb.GetStaticMethodI
 	return &pb.GetStaticMethodIDResponse{MethodId: id}, nil
 }
 
-func (s *Server) GetFieldID(ctx context.Context, req *pb.GetFieldIDRequest) (*pb.GetFieldIDResponse, error) {
+// GetFieldID serves JNIService.GetFieldID: the JNIEnv operation of the same
+// name, with request object handles borrowed by the call and any
+// returned object stored in the call scope.
+//
+// Example: client.GetFieldID(ctx, &pb.GetFieldIDRequest{...}).
+func (s *Server) GetFieldID(
+	ctx context.Context,
+	req *pb.GetFieldIDRequest,
+) (*pb.GetFieldIDResponse, error) {
 	cls, err := s.requireClass(ctx, req.GetClassHandle())
 	if err != nil {
 		return nil, err
@@ -490,7 +589,15 @@ func (s *Server) GetFieldID(ctx context.Context, req *pb.GetFieldIDRequest) (*pb
 	return &pb.GetFieldIDResponse{FieldId: id}, nil
 }
 
-func (s *Server) GetStaticFieldID(ctx context.Context, req *pb.GetStaticFieldIDRequest) (*pb.GetStaticFieldIDResponse, error) {
+// GetStaticFieldID serves JNIService.GetStaticFieldID: the JNIEnv operation of the same
+// name, with request object handles borrowed by the call and any
+// returned object stored in the call scope.
+//
+// Example: client.GetStaticFieldID(ctx, &pb.GetStaticFieldIDRequest{...}).
+func (s *Server) GetStaticFieldID(
+	ctx context.Context,
+	req *pb.GetStaticFieldIDRequest,
+) (*pb.GetStaticFieldIDResponse, error) {
 	cls, err := s.requireClass(ctx, req.GetClassHandle())
 	if err != nil {
 		return nil, err
@@ -511,7 +618,15 @@ func (s *Server) GetStaticFieldID(ctx context.Context, req *pb.GetStaticFieldIDR
 
 // ---- Method calls ----
 
-func (s *Server) CallMethod(ctx context.Context, req *pb.CallMethodRequest) (*pb.CallMethodResponse, error) {
+// CallMethod serves JNIService.CallMethod: the JNIEnv operation of the same
+// name, with request object handles borrowed by the call and any
+// returned object stored in the call scope.
+//
+// Example: client.CallMethod(ctx, &pb.CallMethodRequest{...}).
+func (s *Server) CallMethod(
+	ctx context.Context,
+	req *pb.CallMethodRequest,
+) (*pb.CallMethodResponse, error) {
 	obj, err := s.requireObject(ctx, req.GetObjectHandle())
 	if err != nil {
 		return nil, err
@@ -529,7 +644,15 @@ func (s *Server) CallMethod(ctx context.Context, req *pb.CallMethodRequest) (*pb
 	return &pb.CallMethodResponse{Result: result}, nil
 }
 
-func (s *Server) CallStaticMethod(ctx context.Context, req *pb.CallStaticMethodRequest) (*pb.CallStaticMethodResponse, error) {
+// CallStaticMethod serves JNIService.CallStaticMethod: the JNIEnv operation of the same
+// name, with request object handles borrowed by the call and any
+// returned object stored in the call scope.
+//
+// Example: client.CallStaticMethod(ctx, &pb.CallStaticMethodRequest{...}).
+func (s *Server) CallStaticMethod(
+	ctx context.Context,
+	req *pb.CallStaticMethodRequest,
+) (*pb.CallStaticMethodResponse, error) {
 	cls, err := s.requireClass(ctx, req.GetClassHandle())
 	if err != nil {
 		return nil, err
@@ -547,7 +670,15 @@ func (s *Server) CallStaticMethod(ctx context.Context, req *pb.CallStaticMethodR
 	return &pb.CallStaticMethodResponse{Result: result}, nil
 }
 
-func (s *Server) CallNonvirtualMethod(ctx context.Context, req *pb.CallNonvirtualMethodRequest) (*pb.CallNonvirtualMethodResponse, error) {
+// CallNonvirtualMethod serves JNIService.CallNonvirtualMethod: the JNIEnv operation of the same
+// name, with request object handles borrowed by the call and any
+// returned object stored in the call scope.
+//
+// Example: client.CallNonvirtualMethod(ctx, &pb.CallNonvirtualMethodRequest{...}).
+func (s *Server) CallNonvirtualMethod(
+	ctx context.Context,
+	req *pb.CallNonvirtualMethodRequest,
+) (*pb.CallNonvirtualMethodResponse, error) {
 	obj, err := s.requireObject(ctx, req.GetObjectHandle())
 	if err != nil {
 		return nil, err
@@ -722,7 +853,15 @@ func (s *Server) callNonvirtualMethod(
 
 // ---- String ----
 
-func (s *Server) NewStringUTF(ctx context.Context, req *pb.NewStringUTFRequest) (*pb.NewStringUTFResponse, error) {
+// NewStringUTF serves JNIService.NewStringUTF: the JNIEnv operation of the same
+// name, with request object handles borrowed by the call and any
+// returned object stored in the call scope.
+//
+// Example: client.NewStringUTF(ctx, &pb.NewStringUTFRequest{...}).
+func (s *Server) NewStringUTF(
+	ctx context.Context,
+	req *pb.NewStringUTFRequest,
+) (*pb.NewStringUTFResponse, error) {
 	var handle int64
 	if err := s.withEnv(func(env *jni.Env) error {
 		str, err := env.NewStringUTF(req.GetValue())
@@ -737,7 +876,15 @@ func (s *Server) NewStringUTF(ctx context.Context, req *pb.NewStringUTFRequest) 
 	return &pb.NewStringUTFResponse{StringHandle: handle}, nil
 }
 
-func (s *Server) GetStringUTFChars(ctx context.Context, req *pb.GetStringUTFCharsRequest) (*pb.GetStringUTFCharsResponse, error) {
+// GetStringUTFChars serves JNIService.GetStringUTFChars: the JNIEnv operation of the same
+// name, with request object handles borrowed by the call and any
+// returned object stored in the call scope.
+//
+// Example: client.GetStringUTFChars(ctx, &pb.GetStringUTFCharsRequest{...}).
+func (s *Server) GetStringUTFChars(
+	ctx context.Context,
+	req *pb.GetStringUTFCharsRequest,
+) (*pb.GetStringUTFCharsResponse, error) {
 	obj, err := s.requireObject(ctx, req.GetStringHandle())
 	if err != nil {
 		return nil, err
@@ -753,7 +900,15 @@ func (s *Server) GetStringUTFChars(ctx context.Context, req *pb.GetStringUTFChar
 	return &pb.GetStringUTFCharsResponse{Value: value}, nil
 }
 
-func (s *Server) GetStringLength(ctx context.Context, req *pb.GetStringLengthRequest) (*pb.GetStringLengthResponse, error) {
+// GetStringLength serves JNIService.GetStringLength: the JNIEnv operation of the same
+// name, with request object handles borrowed by the call and any
+// returned object stored in the call scope.
+//
+// Example: client.GetStringLength(ctx, &pb.GetStringLengthRequest{...}).
+func (s *Server) GetStringLength(
+	ctx context.Context,
+	req *pb.GetStringLengthRequest,
+) (*pb.GetStringLengthResponse, error) {
 	obj, err := s.requireObject(ctx, req.GetStringHandle())
 	if err != nil {
 		return nil, err
@@ -802,7 +957,15 @@ func (s *Server) ExceptionDescribe(_ context.Context, _ *pb.ExceptionDescribeReq
 	return &pb.ExceptionDescribeResponse{}, nil
 }
 
-func (s *Server) ExceptionOccurred(ctx context.Context, _ *pb.ExceptionOccurredRequest) (*pb.ExceptionOccurredResponse, error) {
+// ExceptionOccurred serves JNIService.ExceptionOccurred: the JNIEnv operation of the same
+// name, with request object handles borrowed by the call and any
+// returned object stored in the call scope.
+//
+// Example: client.ExceptionOccurred(ctx, &pb.ExceptionOccurredRequest{...}).
+func (s *Server) ExceptionOccurred(
+	ctx context.Context,
+	_ *pb.ExceptionOccurredRequest,
+) (*pb.ExceptionOccurredResponse, error) {
 	var handle int64
 	if err := s.withEnv(func(env *jni.Env) error {
 		t := env.ExceptionOccurred()
@@ -816,7 +979,15 @@ func (s *Server) ExceptionOccurred(ctx context.Context, _ *pb.ExceptionOccurredR
 	return &pb.ExceptionOccurredResponse{ThrowableHandle: handle}, nil
 }
 
-func (s *Server) Throw(ctx context.Context, req *pb.ThrowRequest) (*pb.ThrowResponse, error) {
+// Throw serves JNIService.Throw: the JNIEnv operation of the same
+// name, with request object handles borrowed by the call and any
+// returned object stored in the call scope.
+//
+// Example: client.Throw(ctx, &pb.ThrowRequest{...}).
+func (s *Server) Throw(
+	ctx context.Context,
+	req *pb.ThrowRequest,
+) (*pb.ThrowResponse, error) {
 	obj, err := s.requireObject(ctx, req.GetThrowableHandle())
 	if err != nil {
 		return nil, err
@@ -829,7 +1000,15 @@ func (s *Server) Throw(ctx context.Context, req *pb.ThrowRequest) (*pb.ThrowResp
 	return &pb.ThrowResponse{}, nil
 }
 
-func (s *Server) ThrowNew(ctx context.Context, req *pb.ThrowNewRequest) (*pb.ThrowNewResponse, error) {
+// ThrowNew serves JNIService.ThrowNew: the JNIEnv operation of the same
+// name, with request object handles borrowed by the call and any
+// returned object stored in the call scope.
+//
+// Example: client.ThrowNew(ctx, &pb.ThrowNewRequest{...}).
+func (s *Server) ThrowNew(
+	ctx context.Context,
+	req *pb.ThrowNewRequest,
+) (*pb.ThrowNewResponse, error) {
 	cls, err := s.requireClass(ctx, req.GetClassHandle())
 	if err != nil {
 		return nil, err
@@ -844,7 +1023,15 @@ func (s *Server) ThrowNew(ctx context.Context, req *pb.ThrowNewRequest) (*pb.Thr
 
 // ---- Monitor ----
 
-func (s *Server) MonitorEnter(ctx context.Context, req *pb.MonitorEnterRequest) (*pb.MonitorEnterResponse, error) {
+// MonitorEnter serves JNIService.MonitorEnter: the JNIEnv operation of the same
+// name, with request object handles borrowed by the call and any
+// returned object stored in the call scope.
+//
+// Example: client.MonitorEnter(ctx, &pb.MonitorEnterRequest{...}).
+func (s *Server) MonitorEnter(
+	ctx context.Context,
+	req *pb.MonitorEnterRequest,
+) (*pb.MonitorEnterResponse, error) {
 	obj, err := s.requireObject(ctx, req.GetObjectHandle())
 	if err != nil {
 		return nil, err
@@ -857,7 +1044,15 @@ func (s *Server) MonitorEnter(ctx context.Context, req *pb.MonitorEnterRequest) 
 	return &pb.MonitorEnterResponse{}, nil
 }
 
-func (s *Server) MonitorExit(ctx context.Context, req *pb.MonitorExitRequest) (*pb.MonitorExitResponse, error) {
+// MonitorExit serves JNIService.MonitorExit: the JNIEnv operation of the same
+// name, with request object handles borrowed by the call and any
+// returned object stored in the call scope.
+//
+// Example: client.MonitorExit(ctx, &pb.MonitorExitRequest{...}).
+func (s *Server) MonitorExit(
+	ctx context.Context,
+	req *pb.MonitorExitRequest,
+) (*pb.MonitorExitResponse, error) {
 	obj, err := s.requireObject(ctx, req.GetObjectHandle())
 	if err != nil {
 		return nil, err
@@ -881,7 +1076,15 @@ func (s *Server) PushLocalFrame(_ context.Context, req *pb.PushLocalFrameRequest
 	return &pb.PushLocalFrameResponse{}, nil
 }
 
-func (s *Server) PopLocalFrame(ctx context.Context, req *pb.PopLocalFrameRequest) (*pb.PopLocalFrameResponse, error) {
+// PopLocalFrame serves JNIService.PopLocalFrame: the JNIEnv operation of the same
+// name, with request object handles borrowed by the call and any
+// returned object stored in the call scope.
+//
+// Example: client.PopLocalFrame(ctx, &pb.PopLocalFrameRequest{...}).
+func (s *Server) PopLocalFrame(
+	ctx context.Context,
+	req *pb.PopLocalFrameRequest,
+) (*pb.PopLocalFrameResponse, error) {
 	var handle int64
 	if err := s.withEnv(func(env *jni.Env) error {
 		result := env.PopLocalFrame(s.borrowObject(ctx, req.GetResultHandle()))
@@ -906,7 +1109,15 @@ func (s *Server) EnsureLocalCapacity(_ context.Context, req *pb.EnsureLocalCapac
 
 // ---- Reflection ----
 
-func (s *Server) FromReflectedMethod(ctx context.Context, req *pb.FromReflectedMethodRequest) (*pb.FromReflectedMethodResponse, error) {
+// FromReflectedMethod serves JNIService.FromReflectedMethod: the JNIEnv operation of the same
+// name, with request object handles borrowed by the call and any
+// returned object stored in the call scope.
+//
+// Example: client.FromReflectedMethod(ctx, &pb.FromReflectedMethodRequest{...}).
+func (s *Server) FromReflectedMethod(
+	ctx context.Context,
+	req *pb.FromReflectedMethodRequest,
+) (*pb.FromReflectedMethodResponse, error) {
 	obj, err := s.requireObject(ctx, req.GetMethodObject())
 	if err != nil {
 		return nil, err
@@ -922,7 +1133,15 @@ func (s *Server) FromReflectedMethod(ctx context.Context, req *pb.FromReflectedM
 	return &pb.FromReflectedMethodResponse{MethodId: id}, nil
 }
 
-func (s *Server) FromReflectedField(ctx context.Context, req *pb.FromReflectedFieldRequest) (*pb.FromReflectedFieldResponse, error) {
+// FromReflectedField serves JNIService.FromReflectedField: the JNIEnv operation of the same
+// name, with request object handles borrowed by the call and any
+// returned object stored in the call scope.
+//
+// Example: client.FromReflectedField(ctx, &pb.FromReflectedFieldRequest{...}).
+func (s *Server) FromReflectedField(
+	ctx context.Context,
+	req *pb.FromReflectedFieldRequest,
+) (*pb.FromReflectedFieldResponse, error) {
 	obj, err := s.requireObject(ctx, req.GetFieldObject())
 	if err != nil {
 		return nil, err
@@ -938,7 +1157,15 @@ func (s *Server) FromReflectedField(ctx context.Context, req *pb.FromReflectedFi
 	return &pb.FromReflectedFieldResponse{FieldId: id}, nil
 }
 
-func (s *Server) ToReflectedMethod(ctx context.Context, req *pb.ToReflectedMethodRequest) (*pb.ToReflectedMethodResponse, error) {
+// ToReflectedMethod serves JNIService.ToReflectedMethod: the JNIEnv operation of the same
+// name, with request object handles borrowed by the call and any
+// returned object stored in the call scope.
+//
+// Example: client.ToReflectedMethod(ctx, &pb.ToReflectedMethodRequest{...}).
+func (s *Server) ToReflectedMethod(
+	ctx context.Context,
+	req *pb.ToReflectedMethodRequest,
+) (*pb.ToReflectedMethodResponse, error) {
 	cls, err := s.requireClass(ctx, req.GetClassHandle())
 	if err != nil {
 		return nil, err
@@ -956,7 +1183,15 @@ func (s *Server) ToReflectedMethod(ctx context.Context, req *pb.ToReflectedMetho
 	return &pb.ToReflectedMethodResponse{MethodObject: handle}, nil
 }
 
-func (s *Server) ToReflectedField(ctx context.Context, req *pb.ToReflectedFieldRequest) (*pb.ToReflectedFieldResponse, error) {
+// ToReflectedField serves JNIService.ToReflectedField: the JNIEnv operation of the same
+// name, with request object handles borrowed by the call and any
+// returned object stored in the call scope.
+//
+// Example: client.ToReflectedField(ctx, &pb.ToReflectedFieldRequest{...}).
+func (s *Server) ToReflectedField(
+	ctx context.Context,
+	req *pb.ToReflectedFieldRequest,
+) (*pb.ToReflectedFieldResponse, error) {
 	cls, err := s.requireClass(ctx, req.GetClassHandle())
 	if err != nil {
 		return nil, err
@@ -976,9 +1211,17 @@ func (s *Server) ToReflectedField(ctx context.Context, req *pb.ToReflectedFieldR
 
 // ---- Array operations ----
 
-// TODO(C2-6): check the handle is an array (IsInstanceOf) before
+// TODO(array-type-check): check the handle is an array (IsInstanceOf) before
 // GetArrayLength; ART aborts the whole service on a non-array handle.
-func (s *Server) GetArrayLength(ctx context.Context, req *pb.GetArrayLengthRequest) (*pb.GetArrayLengthResponse, error) {
+//
+// GetArrayLength serves JNIService.GetArrayLength: the JNIEnv operation
+// of the same name on a borrowed array handle.
+//
+// Example: client.GetArrayLength(ctx, &pb.GetArrayLengthRequest{ArrayHandle: h}).
+func (s *Server) GetArrayLength(
+	ctx context.Context,
+	req *pb.GetArrayLengthRequest,
+) (*pb.GetArrayLengthResponse, error) {
 	obj, err := s.requireObject(ctx, req.GetArrayHandle())
 	if err != nil {
 		return nil, err
@@ -993,7 +1236,15 @@ func (s *Server) GetArrayLength(ctx context.Context, req *pb.GetArrayLengthReque
 	return &pb.GetArrayLengthResponse{Length: length}, nil
 }
 
-func (s *Server) NewObjectArray(ctx context.Context, req *pb.NewObjectArrayRequest) (*pb.NewObjectArrayResponse, error) {
+// NewObjectArray serves JNIService.NewObjectArray: the JNIEnv operation of the same
+// name, with request object handles borrowed by the call and any
+// returned object stored in the call scope.
+//
+// Example: client.NewObjectArray(ctx, &pb.NewObjectArrayRequest{...}).
+func (s *Server) NewObjectArray(
+	ctx context.Context,
+	req *pb.NewObjectArrayRequest,
+) (*pb.NewObjectArrayResponse, error) {
 	cls, err := s.requireClass(ctx, req.GetClassHandle())
 	if err != nil {
 		return nil, err
@@ -1016,7 +1267,15 @@ func (s *Server) NewObjectArray(ctx context.Context, req *pb.NewObjectArrayReque
 	return &pb.NewObjectArrayResponse{ArrayHandle: handle}, nil
 }
 
-func (s *Server) GetObjectArrayElement(ctx context.Context, req *pb.GetObjectArrayElementRequest) (*pb.GetObjectArrayElementResponse, error) {
+// GetObjectArrayElement serves JNIService.GetObjectArrayElement: the JNIEnv operation of the same
+// name, with request object handles borrowed by the call and any
+// returned object stored in the call scope.
+//
+// Example: client.GetObjectArrayElement(ctx, &pb.GetObjectArrayElementRequest{...}).
+func (s *Server) GetObjectArrayElement(
+	ctx context.Context,
+	req *pb.GetObjectArrayElementRequest,
+) (*pb.GetObjectArrayElementResponse, error) {
 	obj, err := s.requireObject(ctx, req.GetArrayHandle())
 	if err != nil {
 		return nil, err
@@ -1038,7 +1297,15 @@ func (s *Server) GetObjectArrayElement(ctx context.Context, req *pb.GetObjectArr
 	return &pb.GetObjectArrayElementResponse{ElementHandle: handle}, nil
 }
 
-func (s *Server) SetObjectArrayElement(ctx context.Context, req *pb.SetObjectArrayElementRequest) (*pb.SetObjectArrayElementResponse, error) {
+// SetObjectArrayElement serves JNIService.SetObjectArrayElement: the JNIEnv operation of the same
+// name, with request object handles borrowed by the call and any
+// returned object stored in the call scope.
+//
+// Example: client.SetObjectArrayElement(ctx, &pb.SetObjectArrayElementRequest{...}).
+func (s *Server) SetObjectArrayElement(
+	ctx context.Context,
+	req *pb.SetObjectArrayElementRequest,
+) (*pb.SetObjectArrayElementResponse, error) {
 	obj, err := s.requireObject(ctx, req.GetArrayHandle())
 	if err != nil {
 		return nil, err
@@ -1056,7 +1323,15 @@ func (s *Server) SetObjectArrayElement(ctx context.Context, req *pb.SetObjectArr
 	return &pb.SetObjectArrayElementResponse{}, nil
 }
 
-func (s *Server) NewPrimitiveArray(ctx context.Context, req *pb.NewPrimitiveArrayRequest) (*pb.NewPrimitiveArrayResponse, error) {
+// NewPrimitiveArray serves JNIService.NewPrimitiveArray: the JNIEnv operation of the same
+// name, with request object handles borrowed by the call and any
+// returned object stored in the call scope.
+//
+// Example: client.NewPrimitiveArray(ctx, &pb.NewPrimitiveArrayRequest{...}).
+func (s *Server) NewPrimitiveArray(
+	ctx context.Context,
+	req *pb.NewPrimitiveArrayRequest,
+) (*pb.NewPrimitiveArrayResponse, error) {
 	var handle int64
 	if err := s.withEnv(func(env *jni.Env) error {
 		switch req.GetElementType() {
@@ -1096,9 +1371,17 @@ func (s *Server) NewPrimitiveArray(ctx context.Context, req *pb.NewPrimitiveArra
 
 // ---- Bulk byte array transfer ----
 
-// TODO(C2-6): check the handle is a byte[] (IsInstanceOf) before reading;
+// TODO(array-type-check): check the handle is a byte[] (IsInstanceOf) before reading;
 // ART aborts the whole service on a wrong-typed handle.
-func (s *Server) GetByteArrayData(ctx context.Context, req *pb.GetByteArrayDataRequest) (*pb.GetByteArrayDataResponse, error) {
+//
+// GetByteArrayData serves JNIService.GetByteArrayData: it copies a
+// borrowed byte[] handle's contents into the response.
+//
+// Example: client.GetByteArrayData(ctx, &pb.GetByteArrayDataRequest{ArrayHandle: h}).
+func (s *Server) GetByteArrayData(
+	ctx context.Context,
+	req *pb.GetByteArrayDataRequest,
+) (*pb.GetByteArrayDataResponse, error) {
 	obj, err := s.requireObject(ctx, req.GetArrayHandle())
 	if err != nil {
 		return nil, err
@@ -1121,7 +1404,15 @@ func (s *Server) GetByteArrayData(ctx context.Context, req *pb.GetByteArrayDataR
 
 // ---- Field access ----
 
-func (s *Server) GetField(ctx context.Context, req *pb.GetFieldValueRequest) (*pb.GetFieldValueResponse, error) {
+// GetField serves JNIService.GetField: the JNIEnv operation of the same
+// name, with request object handles borrowed by the call and any
+// returned object stored in the call scope.
+//
+// Example: client.GetField(ctx, &pb.GetFieldValueRequest{...}).
+func (s *Server) GetField(
+	ctx context.Context,
+	req *pb.GetFieldValueRequest,
+) (*pb.GetFieldValueResponse, error) {
 	obj, err := s.requireObject(ctx, req.GetObjectHandle())
 	if err != nil {
 		return nil, err
@@ -1138,7 +1429,15 @@ func (s *Server) GetField(ctx context.Context, req *pb.GetFieldValueRequest) (*p
 	return &pb.GetFieldValueResponse{Result: result}, nil
 }
 
-func (s *Server) SetField(ctx context.Context, req *pb.SetFieldValueRequest) (*pb.SetFieldValueResponse, error) {
+// SetField serves JNIService.SetField: the JNIEnv operation of the same
+// name, with request object handles borrowed by the call and any
+// returned object stored in the call scope.
+//
+// Example: client.SetField(ctx, &pb.SetFieldValueRequest{...}).
+func (s *Server) SetField(
+	ctx context.Context,
+	req *pb.SetFieldValueRequest,
+) (*pb.SetFieldValueResponse, error) {
 	obj, err := s.requireObject(ctx, req.GetObjectHandle())
 	if err != nil {
 		return nil, err
@@ -1156,7 +1455,15 @@ func (s *Server) SetField(ctx context.Context, req *pb.SetFieldValueRequest) (*p
 	return &pb.SetFieldValueResponse{}, nil
 }
 
-func (s *Server) GetStaticField(ctx context.Context, req *pb.GetStaticFieldValueRequest) (*pb.GetStaticFieldValueResponse, error) {
+// GetStaticField serves JNIService.GetStaticField: the JNIEnv operation of the same
+// name, with request object handles borrowed by the call and any
+// returned object stored in the call scope.
+//
+// Example: client.GetStaticField(ctx, &pb.GetStaticFieldValueRequest{...}).
+func (s *Server) GetStaticField(
+	ctx context.Context,
+	req *pb.GetStaticFieldValueRequest,
+) (*pb.GetStaticFieldValueResponse, error) {
 	cls, err := s.requireClass(ctx, req.GetClassHandle())
 	if err != nil {
 		return nil, err
@@ -1173,7 +1480,15 @@ func (s *Server) GetStaticField(ctx context.Context, req *pb.GetStaticFieldValue
 	return &pb.GetStaticFieldValueResponse{Result: result}, nil
 }
 
-func (s *Server) SetStaticField(ctx context.Context, req *pb.SetStaticFieldValueRequest) (*pb.SetStaticFieldValueResponse, error) {
+// SetStaticField serves JNIService.SetStaticField: the JNIEnv operation of the same
+// name, with request object handles borrowed by the call and any
+// returned object stored in the call scope.
+//
+// Example: client.SetStaticField(ctx, &pb.SetStaticFieldValueRequest{...}).
+func (s *Server) SetStaticField(
+	ctx context.Context,
+	req *pb.SetStaticFieldValueRequest,
+) (*pb.SetStaticFieldValueResponse, error) {
 	cls, err := s.requireClass(ctx, req.GetClassHandle())
 	if err != nil {
 		return nil, err
@@ -1227,6 +1542,10 @@ func (s *Server) getFieldValue(
 	}
 }
 
+// setFieldValue sets obj's instance field fid to val, borrowing an object
+// value's handle for the call.
+//
+// Example: SetField calls it inside withEnv.
 func (s *Server) setFieldValue(
 	ctx context.Context,
 	env *jni.Env,
@@ -1300,6 +1619,10 @@ func (s *Server) getStaticFieldValue(
 	}
 }
 
+// setStaticFieldValue sets cls's static field fid to val, borrowing an
+// object value's handle for the call.
+//
+// Example: SetStaticField calls it inside withEnv.
 func (s *Server) setStaticFieldValue(
 	ctx context.Context,
 	env *jni.Env,

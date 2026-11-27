@@ -16,9 +16,12 @@ type Server struct {
 	Handles *HandleStore
 }
 
-// ReleaseHandle releases a previously-stored JNI global reference.
-// Release is atomic — it removes the handle from the store and deletes
-// the JNI global ref in a single locked operation, avoiding TOCTOU races.
+// ReleaseHandle releases a handle before its owning scope ends. The
+// handle is removed from the store under the store's lock, so no later
+// lookup finds it; its global reference is deleted outside the lock, and
+// only once no unreleased scope still borrows it.
+//
+// Example: a client calls ReleaseHandle for each handle it is done with.
 func (s *Server) ReleaseHandle(_ context.Context, req *pb.ReleaseHandleRequest) (*pb.ReleaseHandleResponse, error) {
 	handle := req.GetHandle()
 	if handle == 0 {
