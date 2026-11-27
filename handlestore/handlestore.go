@@ -238,22 +238,21 @@ func (s *HandleStore) Borrow(
 }
 
 // BorrowLocal returns a new local reference to handle's object, borrowed
-// only for the duration of the call: the borrow is taken in a child of
-// scope and returned before BorrowLocal returns, so the handle stays
+// only for the duration of the call: the borrow is taken in a scope of its
+// own and returned before BorrowLocal returns, so the handle stays
 // releasable by its owner. The caller must be inside a VM.Do callback (or
-// a native callback) on env's thread. Returns nil in the cases Borrow
-// does.
+// a native callback) on env's thread. Returns nil when handle is 0 or no
+// live handle has that ID.
 //
 // Example: a Proxy callback converts the client's result handle into the
 // return value it hands to the JVM.
 func (s *HandleStore) BorrowLocal(
 	env *jni.Env,
 	handle int64,
-	scope *Scope,
 ) *jni.Object {
-	child := s.NewScope(scope)
-	defer s.ReleaseScope(env, child)
-	obj := s.Borrow(handle, child)
+	call := s.NewScope(nil)
+	defer s.ReleaseScope(env, call)
+	obj := s.Borrow(handle, call)
 	if obj == nil {
 		return nil
 	}

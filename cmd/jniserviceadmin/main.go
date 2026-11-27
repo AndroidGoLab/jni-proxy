@@ -109,6 +109,9 @@ var grantsListCmd = &cobra.Command{
 	},
 }
 
+// grantsApproveCmd grants one client one method pattern.
+//
+// Example: jniserviceadmin grants approve jnictl /jni_raw.JNIService/Batch.
 var grantsApproveCmd = &cobra.Command{
 	Use:   "approve <client-id> <method-pattern>",
 	Short: "Grant a client access to a method pattern",

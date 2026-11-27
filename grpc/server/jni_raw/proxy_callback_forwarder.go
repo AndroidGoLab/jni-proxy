@@ -71,6 +71,14 @@ func newProxyCallbackForwarder(
 	}
 }
 
+// sendCallback sends one Java proxy invocation to the client as a
+// CallbackEvent, its arguments stored as stream handles. When
+// expectsResponse is set it waits for the client's reply and returns its
+// result as a local reference; otherwise it returns nil at once, and a
+// stream that has already closed is not an error. A failed send releases
+// the argument handles.
+//
+// Example: f.sendCallback(env, "onSensorChanged", args, false).
 func (f *proxyCallbackForwarder) sendCallback(
 	env *jni.Env,
 	methodName string,

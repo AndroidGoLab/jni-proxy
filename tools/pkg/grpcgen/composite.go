@@ -122,7 +122,6 @@ package server
 import (
 	"{{.JniModule}}/app"
 	"{{.GoModule}}/handlestore"
-	handlepb "{{.GoModule}}/proto/handlestore"
 	"google.golang.org/grpc"
 {{range .Entries}}
 	{{.Package}}server "{{$.GoModule}}/grpc/server/{{.Package}}"
@@ -132,9 +131,9 @@ import (
 
 // RegisterAll registers all generated gRPC service servers.
 // The handles parameter provides the shared object handle store for services
-// that pass JNI object references over gRPC.
+// that pass JNI object references over gRPC. HandleStoreService is not
+// among them: the caller registers the one instance jni_raw's Batch shares.
 func RegisterAll(s grpc.ServiceRegistrar, ctx *app.Context, handles *handlestore.HandleStore) {
-	handlepb.RegisterHandleStoreServiceServer(s, &handlestore.Server{VM: ctx.VM, Handles: handles})
 {{- range .Entries}}
 	{{.Package}}pb.Register{{.ServiceName}}Server(s, &{{.Package}}server.{{export .GoType}}Server{Ctx: ctx{{if .NeedsHandles}}, Handles: handles{{end}}})
 {{- end}}

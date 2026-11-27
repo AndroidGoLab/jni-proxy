@@ -4,7 +4,6 @@ package server
 
 import (
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
-	handlepb "github.com/AndroidGoLab/jni-proxy/proto/handlestore"
 	"github.com/AndroidGoLab/jni/app"
 	"google.golang.org/grpc"
 
@@ -358,9 +357,9 @@ import (
 
 // RegisterAll registers all generated gRPC service servers.
 // The handles parameter provides the shared object handle store for services
-// that pass JNI object references over gRPC.
+// that pass JNI object references over gRPC. HandleStoreService is not
+// among them: the caller registers the one instance jni_raw's Batch shares.
 func RegisterAll(s grpc.ServiceRegistrar, ctx *app.Context, handles *handlestore.HandleStore) {
-	handlepb.RegisterHandleStoreServiceServer(s, &handlestore.Server{VM: ctx.VM, Handles: handles})
 	accessibilitypb.RegisterWindowInfoServiceServer(s, &accessibilityserver.WindowInfoServer{Ctx: ctx, Handles: handles})
 	accessibilitypb.RegisterRecordServiceServer(s, &accessibilityserver.RecordServer{Ctx: ctx, Handles: handles})
 	accessibilitypb.RegisterEventServiceServer(s, &accessibilityserver.EventServer{Ctx: ctx, Handles: handles})

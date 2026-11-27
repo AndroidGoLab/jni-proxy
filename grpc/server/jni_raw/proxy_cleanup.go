@@ -38,17 +38,6 @@ func (s scopedHandleStore) Borrow(handle int64) *jni.Object {
 	return s.HandleStore.Borrow(handle, s.scope)
 }
 
-// BorrowLocal returns a local reference to handle's object, borrowed only
-// while BorrowLocal runs.
-//
-// Example: callbackResultFromResponse converts a client's result handle.
-func (s scopedHandleStore) BorrowLocal(
-	env *jni.Env,
-	handle int64,
-) *jni.Object {
-	return s.HandleStore.BorrowLocal(env, handle, s.scope)
-}
-
 // cleanupHandleStore resolves client handles into objects the stream
 // borrows until it ends.
 //

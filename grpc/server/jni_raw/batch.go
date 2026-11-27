@@ -2,12 +2,16 @@ package jni_raw
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	handlepb "github.com/AndroidGoLab/jni-proxy/proto/handlestore"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/jni_raw"
+	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
+	"google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/reflect/protoreflect"
 )
 
 // Authorizer checks whether the caller may invoke fullMethod; Batch asks it
@@ -20,15 +24,158 @@ type Authorizer interface {
 	// else the status to return (PermissionDenied for a missing grant).
 	//
 	// Example: auth.Authorize(ctx, pb.JNIService_CallMethod_FullMethodName).
-	Authorize(ctx context.Context, fullMethod string) error
+	Authorize(
+		ctx context.Context,
+		fullMethod string,
+	) error
+}
+
+// batchService names the gRPC service whose handler runs an operation.
+//
+// Example: release_handle routes to batchServiceHandleStore.
+type batchService int
+
+const (
+	// batchServiceJNI routes to the JNIService handlers of Server itself.
+	//
+	// Example: call_method.
+	batchServiceJNI batchService = iota
+	// batchServiceHandleStore routes to Server.HandleStoreService.
+	//
+	// Example: release_handle.
+	batchServiceHandleStore
+)
+
+// batchRoute is everything Batch needs to run one kind of operation, all
+// taken from the generated descriptors so no list is kept by hand.
+//
+// Example: the route of call_method has fullMethod
+// "/jni_raw.JNIService/CallMethod" and handler
+// _JNIService_CallMethod_Handler.
+type batchRoute struct {
+	// fullMethod is the standalone call's name, checked by Authorizer.
+	fullMethod string
+	// service selects the server the handler is called on.
+	service batchService
+	// handler is the generated unary handler of the standalone call.
+	handler grpc.MethodHandler
+	// resultField is the BatchResult field holding the response.
+	resultField protoreflect.FieldDescriptor
+}
+
+// batchRoutes maps each BatchOperation oneof field number to its route.
+//
+// Example: batchRoutes[opField.Number()].fullMethod.
+var batchRoutes = mustBatchRoutes()
+
+// batchOperationOneof is BatchOperation's op oneof.
+//
+// Example: op.ProtoReflect().WhichOneof(batchOperationOneof).
+var batchOperationOneof = (&pb.BatchOperation{}).ProtoReflect().Descriptor().Oneofs().ByName("op")
+
+// mustBatchRoutes builds batchRoutes and panics on a proto that breaks the
+// Batch contract, a build defect no caller could handle.
+//
+// Example: var batchRoutes = mustBatchRoutes().
+func mustBatchRoutes() map[protoreflect.FieldNumber]batchRoute {
+	routes, err := buildBatchRoutes()
+	if err != nil {
+		panic(fmt.Sprintf("jni_raw: %v", err))
+	}
+	return routes
+}
+
+// buildBatchRoutes pairs every BatchOperation field with the one unary
+// method of JNIService or HandleStoreService taking that field's message,
+// and with the BatchResult field of the same name holding that method's
+// response. It fails unless every unary method except Batch is covered
+// exactly once and every field maps to exactly one method.
+//
+// Example: routes, err := buildBatchRoutes().
+func buildBatchRoutes() (map[protoreflect.FieldNumber]batchRoute, error) {
+	type method struct {
+		route  batchRoute
+		desc   protoreflect.MethodDescriptor
+		mapped bool
+	}
+	byInput := map[protoreflect.FullName]*method{}
+	services := []struct {
+		file    protoreflect.FileDescriptor
+		desc    *grpc.ServiceDesc
+		service batchService
+	}{
+		{pb.File_proto_jni_raw_jni_raw_proto, &pb.JNIService_ServiceDesc, batchServiceJNI},
+		{handlepb.File_proto_handlestore_handlestore_proto, &handlepb.HandleStoreService_ServiceDesc, batchServiceHandleStore},
+	}
+	for _, svc := range services {
+		handlers := make(map[string]grpc.MethodHandler, len(svc.desc.Methods))
+		for _, m := range svc.desc.Methods {
+			handlers[m.MethodName] = m.Handler
+		}
+		sd := svc.file.Services().ByName(protoreflect.FullName(svc.desc.ServiceName).Name())
+		if sd == nil {
+			return nil, fmt.Errorf("service %s has no descriptor", svc.desc.ServiceName)
+		}
+		for i := range sd.Methods().Len() {
+			md := sd.Methods().Get(i)
+			if md.IsStreamingClient() || md.IsStreamingServer() ||
+				"/"+svc.desc.ServiceName+"/"+string(md.Name()) == pb.JNIService_Batch_FullMethodName {
+				continue
+			}
+			handler, ok := handlers[string(md.Name())]
+			if !ok {
+				return nil, fmt.Errorf("%s has no generated handler", md.FullName())
+			}
+			if _, dup := byInput[md.Input().FullName()]; dup {
+				return nil, fmt.Errorf("%s shares its request type with another method", md.FullName())
+			}
+			byInput[md.Input().FullName()] = &method{
+				route: batchRoute{
+					fullMethod: "/" + svc.desc.ServiceName + "/" + string(md.Name()),
+					service:    svc.service,
+					handler:    handler,
+				},
+				desc: md,
+			}
+		}
+	}
+
+	resultFields := (&pb.BatchResult{}).ProtoReflect().Descriptor().Fields()
+	opFields := batchOperationOneof.Fields()
+	routes := make(map[protoreflect.FieldNumber]batchRoute, opFields.Len())
+	for i := range opFields.Len() {
+		f := opFields.Get(i)
+		m, ok := byInput[f.Message().FullName()]
+		if !ok {
+			return nil, fmt.Errorf("operation %s takes %s, which no unary method takes", f.Name(), f.Message().FullName())
+		}
+		if m.mapped {
+			return nil, fmt.Errorf("operation %s repeats %s", f.Name(), m.desc.FullName())
+		}
+		rf := resultFields.ByName(f.Name())
+		if rf == nil || rf.Message() == nil || rf.Message().FullName() != m.desc.Output().FullName() {
+			return nil, fmt.Errorf("result %s must hold %s", f.Name(), m.desc.Output().FullName())
+		}
+		m.mapped = true
+		route := m.route
+		route.resultField = rf
+		routes[f.Number()] = route
+	}
+	for _, m := range byInput {
+		if !m.mapped {
+			return nil, fmt.Errorf("%s has no batch operation", m.desc.FullName())
+		}
+	}
+	return routes, nil
 }
 
 // Batch runs req's operations in order, each exactly as its standalone
 // unary call after the interceptors: authorized by Authorizer under that
-// method's own name, then run by the same handler in its own call scope
-// (handlestore.RunCallScope), so a failed or denied operation leaves no
-// handles behind. Every operation gets a result, and a failure does not
-// stop later ones. Once ctx is done, Batch stops and returns ctx's status.
+// method's own name, then run by the same generated handler in its own
+// call scope (handlestore.RunCallScope), so a failed or denied operation
+// leaves no handles behind. Every operation gets a result, and a failure
+// does not stop later ones. Once ctx is done, Batch stops and returns
+// ctx's status.
 //
 // Example: Batch([get_string_utf_chars{string_handle: h}, release_handle{handle: h}]).
 func (s *Server) Batch(
@@ -55,26 +202,100 @@ func (s *Server) Batch(
 	return &pb.BatchResponse{Results: results}, nil
 }
 
-// runBatchOperation authorizes and runs one operation, turning any error
-// into the operation's error result with its status details intact.
+// runBatchOperation authorizes and runs one operation and returns its
+// result: the response in the field of the same name, or the error's
+// status with its details intact.
 //
 // Example: s.runBatchOperation(ctx, &pb.BatchOperation{Op: &pb.BatchOperation_CallMethod{...}}).
 func (s *Server) runBatchOperation(
 	ctx context.Context,
 	op *pb.BatchOperation,
 ) *pb.BatchResult {
-	fullMethod, err := batchOperationMethod(op)
-	if err == nil {
-		err = s.Authorizer.Authorize(ctx, fullMethod)
+	field := op.ProtoReflect().WhichOneof(batchOperationOneof)
+	if field == nil {
+		return batchError(status.Error(codes.InvalidArgument, "batch operation has no request set"))
 	}
+	route := batchRoutes[field.Number()]
+	if err := s.Authorizer.Authorize(ctx, route.fullMethod); err != nil {
+		return batchError(err)
+	}
+	var srv any
+	switch route.service {
+	case batchServiceJNI:
+		srv = s
+	case batchServiceHandleStore:
+		if s.HandleStoreService == nil {
+			return batchError(status.Error(codes.FailedPrecondition, "handle store service is not available"))
+		}
+		srv = s.HandleStoreService
+	default:
+		return batchError(status.Errorf(codes.Internal, "batch route has unknown service %d", route.service))
+	}
+	call := batchCall{
+		srv:     srv,
+		handler: route.handler,
+		request: op.ProtoReflect().Get(field).Message(),
+	}
+	resp, err := handlestore.RunCallScope(ctx, s.VM, s.Handles, nil, call.run)
 	if err != nil {
 		return batchError(err)
 	}
-	resp, err := handlestore.RunCallScope(ctx, s.VM, s.Handles, op, s.dispatchBatchOperation)
-	if err != nil {
-		return batchError(err)
+	msg, ok := resp.(proto.Message)
+	if !ok {
+		return batchError(status.Errorf(codes.Internal, "%s returned %T", route.fullMethod, resp))
 	}
-	return resp.(*pb.BatchResult)
+	result := &pb.BatchResult{}
+	result.ProtoReflect().Set(route.resultField, protoreflect.ValueOfMessage(msg.ProtoReflect()))
+	return result
+}
+
+// batchCall is one operation ready to run through its generated handler.
+//
+// Example: batchCall{srv: s, handler: route.handler, request: req}.run(ctx, nil).
+type batchCall struct {
+	// srv is the server the handler is called on.
+	srv any
+	// handler is the generated unary handler of the standalone call.
+	handler grpc.MethodHandler
+	// request is the operation's request message.
+	request protoreflect.Message
+}
+
+// run is the grpc.UnaryHandler RunCallScope calls: it invokes the
+// generated handler, without interceptors, decoding into the handler's
+// fresh request by a shallow copy of the operation's request.
+//
+// Example: handlestore.RunCallScope(ctx, s.VM, s.Handles, nil, call.run).
+func (c batchCall) run(
+	ctx context.Context,
+	_ any,
+) (any, error) {
+	return c.handler(c.srv, ctx, c.decode, nil)
+}
+
+// decode copies the operation's request into in field by field, sharing
+// nested values instead of deep-copying them.
+//
+// Example: the generated handler calls dec(in) before the server method.
+func (c batchCall) decode(in any) error {
+	dst, ok := in.(proto.Message)
+	if !ok || dst.ProtoReflect().Descriptor() != c.request.Descriptor() {
+		return status.Errorf(codes.Internal, "batch decode into %T", in)
+	}
+	m := dst.ProtoReflect()
+	c.request.Range(
+		// copyField sets one populated field on the handler's request.
+		//
+		// Example: called once per set field of the operation's request.
+		func(
+			fd protoreflect.FieldDescriptor,
+			v protoreflect.Value,
+		) bool {
+			m.Set(fd, v)
+			return true
+		},
+	)
+	return nil
 }
 
 // batchError wraps err's gRPC status as an operation's result.
@@ -82,477 +303,4 @@ func (s *Server) runBatchOperation(
 // Example: batchError(status.Error(codes.PermissionDenied, "denied")).
 func batchError(err error) *pb.BatchResult {
 	return &pb.BatchResult{Result: &pb.BatchResult_Error{Error: status.Convert(err).Proto()}}
-}
-
-// batchOperationMethod returns the full gRPC method name of op's
-// standalone call, which its grant is checked against.
-//
-// Example: batchOperationMethod(callMethodOp) == "/jni_raw.JNIService/CallMethod".
-func batchOperationMethod(op *pb.BatchOperation) (string, error) {
-	switch op.GetOp().(type) {
-	case *pb.BatchOperation_ReleaseHandle:
-		return handlepb.HandleStoreService_ReleaseHandle_FullMethodName, nil
-	case *pb.BatchOperation_GetVersion:
-		return pb.JNIService_GetVersion_FullMethodName, nil
-	case *pb.BatchOperation_FindClass:
-		return pb.JNIService_FindClass_FullMethodName, nil
-	case *pb.BatchOperation_GetSuperclass:
-		return pb.JNIService_GetSuperclass_FullMethodName, nil
-	case *pb.BatchOperation_IsAssignableFrom:
-		return pb.JNIService_IsAssignableFrom_FullMethodName, nil
-	case *pb.BatchOperation_AllocObject:
-		return pb.JNIService_AllocObject_FullMethodName, nil
-	case *pb.BatchOperation_NewObject:
-		return pb.JNIService_NewObject_FullMethodName, nil
-	case *pb.BatchOperation_GetObjectClass:
-		return pb.JNIService_GetObjectClass_FullMethodName, nil
-	case *pb.BatchOperation_IsInstanceOf:
-		return pb.JNIService_IsInstanceOf_FullMethodName, nil
-	case *pb.BatchOperation_IsSameObject:
-		return pb.JNIService_IsSameObject_FullMethodName, nil
-	case *pb.BatchOperation_GetObjectRefType:
-		return pb.JNIService_GetObjectRefType_FullMethodName, nil
-	case *pb.BatchOperation_GetMethodId:
-		return pb.JNIService_GetMethodID_FullMethodName, nil
-	case *pb.BatchOperation_GetStaticMethodId:
-		return pb.JNIService_GetStaticMethodID_FullMethodName, nil
-	case *pb.BatchOperation_GetFieldId:
-		return pb.JNIService_GetFieldID_FullMethodName, nil
-	case *pb.BatchOperation_GetStaticFieldId:
-		return pb.JNIService_GetStaticFieldID_FullMethodName, nil
-	case *pb.BatchOperation_CallMethod:
-		return pb.JNIService_CallMethod_FullMethodName, nil
-	case *pb.BatchOperation_CallStaticMethod:
-		return pb.JNIService_CallStaticMethod_FullMethodName, nil
-	case *pb.BatchOperation_CallNonvirtualMethod:
-		return pb.JNIService_CallNonvirtualMethod_FullMethodName, nil
-	case *pb.BatchOperation_GetField:
-		return pb.JNIService_GetField_FullMethodName, nil
-	case *pb.BatchOperation_SetField:
-		return pb.JNIService_SetField_FullMethodName, nil
-	case *pb.BatchOperation_GetStaticField:
-		return pb.JNIService_GetStaticField_FullMethodName, nil
-	case *pb.BatchOperation_SetStaticField:
-		return pb.JNIService_SetStaticField_FullMethodName, nil
-	case *pb.BatchOperation_NewStringUtf:
-		return pb.JNIService_NewStringUTF_FullMethodName, nil
-	case *pb.BatchOperation_GetStringUtfChars:
-		return pb.JNIService_GetStringUTFChars_FullMethodName, nil
-	case *pb.BatchOperation_GetStringLength:
-		return pb.JNIService_GetStringLength_FullMethodName, nil
-	case *pb.BatchOperation_NewPrimitiveArray:
-		return pb.JNIService_NewPrimitiveArray_FullMethodName, nil
-	case *pb.BatchOperation_NewObjectArray:
-		return pb.JNIService_NewObjectArray_FullMethodName, nil
-	case *pb.BatchOperation_GetArrayLength:
-		return pb.JNIService_GetArrayLength_FullMethodName, nil
-	case *pb.BatchOperation_GetObjectArrayElement:
-		return pb.JNIService_GetObjectArrayElement_FullMethodName, nil
-	case *pb.BatchOperation_SetObjectArrayElement:
-		return pb.JNIService_SetObjectArrayElement_FullMethodName, nil
-	case *pb.BatchOperation_GetArrayRegion:
-		return pb.JNIService_GetArrayRegion_FullMethodName, nil
-	case *pb.BatchOperation_SetArrayRegion:
-		return pb.JNIService_SetArrayRegion_FullMethodName, nil
-	case *pb.BatchOperation_GetByteArrayData:
-		return pb.JNIService_GetByteArrayData_FullMethodName, nil
-	case *pb.BatchOperation_NewGlobalRef:
-		return pb.JNIService_NewGlobalRef_FullMethodName, nil
-	case *pb.BatchOperation_DeleteGlobalRef:
-		return pb.JNIService_DeleteGlobalRef_FullMethodName, nil
-	case *pb.BatchOperation_NewLocalRef:
-		return pb.JNIService_NewLocalRef_FullMethodName, nil
-	case *pb.BatchOperation_DeleteLocalRef:
-		return pb.JNIService_DeleteLocalRef_FullMethodName, nil
-	case *pb.BatchOperation_NewWeakGlobalRef:
-		return pb.JNIService_NewWeakGlobalRef_FullMethodName, nil
-	case *pb.BatchOperation_DeleteWeakGlobalRef:
-		return pb.JNIService_DeleteWeakGlobalRef_FullMethodName, nil
-	case *pb.BatchOperation_ExceptionCheck:
-		return pb.JNIService_ExceptionCheck_FullMethodName, nil
-	case *pb.BatchOperation_ExceptionClear:
-		return pb.JNIService_ExceptionClear_FullMethodName, nil
-	case *pb.BatchOperation_ExceptionDescribe:
-		return pb.JNIService_ExceptionDescribe_FullMethodName, nil
-	case *pb.BatchOperation_ExceptionOccurred:
-		return pb.JNIService_ExceptionOccurred_FullMethodName, nil
-	case *pb.BatchOperation_Throw:
-		return pb.JNIService_Throw_FullMethodName, nil
-	case *pb.BatchOperation_ThrowNew:
-		return pb.JNIService_ThrowNew_FullMethodName, nil
-	case *pb.BatchOperation_MonitorEnter:
-		return pb.JNIService_MonitorEnter_FullMethodName, nil
-	case *pb.BatchOperation_MonitorExit:
-		return pb.JNIService_MonitorExit_FullMethodName, nil
-	case *pb.BatchOperation_PushLocalFrame:
-		return pb.JNIService_PushLocalFrame_FullMethodName, nil
-	case *pb.BatchOperation_PopLocalFrame:
-		return pb.JNIService_PopLocalFrame_FullMethodName, nil
-	case *pb.BatchOperation_EnsureLocalCapacity:
-		return pb.JNIService_EnsureLocalCapacity_FullMethodName, nil
-	case *pb.BatchOperation_FromReflectedMethod:
-		return pb.JNIService_FromReflectedMethod_FullMethodName, nil
-	case *pb.BatchOperation_FromReflectedField:
-		return pb.JNIService_FromReflectedField_FullMethodName, nil
-	case *pb.BatchOperation_ToReflectedMethod:
-		return pb.JNIService_ToReflectedMethod_FullMethodName, nil
-	case *pb.BatchOperation_ToReflectedField:
-		return pb.JNIService_ToReflectedField_FullMethodName, nil
-	case *pb.BatchOperation_GetAppContext:
-		return pb.JNIService_GetAppContext_FullMethodName, nil
-	default:
-		return "", status.Errorf(codes.InvalidArgument, "unknown batch operation %T", op.GetOp())
-	}
-}
-
-// dispatchBatchOperation is the grpc.UnaryHandler RunCallScope runs for one
-// operation: it calls the operation's standalone handler and wraps the
-// response in the result field of the same name.
-//
-// Example: handlestore.RunCallScope(ctx, s.VM, s.Handles, op, s.dispatchBatchOperation).
-func (s *Server) dispatchBatchOperation(
-	ctx context.Context,
-	req any,
-) (any, error) {
-	op, ok := req.(*pb.BatchOperation)
-	if !ok {
-		return nil, status.Errorf(codes.Internal, "batch dispatch got %T", req)
-	}
-	switch o := op.GetOp().(type) {
-	case *pb.BatchOperation_ReleaseHandle:
-		if s.HandleStoreService == nil {
-			return nil, status.Error(codes.FailedPrecondition, "handle store service is not available")
-		}
-		resp, err := s.HandleStoreService.ReleaseHandle(ctx, o.ReleaseHandle)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_ReleaseHandle{ReleaseHandle: resp}}, nil
-	case *pb.BatchOperation_GetVersion:
-		resp, err := s.GetVersion(ctx, o.GetVersion)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_GetVersion{GetVersion: resp}}, nil
-	case *pb.BatchOperation_FindClass:
-		resp, err := s.FindClass(ctx, o.FindClass)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_FindClass{FindClass: resp}}, nil
-	case *pb.BatchOperation_GetSuperclass:
-		resp, err := s.GetSuperclass(ctx, o.GetSuperclass)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_GetSuperclass{GetSuperclass: resp}}, nil
-	case *pb.BatchOperation_IsAssignableFrom:
-		resp, err := s.IsAssignableFrom(ctx, o.IsAssignableFrom)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_IsAssignableFrom{IsAssignableFrom: resp}}, nil
-	case *pb.BatchOperation_AllocObject:
-		resp, err := s.AllocObject(ctx, o.AllocObject)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_AllocObject{AllocObject: resp}}, nil
-	case *pb.BatchOperation_NewObject:
-		resp, err := s.NewObject(ctx, o.NewObject)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_NewObject{NewObject: resp}}, nil
-	case *pb.BatchOperation_GetObjectClass:
-		resp, err := s.GetObjectClass(ctx, o.GetObjectClass)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_GetObjectClass{GetObjectClass: resp}}, nil
-	case *pb.BatchOperation_IsInstanceOf:
-		resp, err := s.IsInstanceOf(ctx, o.IsInstanceOf)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_IsInstanceOf{IsInstanceOf: resp}}, nil
-	case *pb.BatchOperation_IsSameObject:
-		resp, err := s.IsSameObject(ctx, o.IsSameObject)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_IsSameObject{IsSameObject: resp}}, nil
-	case *pb.BatchOperation_GetObjectRefType:
-		resp, err := s.GetObjectRefType(ctx, o.GetObjectRefType)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_GetObjectRefType{GetObjectRefType: resp}}, nil
-	case *pb.BatchOperation_GetMethodId:
-		resp, err := s.GetMethodID(ctx, o.GetMethodId)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_GetMethodId{GetMethodId: resp}}, nil
-	case *pb.BatchOperation_GetStaticMethodId:
-		resp, err := s.GetStaticMethodID(ctx, o.GetStaticMethodId)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_GetStaticMethodId{GetStaticMethodId: resp}}, nil
-	case *pb.BatchOperation_GetFieldId:
-		resp, err := s.GetFieldID(ctx, o.GetFieldId)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_GetFieldId{GetFieldId: resp}}, nil
-	case *pb.BatchOperation_GetStaticFieldId:
-		resp, err := s.GetStaticFieldID(ctx, o.GetStaticFieldId)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_GetStaticFieldId{GetStaticFieldId: resp}}, nil
-	case *pb.BatchOperation_CallMethod:
-		resp, err := s.CallMethod(ctx, o.CallMethod)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_CallMethod{CallMethod: resp}}, nil
-	case *pb.BatchOperation_CallStaticMethod:
-		resp, err := s.CallStaticMethod(ctx, o.CallStaticMethod)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_CallStaticMethod{CallStaticMethod: resp}}, nil
-	case *pb.BatchOperation_CallNonvirtualMethod:
-		resp, err := s.CallNonvirtualMethod(ctx, o.CallNonvirtualMethod)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_CallNonvirtualMethod{CallNonvirtualMethod: resp}}, nil
-	case *pb.BatchOperation_GetField:
-		resp, err := s.GetField(ctx, o.GetField)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_GetField{GetField: resp}}, nil
-	case *pb.BatchOperation_SetField:
-		resp, err := s.SetField(ctx, o.SetField)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_SetField{SetField: resp}}, nil
-	case *pb.BatchOperation_GetStaticField:
-		resp, err := s.GetStaticField(ctx, o.GetStaticField)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_GetStaticField{GetStaticField: resp}}, nil
-	case *pb.BatchOperation_SetStaticField:
-		resp, err := s.SetStaticField(ctx, o.SetStaticField)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_SetStaticField{SetStaticField: resp}}, nil
-	case *pb.BatchOperation_NewStringUtf:
-		resp, err := s.NewStringUTF(ctx, o.NewStringUtf)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_NewStringUtf{NewStringUtf: resp}}, nil
-	case *pb.BatchOperation_GetStringUtfChars:
-		resp, err := s.GetStringUTFChars(ctx, o.GetStringUtfChars)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_GetStringUtfChars{GetStringUtfChars: resp}}, nil
-	case *pb.BatchOperation_GetStringLength:
-		resp, err := s.GetStringLength(ctx, o.GetStringLength)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_GetStringLength{GetStringLength: resp}}, nil
-	case *pb.BatchOperation_NewPrimitiveArray:
-		resp, err := s.NewPrimitiveArray(ctx, o.NewPrimitiveArray)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_NewPrimitiveArray{NewPrimitiveArray: resp}}, nil
-	case *pb.BatchOperation_NewObjectArray:
-		resp, err := s.NewObjectArray(ctx, o.NewObjectArray)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_NewObjectArray{NewObjectArray: resp}}, nil
-	case *pb.BatchOperation_GetArrayLength:
-		resp, err := s.GetArrayLength(ctx, o.GetArrayLength)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_GetArrayLength{GetArrayLength: resp}}, nil
-	case *pb.BatchOperation_GetObjectArrayElement:
-		resp, err := s.GetObjectArrayElement(ctx, o.GetObjectArrayElement)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_GetObjectArrayElement{GetObjectArrayElement: resp}}, nil
-	case *pb.BatchOperation_SetObjectArrayElement:
-		resp, err := s.SetObjectArrayElement(ctx, o.SetObjectArrayElement)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_SetObjectArrayElement{SetObjectArrayElement: resp}}, nil
-	case *pb.BatchOperation_GetArrayRegion:
-		resp, err := s.GetArrayRegion(ctx, o.GetArrayRegion)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_GetArrayRegion{GetArrayRegion: resp}}, nil
-	case *pb.BatchOperation_SetArrayRegion:
-		resp, err := s.SetArrayRegion(ctx, o.SetArrayRegion)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_SetArrayRegion{SetArrayRegion: resp}}, nil
-	case *pb.BatchOperation_GetByteArrayData:
-		resp, err := s.GetByteArrayData(ctx, o.GetByteArrayData)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_GetByteArrayData{GetByteArrayData: resp}}, nil
-	case *pb.BatchOperation_NewGlobalRef:
-		resp, err := s.NewGlobalRef(ctx, o.NewGlobalRef)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_NewGlobalRef{NewGlobalRef: resp}}, nil
-	case *pb.BatchOperation_DeleteGlobalRef:
-		resp, err := s.DeleteGlobalRef(ctx, o.DeleteGlobalRef)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_DeleteGlobalRef{DeleteGlobalRef: resp}}, nil
-	case *pb.BatchOperation_NewLocalRef:
-		resp, err := s.NewLocalRef(ctx, o.NewLocalRef)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_NewLocalRef{NewLocalRef: resp}}, nil
-	case *pb.BatchOperation_DeleteLocalRef:
-		resp, err := s.DeleteLocalRef(ctx, o.DeleteLocalRef)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_DeleteLocalRef{DeleteLocalRef: resp}}, nil
-	case *pb.BatchOperation_NewWeakGlobalRef:
-		resp, err := s.NewWeakGlobalRef(ctx, o.NewWeakGlobalRef)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_NewWeakGlobalRef{NewWeakGlobalRef: resp}}, nil
-	case *pb.BatchOperation_DeleteWeakGlobalRef:
-		resp, err := s.DeleteWeakGlobalRef(ctx, o.DeleteWeakGlobalRef)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_DeleteWeakGlobalRef{DeleteWeakGlobalRef: resp}}, nil
-	case *pb.BatchOperation_ExceptionCheck:
-		resp, err := s.ExceptionCheck(ctx, o.ExceptionCheck)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_ExceptionCheck{ExceptionCheck: resp}}, nil
-	case *pb.BatchOperation_ExceptionClear:
-		resp, err := s.ExceptionClear(ctx, o.ExceptionClear)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_ExceptionClear{ExceptionClear: resp}}, nil
-	case *pb.BatchOperation_ExceptionDescribe:
-		resp, err := s.ExceptionDescribe(ctx, o.ExceptionDescribe)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_ExceptionDescribe{ExceptionDescribe: resp}}, nil
-	case *pb.BatchOperation_ExceptionOccurred:
-		resp, err := s.ExceptionOccurred(ctx, o.ExceptionOccurred)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_ExceptionOccurred{ExceptionOccurred: resp}}, nil
-	case *pb.BatchOperation_Throw:
-		resp, err := s.Throw(ctx, o.Throw)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_Throw{Throw: resp}}, nil
-	case *pb.BatchOperation_ThrowNew:
-		resp, err := s.ThrowNew(ctx, o.ThrowNew)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_ThrowNew{ThrowNew: resp}}, nil
-	case *pb.BatchOperation_MonitorEnter:
-		resp, err := s.MonitorEnter(ctx, o.MonitorEnter)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_MonitorEnter{MonitorEnter: resp}}, nil
-	case *pb.BatchOperation_MonitorExit:
-		resp, err := s.MonitorExit(ctx, o.MonitorExit)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_MonitorExit{MonitorExit: resp}}, nil
-	case *pb.BatchOperation_PushLocalFrame:
-		resp, err := s.PushLocalFrame(ctx, o.PushLocalFrame)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_PushLocalFrame{PushLocalFrame: resp}}, nil
-	case *pb.BatchOperation_PopLocalFrame:
-		resp, err := s.PopLocalFrame(ctx, o.PopLocalFrame)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_PopLocalFrame{PopLocalFrame: resp}}, nil
-	case *pb.BatchOperation_EnsureLocalCapacity:
-		resp, err := s.EnsureLocalCapacity(ctx, o.EnsureLocalCapacity)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_EnsureLocalCapacity{EnsureLocalCapacity: resp}}, nil
-	case *pb.BatchOperation_FromReflectedMethod:
-		resp, err := s.FromReflectedMethod(ctx, o.FromReflectedMethod)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_FromReflectedMethod{FromReflectedMethod: resp}}, nil
-	case *pb.BatchOperation_FromReflectedField:
-		resp, err := s.FromReflectedField(ctx, o.FromReflectedField)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_FromReflectedField{FromReflectedField: resp}}, nil
-	case *pb.BatchOperation_ToReflectedMethod:
-		resp, err := s.ToReflectedMethod(ctx, o.ToReflectedMethod)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_ToReflectedMethod{ToReflectedMethod: resp}}, nil
-	case *pb.BatchOperation_ToReflectedField:
-		resp, err := s.ToReflectedField(ctx, o.ToReflectedField)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_ToReflectedField{ToReflectedField: resp}}, nil
-	case *pb.BatchOperation_GetAppContext:
-		resp, err := s.GetAppContext(ctx, o.GetAppContext)
-		if err != nil {
-			return nil, err
-		}
-		return &pb.BatchResult{Result: &pb.BatchResult_GetAppContext{GetAppContext: resp}}, nil
-	default:
-		return nil, status.Errorf(codes.Internal, "batch dispatch: unhandled operation %T", op.GetOp())
-	}
 }

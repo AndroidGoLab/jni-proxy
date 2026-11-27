@@ -131,18 +131,17 @@ func TestRepeatedBorrowCountsOnce(t *testing.T) {
 func TestBorrowLocalReturnsBorrowBeforeReturning(t *testing.T) {
 	store, refs := newTestStore()
 	conn := store.NewScope(nil)
-	stream := store.NewScope(conn)
 	var handles []int64
 	for range 3 {
 		handles = append(handles, store.Put(nil, &jni.Object{}, conn))
 	}
 
 	for _, h := range handles {
-		require.NotNil(t, store.BorrowLocal(nil, h, stream))
+		require.NotNil(t, store.BorrowLocal(nil, h))
 		store.Release(nil, h)
 	}
 
-	// The stream is still open, yet the released results are gone.
+	// No borrow outlives BorrowLocal, so the released results are gone.
 	assert.Empty(t, refs.live)
 	assert.Equal(t, 3, refs.locals)
 }

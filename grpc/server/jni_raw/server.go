@@ -20,6 +20,10 @@ import (
 )
 
 // Server implements pb.JNIServiceServer.
+//
+// Example: &Server{VM: vm, Handles: handles, Authorizer: auth,
+// HandleStoreService: handleStoreServer} registered with
+// pb.RegisterJNIServiceServer.
 type Server struct {
 	pb.UnimplementedJNIServiceServer
 	// VM attaches JNI envs; *jni.VM in production.

@@ -365,13 +365,19 @@ func runServer(cvm *C.JavaVM) {
 		}
 	}
 
-	// Register handle store + any available Android API services.
+	// One HandleStoreService serves both the standalone RPC and Batch's
+	// release_handle operations.
+	handleStoreServer := &handlestore.Server{
+		VM:      vm,
+		Handles: handles,
+	}
+	handlepb.RegisterHandleStoreServiceServer(grpcServer, handleStoreServer)
+
+	// Register any available Android API services.
 	if appCtx != nil {
 		server.RegisterAll(grpcServer, appCtx, handles)
 		fmt.Fprintf(os.Stderr, "jniservice: registered Android API services\n")
 	} else {
-		// Fall back to HandleStore-only registration if no Context available.
-		handlepb.RegisterHandleStoreServiceServer(grpcServer, &handlestore.Server{VM: vm, Handles: handles})
 		fmt.Fprintf(os.Stderr, "jniservice: WARNING: no Android Context; only HandleStore registered\n")
 	}
 
@@ -391,14 +397,11 @@ func runServer(cvm *C.JavaVM) {
 
 	// Register the raw JNI service for low-level JNI access.
 	globalJNIServer = &jnirawserver.Server{
-		VM:               vm,
-		Handles:          handles,
-		AppContextHandle: appContextHandle,
-		Authorizer:       auth,
-		HandleStoreService: &handlestore.Server{
-			VM:      vm,
-			Handles: handles,
-		},
+		VM:                 vm,
+		Handles:            handles,
+		AppContextHandle:   appContextHandle,
+		Authorizer:         auth,
+		HandleStoreService: handleStoreServer,
 	}
 	jnirawpb.RegisterJNIServiceServer(grpcServer, globalJNIServer)
 	fmt.Fprintf(os.Stderr, "jniservice: registered jni_raw service\n")
