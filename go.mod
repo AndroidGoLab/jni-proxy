@@ -3,7 +3,7 @@ module github.com/AndroidGoLab/jni-proxy
 go 1.25.0
 
 require (
-	github.com/AndroidGoLab/jni v0.0.9-0.20261126214916-12784224f4e0
+	github.com/AndroidGoLab/jni v0.0.8
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20251202230838-ff82c1b0f217
 	github.com/modelcontextprotocol/go-sdk v1.4.1
 	github.com/spf13/cobra v1.10.2
