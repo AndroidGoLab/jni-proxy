@@ -2,11 +2,12 @@ package grpcgen
 
 import (
 	"bytes"
+	"cmp"
 	"fmt"
 	"go/format"
 	"os"
 	"path/filepath"
-	"sort"
+	"slices"
 	"text/template"
 )
 
@@ -34,9 +35,7 @@ func GenerateCompositeServer(entries []CompositeEntry, outputDir, goModule, jniM
 		return nil
 	}
 
-	sort.Slice(entries, func(i, j int) bool {
-		return entries[i].Package < entries[j].Package
-	})
+	sortCompositeEntries(entries)
 
 	needsHandles := false
 	for _, e := range entries {
@@ -82,9 +81,7 @@ func GenerateCompositeClient(entries []CompositeEntry, outputDir, goModule strin
 		return nil
 	}
 
-	sort.Slice(entries, func(i, j int) bool {
-		return entries[i].Package < entries[j].Package
-	})
+	sortCompositeEntries(entries)
 
 	data := compositeClientData{
 		GoModule: goModule,
@@ -111,6 +108,17 @@ func GenerateCompositeClient(entries []CompositeEntry, outputDir, goModule strin
 		return fmt.Errorf("write %s: %w", outPath, err)
 	}
 	return nil
+}
+
+// sortCompositeEntries orders entries by package, then service name: a
+// total order, so the composite files are identical on every run even
+// though entries arrive in map iteration order.
+//
+// Example: sortCompositeEntries(entries) before rendering RegisterAll.
+func sortCompositeEntries(entries []CompositeEntry) {
+	slices.SortFunc(entries, func(a, b CompositeEntry) int {
+		return cmp.Or(cmp.Compare(a.Package, b.Package), cmp.Compare(a.ServiceName, b.ServiceName))
+	})
 }
 
 // compositeServerTemplate renders grpc/server/server.go: RegisterAll,

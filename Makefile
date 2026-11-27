@@ -62,7 +62,6 @@ grpc-check:
 	cd $(GRPC_CHECK_DIR) && \
 		jni=$$(realpath --relative-to=. $(JNI_DIR)) && \
 		go work init . $$jni && \
-		go work edit -replace github.com/AndroidGoLab/jni=$$jni && \
 		git init -q && git add -A && git -c user.name=grpc-check -c user.email=grpc-check@localhost commit -qm baseline && \
 		$(MAKE) generate JNI_DIR=$(JNI_DIR) && \
 		git add -A && git diff --cached --stat --exit-code

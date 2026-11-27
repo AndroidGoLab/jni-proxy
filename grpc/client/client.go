@@ -189,211 +189,211 @@ import (
 // Client provides access to all Android API services over gRPC.
 type Client struct {
 	handles                                                 handlepb.HandleStoreServiceClient
-	AccessibilityWindowInfo                                 *accessibilityclient.WindowInfoClient
-	AccessibilityRecord                                     *accessibilityclient.RecordClient
+	AccessibilityCaptioningManager                          *accessibilityclient.CaptioningManagerClient
 	AccessibilityEvent                                      *accessibilityclient.EventClient
 	AccessibilityManager                                    *accessibilityclient.ManagerClient
-	AccessibilityCaptioningManager                          *accessibilityclient.CaptioningManagerClient
 	AccessibilityNodeInfo                                   *accessibilityclient.NodeInfoClient
+	AccessibilityRecord                                     *accessibilityclient.RecordClient
+	AccessibilityWindowInfo                                 *accessibilityclient.WindowInfoClient
 	AccessibilityserviceAccessibilityGestureEvent           *accessibilityserviceclient.AccessibilityGestureEventClient
 	AccessibilityserviceAccessibilityServiceInfo            *accessibilityserviceclient.AccessibilityServiceInfoClient
 	AccessibilityserviceInputMethod                         *accessibilityserviceclient.InputMethodClient
-	AccountsOperationCanceledException                      *accountsclient.OperationCanceledExceptionClient
+	AccountsAccountAuthenticatorActivity                    *accountsclient.AccountAuthenticatorActivityClient
 	AccountsAccountAuthenticatorResponse                    *accountsclient.AccountAuthenticatorResponseClient
+	AccountsAccountManager                                  *accountsclient.AccountManagerClient
+	AccountsAccount                                         *accountsclient.AccountClient
 	AccountsAuthenticatorDescription                        *accountsclient.AuthenticatorDescriptionClient
 	AccountsAuthenticatorException                          *accountsclient.AuthenticatorExceptionClient
-	AccountsNetworkErrorException                           *accountsclient.NetworkErrorExceptionClient
-	AccountsAccountAuthenticatorActivity                    *accountsclient.AccountAuthenticatorActivityClient
-	AccountsAccount                                         *accountsclient.AccountClient
-	AccountsAccountManager                                  *accountsclient.AccountManagerClient
 	AccountsException                                       *accountsclient.ExceptionClient
+	AccountsNetworkErrorException                           *accountsclient.NetworkErrorExceptionClient
+	AccountsOperationCanceledException                      *accountsclient.OperationCanceledExceptionClient
 	ActionsBooleanAction                                    *actionsclient.BooleanActionClient
+	ActionsCommandAction                                    *actionsclient.CommandActionClient
 	ActionsFloatAction                                      *actionsclient.FloatActionClient
 	ActionsModeAction                                       *actionsclient.ModeActionClient
-	ActionsCommandAction                                    *actionsclient.CommandActionClient
 	AdTvAdManager                                           *adclient.TvAdManagerClient
 	AdTvAdServiceInfo                                       *adclient.TvAdServiceInfoClient
 	AdTvAdView                                              *adclient.TvAdViewClient
 	AdidAdId                                                *adidclient.AdIdClient
+	AdminDelegatedAdminReceiver                             *adminclient.DelegatedAdminReceiverClient
+	AdminDeviceAdminInfo                                    *adminclient.DeviceAdminInfoClient
+	AdminDeviceAdminReceiver                                *adminclient.DeviceAdminReceiverClient
 	AdminDeviceAdminService                                 *adminclient.DeviceAdminServiceClient
 	AdminDevicePolicyManager                                *adminclient.DevicePolicyManagerClient
-	AdminDeviceAdminInfo                                    *adminclient.DeviceAdminInfoClient
-	AdminWifiSsidPolicy                                     *adminclient.WifiSsidPolicyClient
-	AdminDeviceAdminReceiver                                *adminclient.DeviceAdminReceiverClient
-	AdminSecurityLog                                        *adminclient.SecurityLogClient
-	AdminManagedSubscriptionsPolicy                         *adminclient.ManagedSubscriptionsPolicyClient
-	AdminPolicyUpdateResult                                 *adminclient.PolicyUpdateResultClient
-	AdminDelegatedAdminReceiver                             *adminclient.DelegatedAdminReceiverClient
-	AdminPackagePolicy                                      *adminclient.PackagePolicyClient
 	AdminFreezePeriod                                       *adminclient.FreezePeriodClient
+	AdminManagedSubscriptionsPolicy                         *adminclient.ManagedSubscriptionsPolicyClient
+	AdminPackagePolicy                                      *adminclient.PackagePolicyClient
+	AdminPolicyUpdateResult                                 *adminclient.PolicyUpdateResultClient
+	AdminSecurityLog                                        *adminclient.SecurityLogClient
+	AdminWifiSsidPolicy                                     *adminclient.WifiSsidPolicyClient
 	AdselectionAdWithBid                                    *adselectionclient.AdWithBidClient
-	AdselectionAddAdSelectionOverrideRequest                *adselectionclient.AddAdSelectionOverrideRequestClient
-	AdselectionRemoveAdSelectionFromOutcomesOverrideRequest *adselectionclient.RemoveAdSelectionFromOutcomesOverrideRequestClient
 	AdselectionAddAdSelectionFromOutcomesOverrideRequest    *adselectionclient.AddAdSelectionFromOutcomesOverrideRequestClient
-	AdselectionReportImpressionRequest                      *adselectionclient.ReportImpressionRequestClient
-	AdselectionRemoveAdSelectionOverrideRequest             *adselectionclient.RemoveAdSelectionOverrideRequestClient
-	AdselectionPerBuyerDecisionLogic                        *adselectionclient.PerBuyerDecisionLogicClient
+	AdselectionAddAdSelectionOverrideRequest                *adselectionclient.AddAdSelectionOverrideRequestClient
 	AdselectionDecisionLogic                                *adselectionclient.DecisionLogicClient
+	AdselectionPerBuyerDecisionLogic                        *adselectionclient.PerBuyerDecisionLogicClient
+	AdselectionRemoveAdSelectionFromOutcomesOverrideRequest *adselectionclient.RemoveAdSelectionFromOutcomesOverrideRequestClient
+	AdselectionRemoveAdSelectionOverrideRequest             *adselectionclient.RemoveAdSelectionOverrideRequestClient
+	AdselectionReportImpressionRequest                      *adselectionclient.ReportImpressionRequestClient
 	AdvancedprotectionAdvancedProtectionManager             *advancedprotectionclient.AdvancedProtectionManagerClient
 	AlarmManager                                            *alarmclient.ManagerClient
 	AltitudeConverter                                       *altitudeclient.ConverterClient
-	AnimationTransformation                                 *animationclient.TransformationClient
-	AnimationAccelerateInterpolator                         *animationclient.AccelerateInterpolatorClient
 	AnimationAccelerateDecelerateInterpolator               *animationclient.AccelerateDecelerateInterpolatorClient
-	AnimationLayoutAnimationController                      *animationclient.LayoutAnimationControllerClient
-	AnimationScaleAnimation                                 *animationclient.ScaleAnimationClient
+	AnimationAccelerateInterpolator                         *animationclient.AccelerateInterpolatorClient
+	AnimationAlphaAnimation                                 *animationclient.AlphaAnimationClient
+	AnimationAnimatorInflater                               *animationclient.AnimatorInflaterClient
+	AnimationAnimatorSet                                    *animationclient.AnimatorSetClient
 	AnimationAnticipateInterpolator                         *animationclient.AnticipateInterpolatorClient
 	AnimationAnticipateOvershootInterpolator                *animationclient.AnticipateOvershootInterpolatorClient
-	AnimationLinearInterpolator                             *animationclient.LinearInterpolatorClient
-	AnimationBounceInterpolator                             *animationclient.BounceInterpolatorClient
-	AnimationAlphaAnimation                                 *animationclient.AlphaAnimationClient
-	AnimationPathInterpolator                               *animationclient.PathInterpolatorClient
-	AnimationUtils                                          *animationclient.UtilsClient
-	AnimationOvershootInterpolator                          *animationclient.OvershootInterpolatorClient
-	AnimationDecelerateInterpolator                         *animationclient.DecelerateInterpolatorClient
-	AnimationTranslateAnimation                             *animationclient.TranslateAnimationClient
-	AnimationSet                                            *animationclient.SetClient
-	AnimationCycleInterpolator                              *animationclient.CycleInterpolatorClient
-	AnimationRotateAnimation                                *animationclient.RotateAnimationClient
-	AnimationGridLayoutAnimationController                  *animationclient.GridLayoutAnimationControllerClient
-	AnimationStateListAnimator                              *animationclient.StateListAnimatorClient
-	AnimationRectEvaluator                                  *animationclient.RectEvaluatorClient
-	AnimationIntArrayEvaluator                              *animationclient.IntArrayEvaluatorClient
-	AnimationAnimatorSet                                    *animationclient.AnimatorSetClient
-	AnimationFloatEvaluator                                 *animationclient.FloatEvaluatorClient
-	AnimationPointFEvaluator                                *animationclient.PointFEvaluatorClient
-	AnimationLayoutTransition                               *animationclient.LayoutTransitionClient
-	AnimationFloatArrayEvaluator                            *animationclient.FloatArrayEvaluatorClient
-	AnimationTimeAnimator                                   *animationclient.TimeAnimatorClient
-	AnimationAnimatorInflater                               *animationclient.AnimatorInflaterClient
-	AnimationIntEvaluator                                   *animationclient.IntEvaluatorClient
-	AnimationObjectAnimator                                 *animationclient.ObjectAnimatorClient
-	AnimationValueAnimator                                  *animationclient.ValueAnimatorClient
 	AnimationArgbEvaluator                                  *animationclient.ArgbEvaluatorClient
-	AppTabActivity                                          *appclient.TabActivityClient
-	AppDialogFragment                                       *appclient.DialogFragmentClient
-	AppProgressDialog                                       *appclient.ProgressDialogClient
-	AppWallpaperColors                                      *appclient.WallpaperColorsClient
-	AppLocaleConfig                                         *appclient.LocaleConfigClient
-	AppListFragment                                         *appclient.ListFragmentClient
-	AppGrammaticalInflectionManager                         *appclient.GrammaticalInflectionManagerClient
-	AppMediaRouteActionProvider                             *appclient.MediaRouteActionProviderClient
-	AppNotificationChannelGroup                             *appclient.NotificationChannelGroupClient
-	AppSyncNotedAppOp                                       *appclient.SyncNotedAppOpClient
-	AppFragmentBreadCrumbs                                  *appclient.FragmentBreadCrumbsClient
-	AppWallpaperInfo                                        *appclient.WallpaperInfoClient
-	AppSearchManager                                        *appclient.SearchManagerClient
-	AppListActivity                                         *appclient.ListActivityClient
-	AppDialog                                               *appclient.DialogClient
+	AnimationBounceInterpolator                             *animationclient.BounceInterpolatorClient
+	AnimationCycleInterpolator                              *animationclient.CycleInterpolatorClient
+	AnimationDecelerateInterpolator                         *animationclient.DecelerateInterpolatorClient
+	AnimationFloatArrayEvaluator                            *animationclient.FloatArrayEvaluatorClient
+	AnimationFloatEvaluator                                 *animationclient.FloatEvaluatorClient
+	AnimationGridLayoutAnimationController                  *animationclient.GridLayoutAnimationControllerClient
+	AnimationIntArrayEvaluator                              *animationclient.IntArrayEvaluatorClient
+	AnimationIntEvaluator                                   *animationclient.IntEvaluatorClient
+	AnimationLayoutAnimationController                      *animationclient.LayoutAnimationControllerClient
+	AnimationLayoutTransition                               *animationclient.LayoutTransitionClient
+	AnimationLinearInterpolator                             *animationclient.LinearInterpolatorClient
+	AnimationObjectAnimator                                 *animationclient.ObjectAnimatorClient
+	AnimationOvershootInterpolator                          *animationclient.OvershootInterpolatorClient
+	AnimationPathInterpolator                               *animationclient.PathInterpolatorClient
+	AnimationPointFEvaluator                                *animationclient.PointFEvaluatorClient
+	AnimationRectEvaluator                                  *animationclient.RectEvaluatorClient
+	AnimationRotateAnimation                                *animationclient.RotateAnimationClient
+	AnimationScaleAnimation                                 *animationclient.ScaleAnimationClient
+	AnimationSet                                            *animationclient.SetClient
+	AnimationStateListAnimator                              *animationclient.StateListAnimatorClient
+	AnimationTimeAnimator                                   *animationclient.TimeAnimatorClient
+	AnimationTransformation                                 *animationclient.TransformationClient
+	AnimationTranslateAnimation                             *animationclient.TranslateAnimationClient
+	AnimationUtils                                          *animationclient.UtilsClient
+	AnimationValueAnimator                                  *animationclient.ValueAnimatorClient
+	AppActivityGroup                                        *appclient.ActivityGroupClient
 	AppActivityManager                                      *appclient.ActivityManagerClient
-	AppUiModeManager                                        *appclient.UiModeManagerClient
+	AppActivity                                             *appclient.ActivityClient
 	AppAliasActivity                                        *appclient.AliasActivityClient
 	AppAuthenticationRequiredException                      *appclient.AuthenticationRequiredExceptionClient
-	AppRemoteAction                                         *appclient.RemoteActionClient
-	AppComponentFactory                                     *appclient.ComponentFactoryClient
-	AppActivityGroup                                        *appclient.ActivityGroupClient
-	AppStartForegroundCalledOnStoppedServiceException       *appclient.StartForegroundCalledOnStoppedServiceExceptionClient
-	AppActivity                                             *appclient.ActivityClient
-	AppIntent                                               *appclient.IntentClient
-	AppLocaleManager                                        *appclient.LocaleManagerClient
-	AppWallpaperManager                                     *appclient.WallpaperManagerClient
-	AppInvalidForegroundServiceTypeException                *appclient.InvalidForegroundServiceTypeExceptionClient
-	AppGameManager                                          *appclient.GameManagerClient
-	AppInstrumentation                                      *appclient.InstrumentationClient
-	AppMissingForegroundServiceTypeException                *appclient.MissingForegroundServiceTypeExceptionClient
-	AppTimePickerDialog                                     *appclient.TimePickerDialogClient
-	AppCancellationSignal                                   *appclient.CancellationSignalClient
-	AppOpsManager                                           *appclient.OpsManagerClient
-	AppRecoverableSecurityException                         *appclient.RecoverableSecurityExceptionClient
-	AppBundle                                               *appclient.BundleClient
-	AppMediaRouteButton                                     *appclient.MediaRouteButtonClient
-	AppForegroundServiceStartNotAllowedException            *appclient.ForegroundServiceStartNotAllowedExceptionClient
-	AppStatusBarManager                                     *appclient.StatusBarManagerClient
-	AppExpandableListActivity                               *appclient.ExpandableListActivityClient
-	AppFragment                                             *appclient.FragmentClient
-	AppBackgroundServiceStartNotAllowedException            *appclient.BackgroundServiceStartNotAllowedExceptionClient
-	AppDatePickerDialog                                     *appclient.DatePickerDialogClient
 	AppAutomaticZenRule                                     *appclient.AutomaticZenRuleClient
-	AppLocalActivityManager                                 *appclient.LocalActivityManagerClient
-	AppNativeActivity                                       *appclient.NativeActivityClient
-	AppPresentation                                         *appclient.PresentationClient
+	AppBackgroundServiceStartNotAllowedException            *appclient.BackgroundServiceStartNotAllowedExceptionClient
+	AppBundle                                               *appclient.BundleClient
+	AppCancellationSignal                                   *appclient.CancellationSignalClient
+	AppComponentFactory                                     *appclient.ComponentFactoryClient
+	AppDatePickerDialog                                     *appclient.DatePickerDialogClient
+	AppDialogFragment                                       *appclient.DialogFragmentClient
+	AppDialog                                               *appclient.DialogClient
+	AppExpandableListActivity                               *appclient.ExpandableListActivityClient
+	AppForegroundServiceStartNotAllowedException            *appclient.ForegroundServiceStartNotAllowedExceptionClient
+	AppFragmentBreadCrumbs                                  *appclient.FragmentBreadCrumbsClient
+	AppFragment                                             *appclient.FragmentClient
+	AppGameManager                                          *appclient.GameManagerClient
 	AppGameState                                            *appclient.GameStateClient
+	AppGrammaticalInflectionManager                         *appclient.GrammaticalInflectionManagerClient
+	AppInstrumentation                                      *appclient.InstrumentationClient
+	AppIntent                                               *appclient.IntentClient
+	AppInvalidForegroundServiceTypeException                *appclient.InvalidForegroundServiceTypeExceptionClient
+	AppListActivity                                         *appclient.ListActivityClient
+	AppListFragment                                         *appclient.ListFragmentClient
+	AppLocalActivityManager                                 *appclient.LocalActivityManagerClient
+	AppLocaleConfig                                         *appclient.LocaleConfigClient
+	AppLocaleManager                                        *appclient.LocaleManagerClient
+	AppMediaRouteActionProvider                             *appclient.MediaRouteActionProviderClient
+	AppMediaRouteButton                                     *appclient.MediaRouteButtonClient
+	AppMissingForegroundServiceTypeException                *appclient.MissingForegroundServiceTypeExceptionClient
+	AppNativeActivity                                       *appclient.NativeActivityClient
+	AppNotificationChannelGroup                             *appclient.NotificationChannelGroupClient
+	AppOpsManager                                           *appclient.OpsManagerClient
+	AppPresentation                                         *appclient.PresentationClient
+	AppProgressDialog                                       *appclient.ProgressDialogClient
+	AppRecoverableSecurityException                         *appclient.RecoverableSecurityExceptionClient
+	AppRemoteAction                                         *appclient.RemoteActionClient
+	AppSearchManager                                        *appclient.SearchManagerClient
+	AppStartForegroundCalledOnStoppedServiceException       *appclient.StartForegroundCalledOnStoppedServiceExceptionClient
+	AppStatusBarManager                                     *appclient.StatusBarManagerClient
+	AppSyncNotedAppOp                                       *appclient.SyncNotedAppOpClient
+	AppTabActivity                                          *appclient.TabActivityClient
+	AppTimePickerDialog                                     *appclient.TimePickerDialogClient
+	AppUiModeManager                                        *appclient.UiModeManagerClient
+	AppWallpaperColors                                      *appclient.WallpaperColorsClient
+	AppWallpaperInfo                                        *appclient.WallpaperInfoClient
+	AppWallpaperManager                                     *appclient.WallpaperManagerClient
+	AppfunctionsAppFunctionException                        *appfunctionsclient.AppFunctionExceptionClient
 	AppfunctionsAppFunctionManager                          *appfunctionsclient.AppFunctionManagerClient
 	AppfunctionsExecuteAppFunctionResponse                  *appfunctionsclient.ExecuteAppFunctionResponseClient
-	AppfunctionsAppFunctionException                        *appfunctionsclient.AppFunctionExceptionClient
-	AppsearchPropertyPath                                   *appsearchclient.PropertyPathClient
 	AppsearchAppSearchManager                               *appsearchclient.AppSearchManagerClient
 	AppsearchCommitBlobResponse                             *appsearchclient.CommitBlobResponseClient
-	AppsearchRemoveBlobResponse                             *appsearchclient.RemoveBlobResponseClient
-	AppsearchPackageIdentifier                              *appsearchclient.PackageIdentifierClient
 	AppsearchEmbeddingVector                                *appsearchclient.EmbeddingVectorClient
-	AppsearchOpenBlobForWriteResponse                       *appsearchclient.OpenBlobForWriteResponseClient
 	AppsearchOpenBlobForReadResponse                        *appsearchclient.OpenBlobForReadResponseClient
+	AppsearchOpenBlobForWriteResponse                       *appsearchclient.OpenBlobForWriteResponseClient
+	AppsearchPackageIdentifier                              *appsearchclient.PackageIdentifierClient
+	AppsearchPropertyPath                                   *appsearchclient.PropertyPathClient
+	AppsearchRemoveBlobResponse                             *appsearchclient.RemoveBlobResponseClient
 	AppsetidAppSetId                                        *appsetidclient.AppSetIdClient
-	AppwidgetAppWidgetHostView                              *appwidgetclient.AppWidgetHostViewClient
-	AppwidgetAppWidgetProvider                              *appwidgetclient.AppWidgetProviderClient
-	AppwidgetAppWidgetProviderInfo                          *appwidgetclient.AppWidgetProviderInfoClient
-	AppwidgetAppWidgetManager                               *appwidgetclient.AppWidgetManagerClient
 	AppwidgetAppWidgetHost                                  *appwidgetclient.AppWidgetHostClient
+	AppwidgetAppWidgetHostView                              *appwidgetclient.AppWidgetHostViewClient
+	AppwidgetAppWidgetManager                               *appwidgetclient.AppWidgetManagerClient
+	AppwidgetAppWidgetProviderInfo                          *appwidgetclient.AppWidgetProviderInfoClient
+	AppwidgetAppWidgetProvider                              *appwidgetclient.AppWidgetProviderClient
 	AssistContent                                           *assistclient.ContentClient
 	AssistStructure                                         *assistclient.StructureClient
+	AudiofxBassBoost                                        *audiofxclient.BassBoostClient
+	AudiofxDynamicsProcessing                               *audiofxclient.DynamicsProcessingClient
+	AudiofxEnvironmentalReverb                              *audiofxclient.EnvironmentalReverbClient
+	AudiofxEqualizer                                        *audiofxclient.EqualizerClient
+	AudiofxLoudnessEnhancer                                 *audiofxclient.LoudnessEnhancerClient
 	AudiofxPresetReverb                                     *audiofxclient.PresetReverbClient
 	AudiofxVirtualizer                                      *audiofxclient.VirtualizerClient
 	AudiofxVisualizer                                       *audiofxclient.VisualizerClient
-	AudiofxEqualizer                                        *audiofxclient.EqualizerClient
-	AudiofxBassBoost                                        *audiofxclient.BassBoostClient
-	AudiofxLoudnessEnhancer                                 *audiofxclient.LoudnessEnhancerClient
-	AudiofxDynamicsProcessing                               *audiofxclient.DynamicsProcessingClient
-	AudiofxEnvironmentalReverb                              *audiofxclient.EnvironmentalReverbClient
 	AudiomanagerAudioManager                                *audiomanagerclient.AudioManagerClient
 	AudiorecordAudioRecord                                  *audiorecordclient.AudioRecordClient
-	AutofillTextValueSanitizer                              *autofillclient.TextValueSanitizerClient
 	AutofillDateTransformation                              *autofillclient.DateTransformationClient
-	AutofillLuhnChecksumValidator                           *autofillclient.LuhnChecksumValidatorClient
-	AutofillSavedDatasetsInfo                               *autofillclient.SavedDatasetsInfoClient
-	AutofillInlinePresentation                              *autofillclient.InlinePresentationClient
 	AutofillDateValueSanitizer                              *autofillclient.DateValueSanitizerClient
+	AutofillInlinePresentation                              *autofillclient.InlinePresentationClient
+	AutofillLuhnChecksumValidator                           *autofillclient.LuhnChecksumValidatorClient
 	AutofillRegexValidator                                  *autofillclient.RegexValidatorClient
-	AwareIdentityChangedListener                            *awareclient.IdentityChangedListenerClient
+	AutofillSavedDatasetsInfo                               *autofillclient.SavedDatasetsInfoClient
+	AutofillTextValueSanitizer                              *autofillclient.TextValueSanitizerClient
 	AwareAttachCallback                                     *awareclient.AttachCallbackClient
-	AwareResources                                          *awareclient.ResourcesClient
-	AwareParcelablePeerHandle                               *awareclient.ParcelablePeerHandleClient
 	AwareDiscoverySessionCallback                           *awareclient.DiscoverySessionCallbackClient
+	AwareIdentityChangedListener                            *awareclient.IdentityChangedListenerClient
+	AwareParcelablePeerHandle                               *awareclient.ParcelablePeerHandleClient
+	AwareResources                                          *awareclient.ResourcesClient
 	AwareWifiAwareManager                                   *awareclient.WifiAwareManagerClient
 	BackupAgentHelper                                       *backupclient.AgentHelperClient
 	BackupFileBackupHelper                                  *backupclient.FileBackupHelperClient
-	BackupSharedPreferencesBackupHelper                     *backupclient.SharedPreferencesBackupHelperClient
 	BackupManager                                           *backupclient.ManagerClient
+	BackupSharedPreferencesBackupHelper                     *backupclient.SharedPreferencesBackupHelperClient
 	BatteryManager                                          *batteryclient.ManagerClient
 	BiometricManager                                        *biometricclient.ManagerClient
 	BiometricsPromptContentItemBulletedText                 *biometricsclient.PromptContentItemBulletedTextClient
 	BiometricsPromptContentItemPlainText                    *biometricsclient.PromptContentItemPlainTextClient
 	BlobStoreManager                                        *blobclient.StoreManagerClient
-	BluetoothManager                                        *bluetoothclient.ManagerClient
-	BluetoothHidDeviceAppQosSettings                        *bluetoothclient.HidDeviceAppQosSettingsClient
-	BluetoothLeAudioCodecStatus                             *bluetoothclient.LeAudioCodecStatusClient
-	BluetoothHidDeviceAppSdpSettings                        *bluetoothclient.HidDeviceAppSdpSettingsClient
 	BluetoothGattCharacteristic                             *bluetoothclient.GattCharacteristicClient
-	BluetoothSocketException                                *bluetoothclient.SocketExceptionClient
 	BluetoothGattDescriptor                                 *bluetoothclient.GattDescriptorClient
 	BluetoothGattService                                    *bluetoothclient.GattServiceClient
+	BluetoothHidDeviceAppQosSettings                        *bluetoothclient.HidDeviceAppQosSettingsClient
+	BluetoothHidDeviceAppSdpSettings                        *bluetoothclient.HidDeviceAppSdpSettingsClient
+	BluetoothLeAudioCodecStatus                             *bluetoothclient.LeAudioCodecStatusClient
+	BluetoothManager                                        *bluetoothclient.ManagerClient
+	BluetoothSocketException                                *bluetoothclient.SocketExceptionClient
 	BrowseMediaBrowser                                      *browseclient.MediaBrowserClient
 	BuildBuild                                              *buildclient.BuildClient
 	CameraManager                                           *cameraclient.ManagerClient
-	Camera2MultiResolutionImageReader                       *camera2client.MultiResolutionImageReaderClient
 	Camera2CameraAccessException                            *camera2client.CameraAccessExceptionClient
 	Camera2DngCreator                                       *camera2client.DngCreatorClient
-	CarrierMessagingClientService                           *carrierclient.MessagingClientServiceClient
-	CarrierMessagePdu                                       *carrierclient.MessagePduClient
+	Camera2MultiResolutionImageReader                       *camera2client.MultiResolutionImageReaderClient
 	CarrierIdentifier                                       *carrierclient.IdentifierClient
+	CarrierMessagePdu                                       *carrierclient.MessagePduClient
+	CarrierMessagingClientService                           *carrierclient.MessagingClientServiceClient
 	CdmaCellLocation                                        *cdmaclient.CellLocationClient
 	ChooserTarget                                           *chooserclient.TargetClient
 	ClassificationFieldClassification                       *classificationclient.FieldClassificationClient
-	ClipboardManager                                        *clipboardclient.ManagerClient
 	ClipboardClipData                                       *clipboardclient.ClipDataClient
+	ClipboardManager                                        *clipboardclient.ManagerClient
 	CommonComponentAdData                                   *commonclient.ComponentAdDataClient
-	CompanionDevicePresenceEvent                            *companionclient.DevicePresenceEventClient
 	CompanionDeviceManager                                  *companionclient.DeviceManagerClient
+	CompanionDevicePresenceEvent                            *companionclient.DevicePresenceEventClient
 	ConnectHealthConnectManager                             *connectclient.HealthConnectManagerClient
 	ContactsContract                                        *contactsclient.ContractClient
 	ContentRestrictionsManager                              *contentclient.RestrictionsManagerClient
@@ -403,1157 +403,1157 @@ type Client struct {
 	CustomaudienceAddCustomAudienceOverrideRequest          *customaudienceclient.AddCustomAudienceOverrideRequestClient
 	CustomaudienceRemoveCustomAudienceOverrideRequest       *customaudienceclient.RemoveCustomAudienceOverrideRequestClient
 	DataNetworkSlicingConfig                                *dataclient.NetworkSlicingConfigClient
-	DatabaseUtils                                           *databaseclient.UtilsClient
-	DatabaseCursorWindow                                    *databaseclient.CursorWindowClient
-	DatabaseSQLException                                    *databaseclient.SQLExceptionClient
-	DatabaseCursorIndexOutOfBoundsException                 *databaseclient.CursorIndexOutOfBoundsExceptionClient
-	DatabaseDataSetObservable                               *databaseclient.DataSetObservableClient
-	DatabaseCrossProcessCursorWrapper                       *databaseclient.CrossProcessCursorWrapperClient
-	DatabaseDefaultDatabaseErrorHandler                     *databaseclient.DefaultDatabaseErrorHandlerClient
-	DatabaseCursorWrapper                                   *databaseclient.CursorWrapperClient
-	DatabaseContentObservable                               *databaseclient.ContentObservableClient
-	DatabaseMatrixCursor                                    *databaseclient.MatrixCursorClient
 	DatabaseCharArrayBuffer                                 *databaseclient.CharArrayBufferClient
-	DatabaseStaleDataException                              *databaseclient.StaleDataExceptionClient
-	DatabaseMergeCursor                                     *databaseclient.MergeCursorClient
+	DatabaseContentObservable                               *databaseclient.ContentObservableClient
+	DatabaseCrossProcessCursorWrapper                       *databaseclient.CrossProcessCursorWrapperClient
+	DatabaseCursorIndexOutOfBoundsException                 *databaseclient.CursorIndexOutOfBoundsExceptionClient
 	DatabaseCursorJoiner                                    *databaseclient.CursorJoinerClient
 	DatabaseCursorWindowAllocationException                 *databaseclient.CursorWindowAllocationExceptionClient
+	DatabaseCursorWindow                                    *databaseclient.CursorWindowClient
+	DatabaseCursorWrapper                                   *databaseclient.CursorWrapperClient
+	DatabaseDataSetObservable                               *databaseclient.DataSetObservableClient
+	DatabaseDefaultDatabaseErrorHandler                     *databaseclient.DefaultDatabaseErrorHandlerClient
+	DatabaseMatrixCursor                                    *databaseclient.MatrixCursorClient
+	DatabaseMergeCursor                                     *databaseclient.MergeCursorClient
+	DatabaseSQLException                                    *databaseclient.SQLExceptionClient
+	DatabaseStaleDataException                              *databaseclient.StaleDataExceptionClient
+	DatabaseUtils                                           *databaseclient.UtilsClient
 	DatatypesExerciseRoute                                  *datatypesclient.ExerciseRouteClient
 	DevicelockDeviceLockManager                             *devicelockclient.DeviceLockManagerClient
-	DisplayWindowManager                                    *displayclient.WindowManagerClient
 	DisplayManager                                          *displayclient.ManagerClient
+	DisplayWindowManager                                    *displayclient.WindowManagerClient
 	DisplayhashDisplayHashManager                           *displayhashclient.DisplayHashManagerClient
 	DisplayhashVerifiedDisplayHash                          *displayhashclient.VerifiedDisplayHashClient
 	DomainVerificationManager                               *domainclient.VerificationManagerClient
 	DownloadManager                                         *downloadclient.ManagerClient
-	DrawableGradientDrawable                                *drawableclient.GradientDrawableClient
-	DrawablePaintDrawable                                   *drawableclient.PaintDrawableClient
-	DrawableLevelListDrawable                               *drawableclient.LevelListDrawableClient
+	DrawableAdaptiveIconDrawable                            *drawableclient.AdaptiveIconDrawableClient
 	DrawableAnimatedImageDrawable                           *drawableclient.AnimatedImageDrawableClient
 	DrawableAnimatedStateListDrawable                       *drawableclient.AnimatedStateListDrawableClient
+	DrawableAnimatedVectorDrawable                          *drawableclient.AnimatedVectorDrawableClient
 	DrawableAnimationDrawable                               *drawableclient.AnimationDrawableClient
-	DrawableNinePatchDrawable                               *drawableclient.NinePatchDrawableClient
+	DrawableBitmapDrawable                                  *drawableclient.BitmapDrawableClient
+	DrawableClipDrawable                                    *drawableclient.ClipDrawableClient
+	DrawableColorDrawable                                   *drawableclient.ColorDrawableClient
+	DrawableColorStateListDrawable                          *drawableclient.ColorStateListDrawableClient
+	DrawableContainer                                       *drawableclient.ContainerClient
+	DrawableGradientDrawable                                *drawableclient.GradientDrawableClient
 	DrawableInsetDrawable                                   *drawableclient.InsetDrawableClient
+	DrawableLayerDrawable                                   *drawableclient.LayerDrawableClient
+	DrawableLevelListDrawable                               *drawableclient.LevelListDrawableClient
+	DrawableNinePatchDrawable                               *drawableclient.NinePatchDrawableClient
+	DrawablePaintDrawable                                   *drawableclient.PaintDrawableClient
+	DrawablePictureDrawable                                 *drawableclient.PictureDrawableClient
+	DrawableRippleDrawable                                  *drawableclient.RippleDrawableClient
 	DrawableRotateDrawable                                  *drawableclient.RotateDrawableClient
 	DrawableScaleDrawable                                   *drawableclient.ScaleDrawableClient
-	DrawableRippleDrawable                                  *drawableclient.RippleDrawableClient
-	DrawableTransitionDrawable                              *drawableclient.TransitionDrawableClient
-	DrawableBitmapDrawable                                  *drawableclient.BitmapDrawableClient
-	DrawableLayerDrawable                                   *drawableclient.LayerDrawableClient
-	DrawableClipDrawable                                    *drawableclient.ClipDrawableClient
-	DrawableAnimatedVectorDrawable                          *drawableclient.AnimatedVectorDrawableClient
-	DrawableColorDrawable                                   *drawableclient.ColorDrawableClient
-	DrawableAdaptiveIconDrawable                            *drawableclient.AdaptiveIconDrawableClient
-	DrawablePictureDrawable                                 *drawableclient.PictureDrawableClient
-	DrawableColorStateListDrawable                          *drawableclient.ColorStateListDrawableClient
 	DrawableShapeDrawable                                   *drawableclient.ShapeDrawableClient
 	DrawableStateListDrawable                               *drawableclient.StateListDrawableClient
-	DrawableContainer                                       *drawableclient.ContainerClient
+	DrawableTransitionDrawable                              *drawableclient.TransitionDrawableClient
 	DrawableVectorDrawable                                  *drawableclient.VectorDrawableClient
 	DreamsDreamService                                      *dreamsclient.DreamServiceClient
-	DrmStore                                                *drmclient.StoreClient
-	DrmErrorEvent                                           *drmclient.ErrorEventClient
 	DrmConvertedStatus                                      *drmclient.ConvertedStatusClient
-	DrmInfoRequest                                          *drmclient.InfoRequestClient
+	DrmErrorEvent                                           *drmclient.ErrorEventClient
 	DrmInfoEvent                                            *drmclient.InfoEventClient
-	DrmUtils                                                *drmclient.UtilsClient
+	DrmInfoRequest                                          *drmclient.InfoRequestClient
 	DrmInfo                                                 *drmclient.InfoClient
 	DrmInfoStatus                                           *drmclient.InfoStatusClient
-	DrmSupportInfo                                          *drmclient.SupportInfoClient
-	DrmRights                                               *drmclient.RightsClient
 	DrmManagerClient                                        *drmclient.ManagerClientClient
+	DrmRights                                               *drmclient.RightsClient
+	DrmStore                                                *drmclient.StoreClient
+	DrmSupportInfo                                          *drmclient.SupportInfoClient
+	DrmUtils                                                *drmclient.UtilsClient
 	EnvironmentEnvironment                                  *environmentclient.EnvironmentClient
 	EuiccInfo                                               *euiccclient.InfoClient
 	EuiccManager                                            *euiccclient.ManagerClient
-	ExceptionsIkeInternalException                          *exceptionsclient.IkeInternalExceptionClient
-	ExceptionsIkeIOException                                *exceptionsclient.IkeIOExceptionClient
 	ExceptionsAdServicesException                           *exceptionsclient.AdServicesExceptionClient
-	ExceptionsIkeTimeoutException                           *exceptionsclient.IkeTimeoutExceptionClient
-	ExceptionsIkeNetworkLostException                       *exceptionsclient.IkeNetworkLostExceptionClient
-	ExceptionsInvalidKeException                            *exceptionsclient.InvalidKeExceptionClient
-	ExceptionsInvalidSelectorsException                     *exceptionsclient.InvalidSelectorsExceptionClient
 	ExceptionsAppSearchException                            *exceptionsclient.AppSearchExceptionClient
+	ExceptionsIkeIOException                                *exceptionsclient.IkeIOExceptionClient
+	ExceptionsIkeInternalException                          *exceptionsclient.IkeInternalExceptionClient
+	ExceptionsIkeNetworkLostException                       *exceptionsclient.IkeNetworkLostExceptionClient
+	ExceptionsIkeTimeoutException                           *exceptionsclient.IkeTimeoutExceptionClient
+	ExceptionsInvalidKeException                            *exceptionsclient.InvalidKeExceptionClient
 	ExceptionsInvalidMajorVersionException                  *exceptionsclient.InvalidMajorVersionExceptionClient
+	ExceptionsInvalidSelectorsException                     *exceptionsclient.InvalidSelectorsExceptionClient
 	FingerprintManager                                      *fingerprintclient.ManagerClient
 	FlaggingAconfigStorageReadException                     *flaggingclient.AconfigStorageReadExceptionClient
 	FontsFontStyle                                          *fontsclient.FontStyleClient
 	FontsFontVariationAxis                                  *fontsclient.FontVariationAxisClient
 	FormatDateFormat                                        *formatclient.DateFormatClient
-	FormatTime                                              *formatclient.TimeClient
 	FormatDateUtils                                         *formatclient.DateUtilsClient
-	GesturePoint                                            *gestureclient.PointClient
+	FormatTime                                              *formatclient.TimeClient
 	GestureGesture                                          *gestureclient.GestureClient
-	GestureStore                                            *gestureclient.StoreClient
 	GestureOverlayView                                      *gestureclient.OverlayViewClient
+	GesturePoint                                            *gestureclient.PointClient
+	GestureStore                                            *gestureclient.StoreClient
 	GestureStroke                                           *gestureclient.StrokeClient
-	GraphicsPathDashPathEffect                              *graphicsclient.PathDashPathEffectClient
-	GraphicsPicture                                         *graphicsclient.PictureClient
-	GraphicsRadialGradient                                  *graphicsclient.RadialGradientClient
-	GraphicsShader                                          *graphicsclient.ShaderClient
-	GraphicsRect                                            *graphicsclient.RectClient
-	GraphicsBitmapShader                                    *graphicsclient.BitmapShaderClient
-	GraphicsRenderNode                                      *graphicsclient.RenderNodeClient
-	GraphicsDiscretePathEffect                              *graphicsclient.DiscretePathEffectClient
-	GraphicsRegionIterator                                  *graphicsclient.RegionIteratorClient
-	GraphicsNinePatch                                       *graphicsclient.NinePatchClient
-	GraphicsRegion                                          *graphicsclient.RegionClient
-	GraphicsYuvImage                                        *graphicsclient.YuvImageClient
-	GraphicsRuntimeXfermode                                 *graphicsclient.RuntimeXfermodeClient
-	GraphicsRuntimeShader                                   *graphicsclient.RuntimeShaderClient
-	GraphicsMesh                                            *graphicsclient.MeshClient
-	GraphicsParcelableColorSpace                            *graphicsclient.ParcelableColorSpaceClient
-	GraphicsCamera                                          *graphicsclient.CameraClient
-	GraphicsSumPathEffect                                   *graphicsclient.SumPathEffectClient
-	GraphicsEmbossMaskFilter                                *graphicsclient.EmbossMaskFilterClient
-	GraphicsHardwareBufferRenderer                          *graphicsclient.HardwareBufferRendererClient
 	GraphicsBitmapFactory                                   *graphicsclient.BitmapFactoryClient
-	GraphicsCornerPathEffect                                *graphicsclient.CornerPathEffectClient
-	GraphicsPaintFlagsDrawFilter                            *graphicsclient.PaintFlagsDrawFilterClient
-	GraphicsPoint                                           *graphicsclient.PointClient
-	GraphicsImageFormat                                     *graphicsclient.ImageFormatClient
-	GraphicsColor                                           *graphicsclient.ColorClient
-	GraphicsLightingColorFilter                             *graphicsclient.LightingColorFilterClient
-	GraphicsColorMatrixColorFilter                          *graphicsclient.ColorMatrixColorFilterClient
-	GraphicsPathEffect                                      *graphicsclient.PathEffectClient
-	GraphicsXfermode                                        *graphicsclient.XfermodeClient
-	GraphicsGainmap                                         *graphicsclient.GainmapClient
-	GraphicsLinearGradient                                  *graphicsclient.LinearGradientClient
-	GraphicsMatrix44                                        *graphicsclient.Matrix44Client
-	GraphicsOutline                                         *graphicsclient.OutlineClient
-	GraphicsHardwareRenderer                                *graphicsclient.HardwareRendererClient
+	GraphicsBitmapShader                                    *graphicsclient.BitmapShaderClient
 	GraphicsBlendModeColorFilter                            *graphicsclient.BlendModeColorFilterClient
-	GraphicsComposePathEffect                               *graphicsclient.ComposePathEffectClient
-	GraphicsSweepGradient                                   *graphicsclient.SweepGradientClient
-	GraphicsDashPathEffect                                  *graphicsclient.DashPathEffectClient
-	GraphicsInterpolator                                    *graphicsclient.InterpolatorClient
-	GraphicsComposeShader                                   *graphicsclient.ComposeShaderClient
-	GraphicsMatrix                                          *graphicsclient.MatrixClient
 	GraphicsBlurMaskFilter                                  *graphicsclient.BlurMaskFilterClient
-	GraphicsRectF                                           *graphicsclient.RectFClient
-	GraphicsPorterDuff                                      *graphicsclient.PorterDuffClient
-	GraphicsColorMatrix                                     *graphicsclient.ColorMatrixClient
+	GraphicsCamera                                          *graphicsclient.CameraClient
 	GraphicsColorFilter                                     *graphicsclient.ColorFilterClient
-	GraphicsMaskFilter                                      *graphicsclient.MaskFilterClient
-	GraphicsSurfaceTexture                                  *graphicsclient.SurfaceTextureClient
-	GraphicsRuntimeColorFilter                              *graphicsclient.RuntimeColorFilterClient
-	GraphicsPointF                                          *graphicsclient.PointFClient
-	GraphicsPixelFormat                                     *graphicsclient.PixelFormatClient
-	GraphicsPorterDuffColorFilter                           *graphicsclient.PorterDuffColorFilterClient
-	GraphicsPath                                            *graphicsclient.PathClient
-	GraphicsPathMeasure                                     *graphicsclient.PathMeasureClient
+	GraphicsColorMatrixColorFilter                          *graphicsclient.ColorMatrixColorFilterClient
+	GraphicsColorMatrix                                     *graphicsclient.ColorMatrixClient
+	GraphicsColor                                           *graphicsclient.ColorClient
+	GraphicsComposePathEffect                               *graphicsclient.ComposePathEffectClient
+	GraphicsComposeShader                                   *graphicsclient.ComposeShaderClient
+	GraphicsCornerPathEffect                                *graphicsclient.CornerPathEffectClient
+	GraphicsDashPathEffect                                  *graphicsclient.DashPathEffectClient
+	GraphicsDiscretePathEffect                              *graphicsclient.DiscretePathEffectClient
 	GraphicsDrawFilter                                      *graphicsclient.DrawFilterClient
+	GraphicsEmbossMaskFilter                                *graphicsclient.EmbossMaskFilterClient
+	GraphicsGainmap                                         *graphicsclient.GainmapClient
+	GraphicsHardwareBufferRenderer                          *graphicsclient.HardwareBufferRendererClient
+	GraphicsHardwareRenderer                                *graphicsclient.HardwareRendererClient
+	GraphicsImageFormat                                     *graphicsclient.ImageFormatClient
+	GraphicsInterpolator                                    *graphicsclient.InterpolatorClient
+	GraphicsLightingColorFilter                             *graphicsclient.LightingColorFilterClient
+	GraphicsLinearGradient                                  *graphicsclient.LinearGradientClient
+	GraphicsMaskFilter                                      *graphicsclient.MaskFilterClient
+	GraphicsMatrix44                                        *graphicsclient.Matrix44Client
+	GraphicsMatrix                                          *graphicsclient.MatrixClient
+	GraphicsMesh                                            *graphicsclient.MeshClient
+	GraphicsNinePatch                                       *graphicsclient.NinePatchClient
+	GraphicsOutline                                         *graphicsclient.OutlineClient
+	GraphicsPaintFlagsDrawFilter                            *graphicsclient.PaintFlagsDrawFilterClient
+	GraphicsParcelableColorSpace                            *graphicsclient.ParcelableColorSpaceClient
+	GraphicsPathDashPathEffect                              *graphicsclient.PathDashPathEffectClient
+	GraphicsPathEffect                                      *graphicsclient.PathEffectClient
+	GraphicsPathMeasure                                     *graphicsclient.PathMeasureClient
+	GraphicsPath                                            *graphicsclient.PathClient
+	GraphicsPicture                                         *graphicsclient.PictureClient
+	GraphicsPixelFormat                                     *graphicsclient.PixelFormatClient
+	GraphicsPointF                                          *graphicsclient.PointFClient
+	GraphicsPoint                                           *graphicsclient.PointClient
+	GraphicsPorterDuffColorFilter                           *graphicsclient.PorterDuffColorFilterClient
+	GraphicsPorterDuff                                      *graphicsclient.PorterDuffClient
 	GraphicsPorterDuffXfermode                              *graphicsclient.PorterDuffXfermodeClient
-	GsmSmsMessage                                           *gsmclient.SmsMessageClient
+	GraphicsRadialGradient                                  *graphicsclient.RadialGradientClient
+	GraphicsRectF                                           *graphicsclient.RectFClient
+	GraphicsRect                                            *graphicsclient.RectClient
+	GraphicsRegionIterator                                  *graphicsclient.RegionIteratorClient
+	GraphicsRegion                                          *graphicsclient.RegionClient
+	GraphicsRenderNode                                      *graphicsclient.RenderNodeClient
+	GraphicsRuntimeColorFilter                              *graphicsclient.RuntimeColorFilterClient
+	GraphicsRuntimeShader                                   *graphicsclient.RuntimeShaderClient
+	GraphicsRuntimeXfermode                                 *graphicsclient.RuntimeXfermodeClient
+	GraphicsShader                                          *graphicsclient.ShaderClient
+	GraphicsSumPathEffect                                   *graphicsclient.SumPathEffectClient
+	GraphicsSurfaceTexture                                  *graphicsclient.SurfaceTextureClient
+	GraphicsSweepGradient                                   *graphicsclient.SweepGradientClient
+	GraphicsXfermode                                        *graphicsclient.XfermodeClient
+	GraphicsYuvImage                                        *graphicsclient.YuvImageClient
 	GsmCellLocation                                         *gsmclient.CellLocationClient
-	HardwareGeomagneticField                                *hardwareclient.GeomagneticFieldClient
+	GsmSmsMessage                                           *gsmclient.SmsMessageClient
 	HardwareDisplayLuts                                     *hardwareclient.DisplayLutsClient
-	HardwareSyncFence                                       *hardwareclient.SyncFenceClient
+	HardwareGeomagneticField                                *hardwareclient.GeomagneticFieldClient
 	HardwareSensorManager                                   *hardwareclient.SensorManagerClient
-	HealthTimerStat                                         *healthclient.TimerStatClient
+	HardwareSyncFence                                       *hardwareclient.SyncFenceClient
 	HealthSystemHealthManager                               *healthclient.SystemHealthManagerClient
+	HealthTimerStat                                         *healthclient.TimerStatClient
 	Health_connectHealthConnectManager                      *health_connectclient.HealthConnectManagerClient
 	Hotspot2PasspointConfiguration                          *hotspot2client.PasspointConfigurationClient
 	HpkeXdhKeySpec                                          *hpkeclient.XdhKeySpecClient
+	HttpException                                           *httpclient.ExceptionClient
 	HttpInlineExecutionProhibitedException                  *httpclient.InlineExecutionProhibitedExceptionClient
 	HttpSslCertificate                                      *httpclient.SslCertificateClient
 	HttpSslError                                            *httpclient.SslErrorClient
 	HttpX509TrustManagerExtensions                          *httpclient.X509TrustManagerExtensionsClient
-	HttpException                                           *httpclient.ExceptionClient
-	IdentityNoAuthenticationKeyAvailableException           *identityclient.NoAuthenticationKeyAvailableExceptionClient
-	IdentityAlreadyPersonalizedException                    *identityclient.AlreadyPersonalizedExceptionClient
-	IdentitySessionTranscriptMismatchException              *identityclient.SessionTranscriptMismatchExceptionClient
-	IdentityCipherSuiteNotSupportedException                *identityclient.CipherSuiteNotSupportedExceptionClient
 	IdentityAccessControlProfileId                          *identityclient.AccessControlProfileIdClient
-	IdentityMessageDecryptionException                      *identityclient.MessageDecryptionExceptionClient
-	IdentityDocTypeNotSupportedException                    *identityclient.DocTypeNotSupportedExceptionClient
-	IdentityUnknownAuthenticationKeyException               *identityclient.UnknownAuthenticationKeyExceptionClient
-	IdentityEphemeralPublicKeyNotFoundException             *identityclient.EphemeralPublicKeyNotFoundExceptionClient
-	IdentityInvalidRequestMessageException                  *identityclient.InvalidRequestMessageExceptionClient
+	IdentityAlreadyPersonalizedException                    *identityclient.AlreadyPersonalizedExceptionClient
+	IdentityCipherSuiteNotSupportedException                *identityclient.CipherSuiteNotSupportedExceptionClient
 	IdentityCredentialException                             *identityclient.CredentialExceptionClient
+	IdentityDocTypeNotSupportedException                    *identityclient.DocTypeNotSupportedExceptionClient
+	IdentityEphemeralPublicKeyNotFoundException             *identityclient.EphemeralPublicKeyNotFoundExceptionClient
 	IdentityInvalidReaderSignatureException                 *identityclient.InvalidReaderSignatureExceptionClient
-	IkeIpv6AddrIdentification                               *ikeclient.Ipv6AddrIdentificationClient
+	IdentityInvalidRequestMessageException                  *identityclient.InvalidRequestMessageExceptionClient
+	IdentityMessageDecryptionException                      *identityclient.MessageDecryptionExceptionClient
+	IdentityNoAuthenticationKeyAvailableException           *identityclient.NoAuthenticationKeyAvailableExceptionClient
+	IdentitySessionTranscriptMismatchException              *identityclient.SessionTranscriptMismatchExceptionClient
+	IdentityUnknownAuthenticationKeyException               *identityclient.UnknownAuthenticationKeyExceptionClient
+	IkeDerAsn1DnIdentification                              *ikeclient.DerAsn1DnIdentificationClient
 	IkeFqdnIdentification                                   *ikeclient.FqdnIdentificationClient
-	IkeKeyIdIdentification                                  *ikeclient.KeyIdIdentificationClient
-	IkeTunnelConnectionParams                               *ikeclient.TunnelConnectionParamsClient
 	IkeIpv4AddrIdentification                               *ikeclient.Ipv4AddrIdentificationClient
+	IkeIpv6AddrIdentification                               *ikeclient.Ipv6AddrIdentificationClient
+	IkeKeyIdIdentification                                  *ikeclient.KeyIdIdentificationClient
+	IkeRfc822AddrIdentification                             *ikeclient.Rfc822AddrIdentificationClient
+	IkeSessionConnectionInfo                                *ikeclient.SessionConnectionInfoClient
 	IkeSession                                              *ikeclient.SessionClient
 	IkeTrafficSelector                                      *ikeclient.TrafficSelectorClient
-	IkeRfc822AddrIdentification                             *ikeclient.Rfc822AddrIdentificationClient
-	IkeDerAsn1DnIdentification                              *ikeclient.DerAsn1DnIdentificationClient
-	IkeSessionConnectionInfo                                *ikeclient.SessionConnectionInfoClient
+	IkeTunnelConnectionParams                               *ikeclient.TunnelConnectionParamsClient
 	ImsReasonInfo                                           *imsclient.ReasonInfoClient
 	InputManager                                            *inputclient.ManagerClient
-	InputmethodCompletionInfo                               *inputmethodclient.CompletionInfoClient
-	InputmethodExtractedTextRequest                         *inputmethodclient.ExtractedTextRequestClient
-	InputmethodSurroundingText                              *inputmethodclient.SurroundingTextClient
-	InputmethodInputMethodSubtype                           *inputmethodclient.InputMethodSubtypeClient
-	InputmethodInputMethodInfo                              *inputmethodclient.InputMethodInfoClient
 	InputmethodBaseInputConnection                          *inputmethodclient.BaseInputConnectionClient
-	InputmethodTextSnapshot                                 *inputmethodclient.TextSnapshotClient
-	InputmethodInputConnectionWrapper                       *inputmethodclient.InputConnectionWrapperClient
-	InputmethodCursorAnchorInfo                             *inputmethodclient.CursorAnchorInfoClient
-	InputmethodInputMethodManager                           *inputmethodclient.InputMethodManagerClient
-	InputmethodEditorInfo                                   *inputmethodclient.EditorInfoClient
-	InputmethodInputBinding                                 *inputmethodclient.InputBindingClient
-	InputmethodTextBoundsInfoResult                         *inputmethodclient.TextBoundsInfoResultClient
+	InputmethodCompletionInfo                               *inputmethodclient.CompletionInfoClient
 	InputmethodCorrectionInfo                               *inputmethodclient.CorrectionInfoClient
+	InputmethodCursorAnchorInfo                             *inputmethodclient.CursorAnchorInfoClient
+	InputmethodEditorInfo                                   *inputmethodclient.EditorInfoClient
+	InputmethodExtractedTextRequest                         *inputmethodclient.ExtractedTextRequestClient
 	InputmethodExtractedText                                *inputmethodclient.ExtractedTextClient
+	InputmethodInputBinding                                 *inputmethodclient.InputBindingClient
+	InputmethodInputConnectionWrapper                       *inputmethodclient.InputConnectionWrapperClient
 	InputmethodInputContentInfo                             *inputmethodclient.InputContentInfoClient
-	InputmethodserviceInputMethodService                    *inputmethodserviceclient.InputMethodServiceClient
+	InputmethodInputMethodInfo                              *inputmethodclient.InputMethodInfoClient
+	InputmethodInputMethodManager                           *inputmethodclient.InputMethodManagerClient
+	InputmethodInputMethodSubtype                           *inputmethodclient.InputMethodSubtypeClient
+	InputmethodSurroundingText                              *inputmethodclient.SurroundingTextClient
+	InputmethodTextBoundsInfoResult                         *inputmethodclient.TextBoundsInfoResultClient
+	InputmethodTextSnapshot                                 *inputmethodclient.TextSnapshotClient
 	InputmethodserviceExtractEditText                       *inputmethodserviceclient.ExtractEditTextClient
+	InputmethodserviceInputMethodService                    *inputmethodserviceclient.InputMethodServiceClient
 	InputmethodserviceKeyboard                              *inputmethodserviceclient.KeyboardClient
 	InputmethodserviceKeyboardView                          *inputmethodserviceclient.KeyboardViewClient
-	InspectorStaticInspectionCompanionProvider              *inspectorclient.StaticInspectionCompanionProviderClient
 	InspectorIntFlagMapping                                 *inspectorclient.IntFlagMappingClient
+	InspectorStaticInspectionCompanionProvider              *inspectorclient.StaticInspectionCompanionProviderClient
+	InteractiveAppLinkInfo                                  *interactiveclient.AppLinkInfoClient
 	InteractiveTvInteractiveAppManager                      *interactiveclient.TvInteractiveAppManagerClient
 	InteractiveTvInteractiveAppServiceInfo                  *interactiveclient.TvInteractiveAppServiceInfoClient
-	InteractiveAppLinkInfo                                  *interactiveclient.AppLinkInfoClient
 	InteractiveTvInteractiveAppView                         *interactiveclient.TvInteractiveAppViewClient
 	IrConsumerIrManager                                     *irclient.ConsumerIrManagerClient
-	JankRelativeFrameTimeHistogram                          *jankclient.RelativeFrameTimeHistogramClient
 	JankAppJankStats                                        *jankclient.AppJankStatsClient
-	JobWorkItem                                             *jobclient.WorkItemClient
+	JankRelativeFrameTimeHistogram                          *jankclient.RelativeFrameTimeHistogramClient
 	JobPendingJobReasonsInfo                                *jobclient.PendingJobReasonsInfoClient
 	JobScheduler                                            *jobclient.SchedulerClient
+	JobWorkItem                                             *jobclient.WorkItemClient
 	KeyguardManager                                         *keyguardclient.ManagerClient
-	KeystoreStrongBoxUnavailableException                   *keystoreclient.StrongBoxUnavailableExceptionClient
-	KeystoreWrappedKeyEntry                                 *keystoreclient.WrappedKeyEntryClient
-	KeystoreKeyStoreManager                                 *keystoreclient.KeyStoreManagerClient
-	KeystoreKeyExpiredException                             *keystoreclient.KeyExpiredExceptionClient
-	KeystoreUserPresenceUnavailableException                *keystoreclient.UserPresenceUnavailableExceptionClient
-	KeystoreKeyPermanentlyInvalidatedException              *keystoreclient.KeyPermanentlyInvalidatedExceptionClient
-	KeystoreSecureKeyImportUnavailableException             *keystoreclient.SecureKeyImportUnavailableExceptionClient
 	KeystoreBackendBusyException                            *keystoreclient.BackendBusyExceptionClient
+	KeystoreKeyExpiredException                             *keystoreclient.KeyExpiredExceptionClient
 	KeystoreKeyNotYetValidException                         *keystoreclient.KeyNotYetValidExceptionClient
+	KeystoreKeyPermanentlyInvalidatedException              *keystoreclient.KeyPermanentlyInvalidatedExceptionClient
+	KeystoreKeyStoreManager                                 *keystoreclient.KeyStoreManagerClient
+	KeystoreSecureKeyImportUnavailableException             *keystoreclient.SecureKeyImportUnavailableExceptionClient
+	KeystoreStrongBoxUnavailableException                   *keystoreclient.StrongBoxUnavailableExceptionClient
 	KeystoreUserNotAuthenticatedException                   *keystoreclient.UserNotAuthenticatedExceptionClient
-	LeTransportDiscoveryData                                *leclient.TransportDiscoveryDataClient
+	KeystoreUserPresenceUnavailableException                *keystoreclient.UserPresenceUnavailableExceptionClient
+	KeystoreWrappedKeyEntry                                 *keystoreclient.WrappedKeyEntryClient
 	LeScanResult                                            *leclient.ScanResultClient
 	LeTransportBlock                                        *leclient.TransportBlockClient
+	LeTransportDiscoveryData                                *leclient.TransportDiscoveryDataClient
 	LoaderResourcesLoader                                   *loaderclient.ResourcesLoaderClient
-	LocationManager                                         *locationclient.ManagerClient
 	LocationAddress                                         *locationclient.AddressClient
 	LocationCriteria                                        *locationclient.CriteriaClient
 	LocationGeocoder                                        *locationclient.GeocoderClient
 	LocationLocation                                        *locationclient.LocationClient
-	MathContext                                             *mathclient.ContextClient
+	LocationManager                                         *locationclient.ManagerClient
 	MathBigDecimal                                          *mathclient.BigDecimalClient
+	MathContext                                             *mathclient.ContextClient
+	MbmsDownloadProgressListener                            *mbmsclient.DownloadProgressListenerClient
 	MbmsDownloadReceiver                                    *mbmsclient.DownloadReceiverClient
-	MbmsStreamingSessionCallback                            *mbmsclient.StreamingSessionCallbackClient
 	MbmsDownloadSessionCallback                             *mbmsclient.DownloadSessionCallbackClient
 	MbmsDownloadStatusListener                              *mbmsclient.DownloadStatusListenerClient
 	MbmsStreamingServiceCallback                            *mbmsclient.StreamingServiceCallbackClient
-	MbmsDownloadProgressListener                            *mbmsclient.DownloadProgressListenerClient
-	MediaResourceBusyException                              *mediaclient.ResourceBusyExceptionClient
-	MediaToneGenerator                                      *mediaclient.ToneGeneratorClient
-	MediaDrm                                                *mediaclient.DrmClient
-	MediaDescrambler                                        *mediaclient.DescramblerClient
-	MediaRouter                                             *mediaclient.RouterClient
-	MediaNotProvisionedException                            *mediaclient.NotProvisionedExceptionClient
-	MediaDrmResetException                                  *mediaclient.DrmResetExceptionClient
-	MediaAsyncPlayer                                        *mediaclient.AsyncPlayerClient
-	MediaSubtitleData                                       *mediaclient.SubtitleDataClient
-	MediaCrypto                                             *mediaclient.CryptoClient
-	MediaScannerConnection                                  *mediaclient.ScannerConnectionClient
-	MediaCodecList                                          *mediaclient.CodecListClient
-	MediaCameraProfile                                      *mediaclient.CameraProfileClient
-	MediaSession2Command                                    *mediaclient.Session2CommandClient
-	MediaCryptoException                                    *mediaclient.CryptoExceptionClient
-	MediaFaceDetector                                       *mediaclient.FaceDetectorClient
-	MediaDeniedByServerException                            *mediaclient.DeniedByServerExceptionClient
-	MediaMuxer                                              *mediaclient.MuxerClient
-	MediaRemoteControlClient                                *mediaclient.RemoteControlClientClient
-	MediaTimedMetaData                                      *mediaclient.TimedMetaDataClient
-	MediaSession2Token                                      *mediaclient.Session2TokenClient
-	MediaSyncParams                                         *mediaclient.SyncParamsClient
+	MbmsStreamingSessionCallback                            *mbmsclient.StreamingSessionCallbackClient
 	MediaActionSound                                        *mediaclient.ActionSoundClient
-	MediaUnsupportedSchemeException                         *mediaclient.UnsupportedSchemeExceptionClient
-	MediaSync                                               *mediaclient.SyncClient
+	MediaAsyncPlayer                                        *mediaclient.AsyncPlayerClient
 	MediaAudioTimestamp                                     *mediaclient.AudioTimestampClient
-	MediaTimestamp                                          *mediaclient.TimestampClient
-	MediaThumbnailUtils                                     *mediaclient.ThumbnailUtilsClient
-	MediaFormat                                             *mediaclient.FormatClient
-	MediaCommunicationManager                               *mediaclient.CommunicationManagerClient
-	MediaRemoteController                                   *mediaclient.RemoteControllerClient
-	MediaPlaybackParams                                     *mediaclient.PlaybackParamsClient
-	MediaCas                                                *mediaclient.CasClient
 	MediaAudioTrack                                         *mediaclient.AudioTrackClient
-	MediaExifInterface                                      *mediaclient.ExifInterfaceClient
-	MediaFeature                                            *mediaclient.FeatureClient
-	MediaExtractor                                          *mediaclient.ExtractorClient
-	MediaMetadataRetriever                                  *mediaclient.MetadataRetrieverClient
-	MediaSoundPool                                          *mediaclient.SoundPoolClient
+	MediaCameraProfile                                      *mediaclient.CameraProfileClient
+	MediaCas                                                *mediaclient.CasClient
+	MediaCodecList                                          *mediaclient.CodecListClient
+	MediaCommunicationManager                               *mediaclient.CommunicationManagerClient
+	MediaCryptoException                                    *mediaclient.CryptoExceptionClient
+	MediaCrypto                                             *mediaclient.CryptoClient
+	MediaDeniedByServerException                            *mediaclient.DeniedByServerExceptionClient
+	MediaDescrambler                                        *mediaclient.DescramblerClient
 	MediaDrmException                                       *mediaclient.DrmExceptionClient
+	MediaDrmResetException                                  *mediaclient.DrmResetExceptionClient
+	MediaDrm                                                *mediaclient.DrmClient
+	MediaExifInterface                                      *mediaclient.ExifInterfaceClient
+	MediaExtractor                                          *mediaclient.ExtractorClient
+	MediaFaceDetector                                       *mediaclient.FaceDetectorClient
+	MediaFeature                                            *mediaclient.FeatureClient
+	MediaFormat                                             *mediaclient.FormatClient
+	MediaMetadataRetriever                                  *mediaclient.MetadataRetrieverClient
+	MediaMuxer                                              *mediaclient.MuxerClient
+	MediaNotProvisionedException                            *mediaclient.NotProvisionedExceptionClient
+	MediaPlaybackParams                                     *mediaclient.PlaybackParamsClient
+	MediaRemoteControlClient                                *mediaclient.RemoteControlClientClient
+	MediaRemoteController                                   *mediaclient.RemoteControllerClient
+	MediaResourceBusyException                              *mediaclient.ResourceBusyExceptionClient
+	MediaRouter                                             *mediaclient.RouterClient
+	MediaScannerConnection                                  *mediaclient.ScannerConnectionClient
+	MediaSession2Command                                    *mediaclient.Session2CommandClient
+	MediaSession2Token                                      *mediaclient.Session2TokenClient
+	MediaSoundPool                                          *mediaclient.SoundPoolClient
+	MediaSubtitleData                                       *mediaclient.SubtitleDataClient
+	MediaSyncParams                                         *mediaclient.SyncParamsClient
+	MediaSync                                               *mediaclient.SyncClient
+	MediaThumbnailUtils                                     *mediaclient.ThumbnailUtilsClient
+	MediaTimedMetaData                                      *mediaclient.TimedMetaDataClient
+	MediaTimestamp                                          *mediaclient.TimestampClient
+	MediaToneGenerator                                      *mediaclient.ToneGeneratorClient
+	MediaUnsupportedSchemeException                         *mediaclient.UnsupportedSchemeExceptionClient
 	MediastoreMediaStore                                    *mediastoreclient.MediaStoreClient
-	MethodDialerKeyListener                                 *methodclient.DialerKeyListenerClient
-	MethodTextKeyListener                                   *methodclient.TextKeyListenerClient
-	MethodSingleLineTransformationMethod                    *methodclient.SingleLineTransformationMethodClient
-	MethodQwertyKeyListener                                 *methodclient.QwertyKeyListenerClient
-	MethodHideReturnsTransformationMethod                   *methodclient.HideReturnsTransformationMethodClient
-	MethodCharacterPickerDialog                             *methodclient.CharacterPickerDialogClient
-	MethodTimeKeyListener                                   *methodclient.TimeKeyListenerClient
-	MethodDateTimeKeyListener                               *methodclient.DateTimeKeyListenerClient
-	MethodLinkMovementMethod                                *methodclient.LinkMovementMethodClient
 	MethodArrowKeyMovementMethod                            *methodclient.ArrowKeyMovementMethodClient
 	MethodBaseMovementMethod                                *methodclient.BaseMovementMethodClient
+	MethodCharacterPickerDialog                             *methodclient.CharacterPickerDialogClient
 	MethodDateKeyListener                                   *methodclient.DateKeyListenerClient
+	MethodDateTimeKeyListener                               *methodclient.DateTimeKeyListenerClient
+	MethodDialerKeyListener                                 *methodclient.DialerKeyListenerClient
 	MethodDigitsKeyListener                                 *methodclient.DigitsKeyListenerClient
-	MethodPasswordTransformationMethod                      *methodclient.PasswordTransformationMethodClient
-	MethodScrollingMovementMethod                           *methodclient.ScrollingMovementMethodClient
+	MethodHideReturnsTransformationMethod                   *methodclient.HideReturnsTransformationMethodClient
+	MethodLinkMovementMethod                                *methodclient.LinkMovementMethodClient
 	MethodMultiTapKeyListener                               *methodclient.MultiTapKeyListenerClient
+	MethodPasswordTransformationMethod                      *methodclient.PasswordTransformationMethodClient
+	MethodQwertyKeyListener                                 *methodclient.QwertyKeyListenerClient
+	MethodScrollingMovementMethod                           *methodclient.ScrollingMovementMethodClient
+	MethodSingleLineTransformationMethod                    *methodclient.SingleLineTransformationMethodClient
+	MethodTextKeyListener                                   *methodclient.TextKeyListenerClient
+	MethodTimeKeyListener                                   *methodclient.TimeKeyListenerClient
 	MetricsMediaMetricsManager                              *metricsclient.MediaMetricsManagerClient
 	MidiManager                                             *midiclient.ManagerClient
 	ModelsListItem                                          *modelsclient.ListItemClient
 	ModelsPageMatchBounds                                   *modelsclient.PageMatchBoundsClient
 	MtpDevice                                               *mtpclient.DeviceClient
-	NetTetheringInterface                                   *netclient.TetheringInterfaceClient
-	NetIpSecAlgorithm                                       *netclient.IpSecAlgorithmClient
+	NetConnectivityDiagnosticsManager                       *netclient.ConnectivityDiagnosticsManagerClient
+	NetConnectivityManager                                  *netclient.ConnectivityManagerClient
+	NetCredentials                                          *netclient.CredentialsClient
+	NetDhcpInfo                                             *netclient.DhcpInfoClient
+	NetEthernetNetworkSpecifier                             *netclient.EthernetNetworkSpecifierClient
 	NetIpPrefix                                             *netclient.IpPrefixClient
-	NetUrlQuerySanitizer                                    *netclient.UrlQuerySanitizerClient
+	NetIpSecAlgorithm                                       *netclient.IpSecAlgorithmClient
+	NetIpSecManager                                         *netclient.IpSecManagerClient
+	NetLinkProperties                                       *netclient.LinkPropertiesClient
+	NetLocalServerSocket                                    *netclient.LocalServerSocketClient
 	NetLocalSocketAddress                                   *netclient.LocalSocketAddressClient
 	NetLocalSocket                                          *netclient.LocalSocketClient
-	NetProxyInfo                                            *netclient.ProxyInfoClient
-	NetTrafficStats                                         *netclient.TrafficStatsClient
-	NetConnectivityDiagnosticsManager                       *netclient.ConnectivityDiagnosticsManagerClient
-	NetProxy                                                *netclient.ProxyClient
-	NetConnectivityManager                                  *netclient.ConnectivityManagerClient
-	NetLinkProperties                                       *netclient.LinkPropertiesClient
-	NetSSLSessionCache                                      *netclient.SSLSessionCacheClient
-	NetDhcpInfo                                             *netclient.DhcpInfoClient
-	NetCredentials                                          *netclient.CredentialsClient
-	NetIpSecManager                                         *netclient.IpSecManagerClient
-	NetLocalServerSocket                                    *netclient.LocalServerSocketClient
-	NetEthernetNetworkSpecifier                             *netclient.EthernetNetworkSpecifierClient
-	NetTetheringManager                                     *netclient.TetheringManagerClient
-	NetVpnProfileState                                      *netclient.VpnProfileStateClient
 	NetParseException                                       *netclient.ParseExceptionClient
+	NetProxyInfo                                            *netclient.ProxyInfoClient
+	NetProxy                                                *netclient.ProxyClient
 	NetSSLCertificateSocketFactory                          *netclient.SSLCertificateSocketFactoryClient
-	NfcManager                                              *nfcclient.ManagerClient
-	NfcTagLostException                                     *nfcclient.TagLostExceptionClient
-	NfcNdefRecord                                           *nfcclient.NdefRecordClient
-	NfcAvailableNfcAntenna                                  *nfcclient.AvailableNfcAntennaClient
-	NfcNdefMessage                                          *nfcclient.NdefMessageClient
+	NetSSLSessionCache                                      *netclient.SSLSessionCacheClient
+	NetTetheringInterface                                   *netclient.TetheringInterfaceClient
+	NetTetheringManager                                     *netclient.TetheringManagerClient
+	NetTrafficStats                                         *netclient.TrafficStatsClient
+	NetUrlQuerySanitizer                                    *netclient.UrlQuerySanitizerClient
+	NetVpnProfileState                                      *netclient.VpnProfileStateClient
 	NfcAntennaInfo                                          *nfcclient.AntennaInfoClient
+	NfcAvailableNfcAntenna                                  *nfcclient.AvailableNfcAntennaClient
 	NfcFormatException                                      *nfcclient.FormatExceptionClient
+	NfcManager                                              *nfcclient.ManagerClient
+	NfcNdefMessage                                          *nfcclient.NdefMessageClient
+	NfcNdefRecord                                           *nfcclient.NdefRecordClient
+	NfcTagLostException                                     *nfcclient.TagLostExceptionClient
 	NotificationManager                                     *notificationclient.ManagerClient
 	NsdManager                                              *nsdclient.ManagerClient
 	ObserverDocumentChangeInfo                              *observerclient.DocumentChangeInfoClient
 	ObserverSchemaChangeInfo                                *observerclient.SchemaChangeInfoClient
-	OmOverlayManager                                        *omclient.OverlayManagerClient
 	OmFabricatedOverlay                                     *omclient.FabricatedOverlayClient
+	OmOverlayManager                                        *omclient.OverlayManagerClient
 	OmapiSEService                                          *omapiclient.SEServiceClient
+	OndevicepersonalizationAppInfo                          *ondevicepersonalizationclient.AppInfoClient
+	OndevicepersonalizationDownloadCompletedInput           *ondevicepersonalizationclient.DownloadCompletedInputClient
 	OndevicepersonalizationEventInput                       *ondevicepersonalizationclient.EventInputClient
 	OndevicepersonalizationExecuteInIsolatedServiceResponse *ondevicepersonalizationclient.ExecuteInIsolatedServiceResponseClient
 	OndevicepersonalizationExecuteInput                     *ondevicepersonalizationclient.ExecuteInputClient
-	OndevicepersonalizationDownloadCompletedInput           *ondevicepersonalizationclient.DownloadCompletedInputClient
-	OndevicepersonalizationWebTriggerInput                  *ondevicepersonalizationclient.WebTriggerInputClient
-	OndevicepersonalizationTrainingExamplesInput            *ondevicepersonalizationclient.TrainingExamplesInputClient
-	OndevicepersonalizationRenderInput                      *ondevicepersonalizationclient.RenderInputClient
 	OndevicepersonalizationIsolatedServiceException         *ondevicepersonalizationclient.IsolatedServiceExceptionClient
-	OndevicepersonalizationAppInfo                          *ondevicepersonalizationclient.AppInfoClient
-	OpenglGLES11                                            *openglclient.GLES11Client
-	OpenglEGLExt                                            *openglclient.EGLExtClient
-	OpenglGLES30                                            *openglclient.GLES30Client
-	OpenglGLES11Ext                                         *openglclient.GLES11ExtClient
-	OpenglGLU                                               *openglclient.GLUClient
-	OpenglGLSurfaceView                                     *openglclient.GLSurfaceViewClient
-	OpenglGLES10Ext                                         *openglclient.GLES10ExtClient
-	OpenglGLES20                                            *openglclient.GLES20Client
-	OpenglMatrix                                            *openglclient.MatrixClient
-	OpenglETC1                                              *openglclient.ETC1Client
-	OpenglVisibility                                        *openglclient.VisibilityClient
-	OpenglGLException                                       *openglclient.GLExceptionClient
-	OpenglETC1Util                                          *openglclient.ETC1UtilClient
+	OndevicepersonalizationRenderInput                      *ondevicepersonalizationclient.RenderInputClient
+	OndevicepersonalizationTrainingExamplesInput            *ondevicepersonalizationclient.TrainingExamplesInputClient
+	OndevicepersonalizationWebTriggerInput                  *ondevicepersonalizationclient.WebTriggerInputClient
 	OpenglEGL14                                             *openglclient.EGL14Client
-	OpenglGLES10                                            *openglclient.GLES10Client
+	OpenglEGLExt                                            *openglclient.EGLExtClient
+	OpenglETC1                                              *openglclient.ETC1Client
+	OpenglETC1Util                                          *openglclient.ETC1UtilClient
 	OpenglGLDebugHelper                                     *openglclient.GLDebugHelperClient
-	OsParcelFormatException                                 *osclient.ParcelFormatExceptionClient
-	OsBugreportManager                                      *osclient.BugreportManagerClient
-	OsHandlerThread                                         *osclient.HandlerThreadClient
-	OsUserManager                                           *osclient.UserManagerClient
-	OsDeadObjectException                                   *osclient.DeadObjectExceptionClient
-	OsResultReceiver                                        *osclient.ResultReceiverClient
-	OsPatternMatcher                                        *osclient.PatternMatcherClient
-	OsNetworkOnMainThreadException                          *osclient.NetworkOnMainThreadExceptionClient
-	OsWorkSource                                            *osclient.WorkSourceClient
-	OsLocaleList                                            *osclient.LocaleListClient
-	OsPerformanceHintManager                                *osclient.PerformanceHintManagerClient
-	OsDeadSystemException                                   *osclient.DeadSystemExceptionClient
-	OsPersistableBundle                                     *osclient.PersistableBundleClient
-	OsVibratorManager                                       *osclient.VibratorManagerClient
-	OsConditionVariable                                     *osclient.ConditionVariableClient
+	OpenglGLES10Ext                                         *openglclient.GLES10ExtClient
+	OpenglGLES10                                            *openglclient.GLES10Client
+	OpenglGLES11Ext                                         *openglclient.GLES11ExtClient
+	OpenglGLES11                                            *openglclient.GLES11Client
+	OpenglGLES20                                            *openglclient.GLES20Client
+	OpenglGLES30                                            *openglclient.GLES30Client
+	OpenglGLException                                       *openglclient.GLExceptionClient
+	OpenglGLSurfaceView                                     *openglclient.GLSurfaceViewClient
+	OpenglGLU                                               *openglclient.GLUClient
+	OpenglMatrix                                            *openglclient.MatrixClient
+	OpenglVisibility                                        *openglclient.VisibilityClient
 	OsBadParcelableException                                *osclient.BadParcelableExceptionClient
-	OsWorkDuration                                          *osclient.WorkDurationClient
-	OsSecurityStateManager                                  *osclient.SecurityStateManagerClient
-	OsProfilingManager                                      *osclient.ProfilingManagerClient
-	OsOperationCanceledException                            *osclient.OperationCanceledExceptionClient
+	OsBinder                                                *osclient.BinderClient
+	OsBugreportManager                                      *osclient.BugreportManagerClient
+	OsConditionVariable                                     *osclient.ConditionVariableClient
+	OsDeadObjectException                                   *osclient.DeadObjectExceptionClient
+	OsDeadSystemException                                   *osclient.DeadSystemExceptionClient
 	OsDropBoxManager                                        *osclient.DropBoxManagerClient
-	OsParcelUuid                                            *osclient.ParcelUuidClient
+	OsFileUriExposedException                               *osclient.FileUriExposedExceptionClient
+	OsHandler                                               *osclient.HandlerClient
+	OsHandlerThread                                         *osclient.HandlerThreadClient
 	OsHardwarePropertiesManager                             *osclient.HardwarePropertiesManagerClient
+	OsLimitExceededException                                *osclient.LimitExceededExceptionClient
+	OsLocaleList                                            *osclient.LocaleListClient
+	OsMemoryFile                                            *osclient.MemoryFileClient
+	OsMessage                                               *osclient.MessageClient
+	OsMessenger                                             *osclient.MessengerClient
+	OsNetworkOnMainThreadException                          *osclient.NetworkOnMainThreadExceptionClient
+	OsOperationCanceledException                            *osclient.OperationCanceledExceptionClient
+	OsParcelFormatException                                 *osclient.ParcelFormatExceptionClient
+	OsParcelUuid                                            *osclient.ParcelUuidClient
+	OsPatternMatcher                                        *osclient.PatternMatcherClient
+	OsPerformanceHintManager                                *osclient.PerformanceHintManagerClient
+	OsPersistableBundle                                     *osclient.PersistableBundleClient
+	OsProcess                                               *osclient.ProcessClient
+	OsProfilingManager                                      *osclient.ProfilingManagerClient
+	OsRemoteCallbackList                                    *osclient.RemoteCallbackListClient
+	OsRemoteException                                       *osclient.RemoteExceptionClient
+	OsResultReceiver                                        *osclient.ResultReceiverClient
+	OsSecurityStateManager                                  *osclient.SecurityStateManagerClient
 	OsStatFs                                                *osclient.StatFsClient
 	OsTransactionTooLargeException                          *osclient.TransactionTooLargeExceptionClient
-	OsFileUriExposedException                               *osclient.FileUriExposedExceptionClient
-	OsMessenger                                             *osclient.MessengerClient
-	OsRemoteCallbackList                                    *osclient.RemoteCallbackListClient
-	OsProcess                                               *osclient.ProcessClient
-	OsMemoryFile                                            *osclient.MemoryFileClient
-	OsBinder                                                *osclient.BinderClient
-	OsLimitExceededException                                *osclient.LimitExceededExceptionClient
 	OsUserHandle                                            *osclient.UserHandleClient
-	OsRemoteException                                       *osclient.RemoteExceptionClient
-	OsHandler                                               *osclient.HandlerClient
-	OsMessage                                               *osclient.MessageClient
+	OsUserManager                                           *osclient.UserManagerClient
+	OsVibratorManager                                       *osclient.VibratorManagerClient
+	OsWorkDuration                                          *osclient.WorkDurationClient
+	OsWorkSource                                            *osclient.WorkSourceClient
 	P2pWifiP2pManager                                       *p2pclient.WifiP2pManagerClient
-	ParamsColorSpaceProfiles                                *paramsclient.ColorSpaceProfilesClient
-	ParamsTonemapCurve                                      *paramsclient.TonemapCurveClient
-	ParamsDynamicRangeProfiles                              *paramsclient.DynamicRangeProfilesClient
-	ParamsCapability                                        *paramsclient.CapabilityClient
-	ParamsExtensionSessionConfiguration                     *paramsclient.ExtensionSessionConfigurationClient
-	ParamsOisSample                                         *paramsclient.OisSampleClient
-	ParamsMeteringRectangle                                 *paramsclient.MeteringRectangleClient
-	ParamsOutputConfiguration                               *paramsclient.OutputConfigurationClient
-	ParamsLensIntrinsicsSample                              *paramsclient.LensIntrinsicsSampleClient
-	ParamsSessionConfiguration                              *paramsclient.SessionConfigurationClient
-	ParamsMultiResolutionStreamInfo                         *paramsclient.MultiResolutionStreamInfoClient
-	ParamsRggbChannelVector                                 *paramsclient.RggbChannelVectorClient
-	ParamsColorSpaceTransform                               *paramsclient.ColorSpaceTransformClient
 	ParamsBlackLevelPattern                                 *paramsclient.BlackLevelPatternClient
+	ParamsCapability                                        *paramsclient.CapabilityClient
+	ParamsColorSpaceProfiles                                *paramsclient.ColorSpaceProfilesClient
+	ParamsColorSpaceTransform                               *paramsclient.ColorSpaceTransformClient
+	ParamsDynamicRangeProfiles                              *paramsclient.DynamicRangeProfilesClient
+	ParamsExtensionSessionConfiguration                     *paramsclient.ExtensionSessionConfigurationClient
 	ParamsInputConfiguration                                *paramsclient.InputConfigurationClient
-	PdfPaint                                                *pdfclient.PaintClient
-	PdfPrintedPdfDocument                                   *pdfclient.PrintedPdfDocumentClient
-	PdfParcelFileDescriptor                                 *pdfclient.ParcelFileDescriptorClient
-	PdfRenderer                                             *pdfclient.RendererClient
-	PdfRendererPreV                                         *pdfclient.RendererPreVClient
+	ParamsLensIntrinsicsSample                              *paramsclient.LensIntrinsicsSampleClient
+	ParamsMeteringRectangle                                 *paramsclient.MeteringRectangleClient
+	ParamsMultiResolutionStreamInfo                         *paramsclient.MultiResolutionStreamInfoClient
+	ParamsOisSample                                         *paramsclient.OisSampleClient
+	ParamsOutputConfiguration                               *paramsclient.OutputConfigurationClient
+	ParamsRggbChannelVector                                 *paramsclient.RggbChannelVectorClient
+	ParamsSessionConfiguration                              *paramsclient.SessionConfigurationClient
+	ParamsTonemapCurve                                      *paramsclient.TonemapCurveClient
 	PdfCanvas                                               *pdfclient.CanvasClient
 	PdfDocument                                             *pdfclient.DocumentClient
+	PdfPaint                                                *pdfclient.PaintClient
+	PdfParcelFileDescriptor                                 *pdfclient.ParcelFileDescriptorClient
+	PdfPrintedPdfDocument                                   *pdfclient.PrintedPdfDocumentClient
+	PdfRendererPreV                                         *pdfclient.RendererPreVClient
+	PdfRenderer                                             *pdfclient.RendererClient
 	PeopleManager                                           *peopleclient.ManagerClient
 	PermissionManifest                                      *permissionclient.ManifestClient
 	PersistentdataPersistentDataBlockManager                *persistentdataclient.PersistentDataBlockManagerClient
 	PlayerMediaPlayer                                       *playerclient.MediaPlayerClient
-	PmPackageStats                                          *pmclient.PackageStatsClient
-	PmResolveInfo                                           *pmclient.ResolveInfoClient
-	PmProviderInfo                                          *pmclient.ProviderInfoClient
-	PmArchivedPackageInfo                                   *pmclient.ArchivedPackageInfoClient
-	PmSignature                                             *pmclient.SignatureClient
 	PmActivityInfo                                          *pmclient.ActivityInfoClient
-	PmComponentInfo                                         *pmclient.ComponentInfoClient
-	PmPackageInfo                                           *pmclient.PackageInfoClient
-	PmPathPermission                                        *pmclient.PathPermissionClient
-	PmShortcutManager                                       *pmclient.ShortcutManagerClient
-	PmCrossProfileApps                                      *pmclient.CrossProfileAppsClient
-	PmInstrumentationInfo                                   *pmclient.InstrumentationInfoClient
 	PmApplicationInfo                                       *pmclient.ApplicationInfoClient
-	PmChecksum                                              *pmclient.ChecksumClient
-	PmVersionedPackage                                      *pmclient.VersionedPackageClient
-	PmLabeledIntent                                         *pmclient.LabeledIntentClient
-	PmSigningInfo                                           *pmclient.SigningInfoClient
-	PmFeatureGroupInfo                                      *pmclient.FeatureGroupInfoClient
-	PmPermissionInfo                                        *pmclient.PermissionInfoClient
-	PmLauncherApps                                          *pmclient.LauncherAppsClient
-	PmPackageItemInfo                                       *pmclient.PackageItemInfoClient
-	PmConfigurationInfo                                     *pmclient.ConfigurationInfoClient
-	PmChangedPackages                                       *pmclient.ChangedPackagesClient
 	PmArchivedActivityInfo                                  *pmclient.ArchivedActivityInfoClient
-	PmPermissionGroupInfo                                   *pmclient.PermissionGroupInfoClient
-	PmServiceInfo                                           *pmclient.ServiceInfoClient
+	PmArchivedPackageInfo                                   *pmclient.ArchivedPackageInfoClient
+	PmChangedPackages                                       *pmclient.ChangedPackagesClient
+	PmChecksum                                              *pmclient.ChecksumClient
+	PmComponentInfo                                         *pmclient.ComponentInfoClient
+	PmConfigurationInfo                                     *pmclient.ConfigurationInfoClient
+	PmCrossProfileApps                                      *pmclient.CrossProfileAppsClient
+	PmFeatureGroupInfo                                      *pmclient.FeatureGroupInfoClient
 	PmFeatureInfo                                           *pmclient.FeatureInfoClient
+	PmInstrumentationInfo                                   *pmclient.InstrumentationInfoClient
+	PmLabeledIntent                                         *pmclient.LabeledIntentClient
+	PmLauncherApps                                          *pmclient.LauncherAppsClient
+	PmPackageInfo                                           *pmclient.PackageInfoClient
+	PmPackageItemInfo                                       *pmclient.PackageItemInfoClient
+	PmPackageStats                                          *pmclient.PackageStatsClient
+	PmPathPermission                                        *pmclient.PathPermissionClient
+	PmPermissionGroupInfo                                   *pmclient.PermissionGroupInfoClient
+	PmPermissionInfo                                        *pmclient.PermissionInfoClient
+	PmProviderInfo                                          *pmclient.ProviderInfoClient
+	PmResolveInfo                                           *pmclient.ResolveInfoClient
+	PmServiceInfo                                           *pmclient.ServiceInfoClient
+	PmShortcutManager                                       *pmclient.ShortcutManagerClient
+	PmSignature                                             *pmclient.SignatureClient
+	PmSigningInfo                                           *pmclient.SigningInfoClient
+	PmVersionedPackage                                      *pmclient.VersionedPackageClient
 	PowerManager                                            *powerclient.ManagerClient
-	PpsHomeSp                                               *ppsclient.HomeSpClient
 	PpsCredential                                           *ppsclient.CredentialClient
-	PreferenceMultiSelectListPreference                     *preferenceclient.MultiSelectListPreferenceClient
-	PreferenceListPreference                                *preferenceclient.ListPreferenceClient
-	PreferenceEditTextPreference                            *preferenceclient.EditTextPreferenceClient
-	PreferenceSwitchPreference                              *preferenceclient.SwitchPreferenceClient
-	PreferenceCheckBoxPreference                            *preferenceclient.CheckBoxPreferenceClient
+	PpsHomeSp                                               *ppsclient.HomeSpClient
 	PreferenceCategory                                      *preferenceclient.CategoryClient
+	PreferenceCheckBoxPreference                            *preferenceclient.CheckBoxPreferenceClient
+	PreferenceEditTextPreference                            *preferenceclient.EditTextPreferenceClient
+	PreferenceListPreference                                *preferenceclient.ListPreferenceClient
+	PreferenceMultiSelectListPreference                     *preferenceclient.MultiSelectListPreferenceClient
 	PreferencePreference                                    *preferenceclient.PreferenceClient
 	PreferenceRingtonePreference                            *preferenceclient.RingtonePreferenceClient
+	PreferenceSwitchPreference                              *preferenceclient.SwitchPreferenceClient
 	PreferencesSettingsPreferenceServiceClient              *preferencesclient.SettingsPreferenceServiceClientClient
-	PrintPageRange                                          *printclient.PageRangeClient
 	PrintManager                                            *printclient.ManagerClient
+	PrintPageRange                                          *printclient.PageRangeClient
 	ProjectionMediaProjectionManager                        *projectionclient.MediaProjectionManagerClient
 	ProtoOutputStream                                       *protoclient.OutputStreamClient
-	ProviderSyncStateContract                               *providerclient.SyncStateContractClient
-	ProviderBrowser                                         *providerclient.BrowserClient
-	ProviderFontRequest                                     *providerclient.FontRequestClient
-	ProviderCallLog                                         *providerclient.CallLogClient
-	ProviderUserDictionary                                  *providerclient.UserDictionaryClient
-	ProviderSearchRecentSuggestions                         *providerclient.SearchRecentSuggestionsClient
 	ProviderAlarmClock                                      *providerclient.AlarmClockClient
+	ProviderBrowser                                         *providerclient.BrowserClient
+	ProviderCallLog                                         *providerclient.CallLogClient
+	ProviderFontRequest                                     *providerclient.FontRequestClient
+	ProviderSearchRecentSuggestions                         *providerclient.SearchRecentSuggestionsClient
+	ProviderSyncStateContract                               *providerclient.SyncStateContractClient
+	ProviderUserDictionary                                  *providerclient.UserDictionaryClient
 	QualityActiveProcessingPicture                          *qualityclient.ActiveProcessingPictureClient
-	QualityMediaQualityManager                              *qualityclient.MediaQualityManagerClient
-	QualityAmbientBacklightSettings                         *qualityclient.AmbientBacklightSettingsClient
 	QualityAmbientBacklightEvent                            *qualityclient.AmbientBacklightEventClient
 	QualityAmbientBacklightMetadata                         *qualityclient.AmbientBacklightMetadataClient
-	QuickaccesswalletGetWalletCardsResponse                 *quickaccesswalletclient.GetWalletCardsResponseClient
+	QualityAmbientBacklightSettings                         *qualityclient.AmbientBacklightSettingsClient
+	QualityMediaQualityManager                              *qualityclient.MediaQualityManagerClient
 	QuickaccesswalletGetWalletCardsError                    *quickaccesswalletclient.GetWalletCardsErrorClient
-	QuickaccesswalletSelectWalletCardRequest                *quickaccesswalletclient.SelectWalletCardRequestClient
 	QuickaccesswalletGetWalletCardsRequest                  *quickaccesswalletclient.GetWalletCardsRequestClient
+	QuickaccesswalletGetWalletCardsResponse                 *quickaccesswalletclient.GetWalletCardsResponseClient
+	QuickaccesswalletSelectWalletCardRequest                *quickaccesswalletclient.SelectWalletCardRequestClient
 	QuickaccesswalletWalletServiceEvent                     *quickaccesswalletclient.WalletServiceEventClient
 	QuicksettingsTileService                                *quicksettingsclient.TileServiceClient
 	RecorderMediaRecorder                                   *recorderclient.MediaRecorderClient
-	RenderscriptMatrix2f                                    *renderscriptclient.Matrix2fClient
-	RenderscriptByte3                                       *renderscriptclient.Byte3Client
-	RenderscriptInt4                                        *renderscriptclient.Int4Client
-	RenderscriptShort3                                      *renderscriptclient.Short3Client
-	RenderscriptLong4                                       *renderscriptclient.Long4Client
-	RenderscriptFieldPacker                                 *renderscriptclient.FieldPackerClient
 	RenderscriptByte2                                       *renderscriptclient.Byte2Client
-	RenderscriptShort2                                      *renderscriptclient.Short2Client
-	RenderscriptMatrix3f                                    *renderscriptclient.Matrix3fClient
-	RenderscriptRSRuntimeException                          *renderscriptclient.RSRuntimeExceptionClient
-	RenderscriptRSDriverException                           *renderscriptclient.RSDriverExceptionClient
-	RenderscriptDouble3                                     *renderscriptclient.Double3Client
-	RenderscriptFloat4                                      *renderscriptclient.Float4Client
-	RenderscriptFloat3                                      *renderscriptclient.Float3Client
-	RenderscriptShort4                                      *renderscriptclient.Short4Client
-	RenderscriptRSInvalidStateException                     *renderscriptclient.RSInvalidStateExceptionClient
+	RenderscriptByte3                                       *renderscriptclient.Byte3Client
 	RenderscriptByte4                                       *renderscriptclient.Byte4Client
-	RenderscriptRSIllegalArgumentException                  *renderscriptclient.RSIllegalArgumentExceptionClient
-	RenderscriptLong3                                       *renderscriptclient.Long3Client
-	RenderscriptMatrix4f                                    *renderscriptclient.Matrix4fClient
-	RenderscriptInt3                                        *renderscriptclient.Int3Client
 	RenderscriptDouble2                                     *renderscriptclient.Double2Client
-	RenderscriptInt2                                        *renderscriptclient.Int2Client
-	RenderscriptFloat2                                      *renderscriptclient.Float2Client
-	RenderscriptLong2                                       *renderscriptclient.Long2Client
+	RenderscriptDouble3                                     *renderscriptclient.Double3Client
 	RenderscriptDouble4                                     *renderscriptclient.Double4Client
+	RenderscriptFieldPacker                                 *renderscriptclient.FieldPackerClient
+	RenderscriptFloat2                                      *renderscriptclient.Float2Client
+	RenderscriptFloat3                                      *renderscriptclient.Float3Client
+	RenderscriptFloat4                                      *renderscriptclient.Float4Client
+	RenderscriptInt2                                        *renderscriptclient.Int2Client
+	RenderscriptInt3                                        *renderscriptclient.Int3Client
+	RenderscriptInt4                                        *renderscriptclient.Int4Client
+	RenderscriptLong2                                       *renderscriptclient.Long2Client
+	RenderscriptLong3                                       *renderscriptclient.Long3Client
+	RenderscriptLong4                                       *renderscriptclient.Long4Client
+	RenderscriptMatrix2f                                    *renderscriptclient.Matrix2fClient
+	RenderscriptMatrix3f                                    *renderscriptclient.Matrix3fClient
+	RenderscriptMatrix4f                                    *renderscriptclient.Matrix4fClient
+	RenderscriptRSDriverException                           *renderscriptclient.RSDriverExceptionClient
+	RenderscriptRSIllegalArgumentException                  *renderscriptclient.RSIllegalArgumentExceptionClient
+	RenderscriptRSInvalidStateException                     *renderscriptclient.RSInvalidStateExceptionClient
+	RenderscriptRSRuntimeException                          *renderscriptclient.RSRuntimeExceptionClient
+	RenderscriptShort2                                      *renderscriptclient.Short2Client
+	RenderscriptShort3                                      *renderscriptclient.Short3Client
+	RenderscriptShort4                                      *renderscriptclient.Short4Client
 	ResAssetFileDescriptor                                  *resclient.AssetFileDescriptorClient
-	ResConfiguration                                        *resclient.ConfigurationClient
 	ResColorStateList                                       *resclient.ColorStateListClient
+	ResConfiguration                                        *resclient.ConfigurationClient
 	RingtoneManager                                         *ringtoneclient.ManagerClient
 	RoleManager                                             *roleclient.ManagerClient
-	RtpAudioStream                                          *rtpclient.AudioStreamClient
 	RtpAudioGroup                                           *rtpclient.AudioGroupClient
+	RtpAudioStream                                          *rtpclient.AudioStreamClient
 	SatelliteManager                                        *satelliteclient.ManagerClient
 	SaxRootElement                                          *saxclient.RootElementClient
-	SdksandboxLoadSdkException                              *sdksandboxclient.LoadSdkExceptionClient
 	SdksandboxAppOwnedSdkSandboxInterface                   *sdksandboxclient.AppOwnedSdkSandboxInterfaceClient
-	SdksandboxSandboxedSdk                                  *sdksandboxclient.SandboxedSdkClient
+	SdksandboxLoadSdkException                              *sdksandboxclient.LoadSdkExceptionClient
 	SdksandboxRequestSurfacePackageException                *sdksandboxclient.RequestSurfacePackageExceptionClient
-	SecurityConfirmationAlreadyPresentingException          *securityclient.ConfirmationAlreadyPresentingExceptionClient
-	SecurityKeyChainException                               *securityclient.KeyChainExceptionClient
-	SecurityConfirmationNotAvailableException               *securityclient.ConfirmationNotAvailableExceptionClient
+	SdksandboxSandboxedSdk                                  *sdksandboxclient.SandboxedSdkClient
 	SecurityAttestedKeyPair                                 *securityclient.AttestedKeyPairClient
-	SecurityKeyChain                                        *securityclient.KeyChainClient
+	SecurityConfirmationAlreadyPresentingException          *securityclient.ConfirmationAlreadyPresentingExceptionClient
+	SecurityConfirmationNotAvailableException               *securityclient.ConfirmationNotAvailableExceptionClient
 	SecurityFileIntegrityManager                            *securityclient.FileIntegrityManagerClient
-	SelectionPageSelection                                  *selectionclient.PageSelectionClient
+	SecurityKeyChainException                               *securityclient.KeyChainExceptionClient
+	SecurityKeyChain                                        *securityclient.KeyChainClient
 	SelectionBoundary                                       *selectionclient.BoundaryClient
+	SelectionPageSelection                                  *selectionclient.PageSelectionClient
 	SessionMediaController                                  *sessionclient.MediaControllerClient
-	SessionMediaSession                                     *sessionclient.MediaSessionClient
 	SessionMediaSessionManager                              *sessionclient.MediaSessionManagerClient
+	SessionMediaSession                                     *sessionclient.MediaSessionClient
 	SettingsSettings                                        *settingsclient.SettingsClient
-	ShapesPathShape                                         *shapesclient.PathShapeClient
-	ShapesOvalShape                                         *shapesclient.OvalShapeClient
-	ShapesRoundRectShape                                    *shapesclient.RoundRectShapeClient
 	ShapesArcShape                                          *shapesclient.ArcShapeClient
+	ShapesOvalShape                                         *shapesclient.OvalShapeClient
+	ShapesPathShape                                         *shapesclient.PathShapeClient
 	ShapesRectShape                                         *shapesclient.RectShapeClient
-	SipException                                            *sipclient.ExceptionClient
+	ShapesRoundRectShape                                    *shapesclient.RoundRectShapeClient
 	SipAudioCall                                            *sipclient.AudioCallClient
-	SliceSpec                                               *sliceclient.SpecClient
+	SipException                                            *sipclient.ExceptionClient
 	SliceMetrics                                            *sliceclient.MetricsClient
-	SpeechTextToSpeech                                      *speechclient.TextToSpeechClient
-	SpeechAlternativeSpans                                  *speechclient.AlternativeSpansClient
+	SliceSpec                                               *sliceclient.SpecClient
 	SpeechAlternativeSpan                                   *speechclient.AlternativeSpanClient
-	SqliteSQLiteConstraintException                         *sqliteclient.SQLiteConstraintExceptionClient
-	SqliteSQLiteDoneException                               *sqliteclient.SQLiteDoneExceptionClient
-	SqliteSQLiteDatabaseLockedException                     *sqliteclient.SQLiteDatabaseLockedExceptionClient
-	SqliteSQLiteFullException                               *sqliteclient.SQLiteFullExceptionClient
-	SqliteSQLiteCantOpenDatabaseException                   *sqliteclient.SQLiteCantOpenDatabaseExceptionClient
-	SqliteSQLiteTableLockedException                        *sqliteclient.SQLiteTableLockedExceptionClient
-	SqliteSQLiteOutOfMemoryException                        *sqliteclient.SQLiteOutOfMemoryExceptionClient
-	SqliteSQLiteReadOnlyDatabaseException                   *sqliteclient.SQLiteReadOnlyDatabaseExceptionClient
-	SqliteSQLiteException                                   *sqliteclient.SQLiteExceptionClient
-	SqliteSQLiteDatabaseCorruptException                    *sqliteclient.SQLiteDatabaseCorruptExceptionClient
-	SqliteSQLiteDatatypeMismatchException                   *sqliteclient.SQLiteDatatypeMismatchExceptionClient
-	SqliteSQLiteBindOrColumnIndexOutOfRangeException        *sqliteclient.SQLiteBindOrColumnIndexOutOfRangeExceptionClient
-	SqliteSQLiteAccessPermException                         *sqliteclient.SQLiteAccessPermExceptionClient
-	SqliteSQLiteQueryBuilder                                *sqliteclient.SQLiteQueryBuilderClient
-	SqliteSQLiteMisuseException                             *sqliteclient.SQLiteMisuseExceptionClient
-	SqliteSQLiteBlobTooBigException                         *sqliteclient.SQLiteBlobTooBigExceptionClient
-	SqliteSQLiteCursor                                      *sqliteclient.SQLiteCursorClient
+	SpeechAlternativeSpans                                  *speechclient.AlternativeSpansClient
+	SpeechTextToSpeech                                      *speechclient.TextToSpeechClient
 	SqliteSQLiteAbortException                              *sqliteclient.SQLiteAbortExceptionClient
+	SqliteSQLiteAccessPermException                         *sqliteclient.SQLiteAccessPermExceptionClient
+	SqliteSQLiteBindOrColumnIndexOutOfRangeException        *sqliteclient.SQLiteBindOrColumnIndexOutOfRangeExceptionClient
+	SqliteSQLiteBlobTooBigException                         *sqliteclient.SQLiteBlobTooBigExceptionClient
+	SqliteSQLiteCantOpenDatabaseException                   *sqliteclient.SQLiteCantOpenDatabaseExceptionClient
+	SqliteSQLiteConstraintException                         *sqliteclient.SQLiteConstraintExceptionClient
+	SqliteSQLiteCursor                                      *sqliteclient.SQLiteCursorClient
+	SqliteSQLiteDatabaseCorruptException                    *sqliteclient.SQLiteDatabaseCorruptExceptionClient
+	SqliteSQLiteDatabaseLockedException                     *sqliteclient.SQLiteDatabaseLockedExceptionClient
+	SqliteSQLiteDatatypeMismatchException                   *sqliteclient.SQLiteDatatypeMismatchExceptionClient
 	SqliteSQLiteDiskIOException                             *sqliteclient.SQLiteDiskIOExceptionClient
+	SqliteSQLiteDoneException                               *sqliteclient.SQLiteDoneExceptionClient
+	SqliteSQLiteException                                   *sqliteclient.SQLiteExceptionClient
+	SqliteSQLiteFullException                               *sqliteclient.SQLiteFullExceptionClient
+	SqliteSQLiteMisuseException                             *sqliteclient.SQLiteMisuseExceptionClient
+	SqliteSQLiteOutOfMemoryException                        *sqliteclient.SQLiteOutOfMemoryExceptionClient
+	SqliteSQLiteQueryBuilder                                *sqliteclient.SQLiteQueryBuilderClient
+	SqliteSQLiteReadOnlyDatabaseException                   *sqliteclient.SQLiteReadOnlyDatabaseExceptionClient
+	SqliteSQLiteTableLockedException                        *sqliteclient.SQLiteTableLockedExceptionClient
 	StorageManager                                          *storageclient.ManagerClient
 	StrictmodeIncorrectContextUseViolation                  *strictmodeclient.IncorrectContextUseViolationClient
 	StrictmodeUnsafeIntentLaunchViolation                   *strictmodeclient.UnsafeIntentLaunchViolationClient
-	StyleSuggestionRangeSpan                                *styleclient.SuggestionRangeSpanClient
-	StyleBackgroundColorSpan                                *styleclient.BackgroundColorSpanClient
-	StyleImageSpan                                          *styleclient.ImageSpanClient
-	StyleScaleXSpan                                         *styleclient.ScaleXSpanClient
-	StyleLocaleSpan                                         *styleclient.LocaleSpanClient
-	StyleSuperscriptSpan                                    *styleclient.SuperscriptSpanClient
-	StyleQuoteSpan                                          *styleclient.QuoteSpanClient
-	StyleNoWritingToolsSpan                                 *styleclient.NoWritingToolsSpanClient
-	StyleUnderlineSpan                                      *styleclient.UnderlineSpanClient
-	StyleMaskFilterSpan                                     *styleclient.MaskFilterSpanClient
 	StyleAbsoluteSizeSpan                                   *styleclient.AbsoluteSizeSpanClient
-	StyleDrawableMarginSpan                                 *styleclient.DrawableMarginSpanClient
-	StyleForegroundColorSpan                                *styleclient.ForegroundColorSpanClient
-	StyleURLSpan                                            *styleclient.URLSpanClient
-	StyleEasyEditSpan                                       *styleclient.EasyEditSpanClient
-	StyleRelativeSizeSpan                                   *styleclient.RelativeSizeSpanClient
-	StyleTtsSpan                                            *styleclient.TtsSpanClient
-	StyleSpan                                               *styleclient.SpanClient
-	StyleLineBreakConfigSpan                                *styleclient.LineBreakConfigSpanClient
-	StyleSubscriptSpan                                      *styleclient.SubscriptSpanClient
-	StyleStrikethroughSpan                                  *styleclient.StrikethroughSpanClient
+	StyleBackgroundColorSpan                                *styleclient.BackgroundColorSpanClient
 	StyleBulletSpan                                         *styleclient.BulletSpanClient
-	StyleTextAppearanceSpan                                 *styleclient.TextAppearanceSpanClient
-	StyleSuggestionSpan                                     *styleclient.SuggestionSpanClient
+	StyleDrawableMarginSpan                                 *styleclient.DrawableMarginSpanClient
+	StyleEasyEditSpan                                       *styleclient.EasyEditSpanClient
+	StyleForegroundColorSpan                                *styleclient.ForegroundColorSpanClient
 	StyleIconMarginSpan                                     *styleclient.IconMarginSpanClient
+	StyleImageSpan                                          *styleclient.ImageSpanClient
+	StyleLineBreakConfigSpan                                *styleclient.LineBreakConfigSpanClient
+	StyleLocaleSpan                                         *styleclient.LocaleSpanClient
+	StyleMaskFilterSpan                                     *styleclient.MaskFilterSpanClient
+	StyleNoWritingToolsSpan                                 *styleclient.NoWritingToolsSpanClient
+	StyleQuoteSpan                                          *styleclient.QuoteSpanClient
+	StyleRelativeSizeSpan                                   *styleclient.RelativeSizeSpanClient
+	StyleScaleXSpan                                         *styleclient.ScaleXSpanClient
+	StyleSpan                                               *styleclient.SpanClient
+	StyleStrikethroughSpan                                  *styleclient.StrikethroughSpanClient
+	StyleSubscriptSpan                                      *styleclient.SubscriptSpanClient
+	StyleSuggestionRangeSpan                                *styleclient.SuggestionRangeSpanClient
+	StyleSuggestionSpan                                     *styleclient.SuggestionSpanClient
+	StyleSuperscriptSpan                                    *styleclient.SuperscriptSpanClient
+	StyleTextAppearanceSpan                                 *styleclient.TextAppearanceSpanClient
+	StyleTtsSpan                                            *styleclient.TtsSpanClient
 	StyleTypefaceSpan                                       *styleclient.TypefaceSpanClient
-	SystemStructTimespec                                    *systemclient.StructTimespecClient
-	SystemStructStatVfs                                     *systemclient.StructStatVfsClient
-	SystemVmSocketAddress                                   *systemclient.VmSocketAddressClient
-	SystemStructUtsname                                     *systemclient.StructUtsnameClient
-	SystemStructCmsghdr                                     *systemclient.StructCmsghdrClient
-	SystemInt64Ref                                          *systemclient.Int64RefClient
-	SystemStructPollfd                                      *systemclient.StructPollfdClient
+	StyleURLSpan                                            *styleclient.URLSpanClient
+	StyleUnderlineSpan                                      *styleclient.UnderlineSpanClient
 	SystemErrnoException                                    *systemclient.ErrnoExceptionClient
-	SystemStructStat                                        *systemclient.StructStatClient
+	SystemInt64Ref                                          *systemclient.Int64RefClient
+	SystemStructCmsghdr                                     *systemclient.StructCmsghdrClient
 	SystemStructMsghdr                                      *systemclient.StructMsghdrClient
-	TelecomDisconnectCause                                  *telecomclient.DisconnectCauseClient
-	TelecomConnectionRequest                                *telecomclient.ConnectionRequestClient
-	TelecomCallException                                    *telecomclient.CallExceptionClient
+	SystemStructPollfd                                      *systemclient.StructPollfdClient
+	SystemStructStat                                        *systemclient.StructStatClient
+	SystemStructStatVfs                                     *systemclient.StructStatVfsClient
+	SystemStructTimespec                                    *systemclient.StructTimespecClient
+	SystemStructUtsname                                     *systemclient.StructUtsnameClient
+	SystemVmSocketAddress                                   *systemclient.VmSocketAddressClient
+	TelecomCallAudioState                                   *telecomclient.CallAudioStateClient
 	TelecomCallEndpointException                            *telecomclient.CallEndpointExceptionClient
 	TelecomCallEndpoint                                     *telecomclient.CallEndpointClient
-	TelecomManager                                          *telecomclient.ManagerClient
+	TelecomCallException                                    *telecomclient.CallExceptionClient
+	TelecomConnectionRequest                                *telecomclient.ConnectionRequestClient
+	TelecomDisconnectCause                                  *telecomclient.DisconnectCauseClient
 	TelecomGatewayInfo                                      *telecomclient.GatewayInfoClient
-	TelecomCallAudioState                                   *telecomclient.CallAudioStateClient
-	TelecomPhoneAccountSuggestion                           *telecomclient.PhoneAccountSuggestionClient
-	TelecomStatusHints                                      *telecomclient.StatusHintsClient
+	TelecomManager                                          *telecomclient.ManagerClient
 	TelecomPhoneAccountHandle                               *telecomclient.PhoneAccountHandleClient
-	TelecomVideoProfile                                     *telecomclient.VideoProfileClient
+	TelecomPhoneAccountSuggestion                           *telecomclient.PhoneAccountSuggestionClient
 	TelecomQueryLocationException                           *telecomclient.QueryLocationExceptionClient
+	TelecomStatusHints                                      *telecomclient.StatusHintsClient
+	TelecomVideoProfile                                     *telecomclient.VideoProfileClient
 	TelephonyAvailableNetworkInfo                           *telephonyclient.AvailableNetworkInfoClient
-	TelephonyRadioAccessSpecifier                           *telephonyclient.RadioAccessSpecifierClient
-	TelephonyPhoneNumberFormattingTextWatcher               *telephonyclient.PhoneNumberFormattingTextWatcherClient
-	TelephonyServiceState                                   *telephonyclient.ServiceStateClient
-	TelephonyNetworkScanRequest                             *telephonyclient.NetworkScanRequestClient
-	TelephonyScanManager                                    *telephonyclient.ScanManagerClient
-	TelephonyPhoneStateListener                             *telephonyclient.PhoneStateListenerClient
-	TelephonyNeighboringCellInfo                            *telephonyclient.NeighboringCellInfoClient
-	TelephonySignalStrength                                 *telephonyclient.SignalStrengthClient
-	TelephonyCarrierConfigManager                           *telephonyclient.CarrierConfigManagerClient
-	TelephonyPhoneNumberUtils                               *telephonyclient.PhoneNumberUtilsClient
 	TelephonyCallback                                       *telephonyclient.CallbackClient
+	TelephonyCarrierConfigManager                           *telephonyclient.CarrierConfigManagerClient
 	TelephonyManager                                        *telephonyclient.ManagerClient
+	TelephonyNeighboringCellInfo                            *telephonyclient.NeighboringCellInfoClient
+	TelephonyNetworkScanRequest                             *telephonyclient.NetworkScanRequestClient
+	TelephonyPhoneNumberFormattingTextWatcher               *telephonyclient.PhoneNumberFormattingTextWatcherClient
+	TelephonyPhoneNumberUtils                               *telephonyclient.PhoneNumberUtilsClient
+	TelephonyPhoneStateListener                             *telephonyclient.PhoneStateListenerClient
+	TelephonyRadioAccessSpecifier                           *telephonyclient.RadioAccessSpecifierClient
+	TelephonyScanManager                                    *telephonyclient.ScanManagerClient
+	TelephonyServiceState                                   *telephonyclient.ServiceStateClient
+	TelephonySignalStrength                                 *telephonyclient.SignalStrengthClient
 	TemplatesControlButton                                  *templatesclient.ControlButtonClient
-	TemplatesThumbnailTemplate                              *templatesclient.ThumbnailTemplateClient
-	TemplatesStatelessTemplate                              *templatesclient.StatelessTemplateClient
-	TemplatesToggleRangeTemplate                            *templatesclient.ToggleRangeTemplateClient
 	TemplatesRangeTemplate                                  *templatesclient.RangeTemplateClient
+	TemplatesStatelessTemplate                              *templatesclient.StatelessTemplateClient
 	TemplatesTemperatureControlTemplate                     *templatesclient.TemperatureControlTemplateClient
+	TemplatesThumbnailTemplate                              *templatesclient.ThumbnailTemplateClient
+	TemplatesToggleRangeTemplate                            *templatesclient.ToggleRangeTemplateClient
 	TemplatesToggleTemplate                                 *templatesclient.ToggleTemplateClient
-	TextMessagePattern                                      *textclient.MessagePatternClient
-	TextWordSegmentFinder                                   *textclient.WordSegmentFinderClient
-	TextBidi                                                *textclient.BidiClient
-	TextUnicodeSet                                          *textclient.UnicodeSetClient
-	TextAnnotation                                          *textclient.AnnotationClient
-	TextGraphemeClusterSegmentFinder                        *textclient.GraphemeClusterSegmentFinderClient
-	TextNumberingSystem                                     *textclient.NumberingSystemClient
-	TextUnicodeSetSpanner                                   *textclient.UnicodeSetSpannerClient
-	TextSpannableStringBuilder                              *textclient.SpannableStringBuilderClient
 	TextAlphabeticIndex                                     *textclient.AlphabeticIndexClient
-	TextPaint                                               *textclient.PaintClient
-	TextSpannableString                                     *textclient.SpannableStringClient
-	TextStringPrepParseException                            *textclient.StringPrepParseExceptionClient
-	TextSimpleDateFormat                                    *textclient.SimpleDateFormatClient
-	TextBidiClassifier                                      *textclient.BidiClassifierClient
-	TextStringSearch                                        *textclient.StringSearchClient
-	TextSelectFormat                                        *textclient.SelectFormatClient
-	TextCollationKey                                        *textclient.CollationKeyClient
-	TextRuleBasedCollator                                   *textclient.RuleBasedCollatorClient
-	TextDecimalFormat                                       *textclient.DecimalFormatClient
-	TextPluralFormat                                        *textclient.PluralFormatClient
-	TextDateFormatSymbols                                   *textclient.DateFormatSymbolsClient
-	TextMessageFormat                                       *textclient.MessageFormatClient
-	TextCurrencyPluralInfo                                  *textclient.CurrencyPluralInfoClient
 	TextAndroidCharacter                                    *textclient.AndroidCharacterClient
-	TextDateIntervalInfo                                    *textclient.DateIntervalInfoClient
-	TextEdits                                               *textclient.EditsClient
-	TextDecimalFormatSymbols                                *textclient.DecimalFormatSymbolsClient
+	TextAnnotation                                          *textclient.AnnotationClient
+	TextBidiClassifier                                      *textclient.BidiClassifierClient
+	TextBidi                                                *textclient.BidiClient
+	TextBoringLayout                                        *textclient.BoringLayoutClient
+	TextCollationKey                                        *textclient.CollationKeyClient
 	TextConstrainedFieldPosition                            *textclient.ConstrainedFieldPositionClient
+	TextCurrencyPluralInfo                                  *textclient.CurrencyPluralInfoClient
+	TextDateFormatSymbols                                   *textclient.DateFormatSymbolsClient
+	TextDateIntervalInfo                                    *textclient.DateIntervalInfoClient
+	TextDecimalFormat                                       *textclient.DecimalFormatClient
+	TextDecimalFormatSymbols                                *textclient.DecimalFormatSymbolsClient
 	TextDirectionHeuristics                                 *textclient.DirectionHeuristicsClient
+	TextDynamicLayout                                       *textclient.DynamicLayoutClient
+	TextEdits                                               *textclient.EditsClient
+	TextGraphemeClusterSegmentFinder                        *textclient.GraphemeClusterSegmentFinderClient
+	TextMessageFormat                                       *textclient.MessageFormatClient
+	TextMessagePattern                                      *textclient.MessagePatternClient
+	TextNumberingSystem                                     *textclient.NumberingSystemClient
+	TextPaint                                               *textclient.PaintClient
+	TextPluralFormat                                        *textclient.PluralFormatClient
+	TextRuleBasedCollator                                   *textclient.RuleBasedCollatorClient
+	TextSelectFormat                                        *textclient.SelectFormatClient
+	TextSimpleDateFormat                                    *textclient.SimpleDateFormatClient
+	TextSpannableStringBuilder                              *textclient.SpannableStringBuilderClient
+	TextSpannableString                                     *textclient.SpannableStringClient
 	TextSpannedString                                       *textclient.SpannedStringClient
 	TextStaticLayout                                        *textclient.StaticLayoutClient
+	TextStringPrepParseException                            *textclient.StringPrepParseExceptionClient
+	TextStringSearch                                        *textclient.StringSearchClient
 	TextUnicodeSetIterator                                  *textclient.UnicodeSetIteratorClient
-	TextDynamicLayout                                       *textclient.DynamicLayoutClient
-	TextBoringLayout                                        *textclient.BoringLayoutClient
+	TextUnicodeSet                                          *textclient.UnicodeSetClient
+	TextUnicodeSetSpanner                                   *textclient.UnicodeSetSpannerClient
+	TextWordSegmentFinder                                   *textclient.WordSegmentFinderClient
 	TextclassifierConversationActions                       *textclassifierclient.ConversationActionsClient
 	TextclassifierTextClassificationManager                 *textclassifierclient.TextClassificationManagerClient
-	TextserviceSuggestionsInfo                              *textserviceclient.SuggestionsInfoClient
-	TextserviceTextServicesManager                          *textserviceclient.TextServicesManagerClient
 	TextserviceSentenceSuggestionsInfo                      *textserviceclient.SentenceSuggestionsInfoClient
-	TextserviceTextInfo                                     *textserviceclient.TextInfoClient
 	TextserviceSpellCheckerSubtype                          *textserviceclient.SpellCheckerSubtypeClient
+	TextserviceSuggestionsInfo                              *textserviceclient.SuggestionsInfoClient
+	TextserviceTextInfo                                     *textserviceclient.TextInfoClient
+	TextserviceTextServicesManager                          *textserviceclient.TextServicesManagerClient
 	ToastToast                                              *toastclient.ToastClient
-	TopicsTopic                                             *topicsclient.TopicClient
 	TopicsEncryptedTopic                                    *topicsclient.EncryptedTopicClient
-	TransitionPatternPathMotion                             *transitionclient.PatternPathMotionClient
+	TopicsTopic                                             *topicsclient.TopicClient
 	TransitionArcMotion                                     *transitionclient.ArcMotionClient
-	TransitionChangeTransform                               *transitionclient.ChangeTransformClient
-	TransitionScene                                         *transitionclient.SceneClient
-	TransitionSlide                                         *transitionclient.SlideClient
-	TransitionSet                                           *transitionclient.SetClient
-	TransitionManager                                       *transitionclient.ManagerClient
-	TransitionSidePropagation                               *transitionclient.SidePropagationClient
-	TransitionCircularPropagation                           *transitionclient.CircularPropagationClient
-	TransitionExplode                                       *transitionclient.ExplodeClient
 	TransitionAutoTransition                                *transitionclient.AutoTransitionClient
-	TransitionValues                                        *transitionclient.ValuesClient
+	TransitionChangeBounds                                  *transitionclient.ChangeBoundsClient
 	TransitionChangeClipBounds                              *transitionclient.ChangeClipBoundsClient
 	TransitionChangeImageTransform                          *transitionclient.ChangeImageTransformClient
 	TransitionChangeScroll                                  *transitionclient.ChangeScrollClient
+	TransitionChangeTransform                               *transitionclient.ChangeTransformClient
+	TransitionCircularPropagation                           *transitionclient.CircularPropagationClient
+	TransitionExplode                                       *transitionclient.ExplodeClient
 	TransitionFade                                          *transitionclient.FadeClient
-	TransitionChangeBounds                                  *transitionclient.ChangeBoundsClient
+	TransitionManager                                       *transitionclient.ManagerClient
+	TransitionPatternPathMotion                             *transitionclient.PatternPathMotionClient
+	TransitionScene                                         *transitionclient.SceneClient
+	TransitionSet                                           *transitionclient.SetClient
+	TransitionSidePropagation                               *transitionclient.SidePropagationClient
+	TransitionSlide                                         *transitionclient.SlideClient
+	TransitionValues                                        *transitionclient.ValuesClient
 	TranslationSpec                                         *translationclient.SpecClient
-	TtsVoice                                                *ttsclient.VoiceClient
 	TtsSynthesisRequest                                     *ttsclient.SynthesisRequestClient
-	TvStreamEventRequest                                    *tvclient.StreamEventRequestClient
-	TvRecordingClient                                       *tvclient.RecordingClientClient
-	TvSignalingDataRequest                                  *tvclient.SignalingDataRequestClient
-	TvAdRequest                                             *tvclient.AdRequestClient
-	TvView                                                  *tvclient.ViewClient
-	TvCommandRequest                                        *tvclient.CommandRequestClient
-	TvStreamEventResponse                                   *tvclient.StreamEventResponseClient
-	TvTimelineRequest                                       *tvclient.TimelineRequestClient
-	TvPesResponse                                           *tvclient.PesResponseClient
-	TvSignalingDataInfo                                     *tvclient.SignalingDataInfoClient
-	TvTableResponse                                         *tvclient.TableResponseClient
+	TtsVoice                                                *ttsclient.VoiceClient
 	TvAdBuffer                                              *tvclient.AdBufferClient
-	TvSectionRequest                                        *tvclient.SectionRequestClient
-	TvSignalingDataResponse                                 *tvclient.SignalingDataResponseClient
+	TvAdRequest                                             *tvclient.AdRequestClient
 	TvAdResponse                                            *tvclient.AdResponseClient
-	TvCommandResponse                                       *tvclient.CommandResponseClient
-	TvTsResponse                                            *tvclient.TsResponseClient
-	TvInputManager                                          *tvclient.InputManagerClient
-	TvDsmccResponse                                         *tvclient.DsmccResponseClient
-	TvSectionResponse                                       *tvclient.SectionResponseClient
-	TvTsRequest                                             *tvclient.TsRequestClient
-	TvTableRequest                                          *tvclient.TableRequestClient
-	TvPesRequest                                            *tvclient.PesRequestClient
-	TvRecordingInfo                                         *tvclient.RecordingInfoClient
-	TvTimelineResponse                                      *tvclient.TimelineResponseClient
 	TvAitInfo                                               *tvclient.AitInfoClient
+	TvCommandRequest                                        *tvclient.CommandRequestClient
+	TvCommandResponse                                       *tvclient.CommandResponseClient
 	TvDsmccRequest                                          *tvclient.DsmccRequestClient
+	TvDsmccResponse                                         *tvclient.DsmccResponseClient
+	TvInputManager                                          *tvclient.InputManagerClient
+	TvPesRequest                                            *tvclient.PesRequestClient
+	TvPesResponse                                           *tvclient.PesResponseClient
+	TvRecordingClient                                       *tvclient.RecordingClientClient
+	TvRecordingInfo                                         *tvclient.RecordingInfoClient
+	TvSectionRequest                                        *tvclient.SectionRequestClient
+	TvSectionResponse                                       *tvclient.SectionResponseClient
+	TvSignalingDataInfo                                     *tvclient.SignalingDataInfoClient
+	TvSignalingDataRequest                                  *tvclient.SignalingDataRequestClient
+	TvSignalingDataResponse                                 *tvclient.SignalingDataResponseClient
+	TvStreamEventRequest                                    *tvclient.StreamEventRequestClient
+	TvStreamEventResponse                                   *tvclient.StreamEventResponseClient
+	TvTableRequest                                          *tvclient.TableRequestClient
+	TvTableResponse                                         *tvclient.TableResponseClient
+	TvTimelineRequest                                       *tvclient.TimelineRequestClient
+	TvTimelineResponse                                      *tvclient.TimelineResponseClient
+	TvTsRequest                                             *tvclient.TsRequestClient
+	TvTsResponse                                            *tvclient.TsResponseClient
+	TvView                                                  *tvclient.ViewClient
 	UsageConfigurationStats                                 *usageclient.ConfigurationStatsClient
-	UsageStorageStatsManager                                *usageclient.StorageStatsManagerClient
 	UsageEventStats                                         *usageclient.EventStatsClient
 	UsageNetworkStatsManager                                *usageclient.NetworkStatsManagerClient
 	UsageStatsManager                                       *usageclient.StatsManagerClient
 	UsageStats                                              *usageclient.StatsClient
+	UsageStorageStatsManager                                *usageclient.StorageStatsManagerClient
 	UsbManager                                              *usbclient.ManagerClient
 	UsbRequest                                              *usbclient.RequestClient
-	UtilBase64OutputStream                                  *utilclient.Base64OutputStreamClient
-	UtilPrintWriterPrinter                                  *utilclient.PrintWriterPrinterClient
-	UtilPrintStreamPrinter                                  *utilclient.PrintStreamPrinterClient
-	UtilMalformedJsonException                              *utilclient.MalformedJsonExceptionClient
-	UtilPair                                                *utilclient.PairClient
-	UtilNoSuchPropertyException                             *utilclient.NoSuchPropertyExceptionClient
-	UtilLruCache                                            *utilclient.LruCacheClient
-	UtilStringBuilderPrinter                                *utilclient.StringBuilderPrinterClient
-	UtilBase64InputStream                                   *utilclient.Base64InputStreamClient
-	UtilLongSparseArray                                     *utilclient.LongSparseArrayClient
 	UtilAndroidException                                    *utilclient.AndroidExceptionClient
-	UtilMonthDisplayHelper                                  *utilclient.MonthDisplayHelperClient
-	UtilRational                                            *utilclient.RationalClient
-	UtilJsonWriter                                          *utilclient.JsonWriterClient
-	UtilMeasure                                             *utilclient.MeasureClient
-	UtilMutableByte                                         *utilclient.MutableByteClient
-	UtilMutableChar                                         *utilclient.MutableCharClient
-	UtilIslamicCalendar                                     *utilclient.IslamicCalendarClient
-	UtilArraySet                                            *utilclient.ArraySetClient
-	UtilBase64DataException                                 *utilclient.Base64DataExceptionClient
-	UtilSize                                                *utilclient.SizeClient
-	UtilArrayMap                                            *utilclient.ArrayMapClient
 	UtilAndroidRuntimeException                             *utilclient.AndroidRuntimeExceptionClient
-	UtilEventLogTags                                        *utilclient.EventLogTagsClient
-	UtilSparseArray                                         *utilclient.SparseArrayClient
-	UtilSparseLongArray                                     *utilclient.SparseLongArrayClient
-	UtilMutableLong                                         *utilclient.MutableLongClient
-	UtilMutableDouble                                       *utilclient.MutableDoubleClient
-	UtilJsonReader                                          *utilclient.JsonReaderClient
-	UtilMutableInt                                          *utilclient.MutableIntClient
-	UtilTimingLogger                                        *utilclient.TimingLoggerClient
-	UtilSparseIntArray                                      *utilclient.SparseIntArrayClient
-	UtilMutableBoolean                                      *utilclient.MutableBooleanClient
-	UtilLogPrinter                                          *utilclient.LogPrinterClient
-	UtilSizeF                                               *utilclient.SizeFClient
-	UtilHalf                                                *utilclient.HalfClient
-	UtilMutableFloat                                        *utilclient.MutableFloatClient
-	UtilRange                                               *utilclient.RangeClient
-	UtilCloseGuard                                          *utilclient.CloseGuardClient
-	UtilMutableShort                                        *utilclient.MutableShortClient
-	UtilTypedValue                                          *utilclient.TypedValueClient
+	UtilArrayMap                                            *utilclient.ArrayMapClient
+	UtilArraySet                                            *utilclient.ArraySetClient
 	UtilAtomicFile                                          *utilclient.AtomicFileClient
-	UtilSparseBooleanArray                                  *utilclient.SparseBooleanArrayClient
-	UtilRfc822Tokenizer                                     *utilclient.Rfc822TokenizerClient
-	UtilRfc822Token                                         *utilclient.Rfc822TokenClient
-	UtilLinkify                                             *utilclient.LinkifyClient
-	UtilTaiwanCalendar                                      *utilclient.TaiwanCalendarClient
-	UtilDateInterval                                        *utilclient.DateIntervalClient
-	UtilULocale                                             *utilclient.ULocaleClient
-	UtilGregorianCalendar                                   *utilclient.GregorianCalendarClient
-	UtilCurrencyAmount                                      *utilclient.CurrencyAmountClient
-	UtilIndianCalendar                                      *utilclient.IndianCalendarClient
-	UtilOutput                                              *utilclient.OutputClient
-	UtilIllformedLocaleException                            *utilclient.IllformedLocaleExceptionClient
-	UtilCopticCalendar                                      *utilclient.CopticCalendarClient
+	UtilBase64DataException                                 *utilclient.Base64DataExceptionClient
+	UtilBase64InputStream                                   *utilclient.Base64InputStreamClient
+	UtilBase64OutputStream                                  *utilclient.Base64OutputStreamClient
 	UtilBuddhistCalendar                                    *utilclient.BuddhistCalendarClient
 	UtilChineseCalendar                                     *utilclient.ChineseCalendarClient
-	UtilJapaneseCalendar                                    *utilclient.JapaneseCalendarClient
-	UtilHebrewCalendar                                      *utilclient.HebrewCalendarClient
+	UtilCloseGuard                                          *utilclient.CloseGuardClient
+	UtilCopticCalendar                                      *utilclient.CopticCalendarClient
+	UtilCurrencyAmount                                      *utilclient.CurrencyAmountClient
+	UtilDateInterval                                        *utilclient.DateIntervalClient
 	UtilEthiopicCalendar                                    *utilclient.EthiopicCalendarClient
+	UtilEventLogTags                                        *utilclient.EventLogTagsClient
+	UtilGregorianCalendar                                   *utilclient.GregorianCalendarClient
+	UtilHalf                                                *utilclient.HalfClient
+	UtilHebrewCalendar                                      *utilclient.HebrewCalendarClient
 	UtilICUUncheckedIOException                             *utilclient.ICUUncheckedIOExceptionClient
+	UtilIllformedLocaleException                            *utilclient.IllformedLocaleExceptionClient
+	UtilIndianCalendar                                      *utilclient.IndianCalendarClient
+	UtilIslamicCalendar                                     *utilclient.IslamicCalendarClient
+	UtilJapaneseCalendar                                    *utilclient.JapaneseCalendarClient
+	UtilJsonReader                                          *utilclient.JsonReaderClient
+	UtilJsonWriter                                          *utilclient.JsonWriterClient
+	UtilLinkify                                             *utilclient.LinkifyClient
+	UtilLogPrinter                                          *utilclient.LogPrinterClient
+	UtilLongSparseArray                                     *utilclient.LongSparseArrayClient
+	UtilLruCache                                            *utilclient.LruCacheClient
+	UtilMalformedJsonException                              *utilclient.MalformedJsonExceptionClient
+	UtilMeasure                                             *utilclient.MeasureClient
+	UtilMonthDisplayHelper                                  *utilclient.MonthDisplayHelperClient
+	UtilMutableBoolean                                      *utilclient.MutableBooleanClient
+	UtilMutableByte                                         *utilclient.MutableByteClient
+	UtilMutableChar                                         *utilclient.MutableCharClient
+	UtilMutableDouble                                       *utilclient.MutableDoubleClient
+	UtilMutableFloat                                        *utilclient.MutableFloatClient
+	UtilMutableInt                                          *utilclient.MutableIntClient
+	UtilMutableLong                                         *utilclient.MutableLongClient
+	UtilMutableShort                                        *utilclient.MutableShortClient
+	UtilNoSuchPropertyException                             *utilclient.NoSuchPropertyExceptionClient
+	UtilOutput                                              *utilclient.OutputClient
+	UtilPair                                                *utilclient.PairClient
+	UtilPrintStreamPrinter                                  *utilclient.PrintStreamPrinterClient
+	UtilPrintWriterPrinter                                  *utilclient.PrintWriterPrinterClient
+	UtilRange                                               *utilclient.RangeClient
+	UtilRational                                            *utilclient.RationalClient
+	UtilRfc822Token                                         *utilclient.Rfc822TokenClient
+	UtilRfc822Tokenizer                                     *utilclient.Rfc822TokenizerClient
+	UtilSizeF                                               *utilclient.SizeFClient
+	UtilSize                                                *utilclient.SizeClient
+	UtilSparseArray                                         *utilclient.SparseArrayClient
+	UtilSparseBooleanArray                                  *utilclient.SparseBooleanArrayClient
+	UtilSparseIntArray                                      *utilclient.SparseIntArrayClient
+	UtilSparseLongArray                                     *utilclient.SparseLongArrayClient
+	UtilStringBuilderPrinter                                *utilclient.StringBuilderPrinterClient
+	UtilTaiwanCalendar                                      *utilclient.TaiwanCalendarClient
+	UtilTimingLogger                                        *utilclient.TimingLoggerClient
+	UtilTypedValue                                          *utilclient.TypedValueClient
+	UtilULocale                                             *utilclient.ULocaleClient
 	VibratorVibrator                                        *vibratorclient.VibratorClient
-	ViewDisplayCutout                                       *viewclient.DisplayCutoutClient
-	ViewKeyboardShortcutGroup                               *viewclient.KeyboardShortcutGroupClient
-	ViewTouchDelegate                                       *viewclient.TouchDelegateClient
-	ViewContextThemeWrapper                                 *viewclient.ContextThemeWrapperClient
-	ViewLayoutInflater                                      *viewclient.LayoutInflaterClient
-	ViewKeyEvent                                            *viewclient.KeyEventClient
-	ViewScaleGestureDetector                                *viewclient.ScaleGestureDetectorClient
-	ViewMotionPredictor                                     *viewclient.MotionPredictorClient
-	ViewWindowInsets                                        *viewclient.WindowInsetsClient
-	ViewScrollCaptureSession                                *viewclient.ScrollCaptureSessionClient
-	ViewFrameMetrics                                        *viewclient.FrameMetricsClient
-	ViewDebug                                               *viewclient.DebugClient
-	ViewSurfaceControlViewHost                              *viewclient.SurfaceControlViewHostClient
-	ViewRoundedCorner                                       *viewclient.RoundedCornerClient
-	ViewGestureDetector                                     *viewclient.GestureDetectorClient
-	ViewKeyboardShortcutInfo                                *viewclient.KeyboardShortcutInfoClient
-	ViewGravity                                             *viewclient.GravityClient
 	ViewConfiguration                                       *viewclient.ConfigurationClient
-	ViewWindowMetrics                                       *viewclient.WindowMetricsClient
-	ViewTextureView                                         *viewclient.TextureViewClient
+	ViewContextThemeWrapper                                 *viewclient.ContextThemeWrapperClient
+	ViewDebug                                               *viewclient.DebugClient
+	ViewDisplayCutout                                       *viewclient.DisplayCutoutClient
+	ViewFrameMetrics                                        *viewclient.FrameMetricsClient
+	ViewGestureDetector                                     *viewclient.GestureDetectorClient
+	ViewGravity                                             *viewclient.GravityClient
+	ViewInflateException                                    *viewclient.InflateExceptionClient
+	ViewKeyEvent                                            *viewclient.KeyEventClient
+	ViewKeyboardShortcutGroup                               *viewclient.KeyboardShortcutGroupClient
+	ViewKeyboardShortcutInfo                                *viewclient.KeyboardShortcutInfoClient
+	ViewLayoutInflater                                      *viewclient.LayoutInflaterClient
+	ViewMenuInflater                                        *viewclient.MenuInflaterClient
+	ViewMotionPredictor                                     *viewclient.MotionPredictorClient
+	ViewRoundedCorner                                       *viewclient.RoundedCornerClient
+	ViewScaleGestureDetector                                *viewclient.ScaleGestureDetectorClient
+	ViewScrollCaptureSession                                *viewclient.ScrollCaptureSessionClient
+	ViewScrollCaptureTarget                                 *viewclient.ScrollCaptureTargetClient
 	ViewSearchEvent                                         *viewclient.SearchEventClient
 	ViewStub                                                *viewclient.StubClient
-	ViewMenuInflater                                        *viewclient.MenuInflaterClient
-	ViewScrollCaptureTarget                                 *viewclient.ScrollCaptureTargetClient
+	ViewSurfaceControlViewHost                              *viewclient.SurfaceControlViewHostClient
+	ViewTextureView                                         *viewclient.TextureViewClient
+	ViewTouchDelegate                                       *viewclient.TouchDelegateClient
 	ViewWindowInsetsAnimation                               *viewclient.WindowInsetsAnimationClient
-	ViewInflateException                                    *viewclient.InflateExceptionClient
+	ViewWindowInsets                                        *viewclient.WindowInsetsClient
+	ViewWindowMetrics                                       *viewclient.WindowMetricsClient
 	VirtualDeviceManager                                    *virtualclient.DeviceManagerClient
-	VoiceInteractionSession                                 *voiceclient.InteractionSessionClient
 	VoiceInteractionService                                 *voiceclient.InteractionServiceClient
+	VoiceInteractionSession                                 *voiceclient.InteractionSessionClient
 	VpnService                                              *vpnclient.ServiceClient
 	WallpaperInstance                                       *wallpaperclient.InstanceClient
-	WebkitWebView                                           *webkitclient.WebViewClient
+	WebkitConsoleMessage                                    *webkitclient.ConsoleMessageClient
+	WebkitDateSorter                                        *webkitclient.DateSorterClient
+	WebkitServiceWorkerClient                               *webkitclient.ServiceWorkerClientClient
 	WebkitURLUtil                                           *webkitclient.URLUtilClient
 	WebkitWebChromeClient                                   *webkitclient.WebChromeClientClient
-	WebkitDateSorter                                        *webkitclient.DateSorterClient
-	WebkitWebViewClient                                     *webkitclient.WebViewClientClient
-	WebkitWebResourceResponse                               *webkitclient.WebResourceResponseClient
-	WebkitConsoleMessage                                    *webkitclient.ConsoleMessageClient
 	WebkitWebMessage                                        *webkitclient.WebMessageClient
+	WebkitWebResourceResponse                               *webkitclient.WebResourceResponseClient
+	WebkitWebViewClient                                     *webkitclient.WebViewClientClient
 	WebkitWebViewFragment                                   *webkitclient.WebViewFragmentClient
-	WebkitServiceWorkerClient                               *webkitclient.ServiceWorkerClientClient
-	WidgetViewSwitcher                                      *widgetclient.ViewSwitcherClient
-	WidgetGridLayout                                        *widgetclient.GridLayoutClient
-	WidgetSimpleCursorAdapter                               *widgetclient.SimpleCursorAdapterClient
-	WidgetRadioGroup                                        *widgetclient.RadioGroupClient
+	WebkitWebView                                           *webkitclient.WebViewClient
+	WidgetAbsoluteLayout                                    *widgetclient.AbsoluteLayoutClient
+	WidgetActionMenuView                                    *widgetclient.ActionMenuViewClient
+	WidgetAdapterViewFlipper                                *widgetclient.AdapterViewFlipperClient
+	WidgetAlphabetIndexer                                   *widgetclient.AlphabetIndexerClient
+	WidgetAnalogClock                                       *widgetclient.AnalogClockClient
+	WidgetArrayAdapter                                      *widgetclient.ArrayAdapterClient
+	WidgetAutoCompleteTextView                              *widgetclient.AutoCompleteTextViewClient
+	WidgetButton                                            *widgetclient.ButtonClient
 	WidgetCalendarView                                      *widgetclient.CalendarViewClient
+	WidgetCheckBox                                          *widgetclient.CheckBoxClient
+	WidgetCheckedTextView                                   *widgetclient.CheckedTextViewClient
+	WidgetChronometer                                       *widgetclient.ChronometerClient
+	WidgetDatePicker                                        *widgetclient.DatePickerClient
+	WidgetDialerFilter                                      *widgetclient.DialerFilterClient
+	WidgetDigitalClock                                      *widgetclient.DigitalClockClient
+	WidgetEdgeEffect                                        *widgetclient.EdgeEffectClient
 	WidgetEditText                                          *widgetclient.EditTextClient
 	WidgetExpandableListView                                *widgetclient.ExpandableListViewClient
-	WidgetRelativeLayout                                    *widgetclient.RelativeLayoutClient
-	WidgetImageView                                         *widgetclient.ImageViewClient
-	WidgetSpinner                                           *widgetclient.SpinnerClient
-	WidgetPopupMenu                                         *widgetclient.PopupMenuClient
-	WidgetGridView                                          *widgetclient.GridViewClient
-	WidgetScrollView                                        *widgetclient.ScrollViewClient
-	WidgetZoomButton                                        *widgetclient.ZoomButtonClient
-	WidgetAdapterViewFlipper                                *widgetclient.AdapterViewFlipperClient
-	WidgetMagnifier                                         *widgetclient.MagnifierClient
-	WidgetTextView                                          *widgetclient.TextViewClient
-	WidgetOverScroller                                      *widgetclient.OverScrollerClient
-	WidgetQuickContactBadge                                 *widgetclient.QuickContactBadgeClient
-	WidgetShareActionProvider                               *widgetclient.ShareActionProviderClient
-	WidgetTextSwitcher                                      *widgetclient.TextSwitcherClient
-	WidgetAlphabetIndexer                                   *widgetclient.AlphabetIndexerClient
-	WidgetToggleButton                                      *widgetclient.ToggleButtonClient
-	WidgetCheckBox                                          *widgetclient.CheckBoxClient
-	WidgetTextClock                                         *widgetclient.TextClockClient
-	WidgetProgressBar                                       *widgetclient.ProgressBarClient
-	WidgetDialerFilter                                      *widgetclient.DialerFilterClient
-	WidgetListPopupWindow                                   *widgetclient.ListPopupWindowClient
-	WidgetDatePicker                                        *widgetclient.DatePickerClient
-	WidgetViewAnimator                                      *widgetclient.ViewAnimatorClient
-	WidgetArrayAdapter                                      *widgetclient.ArrayAdapterClient
-	WidgetHeaderViewListAdapter                             *widgetclient.HeaderViewListAdapterClient
-	WidgetSimpleAdapter                                     *widgetclient.SimpleAdapterClient
-	WidgetMultiAutoCompleteTextView                         *widgetclient.MultiAutoCompleteTextViewClient
-	WidgetAnalogClock                                       *widgetclient.AnalogClockClient
-	WidgetEdgeEffect                                        *widgetclient.EdgeEffectClient
-	WidgetNumberPicker                                      *widgetclient.NumberPickerClient
-	WidgetGallery                                           *widgetclient.GalleryClient
-	WidgetTabWidget                                         *widgetclient.TabWidgetClient
-	WidgetTabHost                                           *widgetclient.TabHostClient
-	WidgetTimePicker                                        *widgetclient.TimePickerClient
 	WidgetFrameLayout                                       *widgetclient.FrameLayoutClient
-	WidgetButton                                            *widgetclient.ButtonClient
-	WidgetStackView                                         *widgetclient.StackViewClient
-	WidgetActionMenuView                                    *widgetclient.ActionMenuViewClient
-	WidgetTwoLineListItem                                   *widgetclient.TwoLineListItemClient
-	WidgetTableRow                                          *widgetclient.TableRowClient
-	WidgetZoomButtonsController                             *widgetclient.ZoomButtonsControllerClient
-	WidgetImageSwitcher                                     *widgetclient.ImageSwitcherClient
-	WidgetCheckedTextView                                   *widgetclient.CheckedTextViewClient
-	WidgetScroller                                          *widgetclient.ScrollerClient
-	WidgetSwitch                                            *widgetclient.SwitchClient
-	WidgetSlidingDrawer                                     *widgetclient.SlidingDrawerClient
-	WidgetRemoteViews                                       *widgetclient.RemoteViewsClient
-	WidgetChronometer                                       *widgetclient.ChronometerClient
-	WidgetPopupWindow                                       *widgetclient.PopupWindowClient
-	WidgetToolbar                                           *widgetclient.ToolbarClient
-	WidgetZoomControls                                      *widgetclient.ZoomControlsClient
-	WidgetLinearLayout                                      *widgetclient.LinearLayoutClient
-	WidgetSearchView                                        *widgetclient.SearchViewClient
-	WidgetRadioButton                                       *widgetclient.RadioButtonClient
-	WidgetTableLayout                                       *widgetclient.TableLayoutClient
-	WidgetSpace                                             *widgetclient.SpaceClient
-	WidgetRatingBar                                         *widgetclient.RatingBarClient
-	WidgetMediaController                                   *widgetclient.MediaControllerClient
-	WidgetSimpleExpandableListAdapter                       *widgetclient.SimpleExpandableListAdapterClient
-	WidgetAbsoluteLayout                                    *widgetclient.AbsoluteLayoutClient
-	WidgetAutoCompleteTextView                              *widgetclient.AutoCompleteTextViewClient
-	WidgetViewFlipper                                       *widgetclient.ViewFlipperClient
-	WidgetImageButton                                       *widgetclient.ImageButtonClient
-	WidgetSeekBar                                           *widgetclient.SeekBarClient
-	WidgetListView                                          *widgetclient.ListViewClient
+	WidgetGallery                                           *widgetclient.GalleryClient
+	WidgetGridLayout                                        *widgetclient.GridLayoutClient
+	WidgetGridView                                          *widgetclient.GridViewClient
+	WidgetHeaderViewListAdapter                             *widgetclient.HeaderViewListAdapterClient
 	WidgetHorizontalScrollView                              *widgetclient.HorizontalScrollViewClient
-	WidgetDigitalClock                                      *widgetclient.DigitalClockClient
+	WidgetImageButton                                       *widgetclient.ImageButtonClient
+	WidgetImageSwitcher                                     *widgetclient.ImageSwitcherClient
+	WidgetImageView                                         *widgetclient.ImageViewClient
+	WidgetLinearLayout                                      *widgetclient.LinearLayoutClient
+	WidgetListPopupWindow                                   *widgetclient.ListPopupWindowClient
+	WidgetListView                                          *widgetclient.ListViewClient
+	WidgetMagnifier                                         *widgetclient.MagnifierClient
+	WidgetMediaController                                   *widgetclient.MediaControllerClient
+	WidgetMultiAutoCompleteTextView                         *widgetclient.MultiAutoCompleteTextViewClient
+	WidgetNumberPicker                                      *widgetclient.NumberPickerClient
+	WidgetOverScroller                                      *widgetclient.OverScrollerClient
+	WidgetPopupMenu                                         *widgetclient.PopupMenuClient
+	WidgetPopupWindow                                       *widgetclient.PopupWindowClient
+	WidgetProgressBar                                       *widgetclient.ProgressBarClient
+	WidgetQuickContactBadge                                 *widgetclient.QuickContactBadgeClient
+	WidgetRadioButton                                       *widgetclient.RadioButtonClient
+	WidgetRadioGroup                                        *widgetclient.RadioGroupClient
+	WidgetRatingBar                                         *widgetclient.RatingBarClient
+	WidgetRelativeLayout                                    *widgetclient.RelativeLayoutClient
+	WidgetRemoteViews                                       *widgetclient.RemoteViewsClient
+	WidgetScrollView                                        *widgetclient.ScrollViewClient
+	WidgetScroller                                          *widgetclient.ScrollerClient
+	WidgetSearchView                                        *widgetclient.SearchViewClient
+	WidgetSeekBar                                           *widgetclient.SeekBarClient
+	WidgetShareActionProvider                               *widgetclient.ShareActionProviderClient
+	WidgetSimpleAdapter                                     *widgetclient.SimpleAdapterClient
+	WidgetSimpleCursorAdapter                               *widgetclient.SimpleCursorAdapterClient
+	WidgetSimpleExpandableListAdapter                       *widgetclient.SimpleExpandableListAdapterClient
+	WidgetSlidingDrawer                                     *widgetclient.SlidingDrawerClient
+	WidgetSpace                                             *widgetclient.SpaceClient
+	WidgetSpinner                                           *widgetclient.SpinnerClient
+	WidgetStackView                                         *widgetclient.StackViewClient
+	WidgetSwitch                                            *widgetclient.SwitchClient
+	WidgetTabHost                                           *widgetclient.TabHostClient
+	WidgetTabWidget                                         *widgetclient.TabWidgetClient
+	WidgetTableLayout                                       *widgetclient.TableLayoutClient
+	WidgetTableRow                                          *widgetclient.TableRowClient
+	WidgetTextClock                                         *widgetclient.TextClockClient
+	WidgetTextSwitcher                                      *widgetclient.TextSwitcherClient
+	WidgetTextView                                          *widgetclient.TextViewClient
+	WidgetTimePicker                                        *widgetclient.TimePickerClient
+	WidgetToggleButton                                      *widgetclient.ToggleButtonClient
+	WidgetToolbar                                           *widgetclient.ToolbarClient
+	WidgetTwoLineListItem                                   *widgetclient.TwoLineListItemClient
 	WidgetVideoView                                         *widgetclient.VideoViewClient
+	WidgetViewAnimator                                      *widgetclient.ViewAnimatorClient
+	WidgetViewFlipper                                       *widgetclient.ViewFlipperClient
+	WidgetViewSwitcher                                      *widgetclient.ViewSwitcherClient
+	WidgetZoomButton                                        *widgetclient.ZoomButtonClient
+	WidgetZoomButtonsController                             *widgetclient.ZoomButtonsControllerClient
+	WidgetZoomControls                                      *widgetclient.ZoomControlsClient
 	WifiAvailableChannel                                    *wificlient.AvailableChannelClient
 	WifiConfiguration                                       *wificlient.ConfigurationClient
-	WifiManager                                             *wificlient.ManagerClient
-	WifiWpsInfo                                             *wificlient.WpsInfoClient
-	WifiMloLink                                             *wificlient.MloLinkClient
 	WifiEnterpriseConfig                                    *wificlient.EnterpriseConfigClient
+	WifiManager                                             *wificlient.ManagerClient
+	WifiMloLink                                             *wificlient.MloLinkClient
 	WifiScanResult                                          *wificlient.ScanResultClient
+	WifiWpsInfo                                             *wificlient.WpsInfoClient
 	Wifi_p2pWifiP2pConfig                                   *wifi_p2pclient.WifiP2pConfigClient
-	Wifi_p2pWifiP2pPairingBootstrappingConfig               *wifi_p2pclient.WifiP2pPairingBootstrappingConfigClient
 	Wifi_p2pWifiP2pDeviceList                               *wifi_p2pclient.WifiP2pDeviceListClient
 	Wifi_p2pWifiP2pDevice                                   *wifi_p2pclient.WifiP2pDeviceClient
-	Wifi_p2pWifiP2pWfdInfo                                  *wifi_p2pclient.WifiP2pWfdInfoClient
-	Wifi_p2pWifiP2pInfo                                     *wifi_p2pclient.WifiP2pInfoClient
-	Wifi_p2pWifiP2pGroup                                    *wifi_p2pclient.WifiP2pGroupClient
 	Wifi_p2pWifiP2pDirInfo                                  *wifi_p2pclient.WifiP2pDirInfoClient
+	Wifi_p2pWifiP2pGroup                                    *wifi_p2pclient.WifiP2pGroupClient
+	Wifi_p2pWifiP2pInfo                                     *wifi_p2pclient.WifiP2pInfoClient
 	Wifi_p2pWifiP2pManager                                  *wifi_p2pclient.WifiP2pManagerClient
+	Wifi_p2pWifiP2pPairingBootstrappingConfig               *wifi_p2pclient.WifiP2pPairingBootstrappingConfigClient
+	Wifi_p2pWifiP2pWfdInfo                                  *wifi_p2pclient.WifiP2pWfdInfoClient
 	Wifi_rttWifiRttManager                                  *wifi_rttclient.WifiRttManagerClient
-	WindowTrustedPresentationThresholds                     *windowclient.TrustedPresentationThresholdsClient
 	WindowBackEvent                                         *windowclient.BackEventClient
 	WindowSurfaceSyncGroup                                  *windowclient.SurfaceSyncGroupClient
+	WindowTrustedPresentationThresholds                     *windowclient.TrustedPresentationThresholdsClient
 }
 
 // NewClient creates a composite client from a gRPC connection.
 func NewClient(cc grpc.ClientConnInterface) *Client {
 	return &Client{
-		handles:                                       handlepb.NewHandleStoreServiceClient(cc),
-		AccessibilityWindowInfo:                       accessibilityclient.NewWindowInfoClient(cc),
-		AccessibilityRecord:                           accessibilityclient.NewRecordClient(cc),
-		AccessibilityEvent:                            accessibilityclient.NewEventClient(cc),
-		AccessibilityManager:                          accessibilityclient.NewManagerClient(cc),
-		AccessibilityCaptioningManager:                accessibilityclient.NewCaptioningManagerClient(cc),
-		AccessibilityNodeInfo:                         accessibilityclient.NewNodeInfoClient(cc),
-		AccessibilityserviceAccessibilityGestureEvent: accessibilityserviceclient.NewAccessibilityGestureEventClient(cc),
-		AccessibilityserviceAccessibilityServiceInfo:  accessibilityserviceclient.NewAccessibilityServiceInfoClient(cc),
-		AccessibilityserviceInputMethod:               accessibilityserviceclient.NewInputMethodClient(cc),
-		AccountsOperationCanceledException:            accountsclient.NewOperationCanceledExceptionClient(cc),
-		AccountsAccountAuthenticatorResponse:          accountsclient.NewAccountAuthenticatorResponseClient(cc),
-		AccountsAuthenticatorDescription:              accountsclient.NewAuthenticatorDescriptionClient(cc),
-		AccountsAuthenticatorException:                accountsclient.NewAuthenticatorExceptionClient(cc),
-		AccountsNetworkErrorException:                 accountsclient.NewNetworkErrorExceptionClient(cc),
-		AccountsAccountAuthenticatorActivity:          accountsclient.NewAccountAuthenticatorActivityClient(cc),
-		AccountsAccount:                               accountsclient.NewAccountClient(cc),
-		AccountsAccountManager:                        accountsclient.NewAccountManagerClient(cc),
-		AccountsException:                             accountsclient.NewExceptionClient(cc),
-		ActionsBooleanAction:                          actionsclient.NewBooleanActionClient(cc),
-		ActionsFloatAction:                            actionsclient.NewFloatActionClient(cc),
-		ActionsModeAction:                             actionsclient.NewModeActionClient(cc),
-		ActionsCommandAction:                          actionsclient.NewCommandActionClient(cc),
-		AdTvAdManager:                                 adclient.NewTvAdManagerClient(cc),
-		AdTvAdServiceInfo:                             adclient.NewTvAdServiceInfoClient(cc),
-		AdTvAdView:                                    adclient.NewTvAdViewClient(cc),
-		AdidAdId:                                      adidclient.NewAdIdClient(cc),
-		AdminDeviceAdminService:                       adminclient.NewDeviceAdminServiceClient(cc),
-		AdminDevicePolicyManager:                      adminclient.NewDevicePolicyManagerClient(cc),
-		AdminDeviceAdminInfo:                          adminclient.NewDeviceAdminInfoClient(cc),
-		AdminWifiSsidPolicy:                           adminclient.NewWifiSsidPolicyClient(cc),
-		AdminDeviceAdminReceiver:                      adminclient.NewDeviceAdminReceiverClient(cc),
-		AdminSecurityLog:                              adminclient.NewSecurityLogClient(cc),
-		AdminManagedSubscriptionsPolicy:               adminclient.NewManagedSubscriptionsPolicyClient(cc),
-		AdminPolicyUpdateResult:                       adminclient.NewPolicyUpdateResultClient(cc),
-		AdminDelegatedAdminReceiver:                   adminclient.NewDelegatedAdminReceiverClient(cc),
-		AdminPackagePolicy:                            adminclient.NewPackagePolicyClient(cc),
-		AdminFreezePeriod:                             adminclient.NewFreezePeriodClient(cc),
-		AdselectionAdWithBid:                          adselectionclient.NewAdWithBidClient(cc),
-		AdselectionAddAdSelectionOverrideRequest:      adselectionclient.NewAddAdSelectionOverrideRequestClient(cc),
-		AdselectionRemoveAdSelectionFromOutcomesOverrideRequest: adselectionclient.NewRemoveAdSelectionFromOutcomesOverrideRequestClient(cc),
+		handles:                                                 handlepb.NewHandleStoreServiceClient(cc),
+		AccessibilityCaptioningManager:                          accessibilityclient.NewCaptioningManagerClient(cc),
+		AccessibilityEvent:                                      accessibilityclient.NewEventClient(cc),
+		AccessibilityManager:                                    accessibilityclient.NewManagerClient(cc),
+		AccessibilityNodeInfo:                                   accessibilityclient.NewNodeInfoClient(cc),
+		AccessibilityRecord:                                     accessibilityclient.NewRecordClient(cc),
+		AccessibilityWindowInfo:                                 accessibilityclient.NewWindowInfoClient(cc),
+		AccessibilityserviceAccessibilityGestureEvent:           accessibilityserviceclient.NewAccessibilityGestureEventClient(cc),
+		AccessibilityserviceAccessibilityServiceInfo:            accessibilityserviceclient.NewAccessibilityServiceInfoClient(cc),
+		AccessibilityserviceInputMethod:                         accessibilityserviceclient.NewInputMethodClient(cc),
+		AccountsAccountAuthenticatorActivity:                    accountsclient.NewAccountAuthenticatorActivityClient(cc),
+		AccountsAccountAuthenticatorResponse:                    accountsclient.NewAccountAuthenticatorResponseClient(cc),
+		AccountsAccountManager:                                  accountsclient.NewAccountManagerClient(cc),
+		AccountsAccount:                                         accountsclient.NewAccountClient(cc),
+		AccountsAuthenticatorDescription:                        accountsclient.NewAuthenticatorDescriptionClient(cc),
+		AccountsAuthenticatorException:                          accountsclient.NewAuthenticatorExceptionClient(cc),
+		AccountsException:                                       accountsclient.NewExceptionClient(cc),
+		AccountsNetworkErrorException:                           accountsclient.NewNetworkErrorExceptionClient(cc),
+		AccountsOperationCanceledException:                      accountsclient.NewOperationCanceledExceptionClient(cc),
+		ActionsBooleanAction:                                    actionsclient.NewBooleanActionClient(cc),
+		ActionsCommandAction:                                    actionsclient.NewCommandActionClient(cc),
+		ActionsFloatAction:                                      actionsclient.NewFloatActionClient(cc),
+		ActionsModeAction:                                       actionsclient.NewModeActionClient(cc),
+		AdTvAdManager:                                           adclient.NewTvAdManagerClient(cc),
+		AdTvAdServiceInfo:                                       adclient.NewTvAdServiceInfoClient(cc),
+		AdTvAdView:                                              adclient.NewTvAdViewClient(cc),
+		AdidAdId:                                                adidclient.NewAdIdClient(cc),
+		AdminDelegatedAdminReceiver:                             adminclient.NewDelegatedAdminReceiverClient(cc),
+		AdminDeviceAdminInfo:                                    adminclient.NewDeviceAdminInfoClient(cc),
+		AdminDeviceAdminReceiver:                                adminclient.NewDeviceAdminReceiverClient(cc),
+		AdminDeviceAdminService:                                 adminclient.NewDeviceAdminServiceClient(cc),
+		AdminDevicePolicyManager:                                adminclient.NewDevicePolicyManagerClient(cc),
+		AdminFreezePeriod:                                       adminclient.NewFreezePeriodClient(cc),
+		AdminManagedSubscriptionsPolicy:                         adminclient.NewManagedSubscriptionsPolicyClient(cc),
+		AdminPackagePolicy:                                      adminclient.NewPackagePolicyClient(cc),
+		AdminPolicyUpdateResult:                                 adminclient.NewPolicyUpdateResultClient(cc),
+		AdminSecurityLog:                                        adminclient.NewSecurityLogClient(cc),
+		AdminWifiSsidPolicy:                                     adminclient.NewWifiSsidPolicyClient(cc),
+		AdselectionAdWithBid:                                    adselectionclient.NewAdWithBidClient(cc),
 		AdselectionAddAdSelectionFromOutcomesOverrideRequest:    adselectionclient.NewAddAdSelectionFromOutcomesOverrideRequestClient(cc),
-		AdselectionReportImpressionRequest:                      adselectionclient.NewReportImpressionRequestClient(cc),
-		AdselectionRemoveAdSelectionOverrideRequest:             adselectionclient.NewRemoveAdSelectionOverrideRequestClient(cc),
-		AdselectionPerBuyerDecisionLogic:                        adselectionclient.NewPerBuyerDecisionLogicClient(cc),
+		AdselectionAddAdSelectionOverrideRequest:                adselectionclient.NewAddAdSelectionOverrideRequestClient(cc),
 		AdselectionDecisionLogic:                                adselectionclient.NewDecisionLogicClient(cc),
+		AdselectionPerBuyerDecisionLogic:                        adselectionclient.NewPerBuyerDecisionLogicClient(cc),
+		AdselectionRemoveAdSelectionFromOutcomesOverrideRequest: adselectionclient.NewRemoveAdSelectionFromOutcomesOverrideRequestClient(cc),
+		AdselectionRemoveAdSelectionOverrideRequest:             adselectionclient.NewRemoveAdSelectionOverrideRequestClient(cc),
+		AdselectionReportImpressionRequest:                      adselectionclient.NewReportImpressionRequestClient(cc),
 		AdvancedprotectionAdvancedProtectionManager:             advancedprotectionclient.NewAdvancedProtectionManagerClient(cc),
-		AlarmManager:                                      alarmclient.NewManagerClient(cc),
-		AltitudeConverter:                                 altitudeclient.NewConverterClient(cc),
-		AnimationTransformation:                           animationclient.NewTransformationClient(cc),
-		AnimationAccelerateInterpolator:                   animationclient.NewAccelerateInterpolatorClient(cc),
-		AnimationAccelerateDecelerateInterpolator:         animationclient.NewAccelerateDecelerateInterpolatorClient(cc),
-		AnimationLayoutAnimationController:                animationclient.NewLayoutAnimationControllerClient(cc),
-		AnimationScaleAnimation:                           animationclient.NewScaleAnimationClient(cc),
-		AnimationAnticipateInterpolator:                   animationclient.NewAnticipateInterpolatorClient(cc),
-		AnimationAnticipateOvershootInterpolator:          animationclient.NewAnticipateOvershootInterpolatorClient(cc),
-		AnimationLinearInterpolator:                       animationclient.NewLinearInterpolatorClient(cc),
-		AnimationBounceInterpolator:                       animationclient.NewBounceInterpolatorClient(cc),
-		AnimationAlphaAnimation:                           animationclient.NewAlphaAnimationClient(cc),
-		AnimationPathInterpolator:                         animationclient.NewPathInterpolatorClient(cc),
-		AnimationUtils:                                    animationclient.NewUtilsClient(cc),
-		AnimationOvershootInterpolator:                    animationclient.NewOvershootInterpolatorClient(cc),
-		AnimationDecelerateInterpolator:                   animationclient.NewDecelerateInterpolatorClient(cc),
-		AnimationTranslateAnimation:                       animationclient.NewTranslateAnimationClient(cc),
-		AnimationSet:                                      animationclient.NewSetClient(cc),
-		AnimationCycleInterpolator:                        animationclient.NewCycleInterpolatorClient(cc),
-		AnimationRotateAnimation:                          animationclient.NewRotateAnimationClient(cc),
-		AnimationGridLayoutAnimationController:            animationclient.NewGridLayoutAnimationControllerClient(cc),
-		AnimationStateListAnimator:                        animationclient.NewStateListAnimatorClient(cc),
-		AnimationRectEvaluator:                            animationclient.NewRectEvaluatorClient(cc),
-		AnimationIntArrayEvaluator:                        animationclient.NewIntArrayEvaluatorClient(cc),
-		AnimationAnimatorSet:                              animationclient.NewAnimatorSetClient(cc),
-		AnimationFloatEvaluator:                           animationclient.NewFloatEvaluatorClient(cc),
-		AnimationPointFEvaluator:                          animationclient.NewPointFEvaluatorClient(cc),
-		AnimationLayoutTransition:                         animationclient.NewLayoutTransitionClient(cc),
-		AnimationFloatArrayEvaluator:                      animationclient.NewFloatArrayEvaluatorClient(cc),
-		AnimationTimeAnimator:                             animationclient.NewTimeAnimatorClient(cc),
-		AnimationAnimatorInflater:                         animationclient.NewAnimatorInflaterClient(cc),
-		AnimationIntEvaluator:                             animationclient.NewIntEvaluatorClient(cc),
-		AnimationObjectAnimator:                           animationclient.NewObjectAnimatorClient(cc),
-		AnimationValueAnimator:                            animationclient.NewValueAnimatorClient(cc),
-		AnimationArgbEvaluator:                            animationclient.NewArgbEvaluatorClient(cc),
-		AppTabActivity:                                    appclient.NewTabActivityClient(cc),
-		AppDialogFragment:                                 appclient.NewDialogFragmentClient(cc),
-		AppProgressDialog:                                 appclient.NewProgressDialogClient(cc),
-		AppWallpaperColors:                                appclient.NewWallpaperColorsClient(cc),
-		AppLocaleConfig:                                   appclient.NewLocaleConfigClient(cc),
-		AppListFragment:                                   appclient.NewListFragmentClient(cc),
-		AppGrammaticalInflectionManager:                   appclient.NewGrammaticalInflectionManagerClient(cc),
-		AppMediaRouteActionProvider:                       appclient.NewMediaRouteActionProviderClient(cc),
-		AppNotificationChannelGroup:                       appclient.NewNotificationChannelGroupClient(cc),
-		AppSyncNotedAppOp:                                 appclient.NewSyncNotedAppOpClient(cc),
-		AppFragmentBreadCrumbs:                            appclient.NewFragmentBreadCrumbsClient(cc),
-		AppWallpaperInfo:                                  appclient.NewWallpaperInfoClient(cc),
-		AppSearchManager:                                  appclient.NewSearchManagerClient(cc),
-		AppListActivity:                                   appclient.NewListActivityClient(cc),
-		AppDialog:                                         appclient.NewDialogClient(cc),
-		AppActivityManager:                                appclient.NewActivityManagerClient(cc),
-		AppUiModeManager:                                  appclient.NewUiModeManagerClient(cc),
-		AppAliasActivity:                                  appclient.NewAliasActivityClient(cc),
-		AppAuthenticationRequiredException:                appclient.NewAuthenticationRequiredExceptionClient(cc),
-		AppRemoteAction:                                   appclient.NewRemoteActionClient(cc),
-		AppComponentFactory:                               appclient.NewComponentFactoryClient(cc),
-		AppActivityGroup:                                  appclient.NewActivityGroupClient(cc),
+		AlarmManager:                                            alarmclient.NewManagerClient(cc),
+		AltitudeConverter:                                       altitudeclient.NewConverterClient(cc),
+		AnimationAccelerateDecelerateInterpolator:               animationclient.NewAccelerateDecelerateInterpolatorClient(cc),
+		AnimationAccelerateInterpolator:                         animationclient.NewAccelerateInterpolatorClient(cc),
+		AnimationAlphaAnimation:                                 animationclient.NewAlphaAnimationClient(cc),
+		AnimationAnimatorInflater:                               animationclient.NewAnimatorInflaterClient(cc),
+		AnimationAnimatorSet:                                    animationclient.NewAnimatorSetClient(cc),
+		AnimationAnticipateInterpolator:                         animationclient.NewAnticipateInterpolatorClient(cc),
+		AnimationAnticipateOvershootInterpolator:                animationclient.NewAnticipateOvershootInterpolatorClient(cc),
+		AnimationArgbEvaluator:                                  animationclient.NewArgbEvaluatorClient(cc),
+		AnimationBounceInterpolator:                             animationclient.NewBounceInterpolatorClient(cc),
+		AnimationCycleInterpolator:                              animationclient.NewCycleInterpolatorClient(cc),
+		AnimationDecelerateInterpolator:                         animationclient.NewDecelerateInterpolatorClient(cc),
+		AnimationFloatArrayEvaluator:                            animationclient.NewFloatArrayEvaluatorClient(cc),
+		AnimationFloatEvaluator:                                 animationclient.NewFloatEvaluatorClient(cc),
+		AnimationGridLayoutAnimationController:                  animationclient.NewGridLayoutAnimationControllerClient(cc),
+		AnimationIntArrayEvaluator:                              animationclient.NewIntArrayEvaluatorClient(cc),
+		AnimationIntEvaluator:                                   animationclient.NewIntEvaluatorClient(cc),
+		AnimationLayoutAnimationController:                      animationclient.NewLayoutAnimationControllerClient(cc),
+		AnimationLayoutTransition:                               animationclient.NewLayoutTransitionClient(cc),
+		AnimationLinearInterpolator:                             animationclient.NewLinearInterpolatorClient(cc),
+		AnimationObjectAnimator:                                 animationclient.NewObjectAnimatorClient(cc),
+		AnimationOvershootInterpolator:                          animationclient.NewOvershootInterpolatorClient(cc),
+		AnimationPathInterpolator:                               animationclient.NewPathInterpolatorClient(cc),
+		AnimationPointFEvaluator:                                animationclient.NewPointFEvaluatorClient(cc),
+		AnimationRectEvaluator:                                  animationclient.NewRectEvaluatorClient(cc),
+		AnimationRotateAnimation:                                animationclient.NewRotateAnimationClient(cc),
+		AnimationScaleAnimation:                                 animationclient.NewScaleAnimationClient(cc),
+		AnimationSet:                                            animationclient.NewSetClient(cc),
+		AnimationStateListAnimator:                              animationclient.NewStateListAnimatorClient(cc),
+		AnimationTimeAnimator:                                   animationclient.NewTimeAnimatorClient(cc),
+		AnimationTransformation:                                 animationclient.NewTransformationClient(cc),
+		AnimationTranslateAnimation:                             animationclient.NewTranslateAnimationClient(cc),
+		AnimationUtils:                                          animationclient.NewUtilsClient(cc),
+		AnimationValueAnimator:                                  animationclient.NewValueAnimatorClient(cc),
+		AppActivityGroup:                                        appclient.NewActivityGroupClient(cc),
+		AppActivityManager:                                      appclient.NewActivityManagerClient(cc),
+		AppActivity:                                             appclient.NewActivityClient(cc),
+		AppAliasActivity:                                        appclient.NewAliasActivityClient(cc),
+		AppAuthenticationRequiredException:                      appclient.NewAuthenticationRequiredExceptionClient(cc),
+		AppAutomaticZenRule:                                     appclient.NewAutomaticZenRuleClient(cc),
+		AppBackgroundServiceStartNotAllowedException:            appclient.NewBackgroundServiceStartNotAllowedExceptionClient(cc),
+		AppBundle:                 appclient.NewBundleClient(cc),
+		AppCancellationSignal:     appclient.NewCancellationSignalClient(cc),
+		AppComponentFactory:       appclient.NewComponentFactoryClient(cc),
+		AppDatePickerDialog:       appclient.NewDatePickerDialogClient(cc),
+		AppDialogFragment:         appclient.NewDialogFragmentClient(cc),
+		AppDialog:                 appclient.NewDialogClient(cc),
+		AppExpandableListActivity: appclient.NewExpandableListActivityClient(cc),
+		AppForegroundServiceStartNotAllowedException: appclient.NewForegroundServiceStartNotAllowedExceptionClient(cc),
+		AppFragmentBreadCrumbs:                       appclient.NewFragmentBreadCrumbsClient(cc),
+		AppFragment:                                  appclient.NewFragmentClient(cc),
+		AppGameManager:                               appclient.NewGameManagerClient(cc),
+		AppGameState:                                 appclient.NewGameStateClient(cc),
+		AppGrammaticalInflectionManager:              appclient.NewGrammaticalInflectionManagerClient(cc),
+		AppInstrumentation:                           appclient.NewInstrumentationClient(cc),
+		AppIntent:                                    appclient.NewIntentClient(cc),
+		AppInvalidForegroundServiceTypeException:     appclient.NewInvalidForegroundServiceTypeExceptionClient(cc),
+		AppListActivity:                              appclient.NewListActivityClient(cc),
+		AppListFragment:                              appclient.NewListFragmentClient(cc),
+		AppLocalActivityManager:                      appclient.NewLocalActivityManagerClient(cc),
+		AppLocaleConfig:                              appclient.NewLocaleConfigClient(cc),
+		AppLocaleManager:                             appclient.NewLocaleManagerClient(cc),
+		AppMediaRouteActionProvider:                  appclient.NewMediaRouteActionProviderClient(cc),
+		AppMediaRouteButton:                          appclient.NewMediaRouteButtonClient(cc),
+		AppMissingForegroundServiceTypeException:     appclient.NewMissingForegroundServiceTypeExceptionClient(cc),
+		AppNativeActivity:                            appclient.NewNativeActivityClient(cc),
+		AppNotificationChannelGroup:                  appclient.NewNotificationChannelGroupClient(cc),
+		AppOpsManager:                                appclient.NewOpsManagerClient(cc),
+		AppPresentation:                              appclient.NewPresentationClient(cc),
+		AppProgressDialog:                            appclient.NewProgressDialogClient(cc),
+		AppRecoverableSecurityException:              appclient.NewRecoverableSecurityExceptionClient(cc),
+		AppRemoteAction:                              appclient.NewRemoteActionClient(cc),
+		AppSearchManager:                             appclient.NewSearchManagerClient(cc),
 		AppStartForegroundCalledOnStoppedServiceException: appclient.NewStartForegroundCalledOnStoppedServiceExceptionClient(cc),
-		AppActivity:                                       appclient.NewActivityClient(cc),
-		AppIntent:                                         appclient.NewIntentClient(cc),
-		AppLocaleManager:                                  appclient.NewLocaleManagerClient(cc),
-		AppWallpaperManager:                               appclient.NewWallpaperManagerClient(cc),
-		AppInvalidForegroundServiceTypeException:          appclient.NewInvalidForegroundServiceTypeExceptionClient(cc),
-		AppGameManager:                                    appclient.NewGameManagerClient(cc),
-		AppInstrumentation:                                appclient.NewInstrumentationClient(cc),
-		AppMissingForegroundServiceTypeException:          appclient.NewMissingForegroundServiceTypeExceptionClient(cc),
-		AppTimePickerDialog:                               appclient.NewTimePickerDialogClient(cc),
-		AppCancellationSignal:                             appclient.NewCancellationSignalClient(cc),
-		AppOpsManager:                                     appclient.NewOpsManagerClient(cc),
-		AppRecoverableSecurityException:                   appclient.NewRecoverableSecurityExceptionClient(cc),
-		AppBundle:                                         appclient.NewBundleClient(cc),
-		AppMediaRouteButton:                               appclient.NewMediaRouteButtonClient(cc),
-		AppForegroundServiceStartNotAllowedException:      appclient.NewForegroundServiceStartNotAllowedExceptionClient(cc),
 		AppStatusBarManager:                               appclient.NewStatusBarManagerClient(cc),
-		AppExpandableListActivity:                         appclient.NewExpandableListActivityClient(cc),
-		AppFragment:                                       appclient.NewFragmentClient(cc),
-		AppBackgroundServiceStartNotAllowedException:      appclient.NewBackgroundServiceStartNotAllowedExceptionClient(cc),
-		AppDatePickerDialog:                               appclient.NewDatePickerDialogClient(cc),
-		AppAutomaticZenRule:                               appclient.NewAutomaticZenRuleClient(cc),
-		AppLocalActivityManager:                           appclient.NewLocalActivityManagerClient(cc),
-		AppNativeActivity:                                 appclient.NewNativeActivityClient(cc),
-		AppPresentation:                                   appclient.NewPresentationClient(cc),
-		AppGameState:                                      appclient.NewGameStateClient(cc),
+		AppSyncNotedAppOp:                                 appclient.NewSyncNotedAppOpClient(cc),
+		AppTabActivity:                                    appclient.NewTabActivityClient(cc),
+		AppTimePickerDialog:                               appclient.NewTimePickerDialogClient(cc),
+		AppUiModeManager:                                  appclient.NewUiModeManagerClient(cc),
+		AppWallpaperColors:                                appclient.NewWallpaperColorsClient(cc),
+		AppWallpaperInfo:                                  appclient.NewWallpaperInfoClient(cc),
+		AppWallpaperManager:                               appclient.NewWallpaperManagerClient(cc),
+		AppfunctionsAppFunctionException:                  appfunctionsclient.NewAppFunctionExceptionClient(cc),
 		AppfunctionsAppFunctionManager:                    appfunctionsclient.NewAppFunctionManagerClient(cc),
 		AppfunctionsExecuteAppFunctionResponse:            appfunctionsclient.NewExecuteAppFunctionResponseClient(cc),
-		AppfunctionsAppFunctionException:                  appfunctionsclient.NewAppFunctionExceptionClient(cc),
-		AppsearchPropertyPath:                             appsearchclient.NewPropertyPathClient(cc),
 		AppsearchAppSearchManager:                         appsearchclient.NewAppSearchManagerClient(cc),
 		AppsearchCommitBlobResponse:                       appsearchclient.NewCommitBlobResponseClient(cc),
-		AppsearchRemoveBlobResponse:                       appsearchclient.NewRemoveBlobResponseClient(cc),
-		AppsearchPackageIdentifier:                        appsearchclient.NewPackageIdentifierClient(cc),
 		AppsearchEmbeddingVector:                          appsearchclient.NewEmbeddingVectorClient(cc),
-		AppsearchOpenBlobForWriteResponse:                 appsearchclient.NewOpenBlobForWriteResponseClient(cc),
 		AppsearchOpenBlobForReadResponse:                  appsearchclient.NewOpenBlobForReadResponseClient(cc),
+		AppsearchOpenBlobForWriteResponse:                 appsearchclient.NewOpenBlobForWriteResponseClient(cc),
+		AppsearchPackageIdentifier:                        appsearchclient.NewPackageIdentifierClient(cc),
+		AppsearchPropertyPath:                             appsearchclient.NewPropertyPathClient(cc),
+		AppsearchRemoveBlobResponse:                       appsearchclient.NewRemoveBlobResponseClient(cc),
 		AppsetidAppSetId:                                  appsetidclient.NewAppSetIdClient(cc),
-		AppwidgetAppWidgetHostView:                        appwidgetclient.NewAppWidgetHostViewClient(cc),
-		AppwidgetAppWidgetProvider:                        appwidgetclient.NewAppWidgetProviderClient(cc),
-		AppwidgetAppWidgetProviderInfo:                    appwidgetclient.NewAppWidgetProviderInfoClient(cc),
-		AppwidgetAppWidgetManager:                         appwidgetclient.NewAppWidgetManagerClient(cc),
 		AppwidgetAppWidgetHost:                            appwidgetclient.NewAppWidgetHostClient(cc),
+		AppwidgetAppWidgetHostView:                        appwidgetclient.NewAppWidgetHostViewClient(cc),
+		AppwidgetAppWidgetManager:                         appwidgetclient.NewAppWidgetManagerClient(cc),
+		AppwidgetAppWidgetProviderInfo:                    appwidgetclient.NewAppWidgetProviderInfoClient(cc),
+		AppwidgetAppWidgetProvider:                        appwidgetclient.NewAppWidgetProviderClient(cc),
 		AssistContent:                                     assistclient.NewContentClient(cc),
 		AssistStructure:                                   assistclient.NewStructureClient(cc),
+		AudiofxBassBoost:                                  audiofxclient.NewBassBoostClient(cc),
+		AudiofxDynamicsProcessing:                         audiofxclient.NewDynamicsProcessingClient(cc),
+		AudiofxEnvironmentalReverb:                        audiofxclient.NewEnvironmentalReverbClient(cc),
+		AudiofxEqualizer:                                  audiofxclient.NewEqualizerClient(cc),
+		AudiofxLoudnessEnhancer:                           audiofxclient.NewLoudnessEnhancerClient(cc),
 		AudiofxPresetReverb:                               audiofxclient.NewPresetReverbClient(cc),
 		AudiofxVirtualizer:                                audiofxclient.NewVirtualizerClient(cc),
 		AudiofxVisualizer:                                 audiofxclient.NewVisualizerClient(cc),
-		AudiofxEqualizer:                                  audiofxclient.NewEqualizerClient(cc),
-		AudiofxBassBoost:                                  audiofxclient.NewBassBoostClient(cc),
-		AudiofxLoudnessEnhancer:                           audiofxclient.NewLoudnessEnhancerClient(cc),
-		AudiofxDynamicsProcessing:                         audiofxclient.NewDynamicsProcessingClient(cc),
-		AudiofxEnvironmentalReverb:                        audiofxclient.NewEnvironmentalReverbClient(cc),
 		AudiomanagerAudioManager:                          audiomanagerclient.NewAudioManagerClient(cc),
 		AudiorecordAudioRecord:                            audiorecordclient.NewAudioRecordClient(cc),
-		AutofillTextValueSanitizer:                        autofillclient.NewTextValueSanitizerClient(cc),
 		AutofillDateTransformation:                        autofillclient.NewDateTransformationClient(cc),
-		AutofillLuhnChecksumValidator:                     autofillclient.NewLuhnChecksumValidatorClient(cc),
-		AutofillSavedDatasetsInfo:                         autofillclient.NewSavedDatasetsInfoClient(cc),
-		AutofillInlinePresentation:                        autofillclient.NewInlinePresentationClient(cc),
 		AutofillDateValueSanitizer:                        autofillclient.NewDateValueSanitizerClient(cc),
+		AutofillInlinePresentation:                        autofillclient.NewInlinePresentationClient(cc),
+		AutofillLuhnChecksumValidator:                     autofillclient.NewLuhnChecksumValidatorClient(cc),
 		AutofillRegexValidator:                            autofillclient.NewRegexValidatorClient(cc),
-		AwareIdentityChangedListener:                      awareclient.NewIdentityChangedListenerClient(cc),
+		AutofillSavedDatasetsInfo:                         autofillclient.NewSavedDatasetsInfoClient(cc),
+		AutofillTextValueSanitizer:                        autofillclient.NewTextValueSanitizerClient(cc),
 		AwareAttachCallback:                               awareclient.NewAttachCallbackClient(cc),
-		AwareResources:                                    awareclient.NewResourcesClient(cc),
-		AwareParcelablePeerHandle:                         awareclient.NewParcelablePeerHandleClient(cc),
 		AwareDiscoverySessionCallback:                     awareclient.NewDiscoverySessionCallbackClient(cc),
+		AwareIdentityChangedListener:                      awareclient.NewIdentityChangedListenerClient(cc),
+		AwareParcelablePeerHandle:                         awareclient.NewParcelablePeerHandleClient(cc),
+		AwareResources:                                    awareclient.NewResourcesClient(cc),
 		AwareWifiAwareManager:                             awareclient.NewWifiAwareManagerClient(cc),
 		BackupAgentHelper:                                 backupclient.NewAgentHelperClient(cc),
 		BackupFileBackupHelper:                            backupclient.NewFileBackupHelperClient(cc),
-		BackupSharedPreferencesBackupHelper:               backupclient.NewSharedPreferencesBackupHelperClient(cc),
 		BackupManager:                                     backupclient.NewManagerClient(cc),
+		BackupSharedPreferencesBackupHelper:               backupclient.NewSharedPreferencesBackupHelperClient(cc),
 		BatteryManager:                                    batteryclient.NewManagerClient(cc),
 		BiometricManager:                                  biometricclient.NewManagerClient(cc),
 		BiometricsPromptContentItemBulletedText:           biometricsclient.NewPromptContentItemBulletedTextClient(cc),
 		BiometricsPromptContentItemPlainText:              biometricsclient.NewPromptContentItemPlainTextClient(cc),
 		BlobStoreManager:                                  blobclient.NewStoreManagerClient(cc),
-		BluetoothManager:                                  bluetoothclient.NewManagerClient(cc),
-		BluetoothHidDeviceAppQosSettings:                  bluetoothclient.NewHidDeviceAppQosSettingsClient(cc),
-		BluetoothLeAudioCodecStatus:                       bluetoothclient.NewLeAudioCodecStatusClient(cc),
-		BluetoothHidDeviceAppSdpSettings:                  bluetoothclient.NewHidDeviceAppSdpSettingsClient(cc),
 		BluetoothGattCharacteristic:                       bluetoothclient.NewGattCharacteristicClient(cc),
-		BluetoothSocketException:                          bluetoothclient.NewSocketExceptionClient(cc),
 		BluetoothGattDescriptor:                           bluetoothclient.NewGattDescriptorClient(cc),
 		BluetoothGattService:                              bluetoothclient.NewGattServiceClient(cc),
+		BluetoothHidDeviceAppQosSettings:                  bluetoothclient.NewHidDeviceAppQosSettingsClient(cc),
+		BluetoothHidDeviceAppSdpSettings:                  bluetoothclient.NewHidDeviceAppSdpSettingsClient(cc),
+		BluetoothLeAudioCodecStatus:                       bluetoothclient.NewLeAudioCodecStatusClient(cc),
+		BluetoothManager:                                  bluetoothclient.NewManagerClient(cc),
+		BluetoothSocketException:                          bluetoothclient.NewSocketExceptionClient(cc),
 		BrowseMediaBrowser:                                browseclient.NewMediaBrowserClient(cc),
 		BuildBuild:                                        buildclient.NewBuildClient(cc),
 		CameraManager:                                     cameraclient.NewManagerClient(cc),
-		Camera2MultiResolutionImageReader:                 camera2client.NewMultiResolutionImageReaderClient(cc),
 		Camera2CameraAccessException:                      camera2client.NewCameraAccessExceptionClient(cc),
 		Camera2DngCreator:                                 camera2client.NewDngCreatorClient(cc),
-		CarrierMessagingClientService:                     carrierclient.NewMessagingClientServiceClient(cc),
-		CarrierMessagePdu:                                 carrierclient.NewMessagePduClient(cc),
+		Camera2MultiResolutionImageReader:                 camera2client.NewMultiResolutionImageReaderClient(cc),
 		CarrierIdentifier:                                 carrierclient.NewIdentifierClient(cc),
+		CarrierMessagePdu:                                 carrierclient.NewMessagePduClient(cc),
+		CarrierMessagingClientService:                     carrierclient.NewMessagingClientServiceClient(cc),
 		CdmaCellLocation:                                  cdmaclient.NewCellLocationClient(cc),
 		ChooserTarget:                                     chooserclient.NewTargetClient(cc),
 		ClassificationFieldClassification:                 classificationclient.NewFieldClassificationClient(cc),
-		ClipboardManager:                                  clipboardclient.NewManagerClient(cc),
 		ClipboardClipData:                                 clipboardclient.NewClipDataClient(cc),
+		ClipboardManager:                                  clipboardclient.NewManagerClient(cc),
 		CommonComponentAdData:                             commonclient.NewComponentAdDataClient(cc),
-		CompanionDevicePresenceEvent:                      companionclient.NewDevicePresenceEventClient(cc),
 		CompanionDeviceManager:                            companionclient.NewDeviceManagerClient(cc),
+		CompanionDevicePresenceEvent:                      companionclient.NewDevicePresenceEventClient(cc),
 		ConnectHealthConnectManager:                       connectclient.NewHealthConnectManagerClient(cc),
 		ContactsContract:                                  contactsclient.NewContractClient(cc),
 		ContentRestrictionsManager:                        contentclient.NewRestrictionsManagerClient(cc),
@@ -1563,946 +1563,946 @@ func NewClient(cc grpc.ClientConnInterface) *Client {
 		CustomaudienceAddCustomAudienceOverrideRequest:    customaudienceclient.NewAddCustomAudienceOverrideRequestClient(cc),
 		CustomaudienceRemoveCustomAudienceOverrideRequest: customaudienceclient.NewRemoveCustomAudienceOverrideRequestClient(cc),
 		DataNetworkSlicingConfig:                          dataclient.NewNetworkSlicingConfigClient(cc),
-		DatabaseUtils:                                     databaseclient.NewUtilsClient(cc),
-		DatabaseCursorWindow:                              databaseclient.NewCursorWindowClient(cc),
-		DatabaseSQLException:                              databaseclient.NewSQLExceptionClient(cc),
-		DatabaseCursorIndexOutOfBoundsException:           databaseclient.NewCursorIndexOutOfBoundsExceptionClient(cc),
-		DatabaseDataSetObservable:                         databaseclient.NewDataSetObservableClient(cc),
-		DatabaseCrossProcessCursorWrapper:                 databaseclient.NewCrossProcessCursorWrapperClient(cc),
-		DatabaseDefaultDatabaseErrorHandler:               databaseclient.NewDefaultDatabaseErrorHandlerClient(cc),
-		DatabaseCursorWrapper:                             databaseclient.NewCursorWrapperClient(cc),
-		DatabaseContentObservable:                         databaseclient.NewContentObservableClient(cc),
-		DatabaseMatrixCursor:                              databaseclient.NewMatrixCursorClient(cc),
 		DatabaseCharArrayBuffer:                           databaseclient.NewCharArrayBufferClient(cc),
-		DatabaseStaleDataException:                        databaseclient.NewStaleDataExceptionClient(cc),
-		DatabaseMergeCursor:                               databaseclient.NewMergeCursorClient(cc),
+		DatabaseContentObservable:                         databaseclient.NewContentObservableClient(cc),
+		DatabaseCrossProcessCursorWrapper:                 databaseclient.NewCrossProcessCursorWrapperClient(cc),
+		DatabaseCursorIndexOutOfBoundsException:           databaseclient.NewCursorIndexOutOfBoundsExceptionClient(cc),
 		DatabaseCursorJoiner:                              databaseclient.NewCursorJoinerClient(cc),
 		DatabaseCursorWindowAllocationException:           databaseclient.NewCursorWindowAllocationExceptionClient(cc),
+		DatabaseCursorWindow:                              databaseclient.NewCursorWindowClient(cc),
+		DatabaseCursorWrapper:                             databaseclient.NewCursorWrapperClient(cc),
+		DatabaseDataSetObservable:                         databaseclient.NewDataSetObservableClient(cc),
+		DatabaseDefaultDatabaseErrorHandler:               databaseclient.NewDefaultDatabaseErrorHandlerClient(cc),
+		DatabaseMatrixCursor:                              databaseclient.NewMatrixCursorClient(cc),
+		DatabaseMergeCursor:                               databaseclient.NewMergeCursorClient(cc),
+		DatabaseSQLException:                              databaseclient.NewSQLExceptionClient(cc),
+		DatabaseStaleDataException:                        databaseclient.NewStaleDataExceptionClient(cc),
+		DatabaseUtils:                                     databaseclient.NewUtilsClient(cc),
 		DatatypesExerciseRoute:                            datatypesclient.NewExerciseRouteClient(cc),
 		DevicelockDeviceLockManager:                       devicelockclient.NewDeviceLockManagerClient(cc),
-		DisplayWindowManager:                              displayclient.NewWindowManagerClient(cc),
 		DisplayManager:                                    displayclient.NewManagerClient(cc),
+		DisplayWindowManager:                              displayclient.NewWindowManagerClient(cc),
 		DisplayhashDisplayHashManager:                     displayhashclient.NewDisplayHashManagerClient(cc),
 		DisplayhashVerifiedDisplayHash:                    displayhashclient.NewVerifiedDisplayHashClient(cc),
 		DomainVerificationManager:                         domainclient.NewVerificationManagerClient(cc),
 		DownloadManager:                                   downloadclient.NewManagerClient(cc),
-		DrawableGradientDrawable:                          drawableclient.NewGradientDrawableClient(cc),
-		DrawablePaintDrawable:                             drawableclient.NewPaintDrawableClient(cc),
-		DrawableLevelListDrawable:                         drawableclient.NewLevelListDrawableClient(cc),
+		DrawableAdaptiveIconDrawable:                      drawableclient.NewAdaptiveIconDrawableClient(cc),
 		DrawableAnimatedImageDrawable:                     drawableclient.NewAnimatedImageDrawableClient(cc),
 		DrawableAnimatedStateListDrawable:                 drawableclient.NewAnimatedStateListDrawableClient(cc),
+		DrawableAnimatedVectorDrawable:                    drawableclient.NewAnimatedVectorDrawableClient(cc),
 		DrawableAnimationDrawable:                         drawableclient.NewAnimationDrawableClient(cc),
-		DrawableNinePatchDrawable:                         drawableclient.NewNinePatchDrawableClient(cc),
+		DrawableBitmapDrawable:                            drawableclient.NewBitmapDrawableClient(cc),
+		DrawableClipDrawable:                              drawableclient.NewClipDrawableClient(cc),
+		DrawableColorDrawable:                             drawableclient.NewColorDrawableClient(cc),
+		DrawableColorStateListDrawable:                    drawableclient.NewColorStateListDrawableClient(cc),
+		DrawableContainer:                                 drawableclient.NewContainerClient(cc),
+		DrawableGradientDrawable:                          drawableclient.NewGradientDrawableClient(cc),
 		DrawableInsetDrawable:                             drawableclient.NewInsetDrawableClient(cc),
+		DrawableLayerDrawable:                             drawableclient.NewLayerDrawableClient(cc),
+		DrawableLevelListDrawable:                         drawableclient.NewLevelListDrawableClient(cc),
+		DrawableNinePatchDrawable:                         drawableclient.NewNinePatchDrawableClient(cc),
+		DrawablePaintDrawable:                             drawableclient.NewPaintDrawableClient(cc),
+		DrawablePictureDrawable:                           drawableclient.NewPictureDrawableClient(cc),
+		DrawableRippleDrawable:                            drawableclient.NewRippleDrawableClient(cc),
 		DrawableRotateDrawable:                            drawableclient.NewRotateDrawableClient(cc),
 		DrawableScaleDrawable:                             drawableclient.NewScaleDrawableClient(cc),
-		DrawableRippleDrawable:                            drawableclient.NewRippleDrawableClient(cc),
-		DrawableTransitionDrawable:                        drawableclient.NewTransitionDrawableClient(cc),
-		DrawableBitmapDrawable:                            drawableclient.NewBitmapDrawableClient(cc),
-		DrawableLayerDrawable:                             drawableclient.NewLayerDrawableClient(cc),
-		DrawableClipDrawable:                              drawableclient.NewClipDrawableClient(cc),
-		DrawableAnimatedVectorDrawable:                    drawableclient.NewAnimatedVectorDrawableClient(cc),
-		DrawableColorDrawable:                             drawableclient.NewColorDrawableClient(cc),
-		DrawableAdaptiveIconDrawable:                      drawableclient.NewAdaptiveIconDrawableClient(cc),
-		DrawablePictureDrawable:                           drawableclient.NewPictureDrawableClient(cc),
-		DrawableColorStateListDrawable:                    drawableclient.NewColorStateListDrawableClient(cc),
 		DrawableShapeDrawable:                             drawableclient.NewShapeDrawableClient(cc),
 		DrawableStateListDrawable:                         drawableclient.NewStateListDrawableClient(cc),
-		DrawableContainer:                                 drawableclient.NewContainerClient(cc),
+		DrawableTransitionDrawable:                        drawableclient.NewTransitionDrawableClient(cc),
 		DrawableVectorDrawable:                            drawableclient.NewVectorDrawableClient(cc),
 		DreamsDreamService:                                dreamsclient.NewDreamServiceClient(cc),
-		DrmStore:                                          drmclient.NewStoreClient(cc),
-		DrmErrorEvent:                                     drmclient.NewErrorEventClient(cc),
 		DrmConvertedStatus:                                drmclient.NewConvertedStatusClient(cc),
-		DrmInfoRequest:                                    drmclient.NewInfoRequestClient(cc),
+		DrmErrorEvent:                                     drmclient.NewErrorEventClient(cc),
 		DrmInfoEvent:                                      drmclient.NewInfoEventClient(cc),
-		DrmUtils:                                          drmclient.NewUtilsClient(cc),
+		DrmInfoRequest:                                    drmclient.NewInfoRequestClient(cc),
 		DrmInfo:                                           drmclient.NewInfoClient(cc),
 		DrmInfoStatus:                                     drmclient.NewInfoStatusClient(cc),
-		DrmSupportInfo:                                    drmclient.NewSupportInfoClient(cc),
-		DrmRights:                                         drmclient.NewRightsClient(cc),
 		DrmManagerClient:                                  drmclient.NewManagerClientClient(cc),
+		DrmRights:                                         drmclient.NewRightsClient(cc),
+		DrmStore:                                          drmclient.NewStoreClient(cc),
+		DrmSupportInfo:                                    drmclient.NewSupportInfoClient(cc),
+		DrmUtils:                                          drmclient.NewUtilsClient(cc),
 		EnvironmentEnvironment:                            environmentclient.NewEnvironmentClient(cc),
 		EuiccInfo:                                         euiccclient.NewInfoClient(cc),
 		EuiccManager:                                      euiccclient.NewManagerClient(cc),
-		ExceptionsIkeInternalException:                    exceptionsclient.NewIkeInternalExceptionClient(cc),
-		ExceptionsIkeIOException:                          exceptionsclient.NewIkeIOExceptionClient(cc),
 		ExceptionsAdServicesException:                     exceptionsclient.NewAdServicesExceptionClient(cc),
-		ExceptionsIkeTimeoutException:                     exceptionsclient.NewIkeTimeoutExceptionClient(cc),
-		ExceptionsIkeNetworkLostException:                 exceptionsclient.NewIkeNetworkLostExceptionClient(cc),
-		ExceptionsInvalidKeException:                      exceptionsclient.NewInvalidKeExceptionClient(cc),
-		ExceptionsInvalidSelectorsException:               exceptionsclient.NewInvalidSelectorsExceptionClient(cc),
 		ExceptionsAppSearchException:                      exceptionsclient.NewAppSearchExceptionClient(cc),
+		ExceptionsIkeIOException:                          exceptionsclient.NewIkeIOExceptionClient(cc),
+		ExceptionsIkeInternalException:                    exceptionsclient.NewIkeInternalExceptionClient(cc),
+		ExceptionsIkeNetworkLostException:                 exceptionsclient.NewIkeNetworkLostExceptionClient(cc),
+		ExceptionsIkeTimeoutException:                     exceptionsclient.NewIkeTimeoutExceptionClient(cc),
+		ExceptionsInvalidKeException:                      exceptionsclient.NewInvalidKeExceptionClient(cc),
 		ExceptionsInvalidMajorVersionException:            exceptionsclient.NewInvalidMajorVersionExceptionClient(cc),
+		ExceptionsInvalidSelectorsException:               exceptionsclient.NewInvalidSelectorsExceptionClient(cc),
 		FingerprintManager:                                fingerprintclient.NewManagerClient(cc),
 		FlaggingAconfigStorageReadException:               flaggingclient.NewAconfigStorageReadExceptionClient(cc),
 		FontsFontStyle:                                    fontsclient.NewFontStyleClient(cc),
 		FontsFontVariationAxis:                            fontsclient.NewFontVariationAxisClient(cc),
 		FormatDateFormat:                                  formatclient.NewDateFormatClient(cc),
-		FormatTime:                                        formatclient.NewTimeClient(cc),
 		FormatDateUtils:                                   formatclient.NewDateUtilsClient(cc),
-		GesturePoint:                                      gestureclient.NewPointClient(cc),
+		FormatTime:                                        formatclient.NewTimeClient(cc),
 		GestureGesture:                                    gestureclient.NewGestureClient(cc),
-		GestureStore:                                      gestureclient.NewStoreClient(cc),
 		GestureOverlayView:                                gestureclient.NewOverlayViewClient(cc),
+		GesturePoint:                                      gestureclient.NewPointClient(cc),
+		GestureStore:                                      gestureclient.NewStoreClient(cc),
 		GestureStroke:                                     gestureclient.NewStrokeClient(cc),
-		GraphicsPathDashPathEffect:                        graphicsclient.NewPathDashPathEffectClient(cc),
-		GraphicsPicture:                                   graphicsclient.NewPictureClient(cc),
-		GraphicsRadialGradient:                            graphicsclient.NewRadialGradientClient(cc),
-		GraphicsShader:                                    graphicsclient.NewShaderClient(cc),
-		GraphicsRect:                                      graphicsclient.NewRectClient(cc),
-		GraphicsBitmapShader:                              graphicsclient.NewBitmapShaderClient(cc),
-		GraphicsRenderNode:                                graphicsclient.NewRenderNodeClient(cc),
-		GraphicsDiscretePathEffect:                        graphicsclient.NewDiscretePathEffectClient(cc),
-		GraphicsRegionIterator:                            graphicsclient.NewRegionIteratorClient(cc),
-		GraphicsNinePatch:                                 graphicsclient.NewNinePatchClient(cc),
-		GraphicsRegion:                                    graphicsclient.NewRegionClient(cc),
-		GraphicsYuvImage:                                  graphicsclient.NewYuvImageClient(cc),
-		GraphicsRuntimeXfermode:                           graphicsclient.NewRuntimeXfermodeClient(cc),
-		GraphicsRuntimeShader:                             graphicsclient.NewRuntimeShaderClient(cc),
-		GraphicsMesh:                                      graphicsclient.NewMeshClient(cc),
-		GraphicsParcelableColorSpace:                      graphicsclient.NewParcelableColorSpaceClient(cc),
-		GraphicsCamera:                                    graphicsclient.NewCameraClient(cc),
-		GraphicsSumPathEffect:                             graphicsclient.NewSumPathEffectClient(cc),
-		GraphicsEmbossMaskFilter:                          graphicsclient.NewEmbossMaskFilterClient(cc),
-		GraphicsHardwareBufferRenderer:                    graphicsclient.NewHardwareBufferRendererClient(cc),
 		GraphicsBitmapFactory:                             graphicsclient.NewBitmapFactoryClient(cc),
-		GraphicsCornerPathEffect:                          graphicsclient.NewCornerPathEffectClient(cc),
-		GraphicsPaintFlagsDrawFilter:                      graphicsclient.NewPaintFlagsDrawFilterClient(cc),
-		GraphicsPoint:                                     graphicsclient.NewPointClient(cc),
-		GraphicsImageFormat:                               graphicsclient.NewImageFormatClient(cc),
-		GraphicsColor:                                     graphicsclient.NewColorClient(cc),
-		GraphicsLightingColorFilter:                       graphicsclient.NewLightingColorFilterClient(cc),
-		GraphicsColorMatrixColorFilter:                    graphicsclient.NewColorMatrixColorFilterClient(cc),
-		GraphicsPathEffect:                                graphicsclient.NewPathEffectClient(cc),
-		GraphicsXfermode:                                  graphicsclient.NewXfermodeClient(cc),
-		GraphicsGainmap:                                   graphicsclient.NewGainmapClient(cc),
-		GraphicsLinearGradient:                            graphicsclient.NewLinearGradientClient(cc),
-		GraphicsMatrix44:                                  graphicsclient.NewMatrix44Client(cc),
-		GraphicsOutline:                                   graphicsclient.NewOutlineClient(cc),
-		GraphicsHardwareRenderer:                          graphicsclient.NewHardwareRendererClient(cc),
+		GraphicsBitmapShader:                              graphicsclient.NewBitmapShaderClient(cc),
 		GraphicsBlendModeColorFilter:                      graphicsclient.NewBlendModeColorFilterClient(cc),
-		GraphicsComposePathEffect:                         graphicsclient.NewComposePathEffectClient(cc),
-		GraphicsSweepGradient:                             graphicsclient.NewSweepGradientClient(cc),
-		GraphicsDashPathEffect:                            graphicsclient.NewDashPathEffectClient(cc),
-		GraphicsInterpolator:                              graphicsclient.NewInterpolatorClient(cc),
-		GraphicsComposeShader:                             graphicsclient.NewComposeShaderClient(cc),
-		GraphicsMatrix:                                    graphicsclient.NewMatrixClient(cc),
 		GraphicsBlurMaskFilter:                            graphicsclient.NewBlurMaskFilterClient(cc),
-		GraphicsRectF:                                     graphicsclient.NewRectFClient(cc),
-		GraphicsPorterDuff:                                graphicsclient.NewPorterDuffClient(cc),
-		GraphicsColorMatrix:                               graphicsclient.NewColorMatrixClient(cc),
+		GraphicsCamera:                                    graphicsclient.NewCameraClient(cc),
 		GraphicsColorFilter:                               graphicsclient.NewColorFilterClient(cc),
-		GraphicsMaskFilter:                                graphicsclient.NewMaskFilterClient(cc),
-		GraphicsSurfaceTexture:                            graphicsclient.NewSurfaceTextureClient(cc),
-		GraphicsRuntimeColorFilter:                        graphicsclient.NewRuntimeColorFilterClient(cc),
-		GraphicsPointF:                                    graphicsclient.NewPointFClient(cc),
-		GraphicsPixelFormat:                               graphicsclient.NewPixelFormatClient(cc),
-		GraphicsPorterDuffColorFilter:                     graphicsclient.NewPorterDuffColorFilterClient(cc),
-		GraphicsPath:                                      graphicsclient.NewPathClient(cc),
-		GraphicsPathMeasure:                               graphicsclient.NewPathMeasureClient(cc),
+		GraphicsColorMatrixColorFilter:                    graphicsclient.NewColorMatrixColorFilterClient(cc),
+		GraphicsColorMatrix:                               graphicsclient.NewColorMatrixClient(cc),
+		GraphicsColor:                                     graphicsclient.NewColorClient(cc),
+		GraphicsComposePathEffect:                         graphicsclient.NewComposePathEffectClient(cc),
+		GraphicsComposeShader:                             graphicsclient.NewComposeShaderClient(cc),
+		GraphicsCornerPathEffect:                          graphicsclient.NewCornerPathEffectClient(cc),
+		GraphicsDashPathEffect:                            graphicsclient.NewDashPathEffectClient(cc),
+		GraphicsDiscretePathEffect:                        graphicsclient.NewDiscretePathEffectClient(cc),
 		GraphicsDrawFilter:                                graphicsclient.NewDrawFilterClient(cc),
+		GraphicsEmbossMaskFilter:                          graphicsclient.NewEmbossMaskFilterClient(cc),
+		GraphicsGainmap:                                   graphicsclient.NewGainmapClient(cc),
+		GraphicsHardwareBufferRenderer:                    graphicsclient.NewHardwareBufferRendererClient(cc),
+		GraphicsHardwareRenderer:                          graphicsclient.NewHardwareRendererClient(cc),
+		GraphicsImageFormat:                               graphicsclient.NewImageFormatClient(cc),
+		GraphicsInterpolator:                              graphicsclient.NewInterpolatorClient(cc),
+		GraphicsLightingColorFilter:                       graphicsclient.NewLightingColorFilterClient(cc),
+		GraphicsLinearGradient:                            graphicsclient.NewLinearGradientClient(cc),
+		GraphicsMaskFilter:                                graphicsclient.NewMaskFilterClient(cc),
+		GraphicsMatrix44:                                  graphicsclient.NewMatrix44Client(cc),
+		GraphicsMatrix:                                    graphicsclient.NewMatrixClient(cc),
+		GraphicsMesh:                                      graphicsclient.NewMeshClient(cc),
+		GraphicsNinePatch:                                 graphicsclient.NewNinePatchClient(cc),
+		GraphicsOutline:                                   graphicsclient.NewOutlineClient(cc),
+		GraphicsPaintFlagsDrawFilter:                      graphicsclient.NewPaintFlagsDrawFilterClient(cc),
+		GraphicsParcelableColorSpace:                      graphicsclient.NewParcelableColorSpaceClient(cc),
+		GraphicsPathDashPathEffect:                        graphicsclient.NewPathDashPathEffectClient(cc),
+		GraphicsPathEffect:                                graphicsclient.NewPathEffectClient(cc),
+		GraphicsPathMeasure:                               graphicsclient.NewPathMeasureClient(cc),
+		GraphicsPath:                                      graphicsclient.NewPathClient(cc),
+		GraphicsPicture:                                   graphicsclient.NewPictureClient(cc),
+		GraphicsPixelFormat:                               graphicsclient.NewPixelFormatClient(cc),
+		GraphicsPointF:                                    graphicsclient.NewPointFClient(cc),
+		GraphicsPoint:                                     graphicsclient.NewPointClient(cc),
+		GraphicsPorterDuffColorFilter:                     graphicsclient.NewPorterDuffColorFilterClient(cc),
+		GraphicsPorterDuff:                                graphicsclient.NewPorterDuffClient(cc),
 		GraphicsPorterDuffXfermode:                        graphicsclient.NewPorterDuffXfermodeClient(cc),
-		GsmSmsMessage:                                     gsmclient.NewSmsMessageClient(cc),
+		GraphicsRadialGradient:                            graphicsclient.NewRadialGradientClient(cc),
+		GraphicsRectF:                                     graphicsclient.NewRectFClient(cc),
+		GraphicsRect:                                      graphicsclient.NewRectClient(cc),
+		GraphicsRegionIterator:                            graphicsclient.NewRegionIteratorClient(cc),
+		GraphicsRegion:                                    graphicsclient.NewRegionClient(cc),
+		GraphicsRenderNode:                                graphicsclient.NewRenderNodeClient(cc),
+		GraphicsRuntimeColorFilter:                        graphicsclient.NewRuntimeColorFilterClient(cc),
+		GraphicsRuntimeShader:                             graphicsclient.NewRuntimeShaderClient(cc),
+		GraphicsRuntimeXfermode:                           graphicsclient.NewRuntimeXfermodeClient(cc),
+		GraphicsShader:                                    graphicsclient.NewShaderClient(cc),
+		GraphicsSumPathEffect:                             graphicsclient.NewSumPathEffectClient(cc),
+		GraphicsSurfaceTexture:                            graphicsclient.NewSurfaceTextureClient(cc),
+		GraphicsSweepGradient:                             graphicsclient.NewSweepGradientClient(cc),
+		GraphicsXfermode:                                  graphicsclient.NewXfermodeClient(cc),
+		GraphicsYuvImage:                                  graphicsclient.NewYuvImageClient(cc),
 		GsmCellLocation:                                   gsmclient.NewCellLocationClient(cc),
-		HardwareGeomagneticField:                          hardwareclient.NewGeomagneticFieldClient(cc),
+		GsmSmsMessage:                                     gsmclient.NewSmsMessageClient(cc),
 		HardwareDisplayLuts:                               hardwareclient.NewDisplayLutsClient(cc),
-		HardwareSyncFence:                                 hardwareclient.NewSyncFenceClient(cc),
+		HardwareGeomagneticField:                          hardwareclient.NewGeomagneticFieldClient(cc),
 		HardwareSensorManager:                             hardwareclient.NewSensorManagerClient(cc),
-		HealthTimerStat:                                   healthclient.NewTimerStatClient(cc),
+		HardwareSyncFence:                                 hardwareclient.NewSyncFenceClient(cc),
 		HealthSystemHealthManager:                         healthclient.NewSystemHealthManagerClient(cc),
+		HealthTimerStat:                                   healthclient.NewTimerStatClient(cc),
 		Health_connectHealthConnectManager:                health_connectclient.NewHealthConnectManagerClient(cc),
 		Hotspot2PasspointConfiguration:                    hotspot2client.NewPasspointConfigurationClient(cc),
 		HpkeXdhKeySpec:                                    hpkeclient.NewXdhKeySpecClient(cc),
+		HttpException:                                     httpclient.NewExceptionClient(cc),
 		HttpInlineExecutionProhibitedException:            httpclient.NewInlineExecutionProhibitedExceptionClient(cc),
 		HttpSslCertificate:                                httpclient.NewSslCertificateClient(cc),
 		HttpSslError:                                      httpclient.NewSslErrorClient(cc),
 		HttpX509TrustManagerExtensions:                    httpclient.NewX509TrustManagerExtensionsClient(cc),
-		HttpException:                                     httpclient.NewExceptionClient(cc),
-		IdentityNoAuthenticationKeyAvailableException:     identityclient.NewNoAuthenticationKeyAvailableExceptionClient(cc),
-		IdentityAlreadyPersonalizedException:              identityclient.NewAlreadyPersonalizedExceptionClient(cc),
-		IdentitySessionTranscriptMismatchException:        identityclient.NewSessionTranscriptMismatchExceptionClient(cc),
-		IdentityCipherSuiteNotSupportedException:          identityclient.NewCipherSuiteNotSupportedExceptionClient(cc),
 		IdentityAccessControlProfileId:                    identityclient.NewAccessControlProfileIdClient(cc),
-		IdentityMessageDecryptionException:                identityclient.NewMessageDecryptionExceptionClient(cc),
-		IdentityDocTypeNotSupportedException:              identityclient.NewDocTypeNotSupportedExceptionClient(cc),
-		IdentityUnknownAuthenticationKeyException:         identityclient.NewUnknownAuthenticationKeyExceptionClient(cc),
-		IdentityEphemeralPublicKeyNotFoundException:       identityclient.NewEphemeralPublicKeyNotFoundExceptionClient(cc),
-		IdentityInvalidRequestMessageException:            identityclient.NewInvalidRequestMessageExceptionClient(cc),
+		IdentityAlreadyPersonalizedException:              identityclient.NewAlreadyPersonalizedExceptionClient(cc),
+		IdentityCipherSuiteNotSupportedException:          identityclient.NewCipherSuiteNotSupportedExceptionClient(cc),
 		IdentityCredentialException:                       identityclient.NewCredentialExceptionClient(cc),
+		IdentityDocTypeNotSupportedException:              identityclient.NewDocTypeNotSupportedExceptionClient(cc),
+		IdentityEphemeralPublicKeyNotFoundException:       identityclient.NewEphemeralPublicKeyNotFoundExceptionClient(cc),
 		IdentityInvalidReaderSignatureException:           identityclient.NewInvalidReaderSignatureExceptionClient(cc),
-		IkeIpv6AddrIdentification:                         ikeclient.NewIpv6AddrIdentificationClient(cc),
+		IdentityInvalidRequestMessageException:            identityclient.NewInvalidRequestMessageExceptionClient(cc),
+		IdentityMessageDecryptionException:                identityclient.NewMessageDecryptionExceptionClient(cc),
+		IdentityNoAuthenticationKeyAvailableException:     identityclient.NewNoAuthenticationKeyAvailableExceptionClient(cc),
+		IdentitySessionTranscriptMismatchException:        identityclient.NewSessionTranscriptMismatchExceptionClient(cc),
+		IdentityUnknownAuthenticationKeyException:         identityclient.NewUnknownAuthenticationKeyExceptionClient(cc),
+		IkeDerAsn1DnIdentification:                        ikeclient.NewDerAsn1DnIdentificationClient(cc),
 		IkeFqdnIdentification:                             ikeclient.NewFqdnIdentificationClient(cc),
-		IkeKeyIdIdentification:                            ikeclient.NewKeyIdIdentificationClient(cc),
-		IkeTunnelConnectionParams:                         ikeclient.NewTunnelConnectionParamsClient(cc),
 		IkeIpv4AddrIdentification:                         ikeclient.NewIpv4AddrIdentificationClient(cc),
+		IkeIpv6AddrIdentification:                         ikeclient.NewIpv6AddrIdentificationClient(cc),
+		IkeKeyIdIdentification:                            ikeclient.NewKeyIdIdentificationClient(cc),
+		IkeRfc822AddrIdentification:                       ikeclient.NewRfc822AddrIdentificationClient(cc),
+		IkeSessionConnectionInfo:                          ikeclient.NewSessionConnectionInfoClient(cc),
 		IkeSession:                                        ikeclient.NewSessionClient(cc),
 		IkeTrafficSelector:                                ikeclient.NewTrafficSelectorClient(cc),
-		IkeRfc822AddrIdentification:                       ikeclient.NewRfc822AddrIdentificationClient(cc),
-		IkeDerAsn1DnIdentification:                        ikeclient.NewDerAsn1DnIdentificationClient(cc),
-		IkeSessionConnectionInfo:                          ikeclient.NewSessionConnectionInfoClient(cc),
+		IkeTunnelConnectionParams:                         ikeclient.NewTunnelConnectionParamsClient(cc),
 		ImsReasonInfo:                                     imsclient.NewReasonInfoClient(cc),
 		InputManager:                                      inputclient.NewManagerClient(cc),
-		InputmethodCompletionInfo:                         inputmethodclient.NewCompletionInfoClient(cc),
-		InputmethodExtractedTextRequest:                   inputmethodclient.NewExtractedTextRequestClient(cc),
-		InputmethodSurroundingText:                        inputmethodclient.NewSurroundingTextClient(cc),
-		InputmethodInputMethodSubtype:                     inputmethodclient.NewInputMethodSubtypeClient(cc),
-		InputmethodInputMethodInfo:                        inputmethodclient.NewInputMethodInfoClient(cc),
 		InputmethodBaseInputConnection:                    inputmethodclient.NewBaseInputConnectionClient(cc),
-		InputmethodTextSnapshot:                           inputmethodclient.NewTextSnapshotClient(cc),
-		InputmethodInputConnectionWrapper:                 inputmethodclient.NewInputConnectionWrapperClient(cc),
-		InputmethodCursorAnchorInfo:                       inputmethodclient.NewCursorAnchorInfoClient(cc),
-		InputmethodInputMethodManager:                     inputmethodclient.NewInputMethodManagerClient(cc),
-		InputmethodEditorInfo:                             inputmethodclient.NewEditorInfoClient(cc),
-		InputmethodInputBinding:                           inputmethodclient.NewInputBindingClient(cc),
-		InputmethodTextBoundsInfoResult:                   inputmethodclient.NewTextBoundsInfoResultClient(cc),
+		InputmethodCompletionInfo:                         inputmethodclient.NewCompletionInfoClient(cc),
 		InputmethodCorrectionInfo:                         inputmethodclient.NewCorrectionInfoClient(cc),
+		InputmethodCursorAnchorInfo:                       inputmethodclient.NewCursorAnchorInfoClient(cc),
+		InputmethodEditorInfo:                             inputmethodclient.NewEditorInfoClient(cc),
+		InputmethodExtractedTextRequest:                   inputmethodclient.NewExtractedTextRequestClient(cc),
 		InputmethodExtractedText:                          inputmethodclient.NewExtractedTextClient(cc),
+		InputmethodInputBinding:                           inputmethodclient.NewInputBindingClient(cc),
+		InputmethodInputConnectionWrapper:                 inputmethodclient.NewInputConnectionWrapperClient(cc),
 		InputmethodInputContentInfo:                       inputmethodclient.NewInputContentInfoClient(cc),
-		InputmethodserviceInputMethodService:              inputmethodserviceclient.NewInputMethodServiceClient(cc),
+		InputmethodInputMethodInfo:                        inputmethodclient.NewInputMethodInfoClient(cc),
+		InputmethodInputMethodManager:                     inputmethodclient.NewInputMethodManagerClient(cc),
+		InputmethodInputMethodSubtype:                     inputmethodclient.NewInputMethodSubtypeClient(cc),
+		InputmethodSurroundingText:                        inputmethodclient.NewSurroundingTextClient(cc),
+		InputmethodTextBoundsInfoResult:                   inputmethodclient.NewTextBoundsInfoResultClient(cc),
+		InputmethodTextSnapshot:                           inputmethodclient.NewTextSnapshotClient(cc),
 		InputmethodserviceExtractEditText:                 inputmethodserviceclient.NewExtractEditTextClient(cc),
+		InputmethodserviceInputMethodService:              inputmethodserviceclient.NewInputMethodServiceClient(cc),
 		InputmethodserviceKeyboard:                        inputmethodserviceclient.NewKeyboardClient(cc),
 		InputmethodserviceKeyboardView:                    inputmethodserviceclient.NewKeyboardViewClient(cc),
-		InspectorStaticInspectionCompanionProvider:        inspectorclient.NewStaticInspectionCompanionProviderClient(cc),
 		InspectorIntFlagMapping:                           inspectorclient.NewIntFlagMappingClient(cc),
+		InspectorStaticInspectionCompanionProvider:        inspectorclient.NewStaticInspectionCompanionProviderClient(cc),
+		InteractiveAppLinkInfo:                            interactiveclient.NewAppLinkInfoClient(cc),
 		InteractiveTvInteractiveAppManager:                interactiveclient.NewTvInteractiveAppManagerClient(cc),
 		InteractiveTvInteractiveAppServiceInfo:            interactiveclient.NewTvInteractiveAppServiceInfoClient(cc),
-		InteractiveAppLinkInfo:                            interactiveclient.NewAppLinkInfoClient(cc),
 		InteractiveTvInteractiveAppView:                   interactiveclient.NewTvInteractiveAppViewClient(cc),
 		IrConsumerIrManager:                               irclient.NewConsumerIrManagerClient(cc),
-		JankRelativeFrameTimeHistogram:                    jankclient.NewRelativeFrameTimeHistogramClient(cc),
 		JankAppJankStats:                                  jankclient.NewAppJankStatsClient(cc),
-		JobWorkItem:                                       jobclient.NewWorkItemClient(cc),
+		JankRelativeFrameTimeHistogram:                    jankclient.NewRelativeFrameTimeHistogramClient(cc),
 		JobPendingJobReasonsInfo:                          jobclient.NewPendingJobReasonsInfoClient(cc),
 		JobScheduler:                                      jobclient.NewSchedulerClient(cc),
+		JobWorkItem:                                       jobclient.NewWorkItemClient(cc),
 		KeyguardManager:                                   keyguardclient.NewManagerClient(cc),
-		KeystoreStrongBoxUnavailableException:             keystoreclient.NewStrongBoxUnavailableExceptionClient(cc),
-		KeystoreWrappedKeyEntry:                           keystoreclient.NewWrappedKeyEntryClient(cc),
-		KeystoreKeyStoreManager:                           keystoreclient.NewKeyStoreManagerClient(cc),
-		KeystoreKeyExpiredException:                       keystoreclient.NewKeyExpiredExceptionClient(cc),
-		KeystoreUserPresenceUnavailableException:          keystoreclient.NewUserPresenceUnavailableExceptionClient(cc),
-		KeystoreKeyPermanentlyInvalidatedException:        keystoreclient.NewKeyPermanentlyInvalidatedExceptionClient(cc),
-		KeystoreSecureKeyImportUnavailableException:       keystoreclient.NewSecureKeyImportUnavailableExceptionClient(cc),
 		KeystoreBackendBusyException:                      keystoreclient.NewBackendBusyExceptionClient(cc),
+		KeystoreKeyExpiredException:                       keystoreclient.NewKeyExpiredExceptionClient(cc),
 		KeystoreKeyNotYetValidException:                   keystoreclient.NewKeyNotYetValidExceptionClient(cc),
+		KeystoreKeyPermanentlyInvalidatedException:        keystoreclient.NewKeyPermanentlyInvalidatedExceptionClient(cc),
+		KeystoreKeyStoreManager:                           keystoreclient.NewKeyStoreManagerClient(cc),
+		KeystoreSecureKeyImportUnavailableException:       keystoreclient.NewSecureKeyImportUnavailableExceptionClient(cc),
+		KeystoreStrongBoxUnavailableException:             keystoreclient.NewStrongBoxUnavailableExceptionClient(cc),
 		KeystoreUserNotAuthenticatedException:             keystoreclient.NewUserNotAuthenticatedExceptionClient(cc),
-		LeTransportDiscoveryData:                          leclient.NewTransportDiscoveryDataClient(cc),
+		KeystoreUserPresenceUnavailableException:          keystoreclient.NewUserPresenceUnavailableExceptionClient(cc),
+		KeystoreWrappedKeyEntry:                           keystoreclient.NewWrappedKeyEntryClient(cc),
 		LeScanResult:                                      leclient.NewScanResultClient(cc),
 		LeTransportBlock:                                  leclient.NewTransportBlockClient(cc),
+		LeTransportDiscoveryData:                          leclient.NewTransportDiscoveryDataClient(cc),
 		LoaderResourcesLoader:                             loaderclient.NewResourcesLoaderClient(cc),
-		LocationManager:                                   locationclient.NewManagerClient(cc),
 		LocationAddress:                                   locationclient.NewAddressClient(cc),
 		LocationCriteria:                                  locationclient.NewCriteriaClient(cc),
 		LocationGeocoder:                                  locationclient.NewGeocoderClient(cc),
 		LocationLocation:                                  locationclient.NewLocationClient(cc),
-		MathContext:                                       mathclient.NewContextClient(cc),
+		LocationManager:                                   locationclient.NewManagerClient(cc),
 		MathBigDecimal:                                    mathclient.NewBigDecimalClient(cc),
+		MathContext:                                       mathclient.NewContextClient(cc),
+		MbmsDownloadProgressListener:                      mbmsclient.NewDownloadProgressListenerClient(cc),
 		MbmsDownloadReceiver:                              mbmsclient.NewDownloadReceiverClient(cc),
-		MbmsStreamingSessionCallback:                      mbmsclient.NewStreamingSessionCallbackClient(cc),
 		MbmsDownloadSessionCallback:                       mbmsclient.NewDownloadSessionCallbackClient(cc),
 		MbmsDownloadStatusListener:                        mbmsclient.NewDownloadStatusListenerClient(cc),
 		MbmsStreamingServiceCallback:                      mbmsclient.NewStreamingServiceCallbackClient(cc),
-		MbmsDownloadProgressListener:                      mbmsclient.NewDownloadProgressListenerClient(cc),
-		MediaResourceBusyException:                        mediaclient.NewResourceBusyExceptionClient(cc),
-		MediaToneGenerator:                                mediaclient.NewToneGeneratorClient(cc),
-		MediaDrm:                                          mediaclient.NewDrmClient(cc),
-		MediaDescrambler:                                  mediaclient.NewDescramblerClient(cc),
-		MediaRouter:                                       mediaclient.NewRouterClient(cc),
-		MediaNotProvisionedException:                      mediaclient.NewNotProvisionedExceptionClient(cc),
-		MediaDrmResetException:                            mediaclient.NewDrmResetExceptionClient(cc),
-		MediaAsyncPlayer:                                  mediaclient.NewAsyncPlayerClient(cc),
-		MediaSubtitleData:                                 mediaclient.NewSubtitleDataClient(cc),
-		MediaCrypto:                                       mediaclient.NewCryptoClient(cc),
-		MediaScannerConnection:                            mediaclient.NewScannerConnectionClient(cc),
-		MediaCodecList:                                    mediaclient.NewCodecListClient(cc),
-		MediaCameraProfile:                                mediaclient.NewCameraProfileClient(cc),
-		MediaSession2Command:                              mediaclient.NewSession2CommandClient(cc),
-		MediaCryptoException:                              mediaclient.NewCryptoExceptionClient(cc),
-		MediaFaceDetector:                                 mediaclient.NewFaceDetectorClient(cc),
-		MediaDeniedByServerException:                      mediaclient.NewDeniedByServerExceptionClient(cc),
-		MediaMuxer:                                        mediaclient.NewMuxerClient(cc),
-		MediaRemoteControlClient:                          mediaclient.NewRemoteControlClientClient(cc),
-		MediaTimedMetaData:                                mediaclient.NewTimedMetaDataClient(cc),
-		MediaSession2Token:                                mediaclient.NewSession2TokenClient(cc),
-		MediaSyncParams:                                   mediaclient.NewSyncParamsClient(cc),
+		MbmsStreamingSessionCallback:                      mbmsclient.NewStreamingSessionCallbackClient(cc),
 		MediaActionSound:                                  mediaclient.NewActionSoundClient(cc),
-		MediaUnsupportedSchemeException:                   mediaclient.NewUnsupportedSchemeExceptionClient(cc),
-		MediaSync:                                         mediaclient.NewSyncClient(cc),
+		MediaAsyncPlayer:                                  mediaclient.NewAsyncPlayerClient(cc),
 		MediaAudioTimestamp:                               mediaclient.NewAudioTimestampClient(cc),
-		MediaTimestamp:                                    mediaclient.NewTimestampClient(cc),
-		MediaThumbnailUtils:                               mediaclient.NewThumbnailUtilsClient(cc),
-		MediaFormat:                                       mediaclient.NewFormatClient(cc),
-		MediaCommunicationManager:                         mediaclient.NewCommunicationManagerClient(cc),
-		MediaRemoteController:                             mediaclient.NewRemoteControllerClient(cc),
-		MediaPlaybackParams:                               mediaclient.NewPlaybackParamsClient(cc),
-		MediaCas:                                          mediaclient.NewCasClient(cc),
 		MediaAudioTrack:                                   mediaclient.NewAudioTrackClient(cc),
-		MediaExifInterface:                                mediaclient.NewExifInterfaceClient(cc),
-		MediaFeature:                                      mediaclient.NewFeatureClient(cc),
-		MediaExtractor:                                    mediaclient.NewExtractorClient(cc),
-		MediaMetadataRetriever:                            mediaclient.NewMetadataRetrieverClient(cc),
-		MediaSoundPool:                                    mediaclient.NewSoundPoolClient(cc),
+		MediaCameraProfile:                                mediaclient.NewCameraProfileClient(cc),
+		MediaCas:                                          mediaclient.NewCasClient(cc),
+		MediaCodecList:                                    mediaclient.NewCodecListClient(cc),
+		MediaCommunicationManager:                         mediaclient.NewCommunicationManagerClient(cc),
+		MediaCryptoException:                              mediaclient.NewCryptoExceptionClient(cc),
+		MediaCrypto:                                       mediaclient.NewCryptoClient(cc),
+		MediaDeniedByServerException:                      mediaclient.NewDeniedByServerExceptionClient(cc),
+		MediaDescrambler:                                  mediaclient.NewDescramblerClient(cc),
 		MediaDrmException:                                 mediaclient.NewDrmExceptionClient(cc),
+		MediaDrmResetException:                            mediaclient.NewDrmResetExceptionClient(cc),
+		MediaDrm:                                          mediaclient.NewDrmClient(cc),
+		MediaExifInterface:                                mediaclient.NewExifInterfaceClient(cc),
+		MediaExtractor:                                    mediaclient.NewExtractorClient(cc),
+		MediaFaceDetector:                                 mediaclient.NewFaceDetectorClient(cc),
+		MediaFeature:                                      mediaclient.NewFeatureClient(cc),
+		MediaFormat:                                       mediaclient.NewFormatClient(cc),
+		MediaMetadataRetriever:                            mediaclient.NewMetadataRetrieverClient(cc),
+		MediaMuxer:                                        mediaclient.NewMuxerClient(cc),
+		MediaNotProvisionedException:                      mediaclient.NewNotProvisionedExceptionClient(cc),
+		MediaPlaybackParams:                               mediaclient.NewPlaybackParamsClient(cc),
+		MediaRemoteControlClient:                          mediaclient.NewRemoteControlClientClient(cc),
+		MediaRemoteController:                             mediaclient.NewRemoteControllerClient(cc),
+		MediaResourceBusyException:                        mediaclient.NewResourceBusyExceptionClient(cc),
+		MediaRouter:                                       mediaclient.NewRouterClient(cc),
+		MediaScannerConnection:                            mediaclient.NewScannerConnectionClient(cc),
+		MediaSession2Command:                              mediaclient.NewSession2CommandClient(cc),
+		MediaSession2Token:                                mediaclient.NewSession2TokenClient(cc),
+		MediaSoundPool:                                    mediaclient.NewSoundPoolClient(cc),
+		MediaSubtitleData:                                 mediaclient.NewSubtitleDataClient(cc),
+		MediaSyncParams:                                   mediaclient.NewSyncParamsClient(cc),
+		MediaSync:                                         mediaclient.NewSyncClient(cc),
+		MediaThumbnailUtils:                               mediaclient.NewThumbnailUtilsClient(cc),
+		MediaTimedMetaData:                                mediaclient.NewTimedMetaDataClient(cc),
+		MediaTimestamp:                                    mediaclient.NewTimestampClient(cc),
+		MediaToneGenerator:                                mediaclient.NewToneGeneratorClient(cc),
+		MediaUnsupportedSchemeException:                   mediaclient.NewUnsupportedSchemeExceptionClient(cc),
 		MediastoreMediaStore:                              mediastoreclient.NewMediaStoreClient(cc),
-		MethodDialerKeyListener:                           methodclient.NewDialerKeyListenerClient(cc),
-		MethodTextKeyListener:                             methodclient.NewTextKeyListenerClient(cc),
-		MethodSingleLineTransformationMethod:              methodclient.NewSingleLineTransformationMethodClient(cc),
-		MethodQwertyKeyListener:                           methodclient.NewQwertyKeyListenerClient(cc),
-		MethodHideReturnsTransformationMethod:             methodclient.NewHideReturnsTransformationMethodClient(cc),
-		MethodCharacterPickerDialog:                       methodclient.NewCharacterPickerDialogClient(cc),
-		MethodTimeKeyListener:                             methodclient.NewTimeKeyListenerClient(cc),
-		MethodDateTimeKeyListener:                         methodclient.NewDateTimeKeyListenerClient(cc),
-		MethodLinkMovementMethod:                          methodclient.NewLinkMovementMethodClient(cc),
 		MethodArrowKeyMovementMethod:                      methodclient.NewArrowKeyMovementMethodClient(cc),
 		MethodBaseMovementMethod:                          methodclient.NewBaseMovementMethodClient(cc),
+		MethodCharacterPickerDialog:                       methodclient.NewCharacterPickerDialogClient(cc),
 		MethodDateKeyListener:                             methodclient.NewDateKeyListenerClient(cc),
+		MethodDateTimeKeyListener:                         methodclient.NewDateTimeKeyListenerClient(cc),
+		MethodDialerKeyListener:                           methodclient.NewDialerKeyListenerClient(cc),
 		MethodDigitsKeyListener:                           methodclient.NewDigitsKeyListenerClient(cc),
-		MethodPasswordTransformationMethod:                methodclient.NewPasswordTransformationMethodClient(cc),
-		MethodScrollingMovementMethod:                     methodclient.NewScrollingMovementMethodClient(cc),
+		MethodHideReturnsTransformationMethod:             methodclient.NewHideReturnsTransformationMethodClient(cc),
+		MethodLinkMovementMethod:                          methodclient.NewLinkMovementMethodClient(cc),
 		MethodMultiTapKeyListener:                         methodclient.NewMultiTapKeyListenerClient(cc),
+		MethodPasswordTransformationMethod:                methodclient.NewPasswordTransformationMethodClient(cc),
+		MethodQwertyKeyListener:                           methodclient.NewQwertyKeyListenerClient(cc),
+		MethodScrollingMovementMethod:                     methodclient.NewScrollingMovementMethodClient(cc),
+		MethodSingleLineTransformationMethod:              methodclient.NewSingleLineTransformationMethodClient(cc),
+		MethodTextKeyListener:                             methodclient.NewTextKeyListenerClient(cc),
+		MethodTimeKeyListener:                             methodclient.NewTimeKeyListenerClient(cc),
 		MetricsMediaMetricsManager:                        metricsclient.NewMediaMetricsManagerClient(cc),
 		MidiManager:                                       midiclient.NewManagerClient(cc),
 		ModelsListItem:                                    modelsclient.NewListItemClient(cc),
 		ModelsPageMatchBounds:                             modelsclient.NewPageMatchBoundsClient(cc),
 		MtpDevice:                                         mtpclient.NewDeviceClient(cc),
-		NetTetheringInterface:                             netclient.NewTetheringInterfaceClient(cc),
-		NetIpSecAlgorithm:                                 netclient.NewIpSecAlgorithmClient(cc),
+		NetConnectivityDiagnosticsManager:                 netclient.NewConnectivityDiagnosticsManagerClient(cc),
+		NetConnectivityManager:                            netclient.NewConnectivityManagerClient(cc),
+		NetCredentials:                                    netclient.NewCredentialsClient(cc),
+		NetDhcpInfo:                                       netclient.NewDhcpInfoClient(cc),
+		NetEthernetNetworkSpecifier:                       netclient.NewEthernetNetworkSpecifierClient(cc),
 		NetIpPrefix:                                       netclient.NewIpPrefixClient(cc),
-		NetUrlQuerySanitizer:                              netclient.NewUrlQuerySanitizerClient(cc),
+		NetIpSecAlgorithm:                                 netclient.NewIpSecAlgorithmClient(cc),
+		NetIpSecManager:                                   netclient.NewIpSecManagerClient(cc),
+		NetLinkProperties:                                 netclient.NewLinkPropertiesClient(cc),
+		NetLocalServerSocket:                              netclient.NewLocalServerSocketClient(cc),
 		NetLocalSocketAddress:                             netclient.NewLocalSocketAddressClient(cc),
 		NetLocalSocket:                                    netclient.NewLocalSocketClient(cc),
-		NetProxyInfo:                                      netclient.NewProxyInfoClient(cc),
-		NetTrafficStats:                                   netclient.NewTrafficStatsClient(cc),
-		NetConnectivityDiagnosticsManager:                 netclient.NewConnectivityDiagnosticsManagerClient(cc),
-		NetProxy:                                          netclient.NewProxyClient(cc),
-		NetConnectivityManager:                            netclient.NewConnectivityManagerClient(cc),
-		NetLinkProperties:                                 netclient.NewLinkPropertiesClient(cc),
-		NetSSLSessionCache:                                netclient.NewSSLSessionCacheClient(cc),
-		NetDhcpInfo:                                       netclient.NewDhcpInfoClient(cc),
-		NetCredentials:                                    netclient.NewCredentialsClient(cc),
-		NetIpSecManager:                                   netclient.NewIpSecManagerClient(cc),
-		NetLocalServerSocket:                              netclient.NewLocalServerSocketClient(cc),
-		NetEthernetNetworkSpecifier:                       netclient.NewEthernetNetworkSpecifierClient(cc),
-		NetTetheringManager:                               netclient.NewTetheringManagerClient(cc),
-		NetVpnProfileState:                                netclient.NewVpnProfileStateClient(cc),
 		NetParseException:                                 netclient.NewParseExceptionClient(cc),
+		NetProxyInfo:                                      netclient.NewProxyInfoClient(cc),
+		NetProxy:                                          netclient.NewProxyClient(cc),
 		NetSSLCertificateSocketFactory:                    netclient.NewSSLCertificateSocketFactoryClient(cc),
-		NfcManager:                                        nfcclient.NewManagerClient(cc),
-		NfcTagLostException:                               nfcclient.NewTagLostExceptionClient(cc),
-		NfcNdefRecord:                                     nfcclient.NewNdefRecordClient(cc),
-		NfcAvailableNfcAntenna:                            nfcclient.NewAvailableNfcAntennaClient(cc),
-		NfcNdefMessage:                                    nfcclient.NewNdefMessageClient(cc),
+		NetSSLSessionCache:                                netclient.NewSSLSessionCacheClient(cc),
+		NetTetheringInterface:                             netclient.NewTetheringInterfaceClient(cc),
+		NetTetheringManager:                               netclient.NewTetheringManagerClient(cc),
+		NetTrafficStats:                                   netclient.NewTrafficStatsClient(cc),
+		NetUrlQuerySanitizer:                              netclient.NewUrlQuerySanitizerClient(cc),
+		NetVpnProfileState:                                netclient.NewVpnProfileStateClient(cc),
 		NfcAntennaInfo:                                    nfcclient.NewAntennaInfoClient(cc),
+		NfcAvailableNfcAntenna:                            nfcclient.NewAvailableNfcAntennaClient(cc),
 		NfcFormatException:                                nfcclient.NewFormatExceptionClient(cc),
+		NfcManager:                                        nfcclient.NewManagerClient(cc),
+		NfcNdefMessage:                                    nfcclient.NewNdefMessageClient(cc),
+		NfcNdefRecord:                                     nfcclient.NewNdefRecordClient(cc),
+		NfcTagLostException:                               nfcclient.NewTagLostExceptionClient(cc),
 		NotificationManager:                               notificationclient.NewManagerClient(cc),
 		NsdManager:                                        nsdclient.NewManagerClient(cc),
 		ObserverDocumentChangeInfo:                        observerclient.NewDocumentChangeInfoClient(cc),
 		ObserverSchemaChangeInfo:                          observerclient.NewSchemaChangeInfoClient(cc),
-		OmOverlayManager:                                  omclient.NewOverlayManagerClient(cc),
 		OmFabricatedOverlay:                               omclient.NewFabricatedOverlayClient(cc),
+		OmOverlayManager:                                  omclient.NewOverlayManagerClient(cc),
 		OmapiSEService:                                    omapiclient.NewSEServiceClient(cc),
+		OndevicepersonalizationAppInfo:                    ondevicepersonalizationclient.NewAppInfoClient(cc),
+		OndevicepersonalizationDownloadCompletedInput:     ondevicepersonalizationclient.NewDownloadCompletedInputClient(cc),
 		OndevicepersonalizationEventInput:                 ondevicepersonalizationclient.NewEventInputClient(cc),
 		OndevicepersonalizationExecuteInIsolatedServiceResponse: ondevicepersonalizationclient.NewExecuteInIsolatedServiceResponseClient(cc),
 		OndevicepersonalizationExecuteInput:                     ondevicepersonalizationclient.NewExecuteInputClient(cc),
-		OndevicepersonalizationDownloadCompletedInput:           ondevicepersonalizationclient.NewDownloadCompletedInputClient(cc),
-		OndevicepersonalizationWebTriggerInput:                  ondevicepersonalizationclient.NewWebTriggerInputClient(cc),
-		OndevicepersonalizationTrainingExamplesInput:            ondevicepersonalizationclient.NewTrainingExamplesInputClient(cc),
-		OndevicepersonalizationRenderInput:                      ondevicepersonalizationclient.NewRenderInputClient(cc),
 		OndevicepersonalizationIsolatedServiceException:         ondevicepersonalizationclient.NewIsolatedServiceExceptionClient(cc),
-		OndevicepersonalizationAppInfo:                          ondevicepersonalizationclient.NewAppInfoClient(cc),
-		OpenglGLES11:                                            openglclient.NewGLES11Client(cc),
-		OpenglEGLExt:                                            openglclient.NewEGLExtClient(cc),
-		OpenglGLES30:                                            openglclient.NewGLES30Client(cc),
-		OpenglGLES11Ext:                                         openglclient.NewGLES11ExtClient(cc),
-		OpenglGLU:                                               openglclient.NewGLUClient(cc),
-		OpenglGLSurfaceView:                                     openglclient.NewGLSurfaceViewClient(cc),
-		OpenglGLES10Ext:                                         openglclient.NewGLES10ExtClient(cc),
-		OpenglGLES20:                                            openglclient.NewGLES20Client(cc),
-		OpenglMatrix:                                            openglclient.NewMatrixClient(cc),
-		OpenglETC1:                                              openglclient.NewETC1Client(cc),
-		OpenglVisibility:                                        openglclient.NewVisibilityClient(cc),
-		OpenglGLException:                                       openglclient.NewGLExceptionClient(cc),
-		OpenglETC1Util:                                          openglclient.NewETC1UtilClient(cc),
+		OndevicepersonalizationRenderInput:                      ondevicepersonalizationclient.NewRenderInputClient(cc),
+		OndevicepersonalizationTrainingExamplesInput:            ondevicepersonalizationclient.NewTrainingExamplesInputClient(cc),
+		OndevicepersonalizationWebTriggerInput:                  ondevicepersonalizationclient.NewWebTriggerInputClient(cc),
 		OpenglEGL14:                                             openglclient.NewEGL14Client(cc),
-		OpenglGLES10:                                            openglclient.NewGLES10Client(cc),
+		OpenglEGLExt:                                            openglclient.NewEGLExtClient(cc),
+		OpenglETC1:                                              openglclient.NewETC1Client(cc),
+		OpenglETC1Util:                                          openglclient.NewETC1UtilClient(cc),
 		OpenglGLDebugHelper:                                     openglclient.NewGLDebugHelperClient(cc),
-		OsParcelFormatException:                                 osclient.NewParcelFormatExceptionClient(cc),
-		OsBugreportManager:                                      osclient.NewBugreportManagerClient(cc),
-		OsHandlerThread:                                         osclient.NewHandlerThreadClient(cc),
-		OsUserManager:                                           osclient.NewUserManagerClient(cc),
-		OsDeadObjectException:                                   osclient.NewDeadObjectExceptionClient(cc),
-		OsResultReceiver:                                        osclient.NewResultReceiverClient(cc),
-		OsPatternMatcher:                                        osclient.NewPatternMatcherClient(cc),
-		OsNetworkOnMainThreadException:                          osclient.NewNetworkOnMainThreadExceptionClient(cc),
-		OsWorkSource:                                            osclient.NewWorkSourceClient(cc),
-		OsLocaleList:                                            osclient.NewLocaleListClient(cc),
-		OsPerformanceHintManager:                                osclient.NewPerformanceHintManagerClient(cc),
-		OsDeadSystemException:                                   osclient.NewDeadSystemExceptionClient(cc),
-		OsPersistableBundle:                                     osclient.NewPersistableBundleClient(cc),
-		OsVibratorManager:                                       osclient.NewVibratorManagerClient(cc),
-		OsConditionVariable:                                     osclient.NewConditionVariableClient(cc),
+		OpenglGLES10Ext:                                         openglclient.NewGLES10ExtClient(cc),
+		OpenglGLES10:                                            openglclient.NewGLES10Client(cc),
+		OpenglGLES11Ext:                                         openglclient.NewGLES11ExtClient(cc),
+		OpenglGLES11:                                            openglclient.NewGLES11Client(cc),
+		OpenglGLES20:                                            openglclient.NewGLES20Client(cc),
+		OpenglGLES30:                                            openglclient.NewGLES30Client(cc),
+		OpenglGLException:                                       openglclient.NewGLExceptionClient(cc),
+		OpenglGLSurfaceView:                                     openglclient.NewGLSurfaceViewClient(cc),
+		OpenglGLU:                                               openglclient.NewGLUClient(cc),
+		OpenglMatrix:                                            openglclient.NewMatrixClient(cc),
+		OpenglVisibility:                                        openglclient.NewVisibilityClient(cc),
 		OsBadParcelableException:                                osclient.NewBadParcelableExceptionClient(cc),
-		OsWorkDuration:                                          osclient.NewWorkDurationClient(cc),
-		OsSecurityStateManager:                                  osclient.NewSecurityStateManagerClient(cc),
-		OsProfilingManager:                                      osclient.NewProfilingManagerClient(cc),
-		OsOperationCanceledException:                            osclient.NewOperationCanceledExceptionClient(cc),
+		OsBinder:                                                osclient.NewBinderClient(cc),
+		OsBugreportManager:                                      osclient.NewBugreportManagerClient(cc),
+		OsConditionVariable:                                     osclient.NewConditionVariableClient(cc),
+		OsDeadObjectException:                                   osclient.NewDeadObjectExceptionClient(cc),
+		OsDeadSystemException:                                   osclient.NewDeadSystemExceptionClient(cc),
 		OsDropBoxManager:                                        osclient.NewDropBoxManagerClient(cc),
-		OsParcelUuid:                                            osclient.NewParcelUuidClient(cc),
+		OsFileUriExposedException:                               osclient.NewFileUriExposedExceptionClient(cc),
+		OsHandler:                                               osclient.NewHandlerClient(cc),
+		OsHandlerThread:                                         osclient.NewHandlerThreadClient(cc),
 		OsHardwarePropertiesManager:                             osclient.NewHardwarePropertiesManagerClient(cc),
+		OsLimitExceededException:                                osclient.NewLimitExceededExceptionClient(cc),
+		OsLocaleList:                                            osclient.NewLocaleListClient(cc),
+		OsMemoryFile:                                            osclient.NewMemoryFileClient(cc),
+		OsMessage:                                               osclient.NewMessageClient(cc),
+		OsMessenger:                                             osclient.NewMessengerClient(cc),
+		OsNetworkOnMainThreadException:                          osclient.NewNetworkOnMainThreadExceptionClient(cc),
+		OsOperationCanceledException:                            osclient.NewOperationCanceledExceptionClient(cc),
+		OsParcelFormatException:                                 osclient.NewParcelFormatExceptionClient(cc),
+		OsParcelUuid:                                            osclient.NewParcelUuidClient(cc),
+		OsPatternMatcher:                                        osclient.NewPatternMatcherClient(cc),
+		OsPerformanceHintManager:                                osclient.NewPerformanceHintManagerClient(cc),
+		OsPersistableBundle:                                     osclient.NewPersistableBundleClient(cc),
+		OsProcess:                                               osclient.NewProcessClient(cc),
+		OsProfilingManager:                                      osclient.NewProfilingManagerClient(cc),
+		OsRemoteCallbackList:                                    osclient.NewRemoteCallbackListClient(cc),
+		OsRemoteException:                                       osclient.NewRemoteExceptionClient(cc),
+		OsResultReceiver:                                        osclient.NewResultReceiverClient(cc),
+		OsSecurityStateManager:                                  osclient.NewSecurityStateManagerClient(cc),
 		OsStatFs:                                                osclient.NewStatFsClient(cc),
 		OsTransactionTooLargeException:                          osclient.NewTransactionTooLargeExceptionClient(cc),
-		OsFileUriExposedException:                               osclient.NewFileUriExposedExceptionClient(cc),
-		OsMessenger:                                             osclient.NewMessengerClient(cc),
-		OsRemoteCallbackList:                                    osclient.NewRemoteCallbackListClient(cc),
-		OsProcess:                                               osclient.NewProcessClient(cc),
-		OsMemoryFile:                                            osclient.NewMemoryFileClient(cc),
-		OsBinder:                                                osclient.NewBinderClient(cc),
-		OsLimitExceededException:                                osclient.NewLimitExceededExceptionClient(cc),
 		OsUserHandle:                                            osclient.NewUserHandleClient(cc),
-		OsRemoteException:                                       osclient.NewRemoteExceptionClient(cc),
-		OsHandler:                                               osclient.NewHandlerClient(cc),
-		OsMessage:                                               osclient.NewMessageClient(cc),
+		OsUserManager:                                           osclient.NewUserManagerClient(cc),
+		OsVibratorManager:                                       osclient.NewVibratorManagerClient(cc),
+		OsWorkDuration:                                          osclient.NewWorkDurationClient(cc),
+		OsWorkSource:                                            osclient.NewWorkSourceClient(cc),
 		P2pWifiP2pManager:                                       p2pclient.NewWifiP2pManagerClient(cc),
-		ParamsColorSpaceProfiles:                                paramsclient.NewColorSpaceProfilesClient(cc),
-		ParamsTonemapCurve:                                      paramsclient.NewTonemapCurveClient(cc),
-		ParamsDynamicRangeProfiles:                              paramsclient.NewDynamicRangeProfilesClient(cc),
-		ParamsCapability:                                        paramsclient.NewCapabilityClient(cc),
-		ParamsExtensionSessionConfiguration:                     paramsclient.NewExtensionSessionConfigurationClient(cc),
-		ParamsOisSample:                                         paramsclient.NewOisSampleClient(cc),
-		ParamsMeteringRectangle:                                 paramsclient.NewMeteringRectangleClient(cc),
-		ParamsOutputConfiguration:                               paramsclient.NewOutputConfigurationClient(cc),
-		ParamsLensIntrinsicsSample:                              paramsclient.NewLensIntrinsicsSampleClient(cc),
-		ParamsSessionConfiguration:                              paramsclient.NewSessionConfigurationClient(cc),
-		ParamsMultiResolutionStreamInfo:                         paramsclient.NewMultiResolutionStreamInfoClient(cc),
-		ParamsRggbChannelVector:                                 paramsclient.NewRggbChannelVectorClient(cc),
-		ParamsColorSpaceTransform:                               paramsclient.NewColorSpaceTransformClient(cc),
 		ParamsBlackLevelPattern:                                 paramsclient.NewBlackLevelPatternClient(cc),
+		ParamsCapability:                                        paramsclient.NewCapabilityClient(cc),
+		ParamsColorSpaceProfiles:                                paramsclient.NewColorSpaceProfilesClient(cc),
+		ParamsColorSpaceTransform:                               paramsclient.NewColorSpaceTransformClient(cc),
+		ParamsDynamicRangeProfiles:                              paramsclient.NewDynamicRangeProfilesClient(cc),
+		ParamsExtensionSessionConfiguration:                     paramsclient.NewExtensionSessionConfigurationClient(cc),
 		ParamsInputConfiguration:                                paramsclient.NewInputConfigurationClient(cc),
-		PdfPaint:                                                pdfclient.NewPaintClient(cc),
-		PdfPrintedPdfDocument:                                   pdfclient.NewPrintedPdfDocumentClient(cc),
-		PdfParcelFileDescriptor:                                 pdfclient.NewParcelFileDescriptorClient(cc),
-		PdfRenderer:                                             pdfclient.NewRendererClient(cc),
-		PdfRendererPreV:                                         pdfclient.NewRendererPreVClient(cc),
+		ParamsLensIntrinsicsSample:                              paramsclient.NewLensIntrinsicsSampleClient(cc),
+		ParamsMeteringRectangle:                                 paramsclient.NewMeteringRectangleClient(cc),
+		ParamsMultiResolutionStreamInfo:                         paramsclient.NewMultiResolutionStreamInfoClient(cc),
+		ParamsOisSample:                                         paramsclient.NewOisSampleClient(cc),
+		ParamsOutputConfiguration:                               paramsclient.NewOutputConfigurationClient(cc),
+		ParamsRggbChannelVector:                                 paramsclient.NewRggbChannelVectorClient(cc),
+		ParamsSessionConfiguration:                              paramsclient.NewSessionConfigurationClient(cc),
+		ParamsTonemapCurve:                                      paramsclient.NewTonemapCurveClient(cc),
 		PdfCanvas:                                               pdfclient.NewCanvasClient(cc),
 		PdfDocument:                                             pdfclient.NewDocumentClient(cc),
+		PdfPaint:                                                pdfclient.NewPaintClient(cc),
+		PdfParcelFileDescriptor:                                 pdfclient.NewParcelFileDescriptorClient(cc),
+		PdfPrintedPdfDocument:                                   pdfclient.NewPrintedPdfDocumentClient(cc),
+		PdfRendererPreV:                                         pdfclient.NewRendererPreVClient(cc),
+		PdfRenderer:                                             pdfclient.NewRendererClient(cc),
 		PeopleManager:                                           peopleclient.NewManagerClient(cc),
 		PermissionManifest:                                      permissionclient.NewManifestClient(cc),
 		PersistentdataPersistentDataBlockManager:                persistentdataclient.NewPersistentDataBlockManagerClient(cc),
 		PlayerMediaPlayer:                                       playerclient.NewMediaPlayerClient(cc),
-		PmPackageStats:                                          pmclient.NewPackageStatsClient(cc),
-		PmResolveInfo:                                           pmclient.NewResolveInfoClient(cc),
-		PmProviderInfo:                                          pmclient.NewProviderInfoClient(cc),
-		PmArchivedPackageInfo:                                   pmclient.NewArchivedPackageInfoClient(cc),
-		PmSignature:                                             pmclient.NewSignatureClient(cc),
 		PmActivityInfo:                                          pmclient.NewActivityInfoClient(cc),
-		PmComponentInfo:                                         pmclient.NewComponentInfoClient(cc),
-		PmPackageInfo:                                           pmclient.NewPackageInfoClient(cc),
-		PmPathPermission:                                        pmclient.NewPathPermissionClient(cc),
-		PmShortcutManager:                                       pmclient.NewShortcutManagerClient(cc),
-		PmCrossProfileApps:                                      pmclient.NewCrossProfileAppsClient(cc),
-		PmInstrumentationInfo:                                   pmclient.NewInstrumentationInfoClient(cc),
 		PmApplicationInfo:                                       pmclient.NewApplicationInfoClient(cc),
-		PmChecksum:                                              pmclient.NewChecksumClient(cc),
-		PmVersionedPackage:                                      pmclient.NewVersionedPackageClient(cc),
-		PmLabeledIntent:                                         pmclient.NewLabeledIntentClient(cc),
-		PmSigningInfo:                                           pmclient.NewSigningInfoClient(cc),
-		PmFeatureGroupInfo:                                      pmclient.NewFeatureGroupInfoClient(cc),
-		PmPermissionInfo:                                        pmclient.NewPermissionInfoClient(cc),
-		PmLauncherApps:                                          pmclient.NewLauncherAppsClient(cc),
-		PmPackageItemInfo:                                       pmclient.NewPackageItemInfoClient(cc),
-		PmConfigurationInfo:                                     pmclient.NewConfigurationInfoClient(cc),
-		PmChangedPackages:                                       pmclient.NewChangedPackagesClient(cc),
 		PmArchivedActivityInfo:                                  pmclient.NewArchivedActivityInfoClient(cc),
-		PmPermissionGroupInfo:                                   pmclient.NewPermissionGroupInfoClient(cc),
-		PmServiceInfo:                                           pmclient.NewServiceInfoClient(cc),
+		PmArchivedPackageInfo:                                   pmclient.NewArchivedPackageInfoClient(cc),
+		PmChangedPackages:                                       pmclient.NewChangedPackagesClient(cc),
+		PmChecksum:                                              pmclient.NewChecksumClient(cc),
+		PmComponentInfo:                                         pmclient.NewComponentInfoClient(cc),
+		PmConfigurationInfo:                                     pmclient.NewConfigurationInfoClient(cc),
+		PmCrossProfileApps:                                      pmclient.NewCrossProfileAppsClient(cc),
+		PmFeatureGroupInfo:                                      pmclient.NewFeatureGroupInfoClient(cc),
 		PmFeatureInfo:                                           pmclient.NewFeatureInfoClient(cc),
+		PmInstrumentationInfo:                                   pmclient.NewInstrumentationInfoClient(cc),
+		PmLabeledIntent:                                         pmclient.NewLabeledIntentClient(cc),
+		PmLauncherApps:                                          pmclient.NewLauncherAppsClient(cc),
+		PmPackageInfo:                                           pmclient.NewPackageInfoClient(cc),
+		PmPackageItemInfo:                                       pmclient.NewPackageItemInfoClient(cc),
+		PmPackageStats:                                          pmclient.NewPackageStatsClient(cc),
+		PmPathPermission:                                        pmclient.NewPathPermissionClient(cc),
+		PmPermissionGroupInfo:                                   pmclient.NewPermissionGroupInfoClient(cc),
+		PmPermissionInfo:                                        pmclient.NewPermissionInfoClient(cc),
+		PmProviderInfo:                                          pmclient.NewProviderInfoClient(cc),
+		PmResolveInfo:                                           pmclient.NewResolveInfoClient(cc),
+		PmServiceInfo:                                           pmclient.NewServiceInfoClient(cc),
+		PmShortcutManager:                                       pmclient.NewShortcutManagerClient(cc),
+		PmSignature:                                             pmclient.NewSignatureClient(cc),
+		PmSigningInfo:                                           pmclient.NewSigningInfoClient(cc),
+		PmVersionedPackage:                                      pmclient.NewVersionedPackageClient(cc),
 		PowerManager:                                            powerclient.NewManagerClient(cc),
-		PpsHomeSp:                                               ppsclient.NewHomeSpClient(cc),
 		PpsCredential:                                           ppsclient.NewCredentialClient(cc),
-		PreferenceMultiSelectListPreference:                     preferenceclient.NewMultiSelectListPreferenceClient(cc),
-		PreferenceListPreference:                                preferenceclient.NewListPreferenceClient(cc),
-		PreferenceEditTextPreference:                            preferenceclient.NewEditTextPreferenceClient(cc),
-		PreferenceSwitchPreference:                              preferenceclient.NewSwitchPreferenceClient(cc),
-		PreferenceCheckBoxPreference:                            preferenceclient.NewCheckBoxPreferenceClient(cc),
+		PpsHomeSp:                                               ppsclient.NewHomeSpClient(cc),
 		PreferenceCategory:                                      preferenceclient.NewCategoryClient(cc),
+		PreferenceCheckBoxPreference:                            preferenceclient.NewCheckBoxPreferenceClient(cc),
+		PreferenceEditTextPreference:                            preferenceclient.NewEditTextPreferenceClient(cc),
+		PreferenceListPreference:                                preferenceclient.NewListPreferenceClient(cc),
+		PreferenceMultiSelectListPreference:                     preferenceclient.NewMultiSelectListPreferenceClient(cc),
 		PreferencePreference:                                    preferenceclient.NewPreferenceClient(cc),
 		PreferenceRingtonePreference:                            preferenceclient.NewRingtonePreferenceClient(cc),
+		PreferenceSwitchPreference:                              preferenceclient.NewSwitchPreferenceClient(cc),
 		PreferencesSettingsPreferenceServiceClient:              preferencesclient.NewSettingsPreferenceServiceClientClient(cc),
-		PrintPageRange:                                          printclient.NewPageRangeClient(cc),
 		PrintManager:                                            printclient.NewManagerClient(cc),
+		PrintPageRange:                                          printclient.NewPageRangeClient(cc),
 		ProjectionMediaProjectionManager:                        projectionclient.NewMediaProjectionManagerClient(cc),
 		ProtoOutputStream:                                       protoclient.NewOutputStreamClient(cc),
-		ProviderSyncStateContract:                               providerclient.NewSyncStateContractClient(cc),
-		ProviderBrowser:                                         providerclient.NewBrowserClient(cc),
-		ProviderFontRequest:                                     providerclient.NewFontRequestClient(cc),
-		ProviderCallLog:                                         providerclient.NewCallLogClient(cc),
-		ProviderUserDictionary:                                  providerclient.NewUserDictionaryClient(cc),
-		ProviderSearchRecentSuggestions:                         providerclient.NewSearchRecentSuggestionsClient(cc),
 		ProviderAlarmClock:                                      providerclient.NewAlarmClockClient(cc),
+		ProviderBrowser:                                         providerclient.NewBrowserClient(cc),
+		ProviderCallLog:                                         providerclient.NewCallLogClient(cc),
+		ProviderFontRequest:                                     providerclient.NewFontRequestClient(cc),
+		ProviderSearchRecentSuggestions:                         providerclient.NewSearchRecentSuggestionsClient(cc),
+		ProviderSyncStateContract:                               providerclient.NewSyncStateContractClient(cc),
+		ProviderUserDictionary:                                  providerclient.NewUserDictionaryClient(cc),
 		QualityActiveProcessingPicture:                          qualityclient.NewActiveProcessingPictureClient(cc),
-		QualityMediaQualityManager:                              qualityclient.NewMediaQualityManagerClient(cc),
-		QualityAmbientBacklightSettings:                         qualityclient.NewAmbientBacklightSettingsClient(cc),
 		QualityAmbientBacklightEvent:                            qualityclient.NewAmbientBacklightEventClient(cc),
 		QualityAmbientBacklightMetadata:                         qualityclient.NewAmbientBacklightMetadataClient(cc),
-		QuickaccesswalletGetWalletCardsResponse:                 quickaccesswalletclient.NewGetWalletCardsResponseClient(cc),
+		QualityAmbientBacklightSettings:                         qualityclient.NewAmbientBacklightSettingsClient(cc),
+		QualityMediaQualityManager:                              qualityclient.NewMediaQualityManagerClient(cc),
 		QuickaccesswalletGetWalletCardsError:                    quickaccesswalletclient.NewGetWalletCardsErrorClient(cc),
-		QuickaccesswalletSelectWalletCardRequest:                quickaccesswalletclient.NewSelectWalletCardRequestClient(cc),
 		QuickaccesswalletGetWalletCardsRequest:                  quickaccesswalletclient.NewGetWalletCardsRequestClient(cc),
+		QuickaccesswalletGetWalletCardsResponse:                 quickaccesswalletclient.NewGetWalletCardsResponseClient(cc),
+		QuickaccesswalletSelectWalletCardRequest:                quickaccesswalletclient.NewSelectWalletCardRequestClient(cc),
 		QuickaccesswalletWalletServiceEvent:                     quickaccesswalletclient.NewWalletServiceEventClient(cc),
 		QuicksettingsTileService:                                quicksettingsclient.NewTileServiceClient(cc),
 		RecorderMediaRecorder:                                   recorderclient.NewMediaRecorderClient(cc),
-		RenderscriptMatrix2f:                                    renderscriptclient.NewMatrix2fClient(cc),
-		RenderscriptByte3:                                       renderscriptclient.NewByte3Client(cc),
-		RenderscriptInt4:                                        renderscriptclient.NewInt4Client(cc),
-		RenderscriptShort3:                                      renderscriptclient.NewShort3Client(cc),
-		RenderscriptLong4:                                       renderscriptclient.NewLong4Client(cc),
-		RenderscriptFieldPacker:                                 renderscriptclient.NewFieldPackerClient(cc),
 		RenderscriptByte2:                                       renderscriptclient.NewByte2Client(cc),
-		RenderscriptShort2:                                      renderscriptclient.NewShort2Client(cc),
-		RenderscriptMatrix3f:                                    renderscriptclient.NewMatrix3fClient(cc),
-		RenderscriptRSRuntimeException:                          renderscriptclient.NewRSRuntimeExceptionClient(cc),
-		RenderscriptRSDriverException:                           renderscriptclient.NewRSDriverExceptionClient(cc),
-		RenderscriptDouble3:                                     renderscriptclient.NewDouble3Client(cc),
-		RenderscriptFloat4:                                      renderscriptclient.NewFloat4Client(cc),
-		RenderscriptFloat3:                                      renderscriptclient.NewFloat3Client(cc),
-		RenderscriptShort4:                                      renderscriptclient.NewShort4Client(cc),
-		RenderscriptRSInvalidStateException:                     renderscriptclient.NewRSInvalidStateExceptionClient(cc),
+		RenderscriptByte3:                                       renderscriptclient.NewByte3Client(cc),
 		RenderscriptByte4:                                       renderscriptclient.NewByte4Client(cc),
-		RenderscriptRSIllegalArgumentException:                  renderscriptclient.NewRSIllegalArgumentExceptionClient(cc),
-		RenderscriptLong3:                                       renderscriptclient.NewLong3Client(cc),
-		RenderscriptMatrix4f:                                    renderscriptclient.NewMatrix4fClient(cc),
-		RenderscriptInt3:                                        renderscriptclient.NewInt3Client(cc),
 		RenderscriptDouble2:                                     renderscriptclient.NewDouble2Client(cc),
-		RenderscriptInt2:                                        renderscriptclient.NewInt2Client(cc),
-		RenderscriptFloat2:                                      renderscriptclient.NewFloat2Client(cc),
-		RenderscriptLong2:                                       renderscriptclient.NewLong2Client(cc),
+		RenderscriptDouble3:                                     renderscriptclient.NewDouble3Client(cc),
 		RenderscriptDouble4:                                     renderscriptclient.NewDouble4Client(cc),
+		RenderscriptFieldPacker:                                 renderscriptclient.NewFieldPackerClient(cc),
+		RenderscriptFloat2:                                      renderscriptclient.NewFloat2Client(cc),
+		RenderscriptFloat3:                                      renderscriptclient.NewFloat3Client(cc),
+		RenderscriptFloat4:                                      renderscriptclient.NewFloat4Client(cc),
+		RenderscriptInt2:                                        renderscriptclient.NewInt2Client(cc),
+		RenderscriptInt3:                                        renderscriptclient.NewInt3Client(cc),
+		RenderscriptInt4:                                        renderscriptclient.NewInt4Client(cc),
+		RenderscriptLong2:                                       renderscriptclient.NewLong2Client(cc),
+		RenderscriptLong3:                                       renderscriptclient.NewLong3Client(cc),
+		RenderscriptLong4:                                       renderscriptclient.NewLong4Client(cc),
+		RenderscriptMatrix2f:                                    renderscriptclient.NewMatrix2fClient(cc),
+		RenderscriptMatrix3f:                                    renderscriptclient.NewMatrix3fClient(cc),
+		RenderscriptMatrix4f:                                    renderscriptclient.NewMatrix4fClient(cc),
+		RenderscriptRSDriverException:                           renderscriptclient.NewRSDriverExceptionClient(cc),
+		RenderscriptRSIllegalArgumentException:                  renderscriptclient.NewRSIllegalArgumentExceptionClient(cc),
+		RenderscriptRSInvalidStateException:                     renderscriptclient.NewRSInvalidStateExceptionClient(cc),
+		RenderscriptRSRuntimeException:                          renderscriptclient.NewRSRuntimeExceptionClient(cc),
+		RenderscriptShort2:                                      renderscriptclient.NewShort2Client(cc),
+		RenderscriptShort3:                                      renderscriptclient.NewShort3Client(cc),
+		RenderscriptShort4:                                      renderscriptclient.NewShort4Client(cc),
 		ResAssetFileDescriptor:                                  resclient.NewAssetFileDescriptorClient(cc),
-		ResConfiguration:                                        resclient.NewConfigurationClient(cc),
 		ResColorStateList:                                       resclient.NewColorStateListClient(cc),
+		ResConfiguration:                                        resclient.NewConfigurationClient(cc),
 		RingtoneManager:                                         ringtoneclient.NewManagerClient(cc),
 		RoleManager:                                             roleclient.NewManagerClient(cc),
-		RtpAudioStream:                                          rtpclient.NewAudioStreamClient(cc),
 		RtpAudioGroup:                                           rtpclient.NewAudioGroupClient(cc),
+		RtpAudioStream:                                          rtpclient.NewAudioStreamClient(cc),
 		SatelliteManager:                                        satelliteclient.NewManagerClient(cc),
 		SaxRootElement:                                          saxclient.NewRootElementClient(cc),
-		SdksandboxLoadSdkException:                              sdksandboxclient.NewLoadSdkExceptionClient(cc),
 		SdksandboxAppOwnedSdkSandboxInterface:                   sdksandboxclient.NewAppOwnedSdkSandboxInterfaceClient(cc),
-		SdksandboxSandboxedSdk:                                  sdksandboxclient.NewSandboxedSdkClient(cc),
+		SdksandboxLoadSdkException:                              sdksandboxclient.NewLoadSdkExceptionClient(cc),
 		SdksandboxRequestSurfacePackageException:                sdksandboxclient.NewRequestSurfacePackageExceptionClient(cc),
-		SecurityConfirmationAlreadyPresentingException:          securityclient.NewConfirmationAlreadyPresentingExceptionClient(cc),
-		SecurityKeyChainException:                               securityclient.NewKeyChainExceptionClient(cc),
-		SecurityConfirmationNotAvailableException:               securityclient.NewConfirmationNotAvailableExceptionClient(cc),
+		SdksandboxSandboxedSdk:                                  sdksandboxclient.NewSandboxedSdkClient(cc),
 		SecurityAttestedKeyPair:                                 securityclient.NewAttestedKeyPairClient(cc),
-		SecurityKeyChain:                                        securityclient.NewKeyChainClient(cc),
+		SecurityConfirmationAlreadyPresentingException:          securityclient.NewConfirmationAlreadyPresentingExceptionClient(cc),
+		SecurityConfirmationNotAvailableException:               securityclient.NewConfirmationNotAvailableExceptionClient(cc),
 		SecurityFileIntegrityManager:                            securityclient.NewFileIntegrityManagerClient(cc),
-		SelectionPageSelection:                                  selectionclient.NewPageSelectionClient(cc),
+		SecurityKeyChainException:                               securityclient.NewKeyChainExceptionClient(cc),
+		SecurityKeyChain:                                        securityclient.NewKeyChainClient(cc),
 		SelectionBoundary:                                       selectionclient.NewBoundaryClient(cc),
+		SelectionPageSelection:                                  selectionclient.NewPageSelectionClient(cc),
 		SessionMediaController:                                  sessionclient.NewMediaControllerClient(cc),
-		SessionMediaSession:                                     sessionclient.NewMediaSessionClient(cc),
 		SessionMediaSessionManager:                              sessionclient.NewMediaSessionManagerClient(cc),
+		SessionMediaSession:                                     sessionclient.NewMediaSessionClient(cc),
 		SettingsSettings:                                        settingsclient.NewSettingsClient(cc),
-		ShapesPathShape:                                         shapesclient.NewPathShapeClient(cc),
-		ShapesOvalShape:                                         shapesclient.NewOvalShapeClient(cc),
-		ShapesRoundRectShape:                                    shapesclient.NewRoundRectShapeClient(cc),
 		ShapesArcShape:                                          shapesclient.NewArcShapeClient(cc),
+		ShapesOvalShape:                                         shapesclient.NewOvalShapeClient(cc),
+		ShapesPathShape:                                         shapesclient.NewPathShapeClient(cc),
 		ShapesRectShape:                                         shapesclient.NewRectShapeClient(cc),
-		SipException:                                            sipclient.NewExceptionClient(cc),
+		ShapesRoundRectShape:                                    shapesclient.NewRoundRectShapeClient(cc),
 		SipAudioCall:                                            sipclient.NewAudioCallClient(cc),
-		SliceSpec:                                               sliceclient.NewSpecClient(cc),
+		SipException:                                            sipclient.NewExceptionClient(cc),
 		SliceMetrics:                                            sliceclient.NewMetricsClient(cc),
-		SpeechTextToSpeech:                                      speechclient.NewTextToSpeechClient(cc),
-		SpeechAlternativeSpans:                                  speechclient.NewAlternativeSpansClient(cc),
+		SliceSpec:                                               sliceclient.NewSpecClient(cc),
 		SpeechAlternativeSpan:                                   speechclient.NewAlternativeSpanClient(cc),
-		SqliteSQLiteConstraintException:                         sqliteclient.NewSQLiteConstraintExceptionClient(cc),
-		SqliteSQLiteDoneException:                               sqliteclient.NewSQLiteDoneExceptionClient(cc),
-		SqliteSQLiteDatabaseLockedException:                     sqliteclient.NewSQLiteDatabaseLockedExceptionClient(cc),
-		SqliteSQLiteFullException:                               sqliteclient.NewSQLiteFullExceptionClient(cc),
-		SqliteSQLiteCantOpenDatabaseException:                   sqliteclient.NewSQLiteCantOpenDatabaseExceptionClient(cc),
-		SqliteSQLiteTableLockedException:                        sqliteclient.NewSQLiteTableLockedExceptionClient(cc),
-		SqliteSQLiteOutOfMemoryException:                        sqliteclient.NewSQLiteOutOfMemoryExceptionClient(cc),
-		SqliteSQLiteReadOnlyDatabaseException:                   sqliteclient.NewSQLiteReadOnlyDatabaseExceptionClient(cc),
-		SqliteSQLiteException:                                   sqliteclient.NewSQLiteExceptionClient(cc),
-		SqliteSQLiteDatabaseCorruptException:                    sqliteclient.NewSQLiteDatabaseCorruptExceptionClient(cc),
-		SqliteSQLiteDatatypeMismatchException:                   sqliteclient.NewSQLiteDatatypeMismatchExceptionClient(cc),
-		SqliteSQLiteBindOrColumnIndexOutOfRangeException:        sqliteclient.NewSQLiteBindOrColumnIndexOutOfRangeExceptionClient(cc),
-		SqliteSQLiteAccessPermException:                         sqliteclient.NewSQLiteAccessPermExceptionClient(cc),
-		SqliteSQLiteQueryBuilder:                                sqliteclient.NewSQLiteQueryBuilderClient(cc),
-		SqliteSQLiteMisuseException:                             sqliteclient.NewSQLiteMisuseExceptionClient(cc),
-		SqliteSQLiteBlobTooBigException:                         sqliteclient.NewSQLiteBlobTooBigExceptionClient(cc),
-		SqliteSQLiteCursor:                                      sqliteclient.NewSQLiteCursorClient(cc),
+		SpeechAlternativeSpans:                                  speechclient.NewAlternativeSpansClient(cc),
+		SpeechTextToSpeech:                                      speechclient.NewTextToSpeechClient(cc),
 		SqliteSQLiteAbortException:                              sqliteclient.NewSQLiteAbortExceptionClient(cc),
-		SqliteSQLiteDiskIOException:                             sqliteclient.NewSQLiteDiskIOExceptionClient(cc),
-		StorageManager:                                          storageclient.NewManagerClient(cc),
-		StrictmodeIncorrectContextUseViolation:                  strictmodeclient.NewIncorrectContextUseViolationClient(cc),
-		StrictmodeUnsafeIntentLaunchViolation:                   strictmodeclient.NewUnsafeIntentLaunchViolationClient(cc),
-		StyleSuggestionRangeSpan:                                styleclient.NewSuggestionRangeSpanClient(cc),
-		StyleBackgroundColorSpan:                                styleclient.NewBackgroundColorSpanClient(cc),
-		StyleImageSpan:                                          styleclient.NewImageSpanClient(cc),
-		StyleScaleXSpan:                                         styleclient.NewScaleXSpanClient(cc),
-		StyleLocaleSpan:                                         styleclient.NewLocaleSpanClient(cc),
-		StyleSuperscriptSpan:                                    styleclient.NewSuperscriptSpanClient(cc),
-		StyleQuoteSpan:                                          styleclient.NewQuoteSpanClient(cc),
-		StyleNoWritingToolsSpan:                                 styleclient.NewNoWritingToolsSpanClient(cc),
-		StyleUnderlineSpan:                                      styleclient.NewUnderlineSpanClient(cc),
-		StyleMaskFilterSpan:                                     styleclient.NewMaskFilterSpanClient(cc),
-		StyleAbsoluteSizeSpan:                                   styleclient.NewAbsoluteSizeSpanClient(cc),
-		StyleDrawableMarginSpan:                                 styleclient.NewDrawableMarginSpanClient(cc),
-		StyleForegroundColorSpan:                                styleclient.NewForegroundColorSpanClient(cc),
-		StyleURLSpan:                                            styleclient.NewURLSpanClient(cc),
-		StyleEasyEditSpan:                                       styleclient.NewEasyEditSpanClient(cc),
-		StyleRelativeSizeSpan:                                   styleclient.NewRelativeSizeSpanClient(cc),
-		StyleTtsSpan:                                            styleclient.NewTtsSpanClient(cc),
-		StyleSpan:                                               styleclient.NewSpanClient(cc),
-		StyleLineBreakConfigSpan:                                styleclient.NewLineBreakConfigSpanClient(cc),
-		StyleSubscriptSpan:                                      styleclient.NewSubscriptSpanClient(cc),
-		StyleStrikethroughSpan:                                  styleclient.NewStrikethroughSpanClient(cc),
-		StyleBulletSpan:                                         styleclient.NewBulletSpanClient(cc),
-		StyleTextAppearanceSpan:                                 styleclient.NewTextAppearanceSpanClient(cc),
-		StyleSuggestionSpan:                                     styleclient.NewSuggestionSpanClient(cc),
-		StyleIconMarginSpan:                                     styleclient.NewIconMarginSpanClient(cc),
-		StyleTypefaceSpan:                                       styleclient.NewTypefaceSpanClient(cc),
-		SystemStructTimespec:                                    systemclient.NewStructTimespecClient(cc),
-		SystemStructStatVfs:                                     systemclient.NewStructStatVfsClient(cc),
-		SystemVmSocketAddress:                                   systemclient.NewVmSocketAddressClient(cc),
-		SystemStructUtsname:                                     systemclient.NewStructUtsnameClient(cc),
-		SystemStructCmsghdr:                                     systemclient.NewStructCmsghdrClient(cc),
-		SystemInt64Ref:                                          systemclient.NewInt64RefClient(cc),
-		SystemStructPollfd:                                      systemclient.NewStructPollfdClient(cc),
-		SystemErrnoException:                                    systemclient.NewErrnoExceptionClient(cc),
-		SystemStructStat:                                        systemclient.NewStructStatClient(cc),
-		SystemStructMsghdr:                                      systemclient.NewStructMsghdrClient(cc),
-		TelecomDisconnectCause:                                  telecomclient.NewDisconnectCauseClient(cc),
-		TelecomConnectionRequest:                                telecomclient.NewConnectionRequestClient(cc),
-		TelecomCallException:                                    telecomclient.NewCallExceptionClient(cc),
-		TelecomCallEndpointException:                            telecomclient.NewCallEndpointExceptionClient(cc),
-		TelecomCallEndpoint:                                     telecomclient.NewCallEndpointClient(cc),
-		TelecomManager:                                          telecomclient.NewManagerClient(cc),
-		TelecomGatewayInfo:                                      telecomclient.NewGatewayInfoClient(cc),
-		TelecomCallAudioState:                                   telecomclient.NewCallAudioStateClient(cc),
-		TelecomPhoneAccountSuggestion:                           telecomclient.NewPhoneAccountSuggestionClient(cc),
-		TelecomStatusHints:                                      telecomclient.NewStatusHintsClient(cc),
-		TelecomPhoneAccountHandle:                               telecomclient.NewPhoneAccountHandleClient(cc),
-		TelecomVideoProfile:                                     telecomclient.NewVideoProfileClient(cc),
-		TelecomQueryLocationException:                           telecomclient.NewQueryLocationExceptionClient(cc),
-		TelephonyAvailableNetworkInfo:                           telephonyclient.NewAvailableNetworkInfoClient(cc),
-		TelephonyRadioAccessSpecifier:                           telephonyclient.NewRadioAccessSpecifierClient(cc),
-		TelephonyPhoneNumberFormattingTextWatcher:               telephonyclient.NewPhoneNumberFormattingTextWatcherClient(cc),
-		TelephonyServiceState:                                   telephonyclient.NewServiceStateClient(cc),
-		TelephonyNetworkScanRequest:                             telephonyclient.NewNetworkScanRequestClient(cc),
-		TelephonyScanManager:                                    telephonyclient.NewScanManagerClient(cc),
-		TelephonyPhoneStateListener:                             telephonyclient.NewPhoneStateListenerClient(cc),
-		TelephonyNeighboringCellInfo:                            telephonyclient.NewNeighboringCellInfoClient(cc),
-		TelephonySignalStrength:                                 telephonyclient.NewSignalStrengthClient(cc),
-		TelephonyCarrierConfigManager:                           telephonyclient.NewCarrierConfigManagerClient(cc),
-		TelephonyPhoneNumberUtils:                               telephonyclient.NewPhoneNumberUtilsClient(cc),
-		TelephonyCallback:                                       telephonyclient.NewCallbackClient(cc),
-		TelephonyManager:                                        telephonyclient.NewManagerClient(cc),
-		TemplatesControlButton:                                  templatesclient.NewControlButtonClient(cc),
-		TemplatesThumbnailTemplate:                              templatesclient.NewThumbnailTemplateClient(cc),
-		TemplatesStatelessTemplate:                              templatesclient.NewStatelessTemplateClient(cc),
-		TemplatesToggleRangeTemplate:                            templatesclient.NewToggleRangeTemplateClient(cc),
-		TemplatesRangeTemplate:                                  templatesclient.NewRangeTemplateClient(cc),
-		TemplatesTemperatureControlTemplate:                     templatesclient.NewTemperatureControlTemplateClient(cc),
-		TemplatesToggleTemplate:                                 templatesclient.NewToggleTemplateClient(cc),
-		TextMessagePattern:                                      textclient.NewMessagePatternClient(cc),
-		TextWordSegmentFinder:                                   textclient.NewWordSegmentFinderClient(cc),
-		TextBidi:                                                textclient.NewBidiClient(cc),
-		TextUnicodeSet:                                          textclient.NewUnicodeSetClient(cc),
-		TextAnnotation:                                          textclient.NewAnnotationClient(cc),
-		TextGraphemeClusterSegmentFinder:                        textclient.NewGraphemeClusterSegmentFinderClient(cc),
-		TextNumberingSystem:                                     textclient.NewNumberingSystemClient(cc),
-		TextUnicodeSetSpanner:                                   textclient.NewUnicodeSetSpannerClient(cc),
-		TextSpannableStringBuilder:                              textclient.NewSpannableStringBuilderClient(cc),
-		TextAlphabeticIndex:                                     textclient.NewAlphabeticIndexClient(cc),
-		TextPaint:                                               textclient.NewPaintClient(cc),
-		TextSpannableString:                                     textclient.NewSpannableStringClient(cc),
-		TextStringPrepParseException:                            textclient.NewStringPrepParseExceptionClient(cc),
-		TextSimpleDateFormat:                                    textclient.NewSimpleDateFormatClient(cc),
-		TextBidiClassifier:                                      textclient.NewBidiClassifierClient(cc),
-		TextStringSearch:                                        textclient.NewStringSearchClient(cc),
-		TextSelectFormat:                                        textclient.NewSelectFormatClient(cc),
-		TextCollationKey:                                        textclient.NewCollationKeyClient(cc),
-		TextRuleBasedCollator:                                   textclient.NewRuleBasedCollatorClient(cc),
-		TextDecimalFormat:                                       textclient.NewDecimalFormatClient(cc),
-		TextPluralFormat:                                        textclient.NewPluralFormatClient(cc),
-		TextDateFormatSymbols:                                   textclient.NewDateFormatSymbolsClient(cc),
-		TextMessageFormat:                                       textclient.NewMessageFormatClient(cc),
-		TextCurrencyPluralInfo:                                  textclient.NewCurrencyPluralInfoClient(cc),
-		TextAndroidCharacter:                                    textclient.NewAndroidCharacterClient(cc),
-		TextDateIntervalInfo:                                    textclient.NewDateIntervalInfoClient(cc),
-		TextEdits:                                               textclient.NewEditsClient(cc),
-		TextDecimalFormatSymbols:                                textclient.NewDecimalFormatSymbolsClient(cc),
-		TextConstrainedFieldPosition:                            textclient.NewConstrainedFieldPositionClient(cc),
-		TextDirectionHeuristics:                                 textclient.NewDirectionHeuristicsClient(cc),
-		TextSpannedString:                                       textclient.NewSpannedStringClient(cc),
-		TextStaticLayout:                                        textclient.NewStaticLayoutClient(cc),
-		TextUnicodeSetIterator:                                  textclient.NewUnicodeSetIteratorClient(cc),
-		TextDynamicLayout:                                       textclient.NewDynamicLayoutClient(cc),
-		TextBoringLayout:                                        textclient.NewBoringLayoutClient(cc),
-		TextclassifierConversationActions:                       textclassifierclient.NewConversationActionsClient(cc),
-		TextclassifierTextClassificationManager:                 textclassifierclient.NewTextClassificationManagerClient(cc),
-		TextserviceSuggestionsInfo:                              textserviceclient.NewSuggestionsInfoClient(cc),
-		TextserviceTextServicesManager:                          textserviceclient.NewTextServicesManagerClient(cc),
-		TextserviceSentenceSuggestionsInfo:                      textserviceclient.NewSentenceSuggestionsInfoClient(cc),
-		TextserviceTextInfo:                                     textserviceclient.NewTextInfoClient(cc),
-		TextserviceSpellCheckerSubtype:                          textserviceclient.NewSpellCheckerSubtypeClient(cc),
-		ToastToast:                                              toastclient.NewToastClient(cc),
-		TopicsTopic:                                             topicsclient.NewTopicClient(cc),
-		TopicsEncryptedTopic:                                    topicsclient.NewEncryptedTopicClient(cc),
-		TransitionPatternPathMotion:                             transitionclient.NewPatternPathMotionClient(cc),
-		TransitionArcMotion:                                     transitionclient.NewArcMotionClient(cc),
-		TransitionChangeTransform:                               transitionclient.NewChangeTransformClient(cc),
-		TransitionScene:                                         transitionclient.NewSceneClient(cc),
-		TransitionSlide:                                         transitionclient.NewSlideClient(cc),
-		TransitionSet:                                           transitionclient.NewSetClient(cc),
-		TransitionManager:                                       transitionclient.NewManagerClient(cc),
-		TransitionSidePropagation:                               transitionclient.NewSidePropagationClient(cc),
-		TransitionCircularPropagation:                           transitionclient.NewCircularPropagationClient(cc),
-		TransitionExplode:                                       transitionclient.NewExplodeClient(cc),
-		TransitionAutoTransition:                                transitionclient.NewAutoTransitionClient(cc),
-		TransitionValues:                                        transitionclient.NewValuesClient(cc),
-		TransitionChangeClipBounds:                              transitionclient.NewChangeClipBoundsClient(cc),
-		TransitionChangeImageTransform:                          transitionclient.NewChangeImageTransformClient(cc),
-		TransitionChangeScroll:                                  transitionclient.NewChangeScrollClient(cc),
-		TransitionFade:                                          transitionclient.NewFadeClient(cc),
-		TransitionChangeBounds:                                  transitionclient.NewChangeBoundsClient(cc),
-		TranslationSpec:                                         translationclient.NewSpecClient(cc),
-		TtsVoice:                                                ttsclient.NewVoiceClient(cc),
-		TtsSynthesisRequest:                                     ttsclient.NewSynthesisRequestClient(cc),
-		TvStreamEventRequest:                                    tvclient.NewStreamEventRequestClient(cc),
-		TvRecordingClient:                                       tvclient.NewRecordingClientClient(cc),
-		TvSignalingDataRequest:                                  tvclient.NewSignalingDataRequestClient(cc),
-		TvAdRequest:                                             tvclient.NewAdRequestClient(cc),
-		TvView:                                                  tvclient.NewViewClient(cc),
-		TvCommandRequest:                                        tvclient.NewCommandRequestClient(cc),
-		TvStreamEventResponse:                                   tvclient.NewStreamEventResponseClient(cc),
-		TvTimelineRequest:                                       tvclient.NewTimelineRequestClient(cc),
-		TvPesResponse:                                           tvclient.NewPesResponseClient(cc),
-		TvSignalingDataInfo:                                     tvclient.NewSignalingDataInfoClient(cc),
-		TvTableResponse:                                         tvclient.NewTableResponseClient(cc),
-		TvAdBuffer:                                              tvclient.NewAdBufferClient(cc),
-		TvSectionRequest:                                        tvclient.NewSectionRequestClient(cc),
-		TvSignalingDataResponse:                                 tvclient.NewSignalingDataResponseClient(cc),
-		TvAdResponse:                                            tvclient.NewAdResponseClient(cc),
-		TvCommandResponse:                                       tvclient.NewCommandResponseClient(cc),
-		TvTsResponse:                                            tvclient.NewTsResponseClient(cc),
-		TvInputManager:                                          tvclient.NewInputManagerClient(cc),
-		TvDsmccResponse:                                         tvclient.NewDsmccResponseClient(cc),
-		TvSectionResponse:                                       tvclient.NewSectionResponseClient(cc),
-		TvTsRequest:                                             tvclient.NewTsRequestClient(cc),
-		TvTableRequest:                                          tvclient.NewTableRequestClient(cc),
-		TvPesRequest:                                            tvclient.NewPesRequestClient(cc),
-		TvRecordingInfo:                                         tvclient.NewRecordingInfoClient(cc),
-		TvTimelineResponse:                                      tvclient.NewTimelineResponseClient(cc),
-		TvAitInfo:                                               tvclient.NewAitInfoClient(cc),
-		TvDsmccRequest:                                          tvclient.NewDsmccRequestClient(cc),
-		UsageConfigurationStats:                                 usageclient.NewConfigurationStatsClient(cc),
-		UsageStorageStatsManager:                                usageclient.NewStorageStatsManagerClient(cc),
-		UsageEventStats:                                         usageclient.NewEventStatsClient(cc),
-		UsageNetworkStatsManager:                                usageclient.NewNetworkStatsManagerClient(cc),
-		UsageStatsManager:                                       usageclient.NewStatsManagerClient(cc),
-		UsageStats:                                              usageclient.NewStatsClient(cc),
-		UsbManager:                                              usbclient.NewManagerClient(cc),
-		UsbRequest:                                              usbclient.NewRequestClient(cc),
-		UtilBase64OutputStream:                                  utilclient.NewBase64OutputStreamClient(cc),
-		UtilPrintWriterPrinter:                                  utilclient.NewPrintWriterPrinterClient(cc),
-		UtilPrintStreamPrinter:                                  utilclient.NewPrintStreamPrinterClient(cc),
-		UtilMalformedJsonException:                              utilclient.NewMalformedJsonExceptionClient(cc),
-		UtilPair:                                                utilclient.NewPairClient(cc),
-		UtilNoSuchPropertyException:                             utilclient.NewNoSuchPropertyExceptionClient(cc),
-		UtilLruCache:                                            utilclient.NewLruCacheClient(cc),
-		UtilStringBuilderPrinter:                                utilclient.NewStringBuilderPrinterClient(cc),
-		UtilBase64InputStream:                                   utilclient.NewBase64InputStreamClient(cc),
-		UtilLongSparseArray:                                     utilclient.NewLongSparseArrayClient(cc),
-		UtilAndroidException:                                    utilclient.NewAndroidExceptionClient(cc),
-		UtilMonthDisplayHelper:                                  utilclient.NewMonthDisplayHelperClient(cc),
-		UtilRational:                                            utilclient.NewRationalClient(cc),
-		UtilJsonWriter:                                          utilclient.NewJsonWriterClient(cc),
-		UtilMeasure:                                             utilclient.NewMeasureClient(cc),
-		UtilMutableByte:                                         utilclient.NewMutableByteClient(cc),
-		UtilMutableChar:                                         utilclient.NewMutableCharClient(cc),
-		UtilIslamicCalendar:                                     utilclient.NewIslamicCalendarClient(cc),
-		UtilArraySet:                                            utilclient.NewArraySetClient(cc),
-		UtilBase64DataException:                                 utilclient.NewBase64DataExceptionClient(cc),
-		UtilSize:                                                utilclient.NewSizeClient(cc),
-		UtilArrayMap:                                            utilclient.NewArrayMapClient(cc),
-		UtilAndroidRuntimeException:                             utilclient.NewAndroidRuntimeExceptionClient(cc),
-		UtilEventLogTags:                                        utilclient.NewEventLogTagsClient(cc),
-		UtilSparseArray:                                         utilclient.NewSparseArrayClient(cc),
-		UtilSparseLongArray:                                     utilclient.NewSparseLongArrayClient(cc),
-		UtilMutableLong:                                         utilclient.NewMutableLongClient(cc),
-		UtilMutableDouble:                                       utilclient.NewMutableDoubleClient(cc),
-		UtilJsonReader:                                          utilclient.NewJsonReaderClient(cc),
-		UtilMutableInt:                                          utilclient.NewMutableIntClient(cc),
-		UtilTimingLogger:                                        utilclient.NewTimingLoggerClient(cc),
-		UtilSparseIntArray:                                      utilclient.NewSparseIntArrayClient(cc),
-		UtilMutableBoolean:                                      utilclient.NewMutableBooleanClient(cc),
-		UtilLogPrinter:                                          utilclient.NewLogPrinterClient(cc),
-		UtilSizeF:                                               utilclient.NewSizeFClient(cc),
-		UtilHalf:                                                utilclient.NewHalfClient(cc),
-		UtilMutableFloat:                                        utilclient.NewMutableFloatClient(cc),
-		UtilRange:                                               utilclient.NewRangeClient(cc),
-		UtilCloseGuard:                                          utilclient.NewCloseGuardClient(cc),
-		UtilMutableShort:                                        utilclient.NewMutableShortClient(cc),
-		UtilTypedValue:                                          utilclient.NewTypedValueClient(cc),
-		UtilAtomicFile:                                          utilclient.NewAtomicFileClient(cc),
-		UtilSparseBooleanArray:                                  utilclient.NewSparseBooleanArrayClient(cc),
-		UtilRfc822Tokenizer:                                     utilclient.NewRfc822TokenizerClient(cc),
-		UtilRfc822Token:                                         utilclient.NewRfc822TokenClient(cc),
-		UtilLinkify:                                             utilclient.NewLinkifyClient(cc),
-		UtilTaiwanCalendar:                                      utilclient.NewTaiwanCalendarClient(cc),
-		UtilDateInterval:                                        utilclient.NewDateIntervalClient(cc),
-		UtilULocale:                                             utilclient.NewULocaleClient(cc),
-		UtilGregorianCalendar:                                   utilclient.NewGregorianCalendarClient(cc),
-		UtilCurrencyAmount:                                      utilclient.NewCurrencyAmountClient(cc),
-		UtilIndianCalendar:                                      utilclient.NewIndianCalendarClient(cc),
-		UtilOutput:                                              utilclient.NewOutputClient(cc),
-		UtilIllformedLocaleException:                            utilclient.NewIllformedLocaleExceptionClient(cc),
-		UtilCopticCalendar:                                      utilclient.NewCopticCalendarClient(cc),
-		UtilBuddhistCalendar:                                    utilclient.NewBuddhistCalendarClient(cc),
-		UtilChineseCalendar:                                     utilclient.NewChineseCalendarClient(cc),
-		UtilJapaneseCalendar:                                    utilclient.NewJapaneseCalendarClient(cc),
-		UtilHebrewCalendar:                                      utilclient.NewHebrewCalendarClient(cc),
-		UtilEthiopicCalendar:                                    utilclient.NewEthiopicCalendarClient(cc),
-		UtilICUUncheckedIOException:                             utilclient.NewICUUncheckedIOExceptionClient(cc),
-		VibratorVibrator:                                        vibratorclient.NewVibratorClient(cc),
-		ViewDisplayCutout:                                       viewclient.NewDisplayCutoutClient(cc),
-		ViewKeyboardShortcutGroup:                               viewclient.NewKeyboardShortcutGroupClient(cc),
-		ViewTouchDelegate:                                       viewclient.NewTouchDelegateClient(cc),
-		ViewContextThemeWrapper:                                 viewclient.NewContextThemeWrapperClient(cc),
-		ViewLayoutInflater:                                      viewclient.NewLayoutInflaterClient(cc),
-		ViewKeyEvent:                                            viewclient.NewKeyEventClient(cc),
-		ViewScaleGestureDetector:                                viewclient.NewScaleGestureDetectorClient(cc),
-		ViewMotionPredictor:                                     viewclient.NewMotionPredictorClient(cc),
-		ViewWindowInsets:                                        viewclient.NewWindowInsetsClient(cc),
-		ViewScrollCaptureSession:                                viewclient.NewScrollCaptureSessionClient(cc),
-		ViewFrameMetrics:                                        viewclient.NewFrameMetricsClient(cc),
-		ViewDebug:                                               viewclient.NewDebugClient(cc),
-		ViewSurfaceControlViewHost:                              viewclient.NewSurfaceControlViewHostClient(cc),
-		ViewRoundedCorner:                                       viewclient.NewRoundedCornerClient(cc),
-		ViewGestureDetector:                                     viewclient.NewGestureDetectorClient(cc),
-		ViewKeyboardShortcutInfo:                                viewclient.NewKeyboardShortcutInfoClient(cc),
-		ViewGravity:                                             viewclient.NewGravityClient(cc),
-		ViewConfiguration:                                       viewclient.NewConfigurationClient(cc),
-		ViewWindowMetrics:                                       viewclient.NewWindowMetricsClient(cc),
-		ViewTextureView:                                         viewclient.NewTextureViewClient(cc),
-		ViewSearchEvent:                                         viewclient.NewSearchEventClient(cc),
-		ViewStub:                                                viewclient.NewStubClient(cc),
-		ViewMenuInflater:                                        viewclient.NewMenuInflaterClient(cc),
-		ViewScrollCaptureTarget:                                 viewclient.NewScrollCaptureTargetClient(cc),
-		ViewWindowInsetsAnimation:                               viewclient.NewWindowInsetsAnimationClient(cc),
-		ViewInflateException:                                    viewclient.NewInflateExceptionClient(cc),
-		VirtualDeviceManager:                                    virtualclient.NewDeviceManagerClient(cc),
-		VoiceInteractionSession:                                 voiceclient.NewInteractionSessionClient(cc),
-		VoiceInteractionService:                                 voiceclient.NewInteractionServiceClient(cc),
-		VpnService:                                              vpnclient.NewServiceClient(cc),
-		WallpaperInstance:                                       wallpaperclient.NewInstanceClient(cc),
-		WebkitWebView:                                           webkitclient.NewWebViewClient(cc),
-		WebkitURLUtil:                                           webkitclient.NewURLUtilClient(cc),
-		WebkitWebChromeClient:                                   webkitclient.NewWebChromeClientClient(cc),
-		WebkitDateSorter:                                        webkitclient.NewDateSorterClient(cc),
-		WebkitWebViewClient:                                     webkitclient.NewWebViewClientClient(cc),
-		WebkitWebResourceResponse:                               webkitclient.NewWebResourceResponseClient(cc),
-		WebkitConsoleMessage:                                    webkitclient.NewConsoleMessageClient(cc),
-		WebkitWebMessage:                                        webkitclient.NewWebMessageClient(cc),
-		WebkitWebViewFragment:                                   webkitclient.NewWebViewFragmentClient(cc),
-		WebkitServiceWorkerClient:                               webkitclient.NewServiceWorkerClientClient(cc),
-		WidgetViewSwitcher:                                      widgetclient.NewViewSwitcherClient(cc),
-		WidgetGridLayout:                                        widgetclient.NewGridLayoutClient(cc),
-		WidgetSimpleCursorAdapter:                               widgetclient.NewSimpleCursorAdapterClient(cc),
-		WidgetRadioGroup:                                        widgetclient.NewRadioGroupClient(cc),
-		WidgetCalendarView:                                      widgetclient.NewCalendarViewClient(cc),
-		WidgetEditText:                                          widgetclient.NewEditTextClient(cc),
-		WidgetExpandableListView:                                widgetclient.NewExpandableListViewClient(cc),
-		WidgetRelativeLayout:                                    widgetclient.NewRelativeLayoutClient(cc),
-		WidgetImageView:                                         widgetclient.NewImageViewClient(cc),
-		WidgetSpinner:                                           widgetclient.NewSpinnerClient(cc),
-		WidgetPopupMenu:                                         widgetclient.NewPopupMenuClient(cc),
-		WidgetGridView:                                          widgetclient.NewGridViewClient(cc),
-		WidgetScrollView:                                        widgetclient.NewScrollViewClient(cc),
-		WidgetZoomButton:                                        widgetclient.NewZoomButtonClient(cc),
-		WidgetAdapterViewFlipper:                                widgetclient.NewAdapterViewFlipperClient(cc),
-		WidgetMagnifier:                                         widgetclient.NewMagnifierClient(cc),
-		WidgetTextView:                                          widgetclient.NewTextViewClient(cc),
-		WidgetOverScroller:                                      widgetclient.NewOverScrollerClient(cc),
-		WidgetQuickContactBadge:                                 widgetclient.NewQuickContactBadgeClient(cc),
-		WidgetShareActionProvider:                               widgetclient.NewShareActionProviderClient(cc),
-		WidgetTextSwitcher:                                      widgetclient.NewTextSwitcherClient(cc),
-		WidgetAlphabetIndexer:                                   widgetclient.NewAlphabetIndexerClient(cc),
-		WidgetToggleButton:                                      widgetclient.NewToggleButtonClient(cc),
-		WidgetCheckBox:                                          widgetclient.NewCheckBoxClient(cc),
-		WidgetTextClock:                                         widgetclient.NewTextClockClient(cc),
-		WidgetProgressBar:                                       widgetclient.NewProgressBarClient(cc),
-		WidgetDialerFilter:                                      widgetclient.NewDialerFilterClient(cc),
-		WidgetListPopupWindow:                                   widgetclient.NewListPopupWindowClient(cc),
-		WidgetDatePicker:                                        widgetclient.NewDatePickerClient(cc),
-		WidgetViewAnimator:                                      widgetclient.NewViewAnimatorClient(cc),
-		WidgetArrayAdapter:                                      widgetclient.NewArrayAdapterClient(cc),
-		WidgetHeaderViewListAdapter:                             widgetclient.NewHeaderViewListAdapterClient(cc),
-		WidgetSimpleAdapter:                                     widgetclient.NewSimpleAdapterClient(cc),
-		WidgetMultiAutoCompleteTextView:                         widgetclient.NewMultiAutoCompleteTextViewClient(cc),
-		WidgetAnalogClock:                                       widgetclient.NewAnalogClockClient(cc),
-		WidgetEdgeEffect:                                        widgetclient.NewEdgeEffectClient(cc),
-		WidgetNumberPicker:                                      widgetclient.NewNumberPickerClient(cc),
-		WidgetGallery:                                           widgetclient.NewGalleryClient(cc),
-		WidgetTabWidget:                                         widgetclient.NewTabWidgetClient(cc),
-		WidgetTabHost:                                           widgetclient.NewTabHostClient(cc),
-		WidgetTimePicker:                                        widgetclient.NewTimePickerClient(cc),
-		WidgetFrameLayout:                                       widgetclient.NewFrameLayoutClient(cc),
-		WidgetButton:                                            widgetclient.NewButtonClient(cc),
-		WidgetStackView:                                         widgetclient.NewStackViewClient(cc),
-		WidgetActionMenuView:                                    widgetclient.NewActionMenuViewClient(cc),
-		WidgetTwoLineListItem:                                   widgetclient.NewTwoLineListItemClient(cc),
-		WidgetTableRow:                                          widgetclient.NewTableRowClient(cc),
-		WidgetZoomButtonsController:                             widgetclient.NewZoomButtonsControllerClient(cc),
-		WidgetImageSwitcher:                                     widgetclient.NewImageSwitcherClient(cc),
-		WidgetCheckedTextView:                                   widgetclient.NewCheckedTextViewClient(cc),
-		WidgetScroller:                                          widgetclient.NewScrollerClient(cc),
-		WidgetSwitch:                                            widgetclient.NewSwitchClient(cc),
-		WidgetSlidingDrawer:                                     widgetclient.NewSlidingDrawerClient(cc),
-		WidgetRemoteViews:                                       widgetclient.NewRemoteViewsClient(cc),
-		WidgetChronometer:                                       widgetclient.NewChronometerClient(cc),
-		WidgetPopupWindow:                                       widgetclient.NewPopupWindowClient(cc),
-		WidgetToolbar:                                           widgetclient.NewToolbarClient(cc),
-		WidgetZoomControls:                                      widgetclient.NewZoomControlsClient(cc),
-		WidgetLinearLayout:                                      widgetclient.NewLinearLayoutClient(cc),
-		WidgetSearchView:                                        widgetclient.NewSearchViewClient(cc),
-		WidgetRadioButton:                                       widgetclient.NewRadioButtonClient(cc),
-		WidgetTableLayout:                                       widgetclient.NewTableLayoutClient(cc),
-		WidgetSpace:                                             widgetclient.NewSpaceClient(cc),
-		WidgetRatingBar:                                         widgetclient.NewRatingBarClient(cc),
-		WidgetMediaController:                                   widgetclient.NewMediaControllerClient(cc),
-		WidgetSimpleExpandableListAdapter:                       widgetclient.NewSimpleExpandableListAdapterClient(cc),
-		WidgetAbsoluteLayout:                                    widgetclient.NewAbsoluteLayoutClient(cc),
-		WidgetAutoCompleteTextView:                              widgetclient.NewAutoCompleteTextViewClient(cc),
-		WidgetViewFlipper:                                       widgetclient.NewViewFlipperClient(cc),
-		WidgetImageButton:                                       widgetclient.NewImageButtonClient(cc),
-		WidgetSeekBar:                                           widgetclient.NewSeekBarClient(cc),
-		WidgetListView:                                          widgetclient.NewListViewClient(cc),
-		WidgetHorizontalScrollView:                              widgetclient.NewHorizontalScrollViewClient(cc),
-		WidgetDigitalClock:                                      widgetclient.NewDigitalClockClient(cc),
-		WidgetVideoView:                                         widgetclient.NewVideoViewClient(cc),
-		WifiAvailableChannel:                                    wificlient.NewAvailableChannelClient(cc),
-		WifiConfiguration:                                       wificlient.NewConfigurationClient(cc),
-		WifiManager:                                             wificlient.NewManagerClient(cc),
-		WifiWpsInfo:                                             wificlient.NewWpsInfoClient(cc),
-		WifiMloLink:                                             wificlient.NewMloLinkClient(cc),
-		WifiEnterpriseConfig:                                    wificlient.NewEnterpriseConfigClient(cc),
-		WifiScanResult:                                          wificlient.NewScanResultClient(cc),
-		Wifi_p2pWifiP2pConfig:                                   wifi_p2pclient.NewWifiP2pConfigClient(cc),
-		Wifi_p2pWifiP2pPairingBootstrappingConfig:               wifi_p2pclient.NewWifiP2pPairingBootstrappingConfigClient(cc),
-		Wifi_p2pWifiP2pDeviceList:                               wifi_p2pclient.NewWifiP2pDeviceListClient(cc),
-		Wifi_p2pWifiP2pDevice:                                   wifi_p2pclient.NewWifiP2pDeviceClient(cc),
-		Wifi_p2pWifiP2pWfdInfo:                                  wifi_p2pclient.NewWifiP2pWfdInfoClient(cc),
-		Wifi_p2pWifiP2pInfo:                                     wifi_p2pclient.NewWifiP2pInfoClient(cc),
-		Wifi_p2pWifiP2pGroup:                                    wifi_p2pclient.NewWifiP2pGroupClient(cc),
-		Wifi_p2pWifiP2pDirInfo:                                  wifi_p2pclient.NewWifiP2pDirInfoClient(cc),
-		Wifi_p2pWifiP2pManager:                                  wifi_p2pclient.NewWifiP2pManagerClient(cc),
-		Wifi_rttWifiRttManager:                                  wifi_rttclient.NewWifiRttManagerClient(cc),
-		WindowTrustedPresentationThresholds:                     windowclient.NewTrustedPresentationThresholdsClient(cc),
-		WindowBackEvent:                                         windowclient.NewBackEventClient(cc),
-		WindowSurfaceSyncGroup:                                  windowclient.NewSurfaceSyncGroupClient(cc),
+		SqliteSQLiteAccessPermException:                         sqliteclient.NewSQLiteAccessPermExceptionClient(cc),
+		SqliteSQLiteBindOrColumnIndexOutOfRangeException: sqliteclient.NewSQLiteBindOrColumnIndexOutOfRangeExceptionClient(cc),
+		SqliteSQLiteBlobTooBigException:                  sqliteclient.NewSQLiteBlobTooBigExceptionClient(cc),
+		SqliteSQLiteCantOpenDatabaseException:            sqliteclient.NewSQLiteCantOpenDatabaseExceptionClient(cc),
+		SqliteSQLiteConstraintException:                  sqliteclient.NewSQLiteConstraintExceptionClient(cc),
+		SqliteSQLiteCursor:                               sqliteclient.NewSQLiteCursorClient(cc),
+		SqliteSQLiteDatabaseCorruptException:             sqliteclient.NewSQLiteDatabaseCorruptExceptionClient(cc),
+		SqliteSQLiteDatabaseLockedException:              sqliteclient.NewSQLiteDatabaseLockedExceptionClient(cc),
+		SqliteSQLiteDatatypeMismatchException:            sqliteclient.NewSQLiteDatatypeMismatchExceptionClient(cc),
+		SqliteSQLiteDiskIOException:                      sqliteclient.NewSQLiteDiskIOExceptionClient(cc),
+		SqliteSQLiteDoneException:                        sqliteclient.NewSQLiteDoneExceptionClient(cc),
+		SqliteSQLiteException:                            sqliteclient.NewSQLiteExceptionClient(cc),
+		SqliteSQLiteFullException:                        sqliteclient.NewSQLiteFullExceptionClient(cc),
+		SqliteSQLiteMisuseException:                      sqliteclient.NewSQLiteMisuseExceptionClient(cc),
+		SqliteSQLiteOutOfMemoryException:                 sqliteclient.NewSQLiteOutOfMemoryExceptionClient(cc),
+		SqliteSQLiteQueryBuilder:                         sqliteclient.NewSQLiteQueryBuilderClient(cc),
+		SqliteSQLiteReadOnlyDatabaseException:            sqliteclient.NewSQLiteReadOnlyDatabaseExceptionClient(cc),
+		SqliteSQLiteTableLockedException:                 sqliteclient.NewSQLiteTableLockedExceptionClient(cc),
+		StorageManager:                                   storageclient.NewManagerClient(cc),
+		StrictmodeIncorrectContextUseViolation:           strictmodeclient.NewIncorrectContextUseViolationClient(cc),
+		StrictmodeUnsafeIntentLaunchViolation:            strictmodeclient.NewUnsafeIntentLaunchViolationClient(cc),
+		StyleAbsoluteSizeSpan:                            styleclient.NewAbsoluteSizeSpanClient(cc),
+		StyleBackgroundColorSpan:                         styleclient.NewBackgroundColorSpanClient(cc),
+		StyleBulletSpan:                                  styleclient.NewBulletSpanClient(cc),
+		StyleDrawableMarginSpan:                          styleclient.NewDrawableMarginSpanClient(cc),
+		StyleEasyEditSpan:                                styleclient.NewEasyEditSpanClient(cc),
+		StyleForegroundColorSpan:                         styleclient.NewForegroundColorSpanClient(cc),
+		StyleIconMarginSpan:                              styleclient.NewIconMarginSpanClient(cc),
+		StyleImageSpan:                                   styleclient.NewImageSpanClient(cc),
+		StyleLineBreakConfigSpan:                         styleclient.NewLineBreakConfigSpanClient(cc),
+		StyleLocaleSpan:                                  styleclient.NewLocaleSpanClient(cc),
+		StyleMaskFilterSpan:                              styleclient.NewMaskFilterSpanClient(cc),
+		StyleNoWritingToolsSpan:                          styleclient.NewNoWritingToolsSpanClient(cc),
+		StyleQuoteSpan:                                   styleclient.NewQuoteSpanClient(cc),
+		StyleRelativeSizeSpan:                            styleclient.NewRelativeSizeSpanClient(cc),
+		StyleScaleXSpan:                                  styleclient.NewScaleXSpanClient(cc),
+		StyleSpan:                                        styleclient.NewSpanClient(cc),
+		StyleStrikethroughSpan:                           styleclient.NewStrikethroughSpanClient(cc),
+		StyleSubscriptSpan:                               styleclient.NewSubscriptSpanClient(cc),
+		StyleSuggestionRangeSpan:                         styleclient.NewSuggestionRangeSpanClient(cc),
+		StyleSuggestionSpan:                              styleclient.NewSuggestionSpanClient(cc),
+		StyleSuperscriptSpan:                             styleclient.NewSuperscriptSpanClient(cc),
+		StyleTextAppearanceSpan:                          styleclient.NewTextAppearanceSpanClient(cc),
+		StyleTtsSpan:                                     styleclient.NewTtsSpanClient(cc),
+		StyleTypefaceSpan:                                styleclient.NewTypefaceSpanClient(cc),
+		StyleURLSpan:                                     styleclient.NewURLSpanClient(cc),
+		StyleUnderlineSpan:                               styleclient.NewUnderlineSpanClient(cc),
+		SystemErrnoException:                             systemclient.NewErrnoExceptionClient(cc),
+		SystemInt64Ref:                                   systemclient.NewInt64RefClient(cc),
+		SystemStructCmsghdr:                              systemclient.NewStructCmsghdrClient(cc),
+		SystemStructMsghdr:                               systemclient.NewStructMsghdrClient(cc),
+		SystemStructPollfd:                               systemclient.NewStructPollfdClient(cc),
+		SystemStructStat:                                 systemclient.NewStructStatClient(cc),
+		SystemStructStatVfs:                              systemclient.NewStructStatVfsClient(cc),
+		SystemStructTimespec:                             systemclient.NewStructTimespecClient(cc),
+		SystemStructUtsname:                              systemclient.NewStructUtsnameClient(cc),
+		SystemVmSocketAddress:                            systemclient.NewVmSocketAddressClient(cc),
+		TelecomCallAudioState:                            telecomclient.NewCallAudioStateClient(cc),
+		TelecomCallEndpointException:                     telecomclient.NewCallEndpointExceptionClient(cc),
+		TelecomCallEndpoint:                              telecomclient.NewCallEndpointClient(cc),
+		TelecomCallException:                             telecomclient.NewCallExceptionClient(cc),
+		TelecomConnectionRequest:                         telecomclient.NewConnectionRequestClient(cc),
+		TelecomDisconnectCause:                           telecomclient.NewDisconnectCauseClient(cc),
+		TelecomGatewayInfo:                               telecomclient.NewGatewayInfoClient(cc),
+		TelecomManager:                                   telecomclient.NewManagerClient(cc),
+		TelecomPhoneAccountHandle:                        telecomclient.NewPhoneAccountHandleClient(cc),
+		TelecomPhoneAccountSuggestion:                    telecomclient.NewPhoneAccountSuggestionClient(cc),
+		TelecomQueryLocationException:                    telecomclient.NewQueryLocationExceptionClient(cc),
+		TelecomStatusHints:                               telecomclient.NewStatusHintsClient(cc),
+		TelecomVideoProfile:                              telecomclient.NewVideoProfileClient(cc),
+		TelephonyAvailableNetworkInfo:                    telephonyclient.NewAvailableNetworkInfoClient(cc),
+		TelephonyCallback:                                telephonyclient.NewCallbackClient(cc),
+		TelephonyCarrierConfigManager:                    telephonyclient.NewCarrierConfigManagerClient(cc),
+		TelephonyManager:                                 telephonyclient.NewManagerClient(cc),
+		TelephonyNeighboringCellInfo:                     telephonyclient.NewNeighboringCellInfoClient(cc),
+		TelephonyNetworkScanRequest:                      telephonyclient.NewNetworkScanRequestClient(cc),
+		TelephonyPhoneNumberFormattingTextWatcher:        telephonyclient.NewPhoneNumberFormattingTextWatcherClient(cc),
+		TelephonyPhoneNumberUtils:                        telephonyclient.NewPhoneNumberUtilsClient(cc),
+		TelephonyPhoneStateListener:                      telephonyclient.NewPhoneStateListenerClient(cc),
+		TelephonyRadioAccessSpecifier:                    telephonyclient.NewRadioAccessSpecifierClient(cc),
+		TelephonyScanManager:                             telephonyclient.NewScanManagerClient(cc),
+		TelephonyServiceState:                            telephonyclient.NewServiceStateClient(cc),
+		TelephonySignalStrength:                          telephonyclient.NewSignalStrengthClient(cc),
+		TemplatesControlButton:                           templatesclient.NewControlButtonClient(cc),
+		TemplatesRangeTemplate:                           templatesclient.NewRangeTemplateClient(cc),
+		TemplatesStatelessTemplate:                       templatesclient.NewStatelessTemplateClient(cc),
+		TemplatesTemperatureControlTemplate:              templatesclient.NewTemperatureControlTemplateClient(cc),
+		TemplatesThumbnailTemplate:                       templatesclient.NewThumbnailTemplateClient(cc),
+		TemplatesToggleRangeTemplate:                     templatesclient.NewToggleRangeTemplateClient(cc),
+		TemplatesToggleTemplate:                          templatesclient.NewToggleTemplateClient(cc),
+		TextAlphabeticIndex:                              textclient.NewAlphabeticIndexClient(cc),
+		TextAndroidCharacter:                             textclient.NewAndroidCharacterClient(cc),
+		TextAnnotation:                                   textclient.NewAnnotationClient(cc),
+		TextBidiClassifier:                               textclient.NewBidiClassifierClient(cc),
+		TextBidi:                                         textclient.NewBidiClient(cc),
+		TextBoringLayout:                                 textclient.NewBoringLayoutClient(cc),
+		TextCollationKey:                                 textclient.NewCollationKeyClient(cc),
+		TextConstrainedFieldPosition:                     textclient.NewConstrainedFieldPositionClient(cc),
+		TextCurrencyPluralInfo:                           textclient.NewCurrencyPluralInfoClient(cc),
+		TextDateFormatSymbols:                            textclient.NewDateFormatSymbolsClient(cc),
+		TextDateIntervalInfo:                             textclient.NewDateIntervalInfoClient(cc),
+		TextDecimalFormat:                                textclient.NewDecimalFormatClient(cc),
+		TextDecimalFormatSymbols:                         textclient.NewDecimalFormatSymbolsClient(cc),
+		TextDirectionHeuristics:                          textclient.NewDirectionHeuristicsClient(cc),
+		TextDynamicLayout:                                textclient.NewDynamicLayoutClient(cc),
+		TextEdits:                                        textclient.NewEditsClient(cc),
+		TextGraphemeClusterSegmentFinder:                 textclient.NewGraphemeClusterSegmentFinderClient(cc),
+		TextMessageFormat:                                textclient.NewMessageFormatClient(cc),
+		TextMessagePattern:                               textclient.NewMessagePatternClient(cc),
+		TextNumberingSystem:                              textclient.NewNumberingSystemClient(cc),
+		TextPaint:                                        textclient.NewPaintClient(cc),
+		TextPluralFormat:                                 textclient.NewPluralFormatClient(cc),
+		TextRuleBasedCollator:                            textclient.NewRuleBasedCollatorClient(cc),
+		TextSelectFormat:                                 textclient.NewSelectFormatClient(cc),
+		TextSimpleDateFormat:                             textclient.NewSimpleDateFormatClient(cc),
+		TextSpannableStringBuilder:                       textclient.NewSpannableStringBuilderClient(cc),
+		TextSpannableString:                              textclient.NewSpannableStringClient(cc),
+		TextSpannedString:                                textclient.NewSpannedStringClient(cc),
+		TextStaticLayout:                                 textclient.NewStaticLayoutClient(cc),
+		TextStringPrepParseException:                     textclient.NewStringPrepParseExceptionClient(cc),
+		TextStringSearch:                                 textclient.NewStringSearchClient(cc),
+		TextUnicodeSetIterator:                           textclient.NewUnicodeSetIteratorClient(cc),
+		TextUnicodeSet:                                   textclient.NewUnicodeSetClient(cc),
+		TextUnicodeSetSpanner:                            textclient.NewUnicodeSetSpannerClient(cc),
+		TextWordSegmentFinder:                            textclient.NewWordSegmentFinderClient(cc),
+		TextclassifierConversationActions:                textclassifierclient.NewConversationActionsClient(cc),
+		TextclassifierTextClassificationManager:          textclassifierclient.NewTextClassificationManagerClient(cc),
+		TextserviceSentenceSuggestionsInfo:               textserviceclient.NewSentenceSuggestionsInfoClient(cc),
+		TextserviceSpellCheckerSubtype:                   textserviceclient.NewSpellCheckerSubtypeClient(cc),
+		TextserviceSuggestionsInfo:                       textserviceclient.NewSuggestionsInfoClient(cc),
+		TextserviceTextInfo:                              textserviceclient.NewTextInfoClient(cc),
+		TextserviceTextServicesManager:                   textserviceclient.NewTextServicesManagerClient(cc),
+		ToastToast:                                       toastclient.NewToastClient(cc),
+		TopicsEncryptedTopic:                             topicsclient.NewEncryptedTopicClient(cc),
+		TopicsTopic:                                      topicsclient.NewTopicClient(cc),
+		TransitionArcMotion:                              transitionclient.NewArcMotionClient(cc),
+		TransitionAutoTransition:                         transitionclient.NewAutoTransitionClient(cc),
+		TransitionChangeBounds:                           transitionclient.NewChangeBoundsClient(cc),
+		TransitionChangeClipBounds:                       transitionclient.NewChangeClipBoundsClient(cc),
+		TransitionChangeImageTransform:                   transitionclient.NewChangeImageTransformClient(cc),
+		TransitionChangeScroll:                           transitionclient.NewChangeScrollClient(cc),
+		TransitionChangeTransform:                        transitionclient.NewChangeTransformClient(cc),
+		TransitionCircularPropagation:                    transitionclient.NewCircularPropagationClient(cc),
+		TransitionExplode:                                transitionclient.NewExplodeClient(cc),
+		TransitionFade:                                   transitionclient.NewFadeClient(cc),
+		TransitionManager:                                transitionclient.NewManagerClient(cc),
+		TransitionPatternPathMotion:                      transitionclient.NewPatternPathMotionClient(cc),
+		TransitionScene:                                  transitionclient.NewSceneClient(cc),
+		TransitionSet:                                    transitionclient.NewSetClient(cc),
+		TransitionSidePropagation:                        transitionclient.NewSidePropagationClient(cc),
+		TransitionSlide:                                  transitionclient.NewSlideClient(cc),
+		TransitionValues:                                 transitionclient.NewValuesClient(cc),
+		TranslationSpec:                                  translationclient.NewSpecClient(cc),
+		TtsSynthesisRequest:                              ttsclient.NewSynthesisRequestClient(cc),
+		TtsVoice:                                         ttsclient.NewVoiceClient(cc),
+		TvAdBuffer:                                       tvclient.NewAdBufferClient(cc),
+		TvAdRequest:                                      tvclient.NewAdRequestClient(cc),
+		TvAdResponse:                                     tvclient.NewAdResponseClient(cc),
+		TvAitInfo:                                        tvclient.NewAitInfoClient(cc),
+		TvCommandRequest:                                 tvclient.NewCommandRequestClient(cc),
+		TvCommandResponse:                                tvclient.NewCommandResponseClient(cc),
+		TvDsmccRequest:                                   tvclient.NewDsmccRequestClient(cc),
+		TvDsmccResponse:                                  tvclient.NewDsmccResponseClient(cc),
+		TvInputManager:                                   tvclient.NewInputManagerClient(cc),
+		TvPesRequest:                                     tvclient.NewPesRequestClient(cc),
+		TvPesResponse:                                    tvclient.NewPesResponseClient(cc),
+		TvRecordingClient:                                tvclient.NewRecordingClientClient(cc),
+		TvRecordingInfo:                                  tvclient.NewRecordingInfoClient(cc),
+		TvSectionRequest:                                 tvclient.NewSectionRequestClient(cc),
+		TvSectionResponse:                                tvclient.NewSectionResponseClient(cc),
+		TvSignalingDataInfo:                              tvclient.NewSignalingDataInfoClient(cc),
+		TvSignalingDataRequest:                           tvclient.NewSignalingDataRequestClient(cc),
+		TvSignalingDataResponse:                          tvclient.NewSignalingDataResponseClient(cc),
+		TvStreamEventRequest:                             tvclient.NewStreamEventRequestClient(cc),
+		TvStreamEventResponse:                            tvclient.NewStreamEventResponseClient(cc),
+		TvTableRequest:                                   tvclient.NewTableRequestClient(cc),
+		TvTableResponse:                                  tvclient.NewTableResponseClient(cc),
+		TvTimelineRequest:                                tvclient.NewTimelineRequestClient(cc),
+		TvTimelineResponse:                               tvclient.NewTimelineResponseClient(cc),
+		TvTsRequest:                                      tvclient.NewTsRequestClient(cc),
+		TvTsResponse:                                     tvclient.NewTsResponseClient(cc),
+		TvView:                                           tvclient.NewViewClient(cc),
+		UsageConfigurationStats:                          usageclient.NewConfigurationStatsClient(cc),
+		UsageEventStats:                                  usageclient.NewEventStatsClient(cc),
+		UsageNetworkStatsManager:                         usageclient.NewNetworkStatsManagerClient(cc),
+		UsageStatsManager:                                usageclient.NewStatsManagerClient(cc),
+		UsageStats:                                       usageclient.NewStatsClient(cc),
+		UsageStorageStatsManager:                         usageclient.NewStorageStatsManagerClient(cc),
+		UsbManager:                                       usbclient.NewManagerClient(cc),
+		UsbRequest:                                       usbclient.NewRequestClient(cc),
+		UtilAndroidException:                             utilclient.NewAndroidExceptionClient(cc),
+		UtilAndroidRuntimeException:                      utilclient.NewAndroidRuntimeExceptionClient(cc),
+		UtilArrayMap:                                     utilclient.NewArrayMapClient(cc),
+		UtilArraySet:                                     utilclient.NewArraySetClient(cc),
+		UtilAtomicFile:                                   utilclient.NewAtomicFileClient(cc),
+		UtilBase64DataException:                          utilclient.NewBase64DataExceptionClient(cc),
+		UtilBase64InputStream:                            utilclient.NewBase64InputStreamClient(cc),
+		UtilBase64OutputStream:                           utilclient.NewBase64OutputStreamClient(cc),
+		UtilBuddhistCalendar:                             utilclient.NewBuddhistCalendarClient(cc),
+		UtilChineseCalendar:                              utilclient.NewChineseCalendarClient(cc),
+		UtilCloseGuard:                                   utilclient.NewCloseGuardClient(cc),
+		UtilCopticCalendar:                               utilclient.NewCopticCalendarClient(cc),
+		UtilCurrencyAmount:                               utilclient.NewCurrencyAmountClient(cc),
+		UtilDateInterval:                                 utilclient.NewDateIntervalClient(cc),
+		UtilEthiopicCalendar:                             utilclient.NewEthiopicCalendarClient(cc),
+		UtilEventLogTags:                                 utilclient.NewEventLogTagsClient(cc),
+		UtilGregorianCalendar:                            utilclient.NewGregorianCalendarClient(cc),
+		UtilHalf:                                         utilclient.NewHalfClient(cc),
+		UtilHebrewCalendar:                               utilclient.NewHebrewCalendarClient(cc),
+		UtilICUUncheckedIOException:                      utilclient.NewICUUncheckedIOExceptionClient(cc),
+		UtilIllformedLocaleException:                     utilclient.NewIllformedLocaleExceptionClient(cc),
+		UtilIndianCalendar:                               utilclient.NewIndianCalendarClient(cc),
+		UtilIslamicCalendar:                              utilclient.NewIslamicCalendarClient(cc),
+		UtilJapaneseCalendar:                             utilclient.NewJapaneseCalendarClient(cc),
+		UtilJsonReader:                                   utilclient.NewJsonReaderClient(cc),
+		UtilJsonWriter:                                   utilclient.NewJsonWriterClient(cc),
+		UtilLinkify:                                      utilclient.NewLinkifyClient(cc),
+		UtilLogPrinter:                                   utilclient.NewLogPrinterClient(cc),
+		UtilLongSparseArray:                              utilclient.NewLongSparseArrayClient(cc),
+		UtilLruCache:                                     utilclient.NewLruCacheClient(cc),
+		UtilMalformedJsonException:                       utilclient.NewMalformedJsonExceptionClient(cc),
+		UtilMeasure:                                      utilclient.NewMeasureClient(cc),
+		UtilMonthDisplayHelper:                           utilclient.NewMonthDisplayHelperClient(cc),
+		UtilMutableBoolean:                               utilclient.NewMutableBooleanClient(cc),
+		UtilMutableByte:                                  utilclient.NewMutableByteClient(cc),
+		UtilMutableChar:                                  utilclient.NewMutableCharClient(cc),
+		UtilMutableDouble:                                utilclient.NewMutableDoubleClient(cc),
+		UtilMutableFloat:                                 utilclient.NewMutableFloatClient(cc),
+		UtilMutableInt:                                   utilclient.NewMutableIntClient(cc),
+		UtilMutableLong:                                  utilclient.NewMutableLongClient(cc),
+		UtilMutableShort:                                 utilclient.NewMutableShortClient(cc),
+		UtilNoSuchPropertyException:                      utilclient.NewNoSuchPropertyExceptionClient(cc),
+		UtilOutput:                                       utilclient.NewOutputClient(cc),
+		UtilPair:                                         utilclient.NewPairClient(cc),
+		UtilPrintStreamPrinter:                           utilclient.NewPrintStreamPrinterClient(cc),
+		UtilPrintWriterPrinter:                           utilclient.NewPrintWriterPrinterClient(cc),
+		UtilRange:                                        utilclient.NewRangeClient(cc),
+		UtilRational:                                     utilclient.NewRationalClient(cc),
+		UtilRfc822Token:                                  utilclient.NewRfc822TokenClient(cc),
+		UtilRfc822Tokenizer:                              utilclient.NewRfc822TokenizerClient(cc),
+		UtilSizeF:                                        utilclient.NewSizeFClient(cc),
+		UtilSize:                                         utilclient.NewSizeClient(cc),
+		UtilSparseArray:                                  utilclient.NewSparseArrayClient(cc),
+		UtilSparseBooleanArray:                           utilclient.NewSparseBooleanArrayClient(cc),
+		UtilSparseIntArray:                               utilclient.NewSparseIntArrayClient(cc),
+		UtilSparseLongArray:                              utilclient.NewSparseLongArrayClient(cc),
+		UtilStringBuilderPrinter:                         utilclient.NewStringBuilderPrinterClient(cc),
+		UtilTaiwanCalendar:                               utilclient.NewTaiwanCalendarClient(cc),
+		UtilTimingLogger:                                 utilclient.NewTimingLoggerClient(cc),
+		UtilTypedValue:                                   utilclient.NewTypedValueClient(cc),
+		UtilULocale:                                      utilclient.NewULocaleClient(cc),
+		VibratorVibrator:                                 vibratorclient.NewVibratorClient(cc),
+		ViewConfiguration:                                viewclient.NewConfigurationClient(cc),
+		ViewContextThemeWrapper:                          viewclient.NewContextThemeWrapperClient(cc),
+		ViewDebug:                                        viewclient.NewDebugClient(cc),
+		ViewDisplayCutout:                                viewclient.NewDisplayCutoutClient(cc),
+		ViewFrameMetrics:                                 viewclient.NewFrameMetricsClient(cc),
+		ViewGestureDetector:                              viewclient.NewGestureDetectorClient(cc),
+		ViewGravity:                                      viewclient.NewGravityClient(cc),
+		ViewInflateException:                             viewclient.NewInflateExceptionClient(cc),
+		ViewKeyEvent:                                     viewclient.NewKeyEventClient(cc),
+		ViewKeyboardShortcutGroup:                        viewclient.NewKeyboardShortcutGroupClient(cc),
+		ViewKeyboardShortcutInfo:                         viewclient.NewKeyboardShortcutInfoClient(cc),
+		ViewLayoutInflater:                               viewclient.NewLayoutInflaterClient(cc),
+		ViewMenuInflater:                                 viewclient.NewMenuInflaterClient(cc),
+		ViewMotionPredictor:                              viewclient.NewMotionPredictorClient(cc),
+		ViewRoundedCorner:                                viewclient.NewRoundedCornerClient(cc),
+		ViewScaleGestureDetector:                         viewclient.NewScaleGestureDetectorClient(cc),
+		ViewScrollCaptureSession:                         viewclient.NewScrollCaptureSessionClient(cc),
+		ViewScrollCaptureTarget:                          viewclient.NewScrollCaptureTargetClient(cc),
+		ViewSearchEvent:                                  viewclient.NewSearchEventClient(cc),
+		ViewStub:                                         viewclient.NewStubClient(cc),
+		ViewSurfaceControlViewHost:                       viewclient.NewSurfaceControlViewHostClient(cc),
+		ViewTextureView:                                  viewclient.NewTextureViewClient(cc),
+		ViewTouchDelegate:                                viewclient.NewTouchDelegateClient(cc),
+		ViewWindowInsetsAnimation:                        viewclient.NewWindowInsetsAnimationClient(cc),
+		ViewWindowInsets:                                 viewclient.NewWindowInsetsClient(cc),
+		ViewWindowMetrics:                                viewclient.NewWindowMetricsClient(cc),
+		VirtualDeviceManager:                             virtualclient.NewDeviceManagerClient(cc),
+		VoiceInteractionService:                          voiceclient.NewInteractionServiceClient(cc),
+		VoiceInteractionSession:                          voiceclient.NewInteractionSessionClient(cc),
+		VpnService:                                       vpnclient.NewServiceClient(cc),
+		WallpaperInstance:                                wallpaperclient.NewInstanceClient(cc),
+		WebkitConsoleMessage:                             webkitclient.NewConsoleMessageClient(cc),
+		WebkitDateSorter:                                 webkitclient.NewDateSorterClient(cc),
+		WebkitServiceWorkerClient:                        webkitclient.NewServiceWorkerClientClient(cc),
+		WebkitURLUtil:                                    webkitclient.NewURLUtilClient(cc),
+		WebkitWebChromeClient:                            webkitclient.NewWebChromeClientClient(cc),
+		WebkitWebMessage:                                 webkitclient.NewWebMessageClient(cc),
+		WebkitWebResourceResponse:                        webkitclient.NewWebResourceResponseClient(cc),
+		WebkitWebViewClient:                              webkitclient.NewWebViewClientClient(cc),
+		WebkitWebViewFragment:                            webkitclient.NewWebViewFragmentClient(cc),
+		WebkitWebView:                                    webkitclient.NewWebViewClient(cc),
+		WidgetAbsoluteLayout:                             widgetclient.NewAbsoluteLayoutClient(cc),
+		WidgetActionMenuView:                             widgetclient.NewActionMenuViewClient(cc),
+		WidgetAdapterViewFlipper:                         widgetclient.NewAdapterViewFlipperClient(cc),
+		WidgetAlphabetIndexer:                            widgetclient.NewAlphabetIndexerClient(cc),
+		WidgetAnalogClock:                                widgetclient.NewAnalogClockClient(cc),
+		WidgetArrayAdapter:                               widgetclient.NewArrayAdapterClient(cc),
+		WidgetAutoCompleteTextView:                       widgetclient.NewAutoCompleteTextViewClient(cc),
+		WidgetButton:                                     widgetclient.NewButtonClient(cc),
+		WidgetCalendarView:                               widgetclient.NewCalendarViewClient(cc),
+		WidgetCheckBox:                                   widgetclient.NewCheckBoxClient(cc),
+		WidgetCheckedTextView:                            widgetclient.NewCheckedTextViewClient(cc),
+		WidgetChronometer:                                widgetclient.NewChronometerClient(cc),
+		WidgetDatePicker:                                 widgetclient.NewDatePickerClient(cc),
+		WidgetDialerFilter:                               widgetclient.NewDialerFilterClient(cc),
+		WidgetDigitalClock:                               widgetclient.NewDigitalClockClient(cc),
+		WidgetEdgeEffect:                                 widgetclient.NewEdgeEffectClient(cc),
+		WidgetEditText:                                   widgetclient.NewEditTextClient(cc),
+		WidgetExpandableListView:                         widgetclient.NewExpandableListViewClient(cc),
+		WidgetFrameLayout:                                widgetclient.NewFrameLayoutClient(cc),
+		WidgetGallery:                                    widgetclient.NewGalleryClient(cc),
+		WidgetGridLayout:                                 widgetclient.NewGridLayoutClient(cc),
+		WidgetGridView:                                   widgetclient.NewGridViewClient(cc),
+		WidgetHeaderViewListAdapter:                      widgetclient.NewHeaderViewListAdapterClient(cc),
+		WidgetHorizontalScrollView:                       widgetclient.NewHorizontalScrollViewClient(cc),
+		WidgetImageButton:                                widgetclient.NewImageButtonClient(cc),
+		WidgetImageSwitcher:                              widgetclient.NewImageSwitcherClient(cc),
+		WidgetImageView:                                  widgetclient.NewImageViewClient(cc),
+		WidgetLinearLayout:                               widgetclient.NewLinearLayoutClient(cc),
+		WidgetListPopupWindow:                            widgetclient.NewListPopupWindowClient(cc),
+		WidgetListView:                                   widgetclient.NewListViewClient(cc),
+		WidgetMagnifier:                                  widgetclient.NewMagnifierClient(cc),
+		WidgetMediaController:                            widgetclient.NewMediaControllerClient(cc),
+		WidgetMultiAutoCompleteTextView:                  widgetclient.NewMultiAutoCompleteTextViewClient(cc),
+		WidgetNumberPicker:                               widgetclient.NewNumberPickerClient(cc),
+		WidgetOverScroller:                               widgetclient.NewOverScrollerClient(cc),
+		WidgetPopupMenu:                                  widgetclient.NewPopupMenuClient(cc),
+		WidgetPopupWindow:                                widgetclient.NewPopupWindowClient(cc),
+		WidgetProgressBar:                                widgetclient.NewProgressBarClient(cc),
+		WidgetQuickContactBadge:                          widgetclient.NewQuickContactBadgeClient(cc),
+		WidgetRadioButton:                                widgetclient.NewRadioButtonClient(cc),
+		WidgetRadioGroup:                                 widgetclient.NewRadioGroupClient(cc),
+		WidgetRatingBar:                                  widgetclient.NewRatingBarClient(cc),
+		WidgetRelativeLayout:                             widgetclient.NewRelativeLayoutClient(cc),
+		WidgetRemoteViews:                                widgetclient.NewRemoteViewsClient(cc),
+		WidgetScrollView:                                 widgetclient.NewScrollViewClient(cc),
+		WidgetScroller:                                   widgetclient.NewScrollerClient(cc),
+		WidgetSearchView:                                 widgetclient.NewSearchViewClient(cc),
+		WidgetSeekBar:                                    widgetclient.NewSeekBarClient(cc),
+		WidgetShareActionProvider:                        widgetclient.NewShareActionProviderClient(cc),
+		WidgetSimpleAdapter:                              widgetclient.NewSimpleAdapterClient(cc),
+		WidgetSimpleCursorAdapter:                        widgetclient.NewSimpleCursorAdapterClient(cc),
+		WidgetSimpleExpandableListAdapter:                widgetclient.NewSimpleExpandableListAdapterClient(cc),
+		WidgetSlidingDrawer:                              widgetclient.NewSlidingDrawerClient(cc),
+		WidgetSpace:                                      widgetclient.NewSpaceClient(cc),
+		WidgetSpinner:                                    widgetclient.NewSpinnerClient(cc),
+		WidgetStackView:                                  widgetclient.NewStackViewClient(cc),
+		WidgetSwitch:                                     widgetclient.NewSwitchClient(cc),
+		WidgetTabHost:                                    widgetclient.NewTabHostClient(cc),
+		WidgetTabWidget:                                  widgetclient.NewTabWidgetClient(cc),
+		WidgetTableLayout:                                widgetclient.NewTableLayoutClient(cc),
+		WidgetTableRow:                                   widgetclient.NewTableRowClient(cc),
+		WidgetTextClock:                                  widgetclient.NewTextClockClient(cc),
+		WidgetTextSwitcher:                               widgetclient.NewTextSwitcherClient(cc),
+		WidgetTextView:                                   widgetclient.NewTextViewClient(cc),
+		WidgetTimePicker:                                 widgetclient.NewTimePickerClient(cc),
+		WidgetToggleButton:                               widgetclient.NewToggleButtonClient(cc),
+		WidgetToolbar:                                    widgetclient.NewToolbarClient(cc),
+		WidgetTwoLineListItem:                            widgetclient.NewTwoLineListItemClient(cc),
+		WidgetVideoView:                                  widgetclient.NewVideoViewClient(cc),
+		WidgetViewAnimator:                               widgetclient.NewViewAnimatorClient(cc),
+		WidgetViewFlipper:                                widgetclient.NewViewFlipperClient(cc),
+		WidgetViewSwitcher:                               widgetclient.NewViewSwitcherClient(cc),
+		WidgetZoomButton:                                 widgetclient.NewZoomButtonClient(cc),
+		WidgetZoomButtonsController:                      widgetclient.NewZoomButtonsControllerClient(cc),
+		WidgetZoomControls:                               widgetclient.NewZoomControlsClient(cc),
+		WifiAvailableChannel:                             wificlient.NewAvailableChannelClient(cc),
+		WifiConfiguration:                                wificlient.NewConfigurationClient(cc),
+		WifiEnterpriseConfig:                             wificlient.NewEnterpriseConfigClient(cc),
+		WifiManager:                                      wificlient.NewManagerClient(cc),
+		WifiMloLink:                                      wificlient.NewMloLinkClient(cc),
+		WifiScanResult:                                   wificlient.NewScanResultClient(cc),
+		WifiWpsInfo:                                      wificlient.NewWpsInfoClient(cc),
+		Wifi_p2pWifiP2pConfig:                            wifi_p2pclient.NewWifiP2pConfigClient(cc),
+		Wifi_p2pWifiP2pDeviceList:                        wifi_p2pclient.NewWifiP2pDeviceListClient(cc),
+		Wifi_p2pWifiP2pDevice:                            wifi_p2pclient.NewWifiP2pDeviceClient(cc),
+		Wifi_p2pWifiP2pDirInfo:                           wifi_p2pclient.NewWifiP2pDirInfoClient(cc),
+		Wifi_p2pWifiP2pGroup:                             wifi_p2pclient.NewWifiP2pGroupClient(cc),
+		Wifi_p2pWifiP2pInfo:                              wifi_p2pclient.NewWifiP2pInfoClient(cc),
+		Wifi_p2pWifiP2pManager:                           wifi_p2pclient.NewWifiP2pManagerClient(cc),
+		Wifi_p2pWifiP2pPairingBootstrappingConfig:        wifi_p2pclient.NewWifiP2pPairingBootstrappingConfigClient(cc),
+		Wifi_p2pWifiP2pWfdInfo:                           wifi_p2pclient.NewWifiP2pWfdInfoClient(cc),
+		Wifi_rttWifiRttManager:                           wifi_rttclient.NewWifiRttManagerClient(cc),
+		WindowBackEvent:                                  windowclient.NewBackEventClient(cc),
+		WindowSurfaceSyncGroup:                           windowclient.NewSurfaceSyncGroupClient(cc),
+		WindowTrustedPresentationThresholds:              windowclient.NewTrustedPresentationThresholdsClient(cc),
 	}
 }
 
