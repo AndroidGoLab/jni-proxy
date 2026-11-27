@@ -37,7 +37,7 @@ func (s *WindowManagerServer) GetDefaultDisplay(ctx context.Context, req *pb.Get
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -80,7 +80,7 @@ func (s *ManagerServer) CreateVirtualDisplay1(ctx context.Context, req *pb.Creat
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -103,7 +103,7 @@ func (s *ManagerServer) CreateVirtualDisplay6_1(ctx context.Context, req *pb.Cre
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -126,7 +126,7 @@ func (s *ManagerServer) GetDisplay(ctx context.Context, req *pb.ManagerGetDispla
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -149,7 +149,7 @@ func (s *ManagerServer) GetDisplays0(ctx context.Context, req *pb.GetDisplays0Re
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -172,7 +172,7 @@ func (s *ManagerServer) GetDisplays1_1(ctx context.Context, req *pb.GetDisplays1
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -195,7 +195,7 @@ func (s *ManagerServer) GetHdrConversionMode(ctx context.Context, req *pb.GetHdr
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))

@@ -31,7 +31,7 @@ func (s *WifiP2pConfigServer) NewWifiP2pConfig(ctx context.Context, req *pb.NewW
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -137,7 +137,7 @@ func (s *WifiP2pConfigServer) GetPairingBootstrappingConfig(ctx context.Context,
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -242,7 +242,7 @@ func (s *WifiP2pPairingBootstrappingConfigServer) NewWifiP2pPairingBootstrapping
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -305,7 +305,7 @@ func (s *WifiP2pDeviceListServer) NewWifiP2pDeviceList(ctx context.Context, req 
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -341,7 +341,7 @@ func (s *WifiP2pDeviceListServer) Get(ctx context.Context, req *pb.GetRequest) (
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -364,7 +364,7 @@ func (s *WifiP2pDeviceListServer) GetDeviceList(ctx context.Context, req *pb.Get
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -414,7 +414,7 @@ func (s *WifiP2pDeviceServer) NewWifiP2pDevice(ctx context.Context, req *pb.NewW
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -464,7 +464,7 @@ func (s *WifiP2pDeviceServer) GetIpAddress(ctx context.Context, req *pb.GetIpAdd
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -487,7 +487,7 @@ func (s *WifiP2pDeviceServer) GetVendorElements(ctx context.Context, req *pb.Get
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -510,7 +510,7 @@ func (s *WifiP2pDeviceServer) GetWfdInfo(ctx context.Context, req *pb.GetWfdInfo
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -727,7 +727,7 @@ func (s *WifiP2pWfdInfoServer) NewWifiP2pWfdInfo(ctx context.Context, req *pb.Ne
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -1077,7 +1077,7 @@ func (s *WifiP2pInfoServer) NewWifiP2pInfo(ctx context.Context, req *pb.NewWifiP
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -1140,7 +1140,7 @@ func (s *WifiP2pGroupServer) NewWifiP2pGroup(ctx context.Context, req *pb.NewWif
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -1176,7 +1176,7 @@ func (s *WifiP2pGroupServer) GetClientList(ctx context.Context, req *pb.GetClien
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -1213,7 +1213,7 @@ func (s *WifiP2pGroupServer) GetGroupOwnerBssid(ctx context.Context, req *pb.Get
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -1278,7 +1278,7 @@ func (s *WifiP2pGroupServer) GetOwner(ctx context.Context, req *pb.GetOwnerReque
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -1370,7 +1370,7 @@ func (s *WifiP2pDirInfoServer) NewWifiP2pDirInfo(ctx context.Context, req *pb.Ne
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -1406,7 +1406,7 @@ func (s *WifiP2pDirInfoServer) GetDirTag(ctx context.Context, req *pb.GetDirTagR
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -1429,7 +1429,7 @@ func (s *WifiP2pDirInfoServer) GetMacAddress(ctx context.Context, req *pb.GetMac
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -1452,7 +1452,7 @@ func (s *WifiP2pDirInfoServer) GetNonce(ctx context.Context, req *pb.GetNonceReq
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -1691,7 +1691,7 @@ func (s *WifiP2pManagerServer) Initialize(ctx context.Context, req *pb.Initializ
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))

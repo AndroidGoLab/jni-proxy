@@ -31,7 +31,7 @@ func (s *PresetReverbServer) NewPresetReverb(ctx context.Context, req *pb.NewPre
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -67,7 +67,7 @@ func (s *PresetReverbServer) GetProperties(ctx context.Context, req *pb.GetPrope
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -129,7 +129,7 @@ func (s *EnvironmentalReverbServer) NewEnvironmentalReverb(ctx context.Context, 
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -207,7 +207,7 @@ func (s *EnvironmentalReverbServer) GetProperties(ctx context.Context, req *pb.G
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -470,7 +470,7 @@ func (s *DynamicsProcessingServer) NewDynamicsProcessing(ctx context.Context, re
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -492,7 +492,7 @@ func (s *DynamicsProcessingServer) GetChannelByChannelIndex(ctx context.Context,
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -529,7 +529,7 @@ func (s *DynamicsProcessingServer) GetConfig(ctx context.Context, req *pb.GetCon
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -566,7 +566,7 @@ func (s *DynamicsProcessingServer) GetLimiterByChannelIndex(ctx context.Context,
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -589,7 +589,7 @@ func (s *DynamicsProcessingServer) GetMbcBandByChannelIndex(ctx context.Context,
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -612,7 +612,7 @@ func (s *DynamicsProcessingServer) GetMbcByChannelIndex(ctx context.Context, req
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -635,7 +635,7 @@ func (s *DynamicsProcessingServer) GetPostEqBandByChannelIndex(ctx context.Conte
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -658,7 +658,7 @@ func (s *DynamicsProcessingServer) GetPostEqByChannelIndex(ctx context.Context, 
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -681,7 +681,7 @@ func (s *DynamicsProcessingServer) GetPreEqBandByChannelIndex(ctx context.Contex
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -704,7 +704,7 @@ func (s *DynamicsProcessingServer) GetPreEqByChannelIndex(ctx context.Context, r
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -961,7 +961,7 @@ func (s *BassBoostServer) NewBassBoost(ctx context.Context, req *pb.NewBassBoost
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -983,7 +983,7 @@ func (s *BassBoostServer) GetProperties(ctx context.Context, req *pb.GetProperti
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -1073,7 +1073,7 @@ func (s *LoudnessEnhancerServer) NewLoudnessEnhancer(ctx context.Context, req *p
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -1122,7 +1122,7 @@ func (s *EqualizerServer) NewEqualizer(ctx context.Context, req *pb.NewEqualizer
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -1158,7 +1158,7 @@ func (s *EqualizerServer) GetBandFreqRange(ctx context.Context, req *pb.GetBandF
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -1195,7 +1195,7 @@ func (s *EqualizerServer) GetBandLevelRange(ctx context.Context, req *pb.GetBand
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -1288,7 +1288,7 @@ func (s *EqualizerServer) GetProperties(ctx context.Context, req *pb.GetProperti
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -1363,7 +1363,7 @@ func (s *VisualizerServer) NewVisualizer(ctx context.Context, req *pb.NewVisuali
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -1580,7 +1580,7 @@ func (s *VisualizerServer) GetCaptureSizeRange(ctx context.Context, req *pb.GetC
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -1617,7 +1617,7 @@ func (s *VirtualizerServer) NewVirtualizer(ctx context.Context, req *pb.NewVirtu
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -1667,7 +1667,7 @@ func (s *VirtualizerServer) GetProperties(ctx context.Context, req *pb.GetProper
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))

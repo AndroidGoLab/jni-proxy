@@ -92,7 +92,7 @@ func (s *ManagerServer) GetUriForDownloadedFile(ctx context.Context, req *pb.Get
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -115,7 +115,7 @@ func (s *ManagerServer) OpenDownloadedFile(ctx context.Context, req *pb.OpenDown
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -138,7 +138,7 @@ func (s *ManagerServer) Query(ctx context.Context, req *pb.QueryRequest) (*pb.Qu
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -175,7 +175,7 @@ func (s *ManagerServer) GetMaxBytesOverMobile(ctx context.Context, req *pb.GetMa
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -198,7 +198,7 @@ func (s *ManagerServer) GetRecommendedMaxBytesOverMobile(ctx context.Context, re
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))

@@ -31,7 +31,7 @@ func (s *LevelListDrawableServer) NewLevelListDrawable(ctx context.Context, req 
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -79,7 +79,7 @@ func (s *LevelListDrawableServer) Mutate(ctx context.Context, req *pb.MutateRequ
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -102,7 +102,7 @@ func (s *LayerDrawableServer) NewLayerDrawable(ctx context.Context, req *pb.NewL
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -178,7 +178,7 @@ func (s *LayerDrawableServer) FindDrawableByLayerId(ctx context.Context, req *pb
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -257,7 +257,7 @@ func (s *LayerDrawableServer) GetConstantState(ctx context.Context, req *pb.GetC
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -280,7 +280,7 @@ func (s *LayerDrawableServer) GetDrawable(ctx context.Context, req *pb.GetDrawab
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -718,7 +718,7 @@ func (s *LayerDrawableServer) Mutate(ctx context.Context, req *pb.MutateRequest)
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -1147,7 +1147,7 @@ func (s *VectorDrawableServer) NewVectorDrawable(ctx context.Context, req *pb.Ne
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -1237,7 +1237,7 @@ func (s *VectorDrawableServer) GetColorFilter(ctx context.Context, req *pb.GetCo
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -1260,7 +1260,7 @@ func (s *VectorDrawableServer) GetConstantState(ctx context.Context, req *pb.Get
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -1325,7 +1325,7 @@ func (s *VectorDrawableServer) GetOpticalInsets(ctx context.Context, req *pb.Get
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -1403,7 +1403,7 @@ func (s *VectorDrawableServer) Mutate(ctx context.Context, req *pb.MutateRequest
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -1491,7 +1491,7 @@ func (s *ContainerServer) NewContainer(ctx context.Context, req *pb.NewContainer
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -1581,7 +1581,7 @@ func (s *ContainerServer) GetConstantState(ctx context.Context, req *pb.GetConst
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -1604,7 +1604,7 @@ func (s *ContainerServer) GetCurrent(ctx context.Context, req *pb.GetCurrentRequ
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -1710,7 +1710,7 @@ func (s *ContainerServer) GetOpticalInsets(ctx context.Context, req *pb.GetOptic
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -1828,7 +1828,7 @@ func (s *ContainerServer) Mutate(ctx context.Context, req *pb.MutateRequest) (*p
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -2049,7 +2049,7 @@ func (s *StateListDrawableServer) NewStateListDrawable(ctx context.Context, req 
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -2125,7 +2125,7 @@ func (s *StateListDrawableServer) GetStateDrawable(ctx context.Context, req *pb.
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -2148,7 +2148,7 @@ func (s *StateListDrawableServer) GetStateSet(ctx context.Context, req *pb.GetSt
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -2212,7 +2212,7 @@ func (s *StateListDrawableServer) Mutate(ctx context.Context, req *pb.MutateRequ
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -2235,7 +2235,7 @@ func (s *ShapeDrawableServer) NewShapeDrawable(ctx context.Context, req *pb.NewS
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -2311,7 +2311,7 @@ func (s *ShapeDrawableServer) GetConstantState(ctx context.Context, req *pb.GetC
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -2403,7 +2403,7 @@ func (s *ShapeDrawableServer) GetPaint(ctx context.Context, req *pb.GetPaintRequ
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -2426,7 +2426,7 @@ func (s *ShapeDrawableServer) GetShaderFactory(ctx context.Context, req *pb.GetS
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -2449,7 +2449,7 @@ func (s *ShapeDrawableServer) GetShape(ctx context.Context, req *pb.GetShapeRequ
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -2513,7 +2513,7 @@ func (s *ShapeDrawableServer) Mutate(ctx context.Context, req *pb.MutateRequest)
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -2679,7 +2679,7 @@ func (s *ColorStateListDrawableServer) NewColorStateListDrawable(ctx context.Con
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -2782,7 +2782,7 @@ func (s *ColorStateListDrawableServer) GetColorFilter(ctx context.Context, req *
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -2805,7 +2805,7 @@ func (s *ColorStateListDrawableServer) GetColorStateList(ctx context.Context, re
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -2828,7 +2828,7 @@ func (s *ColorStateListDrawableServer) GetConstantState(ctx context.Context, req
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -2851,7 +2851,7 @@ func (s *ColorStateListDrawableServer) GetCurrent(ctx context.Context, req *pb.G
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -2929,7 +2929,7 @@ func (s *ColorStateListDrawableServer) Mutate(ctx context.Context, req *pb.Mutat
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -3043,7 +3043,7 @@ func (s *PictureDrawableServer) NewPictureDrawable(ctx context.Context, req *pb.
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -3120,7 +3120,7 @@ func (s *PictureDrawableServer) GetPicture(ctx context.Context, req *pb.GetPictu
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -3182,7 +3182,7 @@ func (s *AdaptiveIconDrawableServer) NewAdaptiveIconDrawable(ctx context.Context
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -3258,7 +3258,7 @@ func (s *AdaptiveIconDrawableServer) GetBackground(ctx context.Context, req *pb.
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -3295,7 +3295,7 @@ func (s *AdaptiveIconDrawableServer) GetConstantState(ctx context.Context, req *
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -3318,7 +3318,7 @@ func (s *AdaptiveIconDrawableServer) GetForeground(ctx context.Context, req *pb.
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -3354,7 +3354,7 @@ func (s *AdaptiveIconDrawableServer) GetIconMask(ctx context.Context, req *pb.Ge
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -3405,7 +3405,7 @@ func (s *AdaptiveIconDrawableServer) GetMonochrome(ctx context.Context, req *pb.
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -3455,7 +3455,7 @@ func (s *AdaptiveIconDrawableServer) GetTransparentRegion(ctx context.Context, r
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -3586,7 +3586,7 @@ func (s *AdaptiveIconDrawableServer) Mutate(ctx context.Context, req *pb.MutateR
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -3780,7 +3780,7 @@ func (s *ColorDrawableServer) NewColorDrawable(ctx context.Context, req *pb.NewC
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -3884,7 +3884,7 @@ func (s *ColorDrawableServer) GetColorFilter(ctx context.Context, req *pb.GetCol
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -3907,7 +3907,7 @@ func (s *ColorDrawableServer) GetConstantState(ctx context.Context, req *pb.GetC
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -3998,7 +3998,7 @@ func (s *ColorDrawableServer) Mutate(ctx context.Context, req *pb.MutateRequest)
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -4086,7 +4086,7 @@ func (s *AnimatedVectorDrawableServer) NewAnimatedVectorDrawable(ctx context.Con
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -4189,7 +4189,7 @@ func (s *AnimatedVectorDrawableServer) GetColorFilter(ctx context.Context, req *
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -4212,7 +4212,7 @@ func (s *AnimatedVectorDrawableServer) GetConstantState(ctx context.Context, req
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -4277,7 +4277,7 @@ func (s *AnimatedVectorDrawableServer) GetOpticalInsets(ctx context.Context, req
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -4354,7 +4354,7 @@ func (s *AnimatedVectorDrawableServer) Mutate(ctx context.Context, req *pb.Mutat
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -4549,7 +4549,7 @@ func (s *ClipDrawableServer) NewClipDrawable(ctx context.Context, req *pb.NewCli
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -4624,7 +4624,7 @@ func (s *PaintDrawableServer) NewPaintDrawable(ctx context.Context, req *pb.NewP
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -4672,7 +4672,7 @@ func (s *GradientDrawableServer) NewGradientDrawable(ctx context.Context, req *p
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -4762,7 +4762,7 @@ func (s *GradientDrawableServer) GetColor(ctx context.Context, req *pb.GetColorR
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -4785,7 +4785,7 @@ func (s *GradientDrawableServer) GetColorFilter(ctx context.Context, req *pb.Get
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -4808,7 +4808,7 @@ func (s *GradientDrawableServer) GetColors(ctx context.Context, req *pb.GetColor
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -4831,7 +4831,7 @@ func (s *GradientDrawableServer) GetConstantState(ctx context.Context, req *pb.G
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -4854,7 +4854,7 @@ func (s *GradientDrawableServer) GetCornerRadii(ctx context.Context, req *pb.Get
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -5017,7 +5017,7 @@ func (s *GradientDrawableServer) GetOpticalInsets(ctx context.Context, req *pb.G
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -5040,7 +5040,7 @@ func (s *GradientDrawableServer) GetOrientation(ctx context.Context, req *pb.Get
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -5187,7 +5187,7 @@ func (s *GradientDrawableServer) Mutate(ctx context.Context, req *pb.MutateReque
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -5561,7 +5561,7 @@ func (s *BitmapDrawableServer) NewBitmapDrawable(ctx context.Context, req *pb.Ne
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -5637,7 +5637,7 @@ func (s *BitmapDrawableServer) GetBitmap(ctx context.Context, req *pb.GetBitmapR
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -5674,7 +5674,7 @@ func (s *BitmapDrawableServer) GetColorFilter(ctx context.Context, req *pb.GetCo
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -5697,7 +5697,7 @@ func (s *BitmapDrawableServer) GetConstantState(ctx context.Context, req *pb.Get
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -5776,7 +5776,7 @@ func (s *BitmapDrawableServer) GetOpticalInsets(ctx context.Context, req *pb.Get
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -5812,7 +5812,7 @@ func (s *BitmapDrawableServer) GetPaint(ctx context.Context, req *pb.GetPaintReq
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -5835,7 +5835,7 @@ func (s *BitmapDrawableServer) GetTileModeX(ctx context.Context, req *pb.GetTile
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -5858,7 +5858,7 @@ func (s *BitmapDrawableServer) GetTileModeY(ctx context.Context, req *pb.GetTile
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -5978,7 +5978,7 @@ func (s *BitmapDrawableServer) Mutate(ctx context.Context, req *pb.MutateRequest
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -6222,7 +6222,7 @@ func (s *TransitionDrawableServer) NewTransitionDrawable(ctx context.Context, re
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -6323,7 +6323,7 @@ func (s *RippleDrawableServer) NewRippleDrawable(ctx context.Context, req *pb.Ne
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -6385,7 +6385,7 @@ func (s *RippleDrawableServer) GetConstantState(ctx context.Context, req *pb.Get
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -6408,7 +6408,7 @@ func (s *RippleDrawableServer) GetDirtyBounds(ctx context.Context, req *pb.Rippl
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -6431,7 +6431,7 @@ func (s *RippleDrawableServer) GetEffectColor(ctx context.Context, req *pb.GetEf
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -6589,7 +6589,7 @@ func (s *RippleDrawableServer) Mutate(ctx context.Context, req *pb.MutateRequest
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -6718,7 +6718,7 @@ func (s *ScaleDrawableServer) NewScaleDrawable(ctx context.Context, req *pb.NewS
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -6793,7 +6793,7 @@ func (s *RotateDrawableServer) NewRotateDrawable(ctx context.Context, req *pb.Ne
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -7016,7 +7016,7 @@ func (s *InsetDrawableServer) NewInsetDrawable(ctx context.Context, req *pb.NewI
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -7093,7 +7093,7 @@ func (s *InsetDrawableServer) GetOpticalInsets(ctx context.Context, req *pb.GetO
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -7156,7 +7156,7 @@ func (s *NinePatchDrawableServer) NewNinePatchDrawable(ctx context.Context, req 
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -7246,7 +7246,7 @@ func (s *NinePatchDrawableServer) GetConstantState(ctx context.Context, req *pb.
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -7311,7 +7311,7 @@ func (s *NinePatchDrawableServer) GetOpticalInsets(ctx context.Context, req *pb.
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -7361,7 +7361,7 @@ func (s *NinePatchDrawableServer) GetPaint(ctx context.Context, req *pb.GetPaint
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -7384,7 +7384,7 @@ func (s *NinePatchDrawableServer) GetTransparentRegion(ctx context.Context, req 
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -7476,7 +7476,7 @@ func (s *NinePatchDrawableServer) Mutate(ctx context.Context, req *pb.MutateRequ
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -7629,7 +7629,7 @@ func (s *AnimationDrawableServer) NewAnimationDrawable(ctx context.Context, req 
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -7678,7 +7678,7 @@ func (s *AnimationDrawableServer) GetFrame(ctx context.Context, req *pb.GetFrame
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -7756,7 +7756,7 @@ func (s *AnimationDrawableServer) Mutate(ctx context.Context, req *pb.MutateRequ
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -7858,7 +7858,7 @@ func (s *AnimatedStateListDrawableServer) NewAnimatedStateListDrawable(ctx conte
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -7946,7 +7946,7 @@ func (s *AnimatedStateListDrawableServer) Mutate(ctx context.Context, req *pb.Mu
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -7983,7 +7983,7 @@ func (s *AnimatedImageDrawableServer) NewAnimatedImageDrawable(ctx context.Conte
 	}
 	var handle int64
 	if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-		handle = s.Handles.Put(env, obj.Obj, handlestore.ScopeFrom(ctx))
+		handle = s.Handles.Adopt(env, obj.Obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); doErr != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))
@@ -8045,7 +8045,7 @@ func (s *AnimatedImageDrawableServer) GetColorFilter(ctx context.Context, req *p
 	var handle int64
 	if result != nil {
 		if doErr := s.Ctx.VM.Do(func(env *jni.Env) error {
-			handle = s.Handles.Put(env, result, handlestore.ScopeFrom(ctx))
+			handle = s.Handles.Adopt(env, result, handlestore.ScopeFrom(ctx))
 			return nil
 		}); doErr != nil {
 			return nil, jnistatus.FromError(fmt.Errorf("store handle: %w", doErr))

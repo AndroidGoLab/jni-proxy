@@ -208,7 +208,7 @@ func TestGenerateServer_AllRealSpecs(t *testing.T) {
 	outputDir := t.TempDir()
 	goModule := "github.com/AndroidGoLab/jni"
 
-	var generated, skipped int
+	var generated, skipped, adopting int
 	var failed []string
 	for _, entry := range entries {
 		if entry.IsDir() || !strings.HasSuffix(entry.Name(), ".yaml") {
@@ -279,6 +279,15 @@ func TestGenerateServer_AllRealSpecs(t *testing.T) {
 			t.Errorf("%s: missing Unimplemented embed", baseName)
 			failed = append(failed, baseName)
 		}
+		// Typed wrappers return global references; Put would copy them
+		// and leak the original.
+		if strings.Contains(content, "s.Handles.Put(") {
+			t.Errorf("%s: stores a wrapper result with Put instead of Adopt", baseName)
+			failed = append(failed, baseName)
+		}
+		if strings.Contains(content, "s.Handles.Adopt(") {
+			adopting++
+		}
 		generated++
 	}
 
@@ -289,6 +298,9 @@ func TestGenerateServer_AllRealSpecs(t *testing.T) {
 	}
 	if generated < 8 {
 		t.Errorf("expected at least 8 generated servers, got %d", generated)
+	}
+	if adopting == 0 {
+		t.Errorf("no generated server stores an object result with Adopt")
 	}
 }
 

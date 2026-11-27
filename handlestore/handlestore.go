@@ -199,6 +199,33 @@ func (s *HandleStore) Put(
 	return id
 }
 
+// Adopt stores global, a JNI global reference the caller owns, under a new
+// handle owned by scope without copying it: the store takes over deleting
+// it. Use it for objects the typed jni wrappers return, which are already
+// global references; Put would add a second one and leave the first
+// undeleted. Returns 0 if global is nil, or if scope is already released,
+// in which case global is deleted at once. A nil scope panics, like Put.
+//
+// Example: handle := handles.Adopt(env, result, handlestore.ScopeFrom(ctx)).
+func (s *HandleStore) Adopt(
+	env *jni.Env,
+	global *jni.Object,
+	scope *Scope,
+) int64 {
+	if scope == nil {
+		panic("handlestore: Adopt without a scope")
+	}
+	if global == nil {
+		return 0
+	}
+	id, ok := s.insert(global, scope)
+	if !ok {
+		s.refs.deleteGlobalRef(env, global)
+		return 0
+	}
+	return id
+}
+
 // PutLocal stores local, a local reference the caller owns (typically a
 // JNI call's result), like Put, then deletes local, so the handle's global
 // reference is the only one left. A thread attached for good, like the

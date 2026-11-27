@@ -84,6 +84,31 @@ func TestPutLocalNilDeletesNothing(t *testing.T) {
 	assert.Empty(t, refs.deletedLocals)
 }
 
+func TestAdoptTakesOverTheGlobalWithoutCopying(t *testing.T) {
+	store, refs := newTestStore()
+	scope := store.NewScope(nil)
+	global := refs.newGlobalRef(nil, &jni.Object{}) // as a typed wrapper returns it
+
+	h := store.Adopt(nil, global, scope)
+
+	require.NotZero(t, h)
+	assert.Same(t, global, store.Borrow(h, scope))
+	assert.Len(t, refs.live, 1)
+	store.ReleaseScope(nil, scope)
+	assert.Empty(t, refs.live)
+	assert.Equal(t, 1, refs.deleted)
+}
+
+func TestAdoptIntoReleasedScopeDeletesTheGlobal(t *testing.T) {
+	store, refs := newTestStore()
+	scope := store.NewScope(nil)
+	store.ReleaseScope(nil, scope)
+	global := refs.newGlobalRef(nil, &jni.Object{})
+
+	assert.Zero(t, store.Adopt(nil, global, scope))
+	assert.Empty(t, refs.live)
+}
+
 // directRunner runs fn without a JVM.
 type directRunner struct{}
 
