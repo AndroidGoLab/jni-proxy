@@ -1,3 +1,5 @@
+//go:build jvmtest
+
 package jni_raw
 
 import (
@@ -38,12 +40,26 @@ func newJavaString(
 	return str
 }
 
-// liveElements wraps an elementJNI and counts the element local references
-// it hands out and gets back.
+// liveElements wraps an elementJNI and counts every local reference it
+// hands out (array class, elements, String results) until it gets it back.
 type liveElements struct {
 	elementJNI
 	live int
 	peak int
+}
+
+// took counts obj as live when it is a reference.
+func (l *liveElements) took(obj *jni.Object) {
+	if obj != nil {
+		l.live++
+		l.peak = max(l.peak, l.live)
+	}
+}
+
+func (l *liveElements) objectArrayClass() (*jni.Object, error) {
+	cls, err := l.elementJNI.objectArrayClass()
+	l.took(cls)
+	return cls, err
 }
 
 func (l *liveElements) element(
@@ -51,11 +67,18 @@ func (l *liveElements) element(
 	index int32,
 ) (*jni.Object, error) {
 	elem, err := l.elementJNI.element(arr, index)
-	if elem != nil {
-		l.live++
-		l.peak = max(l.peak, l.live)
-	}
+	l.took(elem)
 	return elem, err
+}
+
+func (l *liveElements) callObject(
+	obj *jni.Object,
+	mid jni.MethodID,
+	args []jni.Value,
+) (*jni.Object, error) {
+	str, err := l.elementJNI.callObject(obj, mid, args)
+	l.took(str)
+	return str, err
 }
 
 func (l *liveElements) deleteLocal(obj *jni.Object) {
@@ -107,7 +130,10 @@ func TestCallMethodsOnElementsOnHostJVM(t *testing.T) {
 
 		// The loop runs inside one native frame, as a service RPC does:
 		// every local it does not delete stays live until the frame ends.
-		// -Xcheck:jni aborts on any use of a deleted reference.
+		// HotSpot does not enforce the local capacity, so the counting
+		// wrapper is the leak check: every local the seam hands out must
+		// come back through deleteLocal. -Xcheck:jni aborts on any use of
+		// a deleted reference.
 		counted := &liveElements{elementJNI: envElementJNI{env: env}}
 		resp, err := runCallsOnElements(context.Background(), counted, &arr.Object, req, args)
 		require.NoError(t, err)
@@ -137,8 +163,8 @@ func TestCallMethodsOnElementsOnHostJVM(t *testing.T) {
 		}
 		assert.Equal(t, nulls, resp.GetNullElements())
 
-		assert.Zero(t, counted.live, "every element local is deleted")
-		assert.Equal(t, 1, counted.peak, "at most one element local is live at a time")
+		assert.Zero(t, counted.live, "every local the seam hands out is deleted")
+		assert.Equal(t, 2, counted.peak, "at most an element and its String are live at once")
 		return nil
 	})
 	require.NoError(t, err)

@@ -62,15 +62,16 @@ cli: grpc
 test-tools:
 	go test ./tools/...
 
-# Run the JNI-backed host tests (handlestore, jni_raw, internal/testjvm).
-# They need cgo and a JDK: jni.h to build and libjvm to start the host
-# JVM that jni_raw's tests run real JNI calls on. JAVA_HOME must point at it.
+# Run the JNI-backed host tests, including those that start a host JVM
+# (build tag jvmtest; without it, jni_raw's tests need no libjvm). They need
+# cgo and a JDK: jni.h to build and libjvm for the JVM. JAVA_HOME must point
+# at it.
 JAVA_HOME ?= $(shell dirname $$(dirname $$(readlink -f $$(command -v javac))))
 test-jni:
 	CGO_ENABLED=1 \
 	CGO_CFLAGS="-I$(JAVA_HOME)/include -I$(JAVA_HOME)/include/linux" \
 	CGO_LDFLAGS="-L$(JAVA_HOME)/lib/server -ljvm -Wl,-rpath,$(JAVA_HOME)/lib/server" \
-	go test ./handlestore/ ./grpc/server/jni_raw/ ./internal/testjvm/
+	go test -tags jvmtest ./handlestore/ ./grpc/server/jni_raw/ ./internal/testjvm/
 
 # List all jnicli leaf commands as full paths
 list-commands:

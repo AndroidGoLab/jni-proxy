@@ -22,15 +22,16 @@ type fakeElement struct {
 	throw error   // returned by every call on this element
 }
 
-// fakeElementJNI serves elementJNI from a slice without a JVM and counts
-// the local references it hands out and gets back.
+// fakeElementJNI serves elementJNI from a slice without a JVM and tracks
+// every local reference it hands out (class, elements, Strings) until it
+// gets it back.
 type fakeElementJNI struct {
 	notArray   bool
 	elements   []*fakeElement // nil entry: a null element
 	elementErr map[int32]error
 	objects    map[*jni.Object]*fakeElement
+	texts      map[*jni.Object]string
 	live       map[*jni.Object]bool
-	strings    int
 	calls      int
 	onElement  func(index int32)
 }
@@ -44,11 +45,23 @@ func newFakeElementJNI(elements ...*fakeElement) *fakeElementJNI {
 	return &fakeElementJNI{
 		elements: elements,
 		objects:  map[*jni.Object]*fakeElement{},
+		texts:    map[*jni.Object]string{},
 		live:     map[*jni.Object]bool{},
 	}
 }
 
-func (f *fakeElementJNI) isObjectArray(*jni.Object) (bool, error) { return !f.notArray, nil }
+func (f *fakeElementJNI) objectArrayClass() (*jni.Object, error) {
+	cls := &jni.Object{}
+	f.live[cls] = true
+	return cls, nil
+}
+
+func (f *fakeElementJNI) isInstanceOf(_ *jni.Object, cls *jni.Object) bool {
+	if !f.live[cls] {
+		panic("isInstanceOf with a deleted class")
+	}
+	return !f.notArray
+}
 
 func (f *fakeElementJNI) arrayLength(*jni.Object) int32 { return int32(len(f.elements)) }
 
@@ -89,24 +102,33 @@ func (f *fakeElementJNI) callPrimitive(
 	return &pb.JValue{Value: &pb.JValue_I{I: e.uid}}, nil
 }
 
-func (f *fakeElementJNI) callString(
+func (f *fakeElementJNI) callObject(
 	obj *jni.Object,
 	_ jni.MethodID,
 	_ []jni.Value,
-) (string, bool, error) {
+) (*jni.Object, error) {
 	f.calls++
 	e := f.objects[obj]
 	if !f.live[obj] {
 		panic("call on a deleted element")
 	}
 	if e.throw != nil {
-		return "", false, e.throw
+		return nil, e.throw
 	}
 	if e.name == nil {
-		return "", true, nil
+		return nil, nil
 	}
-	f.strings++ // created and deleted inside callString, as envElementJNI does
-	return *e.name, false, nil
+	str := &jni.Object{}
+	f.texts[str] = *e.name
+	f.live[str] = true
+	return str, nil
+}
+
+func (f *fakeElementJNI) stringText(str *jni.Object) (string, error) {
+	if !f.live[str] {
+		panic("stringText on a deleted String")
+	}
+	return f.texts[str], nil
 }
 
 func (f *fakeElementJNI) deleteLocal(obj *jni.Object) {

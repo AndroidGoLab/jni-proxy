@@ -18,15 +18,25 @@ import (
 // Example: env.FindClass(objectArrayDescriptor).
 const objectArrayDescriptor = "[Ljava/lang/Object;"
 
-// elementJNI is the JNI work CallMethodsOnElements does per element, so its
-// loop can be tested without a JVM. envElementJNI is the production one.
+// elementJNI is the JNI work CallMethodsOnElements does, so its loop can be
+// tested without a JVM. Every local reference it hands out (the array
+// class, each element, each String result) comes back through deleteLocal,
+// so a wrapper can count them. envElementJNI is the production one.
 //
 // Example: runCallsOnElements(ctx, envElementJNI{env: env}, arr, req, args).
 type elementJNI interface {
-	// isObjectArray reports whether obj is a reference array.
+	// objectArrayClass returns a local reference to the class every
+	// reference array is an instance of.
 	//
-	// Example: ok, err := j.isObjectArray(obj).
-	isObjectArray(obj *jni.Object) (bool, error)
+	// Example: cls, err := j.objectArrayClass().
+	objectArrayClass() (*jni.Object, error)
+	// isInstanceOf reports whether obj is an instance of cls.
+	//
+	// Example: ok := j.isInstanceOf(arr, cls).
+	isInstanceOf(
+		obj *jni.Object,
+		cls *jni.Object,
+	) bool
 	// arrayLength returns the length of the array obj.
 	//
 	// Example: n := j.arrayLength(obj).
@@ -47,16 +57,20 @@ type elementJNI interface {
 		retType pb.JType,
 		args []jni.Value,
 	) (*pb.JValue, error)
-	// callString calls a String-returning method and reads its text; isNull
-	// reports a Java null result. The String itself is not kept.
+	// callObject calls an object-returning method and returns its result
+	// as a local reference, nil for a Java null.
 	//
-	// Example: text, isNull, err := j.callString(elem, mid, nil).
-	callString(
+	// Example: str, err := j.callObject(elem, mid, nil).
+	callObject(
 		obj *jni.Object,
 		mid jni.MethodID,
 		args []jni.Value,
-	) (text string, isNull bool, err error)
-	// deleteLocal deletes a local reference element returned.
+	) (*jni.Object, error)
+	// stringText reads a String's text as GetStringUTFChars does.
+	//
+	// Example: text, err := j.stringText(str).
+	stringText(str *jni.Object) (string, error)
+	// deleteLocal deletes a local reference this interface returned.
 	//
 	// Example: j.deleteLocal(elem).
 	deleteLocal(obj *jni.Object)
@@ -70,18 +84,25 @@ type envElementJNI struct {
 	env *jni.Env
 }
 
-// isObjectArray checks obj against objectArrayDescriptor, as
-// GetArrayRegion checks primitive arrays.
+// objectArrayClass calls FindClass(objectArrayDescriptor).
 //
-// Example: see elementJNI.isObjectArray.
-func (j envElementJNI) isObjectArray(obj *jni.Object) (bool, error) {
+// Example: see elementJNI.objectArrayClass.
+func (j envElementJNI) objectArrayClass() (*jni.Object, error) {
 	cls, err := j.env.FindClass(objectArrayDescriptor)
 	if err != nil {
-		return false, fmt.Errorf("FindClass(%s): %w", objectArrayDescriptor, err)
+		return nil, fmt.Errorf("FindClass(%s): %w", objectArrayDescriptor, err)
 	}
-	ok := j.env.IsInstanceOf(obj, cls)
-	j.env.DeleteLocalRef(&cls.Object)
-	return ok, nil
+	return &cls.Object, nil
+}
+
+// isInstanceOf calls IsInstanceOf.
+//
+// Example: see elementJNI.isInstanceOf.
+func (j envElementJNI) isInstanceOf(
+	obj *jni.Object,
+	cls *jni.Object,
+) bool {
+	return j.env.IsInstanceOf(obj, (*jni.Class)(unsafe.Pointer(cls)))
 }
 
 // arrayLength calls GetArrayLength.
@@ -117,26 +138,26 @@ func (j envElementJNI) callPrimitive(
 	return callPrimitiveMethod(j.env, obj, mid, retType, args)
 }
 
-// callString calls CallObjectMethod, reads the String's text as
-// GetStringUTFChars does (javaStringText), then deletes the String's local
-// reference.
+// callObject calls CallObjectMethod.
 //
-// Example: see elementJNI.callString.
-func (j envElementJNI) callString(
+// Example: see elementJNI.callObject.
+func (j envElementJNI) callObject(
 	obj *jni.Object,
 	mid jni.MethodID,
 	args []jni.Value,
-) (string, bool, error) {
+) (*jni.Object, error) {
 	v, err := j.env.CallObjectMethod(obj, mid, args...)
-	if err != nil {
-		return "", false, err
+	if err != nil || v == nil || v.Ref() == 0 {
+		return nil, err
 	}
-	if v == nil || v.Ref() == 0 {
-		return "", true, nil
-	}
-	defer j.env.DeleteLocalRef(v)
-	text, err := javaStringText(j.env, (*jni.String)(unsafe.Pointer(v)))
-	return text, false, err
+	return v, nil
+}
+
+// stringText calls javaStringText.
+//
+// Example: see elementJNI.stringText.
+func (j envElementJNI) stringText(str *jni.Object) (string, error) {
+	return javaStringText(j.env, (*jni.String)(unsafe.Pointer(str)))
 }
 
 // deleteLocal calls DeleteLocalRef.
@@ -240,8 +261,9 @@ func callsOnElementsGrants(req *pb.CallMethodsOnElementsRequest) []string {
 // runCallsOnElements checks that arr is an Object[] covering the range,
 // then fills the columns element by element. args holds each call's
 // arguments. A rejected array or range is returned as an InvalidArgument
-// status; a done ctx stops the loop with ctx's status. Every element's
-// local reference is deleted before the next one is read.
+// status; a done ctx stops the loop with ctx's status. Every local
+// reference it gets from j is deleted through j before the next element is
+// read.
 //
 // Example: resp, err := runCallsOnElements(ctx, envElementJNI{env: env}, arr, req, args).
 func runCallsOnElements(
@@ -251,10 +273,12 @@ func runCallsOnElements(
 	req *pb.CallMethodsOnElementsRequest,
 	args [][]jni.Value,
 ) (*pb.CallMethodsOnElementsResponse, error) {
-	isArray, err := j.isObjectArray(arr)
+	cls, err := j.objectArrayClass()
 	if err != nil {
 		return nil, err
 	}
+	isArray := j.isInstanceOf(arr, cls)
+	j.deleteLocal(cls)
 	if !isArray {
 		return nil, status.Error(codes.InvalidArgument, "array handle is not an Object[]")
 	}
@@ -309,15 +333,19 @@ func callOnElement(
 		}
 		return &pb.ElementCell{Result: &pb.ElementCell_Value{Value: v}}
 	}
-	text, isNull, err := j.callString(elem, mid, args)
+	str, err := j.callObject(elem, mid, args)
 	switch {
 	case err != nil:
 		return elementCellError(err)
-	case isNull:
+	case str == nil:
 		return &pb.ElementCell{Result: &pb.ElementCell_Value{Value: &pb.JValue{Value: &pb.JValue_L{L: 0}}}}
-	default:
-		return &pb.ElementCell{Result: &pb.ElementCell_Text{Text: text}}
 	}
+	text, err := j.stringText(str)
+	j.deleteLocal(str)
+	if err != nil {
+		return elementCellError(err)
+	}
+	return &pb.ElementCell{Result: &pb.ElementCell_Text{Text: text}}
 }
 
 // elementCellError returns the cell for a failed JNI step, with the status

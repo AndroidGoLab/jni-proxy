@@ -1,8 +1,9 @@
-//go:build cgo
+//go:build cgo && jvmtest
 
-// Package testjvm starts one host JVM for tests that need real JNI. It
-// needs jni.h and libjvm: pass the JDK's include and lib/server
-// directories in CGO_CFLAGS and CGO_LDFLAGS.
+// Package testjvm starts one host JVM for tests that need real JNI. It is
+// built only with the jvmtest tag (make test-jni) and needs jni.h and
+// libjvm: pass the JDK's include and lib/server directories in CGO_CFLAGS
+// and CGO_LDFLAGS.
 package testjvm
 
 // #cgo LDFLAGS: -ljvm
