@@ -51,6 +51,7 @@ const (
 	JNIService_GetArrayRegion_FullMethodName        = "/jni_raw.JNIService/GetArrayRegion"
 	JNIService_SetArrayRegion_FullMethodName        = "/jni_raw.JNIService/SetArrayRegion"
 	JNIService_GetByteArrayData_FullMethodName      = "/jni_raw.JNIService/GetByteArrayData"
+	JNIService_CallMethodsOnElements_FullMethodName = "/jni_raw.JNIService/CallMethodsOnElements"
 	JNIService_NewGlobalRef_FullMethodName          = "/jni_raw.JNIService/NewGlobalRef"
 	JNIService_DeleteGlobalRef_FullMethodName       = "/jni_raw.JNIService/DeleteGlobalRef"
 	JNIService_NewLocalRef_FullMethodName           = "/jni_raw.JNIService/NewLocalRef"
@@ -132,6 +133,15 @@ type JNIServiceClient interface {
 	SetArrayRegion(ctx context.Context, in *SetArrayRegionRequest, opts ...grpc.CallOption) (*SetArrayRegionResponse, error)
 	// Bulk byte array transfer (efficient alternative to GetArrayRegion for byte[]).
 	GetByteArrayData(ctx context.Context, in *GetByteArrayDataRequest, opts ...grpc.CallOption) (*GetByteArrayDataResponse, error)
+	// CallMethodsOnElements calls each of calls on every element of an Object[]
+	// in [start, start+length), in element order, and returns one column per
+	// call. Each call behaves as CallMethod on the element, and a string_text
+	// call also as GetStringUTFChars on its result. It creates no handles.
+	// It needs its own grant plus /jni_raw.JNIService/GetObjectArrayElement,
+	// /jni_raw.JNIService/CallMethod and, when any call sets string_text,
+	// /jni_raw.JNIService/GetStringUTFChars; a missing grant fails the whole
+	// call with PermissionDenied before any element is read.
+	CallMethodsOnElements(ctx context.Context, in *CallMethodsOnElementsRequest, opts ...grpc.CallOption) (*CallMethodsOnElementsResponse, error)
 	// Reference management
 	NewGlobalRef(ctx context.Context, in *NewGlobalRefRequest, opts ...grpc.CallOption) (*NewGlobalRefResponse, error)
 	DeleteGlobalRef(ctx context.Context, in *DeleteGlobalRefRequest, opts ...grpc.CallOption) (*DeleteGlobalRefResponse, error)
@@ -501,6 +511,16 @@ func (c *jNIServiceClient) GetByteArrayData(ctx context.Context, in *GetByteArra
 	return out, nil
 }
 
+func (c *jNIServiceClient) CallMethodsOnElements(ctx context.Context, in *CallMethodsOnElementsRequest, opts ...grpc.CallOption) (*CallMethodsOnElementsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CallMethodsOnElementsResponse)
+	err := c.cc.Invoke(ctx, JNIService_CallMethodsOnElements_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *jNIServiceClient) NewGlobalRef(ctx context.Context, in *NewGlobalRefRequest, opts ...grpc.CallOption) (*NewGlobalRefResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(NewGlobalRefResponse)
@@ -799,6 +819,15 @@ type JNIServiceServer interface {
 	SetArrayRegion(context.Context, *SetArrayRegionRequest) (*SetArrayRegionResponse, error)
 	// Bulk byte array transfer (efficient alternative to GetArrayRegion for byte[]).
 	GetByteArrayData(context.Context, *GetByteArrayDataRequest) (*GetByteArrayDataResponse, error)
+	// CallMethodsOnElements calls each of calls on every element of an Object[]
+	// in [start, start+length), in element order, and returns one column per
+	// call. Each call behaves as CallMethod on the element, and a string_text
+	// call also as GetStringUTFChars on its result. It creates no handles.
+	// It needs its own grant plus /jni_raw.JNIService/GetObjectArrayElement,
+	// /jni_raw.JNIService/CallMethod and, when any call sets string_text,
+	// /jni_raw.JNIService/GetStringUTFChars; a missing grant fails the whole
+	// call with PermissionDenied before any element is read.
+	CallMethodsOnElements(context.Context, *CallMethodsOnElementsRequest) (*CallMethodsOnElementsResponse, error)
 	// Reference management
 	NewGlobalRef(context.Context, *NewGlobalRefRequest) (*NewGlobalRefResponse, error)
 	DeleteGlobalRef(context.Context, *DeleteGlobalRefRequest) (*DeleteGlobalRefResponse, error)
@@ -943,6 +972,9 @@ func (UnimplementedJNIServiceServer) SetArrayRegion(context.Context, *SetArrayRe
 }
 func (UnimplementedJNIServiceServer) GetByteArrayData(context.Context, *GetByteArrayDataRequest) (*GetByteArrayDataResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetByteArrayData not implemented")
+}
+func (UnimplementedJNIServiceServer) CallMethodsOnElements(context.Context, *CallMethodsOnElementsRequest) (*CallMethodsOnElementsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CallMethodsOnElements not implemented")
 }
 func (UnimplementedJNIServiceServer) NewGlobalRef(context.Context, *NewGlobalRefRequest) (*NewGlobalRefResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method NewGlobalRef not implemented")
@@ -1613,6 +1645,24 @@ func _JNIService_GetByteArrayData_Handler(srv interface{}, ctx context.Context, 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _JNIService_CallMethodsOnElements_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CallMethodsOnElementsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(JNIServiceServer).CallMethodsOnElements(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: JNIService_CallMethodsOnElements_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(JNIServiceServer).CallMethodsOnElements(ctx, req.(*CallMethodsOnElementsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _JNIService_NewGlobalRef_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(NewGlobalRefRequest)
 	if err := dec(in); err != nil {
@@ -2168,6 +2218,10 @@ var JNIService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetByteArrayData",
 			Handler:    _JNIService_GetByteArrayData_Handler,
+		},
+		{
+			MethodName: "CallMethodsOnElements",
+			Handler:    _JNIService_CallMethodsOnElements_Handler,
 		},
 		{
 			MethodName: "NewGlobalRef",

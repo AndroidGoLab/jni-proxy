@@ -97,6 +97,16 @@ service JNIService {
   // Bulk byte array transfer (efficient alternative to GetArrayRegion for byte[]).
   rpc GetByteArrayData       (GetByteArrayDataRequest)       returns (GetByteArrayDataResponse);
 
+  // CallMethodsOnElements calls each of calls on every element of an Object[]
+  // in [start, start+length), in element order, and returns one column per
+  // call. Each call behaves as CallMethod on the element, and a string_text
+  // call also as GetStringUTFChars on its result. It creates no handles.
+  // It needs its own grant plus /jni_raw.JNIService/GetObjectArrayElement,
+  // /jni_raw.JNIService/CallMethod and, when any call sets string_text,
+  // /jni_raw.JNIService/GetStringUTFChars; a missing grant fails the whole
+  // call with PermissionDenied before any element is read.
+  rpc CallMethodsOnElements (CallMethodsOnElementsRequest) returns (CallMethodsOnElementsResponse);
+
   // Reference management
   rpc NewGlobalRef       (NewGlobalRefRequest)       returns (NewGlobalRefResponse);
   rpc DeleteGlobalRef    (DeleteGlobalRefRequest)    returns (DeleteGlobalRefResponse);
@@ -220,6 +230,7 @@ message BatchOperation {
     ToReflectedFieldRequest to_reflected_field = 53;
     GetAppContextRequest get_app_context = 54;
     handlestore.ReleaseHandleRequest release_handle = 55;
+    CallMethodsOnElementsRequest call_methods_on_elements = 56;
   }
 }
 
@@ -283,6 +294,7 @@ message BatchResult {
     ToReflectedFieldResponse to_reflected_field = 53;
     GetAppContextResponse get_app_context = 54;
     handlestore.ReleaseHandleResponse release_handle = 55;
+    CallMethodsOnElementsResponse call_methods_on_elements = 56;
     // The operation failed or was denied: the status its standalone call
     // returns, details included (e.g. a javaexception.ErrorInfo).
     google.rpc.Status error = 100;
@@ -439,6 +451,53 @@ message SetArrayRegionResponse {}
 // Bulk byte array transfer.
 message GetByteArrayDataRequest { int64 array_handle = 1; }
 message GetByteArrayDataResponse { bytes data = 1; }
+
+// CallMethodsOnElementsRequest names the array, the element range and the
+// calls. Example: {array_handle: 9, start: 0, length: 2390, calls: [
+//   {method_id: 11, return_type: INT},
+//   {method_id: 12, return_type: OBJECT, string_text: true},
+//   {method_id: 13, return_type: DOUBLE}]}.
+message CallMethodsOnElementsRequest {
+  int64 array_handle = 1;           // an Object[] (any reference array)
+  int32 start = 2;
+  int32 length = 3;
+  repeated ElementCall calls = 4;   // at least one
+}
+
+// ElementCall is one instance method called on every element.
+// Example: {method_id: 13, return_type: DOUBLE}.
+message ElementCall {
+  int64 method_id = 1;
+  JType return_type = 2;            // any type; OBJECT only with string_text
+  repeated JValue args = 3;         // the same for every element; handles borrowed once
+  // The result is a java.lang.String read as text and not kept;
+  // return_type must be OBJECT.
+  bool string_text = 4;
+}
+
+// CallMethodsOnElementsResponse holds one column per call, in request order.
+// Example: columns[0].cells[5].value.i is element 5's getUid().
+message CallMethodsOnElementsResponse {
+  repeated ElementColumn columns = 1;
+  // Offsets from start of null elements; their cells have no result set.
+  repeated int32 null_elements = 2;
+}
+
+// ElementColumn holds one cell per element, length cells in element order.
+message ElementColumn {
+  repeated ElementCell cells = 1;
+}
+
+// ElementCell is one call's outcome on one element.
+// Example: {text: "com.example.app"}; {value: {l: 0}} is a null String.
+message ElementCell {
+  oneof result {
+    JValue value = 1;               // primitive result; VOID leaves it empty;
+                                    // a string_text call's Java null is {l: 0}
+    string text = 2;                // a string_text call's non-null result
+    google.rpc.Status error = 3;    // the call threw: CallMethod's status, details included
+  }
+}
 
 // ---- Reference management ----
 message NewGlobalRefRequest { int64 object_handle = 1; }
