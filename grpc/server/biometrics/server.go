@@ -40,7 +40,7 @@ func (s *PromptContentItemBulletedTextServer) NewPromptContentItemBulletedText(c
 }
 
 func (s *PromptContentItemBulletedTextServer) DescribeContents(ctx context.Context, req *pb.PromptContentItemBulletedTextDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -54,13 +54,13 @@ func (s *PromptContentItemBulletedTextServer) DescribeContents(ctx context.Conte
 }
 
 func (s *PromptContentItemBulletedTextServer) WriteToParcel(ctx context.Context, req *pb.PromptContentItemBulletedTextWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.PromptContentItemBulletedText{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -89,7 +89,7 @@ func (s *PromptContentItemPlainTextServer) NewPromptContentItemPlainText(ctx con
 }
 
 func (s *PromptContentItemPlainTextServer) DescribeContents(ctx context.Context, req *pb.PromptContentItemPlainTextDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -103,13 +103,13 @@ func (s *PromptContentItemPlainTextServer) DescribeContents(ctx context.Context,
 }
 
 func (s *PromptContentItemPlainTextServer) WriteToParcel(ctx context.Context, req *pb.PromptContentItemPlainTextWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.PromptContentItemPlainText{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil

@@ -27,7 +27,7 @@ func (s *ManagerServer) DiscoverServices3(ctx context.Context, req *pb.DiscoverS
 	}
 	defer mgr.Close()
 
-	if err := mgr.DiscoverServices3(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.DiscoverServices3(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DiscoverServices3Response{}, nil
@@ -40,7 +40,7 @@ func (s *ManagerServer) DiscoverServices5_1(ctx context.Context, req *pb.Discove
 	}
 	defer mgr.Close()
 
-	if err := mgr.DiscoverServices5_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg4(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.DiscoverServices5_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg4(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DiscoverServices5_1Response{}, nil
@@ -53,7 +53,7 @@ func (s *ManagerServer) DiscoverServices5_2(ctx context.Context, req *pb.Discove
 	}
 	defer mgr.Close()
 
-	if err := mgr.DiscoverServices5_2(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg4(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.DiscoverServices5_2(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg4(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DiscoverServices5_2Response{}, nil
@@ -66,7 +66,7 @@ func (s *ManagerServer) DiscoverServices3_3(ctx context.Context, req *pb.Discove
 	}
 	defer mgr.Close()
 
-	if err := mgr.DiscoverServices3_3(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.DiscoverServices3_3(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DiscoverServices3_3Response{}, nil
@@ -79,7 +79,7 @@ func (s *ManagerServer) RegisterService3(ctx context.Context, req *pb.RegisterSe
 	}
 	defer mgr.Close()
 
-	if err := mgr.RegisterService3(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RegisterService3(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterService3Response{}, nil
@@ -92,7 +92,7 @@ func (s *ManagerServer) RegisterService4_1(ctx context.Context, req *pb.Register
 	}
 	defer mgr.Close()
 
-	if err := mgr.RegisterService4_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RegisterService4_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterService4_1Response{}, nil
@@ -105,7 +105,7 @@ func (s *ManagerServer) RegisterServiceInfoCallback(ctx context.Context, req *pb
 	}
 	defer mgr.Close()
 
-	if err := mgr.RegisterServiceInfoCallback(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RegisterServiceInfoCallback(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterServiceInfoCallbackResponse{}, nil
@@ -118,7 +118,7 @@ func (s *ManagerServer) ResolveService2(ctx context.Context, req *pb.ResolveServ
 	}
 	defer mgr.Close()
 
-	if err := mgr.ResolveService2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.ResolveService2(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ResolveService2Response{}, nil
@@ -131,7 +131,7 @@ func (s *ManagerServer) ResolveService3_1(ctx context.Context, req *pb.ResolveSe
 	}
 	defer mgr.Close()
 
-	if err := mgr.ResolveService3_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.ResolveService3_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ResolveService3_1Response{}, nil
@@ -144,7 +144,7 @@ func (s *ManagerServer) StopServiceDiscovery(ctx context.Context, req *pb.StopSe
 	}
 	defer mgr.Close()
 
-	if err := mgr.StopServiceDiscovery(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.StopServiceDiscovery(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StopServiceDiscoveryResponse{}, nil
@@ -157,7 +157,7 @@ func (s *ManagerServer) StopServiceResolution(ctx context.Context, req *pb.StopS
 	}
 	defer mgr.Close()
 
-	if err := mgr.StopServiceResolution(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.StopServiceResolution(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StopServiceResolutionResponse{}, nil
@@ -170,7 +170,7 @@ func (s *ManagerServer) UnregisterService(ctx context.Context, req *pb.Unregiste
 	}
 	defer mgr.Close()
 
-	if err := mgr.UnregisterService(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.UnregisterService(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterServiceResponse{}, nil
@@ -183,7 +183,7 @@ func (s *ManagerServer) UnregisterServiceInfoCallback(ctx context.Context, req *
 	}
 	defer mgr.Close()
 
-	if err := mgr.UnregisterServiceInfoCallback(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.UnregisterServiceInfoCallback(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterServiceInfoCallbackResponse{}, nil

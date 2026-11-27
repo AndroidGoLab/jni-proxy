@@ -40,13 +40,13 @@ func (s *AppSetIdServer) NewAppSetId(ctx context.Context, req *pb.NewAppSetIdReq
 }
 
 func (s *AppSetIdServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AppSetId{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Equals(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -54,7 +54,7 @@ func (s *AppSetIdServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb
 }
 
 func (s *AppSetIdServer) GetId(ctx context.Context, req *pb.GetIdRequest) (*pb.GetIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -68,7 +68,7 @@ func (s *AppSetIdServer) GetId(ctx context.Context, req *pb.GetIdRequest) (*pb.G
 }
 
 func (s *AppSetIdServer) GetScope(ctx context.Context, req *pb.GetScopeRequest) (*pb.GetScopeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -82,7 +82,7 @@ func (s *AppSetIdServer) GetScope(ctx context.Context, req *pb.GetScopeRequest) 
 }
 
 func (s *AppSetIdServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}

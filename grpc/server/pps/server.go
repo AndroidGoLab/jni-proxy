@@ -40,7 +40,7 @@ func (s *HomeSpServer) NewHomeSp(ctx context.Context, req *pb.NewHomeSpRequest) 
 }
 
 func (s *HomeSpServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -54,13 +54,13 @@ func (s *HomeSpServer) DescribeContents(ctx context.Context, req *pb.DescribeCon
 }
 
 func (s *HomeSpServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.HomeSp{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Equals(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -68,7 +68,7 @@ func (s *HomeSpServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.E
 }
 
 func (s *HomeSpServer) GetFqdn(ctx context.Context, req *pb.GetFqdnRequest) (*pb.GetFqdnResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -82,7 +82,7 @@ func (s *HomeSpServer) GetFqdn(ctx context.Context, req *pb.GetFqdnRequest) (*pb
 }
 
 func (s *HomeSpServer) GetFriendlyName(ctx context.Context, req *pb.GetFriendlyNameRequest) (*pb.GetFriendlyNameResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -96,7 +96,7 @@ func (s *HomeSpServer) GetFriendlyName(ctx context.Context, req *pb.GetFriendlyN
 }
 
 func (s *HomeSpServer) GetMatchAllOis(ctx context.Context, req *pb.GetMatchAllOisRequest) (*pb.GetMatchAllOisResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -119,7 +119,7 @@ func (s *HomeSpServer) GetMatchAllOis(ctx context.Context, req *pb.GetMatchAllOi
 }
 
 func (s *HomeSpServer) GetMatchAnyOis(ctx context.Context, req *pb.GetMatchAnyOisRequest) (*pb.GetMatchAnyOisResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -142,7 +142,7 @@ func (s *HomeSpServer) GetMatchAnyOis(ctx context.Context, req *pb.GetMatchAnyOi
 }
 
 func (s *HomeSpServer) GetOtherHomePartnersList(ctx context.Context, req *pb.GetOtherHomePartnersListRequest) (*pb.GetOtherHomePartnersListResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -165,7 +165,7 @@ func (s *HomeSpServer) GetOtherHomePartnersList(ctx context.Context, req *pb.Get
 }
 
 func (s *HomeSpServer) GetRoamingConsortiumOis(ctx context.Context, req *pb.GetRoamingConsortiumOisRequest) (*pb.GetRoamingConsortiumOisResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -188,7 +188,7 @@ func (s *HomeSpServer) GetRoamingConsortiumOis(ctx context.Context, req *pb.GetR
 }
 
 func (s *HomeSpServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -202,7 +202,7 @@ func (s *HomeSpServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*
 }
 
 func (s *HomeSpServer) SetFqdn(ctx context.Context, req *pb.SetFqdnRequest) (*pb.SetFqdnResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -215,7 +215,7 @@ func (s *HomeSpServer) SetFqdn(ctx context.Context, req *pb.SetFqdnRequest) (*pb
 }
 
 func (s *HomeSpServer) SetFriendlyName(ctx context.Context, req *pb.SetFriendlyNameRequest) (*pb.SetFriendlyNameResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -228,46 +228,46 @@ func (s *HomeSpServer) SetFriendlyName(ctx context.Context, req *pb.SetFriendlyN
 }
 
 func (s *HomeSpServer) SetMatchAllOis(ctx context.Context, req *pb.SetMatchAllOisRequest) (*pb.SetMatchAllOisResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.HomeSp{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetMatchAllOis(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetMatchAllOis(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetMatchAllOisResponse{}, nil
 }
 
 func (s *HomeSpServer) SetMatchAnyOis(ctx context.Context, req *pb.SetMatchAnyOisRequest) (*pb.SetMatchAnyOisResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.HomeSp{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetMatchAnyOis(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetMatchAnyOis(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetMatchAnyOisResponse{}, nil
 }
 
 func (s *HomeSpServer) SetRoamingConsortiumOis(ctx context.Context, req *pb.SetRoamingConsortiumOisRequest) (*pb.SetRoamingConsortiumOisResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.HomeSp{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetRoamingConsortiumOis(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetRoamingConsortiumOis(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetRoamingConsortiumOisResponse{}, nil
 }
 
 func (s *HomeSpServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -281,13 +281,13 @@ func (s *HomeSpServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*
 }
 
 func (s *HomeSpServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.HomeSp{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -316,7 +316,7 @@ func (s *CredentialServer) NewCredential(ctx context.Context, req *pb.NewCredent
 }
 
 func (s *CredentialServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -330,13 +330,13 @@ func (s *CredentialServer) DescribeContents(ctx context.Context, req *pb.Describ
 }
 
 func (s *CredentialServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Credential{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Equals(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -344,7 +344,7 @@ func (s *CredentialServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*
 }
 
 func (s *CredentialServer) GetCaCertificate(ctx context.Context, req *pb.GetCaCertificateRequest) (*pb.GetCaCertificateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -367,7 +367,7 @@ func (s *CredentialServer) GetCaCertificate(ctx context.Context, req *pb.GetCaCe
 }
 
 func (s *CredentialServer) GetCertCredential(ctx context.Context, req *pb.GetCertCredentialRequest) (*pb.GetCertCredentialResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -390,7 +390,7 @@ func (s *CredentialServer) GetCertCredential(ctx context.Context, req *pb.GetCer
 }
 
 func (s *CredentialServer) GetClientCertificateChain(ctx context.Context, req *pb.GetClientCertificateChainRequest) (*pb.GetClientCertificateChainResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -413,7 +413,7 @@ func (s *CredentialServer) GetClientCertificateChain(ctx context.Context, req *p
 }
 
 func (s *CredentialServer) GetClientPrivateKey(ctx context.Context, req *pb.GetClientPrivateKeyRequest) (*pb.GetClientPrivateKeyResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -436,7 +436,7 @@ func (s *CredentialServer) GetClientPrivateKey(ctx context.Context, req *pb.GetC
 }
 
 func (s *CredentialServer) GetMinimumTlsVersion(ctx context.Context, req *pb.GetMinimumTlsVersionRequest) (*pb.GetMinimumTlsVersionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -450,7 +450,7 @@ func (s *CredentialServer) GetMinimumTlsVersion(ctx context.Context, req *pb.Get
 }
 
 func (s *CredentialServer) GetRealm(ctx context.Context, req *pb.GetRealmRequest) (*pb.GetRealmResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -464,7 +464,7 @@ func (s *CredentialServer) GetRealm(ctx context.Context, req *pb.GetRealmRequest
 }
 
 func (s *CredentialServer) GetSimCredential(ctx context.Context, req *pb.GetSimCredentialRequest) (*pb.GetSimCredentialResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -487,7 +487,7 @@ func (s *CredentialServer) GetSimCredential(ctx context.Context, req *pb.GetSimC
 }
 
 func (s *CredentialServer) GetUserCredential(ctx context.Context, req *pb.GetUserCredentialRequest) (*pb.GetUserCredentialResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -510,7 +510,7 @@ func (s *CredentialServer) GetUserCredential(ctx context.Context, req *pb.GetUse
 }
 
 func (s *CredentialServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -524,59 +524,59 @@ func (s *CredentialServer) HashCode(ctx context.Context, req *pb.HashCodeRequest
 }
 
 func (s *CredentialServer) SetCaCertificate(ctx context.Context, req *pb.SetCaCertificateRequest) (*pb.SetCaCertificateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Credential{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetCaCertificate(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetCaCertificate(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCaCertificateResponse{}, nil
 }
 
 func (s *CredentialServer) SetCertCredential(ctx context.Context, req *pb.SetCertCredentialRequest) (*pb.SetCertCredentialResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Credential{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetCertCredential(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetCertCredential(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCertCredentialResponse{}, nil
 }
 
 func (s *CredentialServer) SetClientCertificateChain(ctx context.Context, req *pb.SetClientCertificateChainRequest) (*pb.SetClientCertificateChainResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Credential{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetClientCertificateChain(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetClientCertificateChain(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetClientCertificateChainResponse{}, nil
 }
 
 func (s *CredentialServer) SetClientPrivateKey(ctx context.Context, req *pb.SetClientPrivateKeyRequest) (*pb.SetClientPrivateKeyResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Credential{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetClientPrivateKey(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetClientPrivateKey(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetClientPrivateKeyResponse{}, nil
 }
 
 func (s *CredentialServer) SetMinimumTlsVersion(ctx context.Context, req *pb.SetMinimumTlsVersionRequest) (*pb.SetMinimumTlsVersionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -589,7 +589,7 @@ func (s *CredentialServer) SetMinimumTlsVersion(ctx context.Context, req *pb.Set
 }
 
 func (s *CredentialServer) SetRealm(ctx context.Context, req *pb.SetRealmRequest) (*pb.SetRealmResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -602,33 +602,33 @@ func (s *CredentialServer) SetRealm(ctx context.Context, req *pb.SetRealmRequest
 }
 
 func (s *CredentialServer) SetSimCredential(ctx context.Context, req *pb.SetSimCredentialRequest) (*pb.SetSimCredentialResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Credential{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetSimCredential(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetSimCredential(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetSimCredentialResponse{}, nil
 }
 
 func (s *CredentialServer) SetUserCredential(ctx context.Context, req *pb.SetUserCredentialRequest) (*pb.SetUserCredentialResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Credential{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetUserCredential(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetUserCredential(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetUserCredentialResponse{}, nil
 }
 
 func (s *CredentialServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -642,13 +642,13 @@ func (s *CredentialServer) ToString(ctx context.Context, req *pb.ToStringRequest
 }
 
 func (s *CredentialServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Credential{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil

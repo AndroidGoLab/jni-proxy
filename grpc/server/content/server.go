@@ -135,7 +135,7 @@ func (s *RestrictionsManagerServer) NotifyPermissionResponse(ctx context.Context
 	}
 	defer mgr.Close()
 
-	if err := mgr.NotifyPermissionResponse(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.NotifyPermissionResponse(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.NotifyPermissionResponseResponse{}, nil
@@ -148,7 +148,7 @@ func (s *RestrictionsManagerServer) RequestPermission(ctx context.Context, req *
 	}
 	defer mgr.Close()
 
-	if err := mgr.RequestPermission(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RequestPermission(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestPermissionResponse{}, nil

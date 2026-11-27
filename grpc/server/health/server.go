@@ -40,7 +40,7 @@ func (s *TimerStatServer) NewTimerStat(ctx context.Context, req *pb.NewTimerStat
 }
 
 func (s *TimerStatServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -54,7 +54,7 @@ func (s *TimerStatServer) DescribeContents(ctx context.Context, req *pb.Describe
 }
 
 func (s *TimerStatServer) GetCount(ctx context.Context, req *pb.GetCountRequest) (*pb.GetCountResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -68,7 +68,7 @@ func (s *TimerStatServer) GetCount(ctx context.Context, req *pb.GetCountRequest)
 }
 
 func (s *TimerStatServer) GetTime(ctx context.Context, req *pb.GetTimeRequest) (*pb.GetTimeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -82,7 +82,7 @@ func (s *TimerStatServer) GetTime(ctx context.Context, req *pb.GetTimeRequest) (
 }
 
 func (s *TimerStatServer) SetCount(ctx context.Context, req *pb.SetCountRequest) (*pb.SetCountResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -95,7 +95,7 @@ func (s *TimerStatServer) SetCount(ctx context.Context, req *pb.SetCountRequest)
 }
 
 func (s *TimerStatServer) SetTime(ctx context.Context, req *pb.SetTimeRequest) (*pb.SetTimeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -108,13 +108,13 @@ func (s *TimerStatServer) SetTime(ctx context.Context, req *pb.SetTimeRequest) (
 }
 
 func (s *TimerStatServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.TimerStat{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -134,7 +134,7 @@ func (s *SystemHealthManagerServer) GetCpuHeadroom(ctx context.Context, req *pb.
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetCpuHeadroom(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.GetCpuHeadroom(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -162,7 +162,7 @@ func (s *SystemHealthManagerServer) GetGpuHeadroom(ctx context.Context, req *pb.
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetGpuHeadroom(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.GetGpuHeadroom(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -250,7 +250,7 @@ func (s *SystemHealthManagerServer) TakeUidSnapshots(ctx context.Context, req *p
 	}
 	defer mgr.Close()
 
-	result, err := mgr.TakeUidSnapshots(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.TakeUidSnapshots(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}

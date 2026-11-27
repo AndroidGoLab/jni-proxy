@@ -25,7 +25,7 @@ type MediaBrowserServer struct {
 }
 
 func (s *MediaBrowserServer) NewMediaBrowser(ctx context.Context, req *pb.NewMediaBrowserRequest) (*pb.NewMediaBrowserResponse, error) {
-	obj, err := jnipkg.NewMediaBrowser(s.Ctx.VM, s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)))
+	obj, err := jnipkg.NewMediaBrowser(s.Ctx.VM, s.Ctx.Obj, s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -40,7 +40,7 @@ func (s *MediaBrowserServer) NewMediaBrowser(ctx context.Context, req *pb.NewMed
 }
 
 func (s *MediaBrowserServer) Connect(ctx context.Context, req *pb.ConnectRequest) (*pb.ConnectResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -53,7 +53,7 @@ func (s *MediaBrowserServer) Connect(ctx context.Context, req *pb.ConnectRequest
 }
 
 func (s *MediaBrowserServer) Disconnect(ctx context.Context, req *pb.DisconnectRequest) (*pb.DisconnectResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -66,7 +66,7 @@ func (s *MediaBrowserServer) Disconnect(ctx context.Context, req *pb.DisconnectR
 }
 
 func (s *MediaBrowserServer) GetExtras(ctx context.Context, req *pb.GetExtrasRequest) (*pb.GetExtrasResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -89,20 +89,20 @@ func (s *MediaBrowserServer) GetExtras(ctx context.Context, req *pb.GetExtrasReq
 }
 
 func (s *MediaBrowserServer) GetItem(ctx context.Context, req *pb.GetItemRequest) (*pb.GetItemResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MediaBrowser{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GetItem(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GetItem(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetItemResponse{}, nil
 }
 
 func (s *MediaBrowserServer) GetRoot(ctx context.Context, req *pb.GetRootRequest) (*pb.GetRootResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -116,7 +116,7 @@ func (s *MediaBrowserServer) GetRoot(ctx context.Context, req *pb.GetRootRequest
 }
 
 func (s *MediaBrowserServer) GetServiceComponent(ctx context.Context, req *pb.GetServiceComponentRequest) (*pb.GetServiceComponentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -139,7 +139,7 @@ func (s *MediaBrowserServer) GetServiceComponent(ctx context.Context, req *pb.Ge
 }
 
 func (s *MediaBrowserServer) GetSessionToken(ctx context.Context, req *pb.GetSessionTokenRequest) (*pb.GetSessionTokenResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -162,7 +162,7 @@ func (s *MediaBrowserServer) GetSessionToken(ctx context.Context, req *pb.GetSes
 }
 
 func (s *MediaBrowserServer) IsConnected(ctx context.Context, req *pb.IsConnectedRequest) (*pb.IsConnectedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -176,33 +176,33 @@ func (s *MediaBrowserServer) IsConnected(ctx context.Context, req *pb.IsConnecte
 }
 
 func (s *MediaBrowserServer) Subscribe2(ctx context.Context, req *pb.Subscribe2Request) (*pb.Subscribe2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MediaBrowser{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.Subscribe2(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.Subscribe2(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Subscribe2Response{}, nil
 }
 
 func (s *MediaBrowserServer) Subscribe3_1(ctx context.Context, req *pb.Subscribe3_1Request) (*pb.Subscribe3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MediaBrowser{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.Subscribe3_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.Subscribe3_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Subscribe3_1Response{}, nil
 }
 
 func (s *MediaBrowserServer) Unsubscribe1(ctx context.Context, req *pb.Unsubscribe1Request) (*pb.Unsubscribe1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -215,13 +215,13 @@ func (s *MediaBrowserServer) Unsubscribe1(ctx context.Context, req *pb.Unsubscri
 }
 
 func (s *MediaBrowserServer) Unsubscribe2_1(ctx context.Context, req *pb.Unsubscribe2_1Request) (*pb.Unsubscribe2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MediaBrowser{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.Unsubscribe2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.Unsubscribe2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Unsubscribe2_1Response{}, nil

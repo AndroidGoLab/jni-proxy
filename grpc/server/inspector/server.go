@@ -40,7 +40,7 @@ func (s *IntFlagMappingServer) NewIntFlagMapping(ctx context.Context, req *pb.Ne
 }
 
 func (s *IntFlagMappingServer) Add(ctx context.Context, req *pb.AddRequest) (*pb.AddResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -53,7 +53,7 @@ func (s *IntFlagMappingServer) Add(ctx context.Context, req *pb.AddRequest) (*pb
 }
 
 func (s *IntFlagMappingServer) Get(ctx context.Context, req *pb.GetRequest) (*pb.GetResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}

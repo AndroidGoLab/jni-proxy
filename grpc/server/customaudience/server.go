@@ -25,7 +25,7 @@ type RemoveCustomAudienceOverrideRequestServer struct {
 }
 
 func (s *RemoveCustomAudienceOverrideRequestServer) NewRemoveCustomAudienceOverrideRequest(ctx context.Context, req *pb.NewRemoveCustomAudienceOverrideRequestRequest) (*pb.NewRemoveCustomAudienceOverrideRequestResponse, error) {
-	obj, err := jnipkg.NewRemoveCustomAudienceOverrideRequest(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
+	obj, err := jnipkg.NewRemoveCustomAudienceOverrideRequest(s.Ctx.VM, s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -40,7 +40,7 @@ func (s *RemoveCustomAudienceOverrideRequestServer) NewRemoveCustomAudienceOverr
 }
 
 func (s *RemoveCustomAudienceOverrideRequestServer) GetBuyer(ctx context.Context, req *pb.RemoveCustomAudienceOverrideRequestGetBuyerRequest) (*pb.GetBuyerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -63,7 +63,7 @@ func (s *RemoveCustomAudienceOverrideRequestServer) GetBuyer(ctx context.Context
 }
 
 func (s *RemoveCustomAudienceOverrideRequestServer) GetName(ctx context.Context, req *pb.RemoveCustomAudienceOverrideRequestGetNameRequest) (*pb.GetNameResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -84,7 +84,7 @@ type AddCustomAudienceOverrideRequestServer struct {
 }
 
 func (s *AddCustomAudienceOverrideRequestServer) NewAddCustomAudienceOverrideRequest(ctx context.Context, req *pb.NewAddCustomAudienceOverrideRequestRequest) (*pb.NewAddCustomAudienceOverrideRequestResponse, error) {
-	obj, err := jnipkg.NewAddCustomAudienceOverrideRequest(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)))
+	obj, err := jnipkg.NewAddCustomAudienceOverrideRequest(s.Ctx.VM, s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -99,7 +99,7 @@ func (s *AddCustomAudienceOverrideRequestServer) NewAddCustomAudienceOverrideReq
 }
 
 func (s *AddCustomAudienceOverrideRequestServer) GetBiddingLogicJs(ctx context.Context, req *pb.GetBiddingLogicJsRequest) (*pb.GetBiddingLogicJsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -113,7 +113,7 @@ func (s *AddCustomAudienceOverrideRequestServer) GetBiddingLogicJs(ctx context.C
 }
 
 func (s *AddCustomAudienceOverrideRequestServer) GetBiddingLogicJsVersion(ctx context.Context, req *pb.GetBiddingLogicJsVersionRequest) (*pb.GetBiddingLogicJsVersionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -127,7 +127,7 @@ func (s *AddCustomAudienceOverrideRequestServer) GetBiddingLogicJsVersion(ctx co
 }
 
 func (s *AddCustomAudienceOverrideRequestServer) GetBuyer(ctx context.Context, req *pb.AddCustomAudienceOverrideRequestGetBuyerRequest) (*pb.GetBuyerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -150,7 +150,7 @@ func (s *AddCustomAudienceOverrideRequestServer) GetBuyer(ctx context.Context, r
 }
 
 func (s *AddCustomAudienceOverrideRequestServer) GetName(ctx context.Context, req *pb.AddCustomAudienceOverrideRequestGetNameRequest) (*pb.GetNameResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -164,7 +164,7 @@ func (s *AddCustomAudienceOverrideRequestServer) GetName(ctx context.Context, re
 }
 
 func (s *AddCustomAudienceOverrideRequestServer) GetTrustedBiddingSignals(ctx context.Context, req *pb.GetTrustedBiddingSignalsRequest) (*pb.GetTrustedBiddingSignalsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}

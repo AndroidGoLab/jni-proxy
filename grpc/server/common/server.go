@@ -25,7 +25,7 @@ type ComponentAdDataServer struct {
 }
 
 func (s *ComponentAdDataServer) NewComponentAdData(ctx context.Context, req *pb.NewComponentAdDataRequest) (*pb.NewComponentAdDataResponse, error) {
-	obj, err := jnipkg.NewComponentAdData(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
+	obj, err := jnipkg.NewComponentAdData(s.Ctx.VM, s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -40,7 +40,7 @@ func (s *ComponentAdDataServer) NewComponentAdData(ctx context.Context, req *pb.
 }
 
 func (s *ComponentAdDataServer) DescribeContents(ctx context.Context, req *pb.ComponentAdDataDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -54,13 +54,13 @@ func (s *ComponentAdDataServer) DescribeContents(ctx context.Context, req *pb.Co
 }
 
 func (s *ComponentAdDataServer) Equals(ctx context.Context, req *pb.ComponentAdDataEqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ComponentAdData{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Equals(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -68,7 +68,7 @@ func (s *ComponentAdDataServer) Equals(ctx context.Context, req *pb.ComponentAdD
 }
 
 func (s *ComponentAdDataServer) GetAdRenderId(ctx context.Context, req *pb.GetAdRenderIdRequest) (*pb.GetAdRenderIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -82,7 +82,7 @@ func (s *ComponentAdDataServer) GetAdRenderId(ctx context.Context, req *pb.GetAd
 }
 
 func (s *ComponentAdDataServer) GetRenderUri(ctx context.Context, req *pb.GetRenderUriRequest) (*pb.GetRenderUriResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -105,7 +105,7 @@ func (s *ComponentAdDataServer) GetRenderUri(ctx context.Context, req *pb.GetRen
 }
 
 func (s *ComponentAdDataServer) HashCode(ctx context.Context, req *pb.ComponentAdDataHashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -119,7 +119,7 @@ func (s *ComponentAdDataServer) HashCode(ctx context.Context, req *pb.ComponentA
 }
 
 func (s *ComponentAdDataServer) ToString(ctx context.Context, req *pb.ComponentAdDataToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -133,13 +133,13 @@ func (s *ComponentAdDataServer) ToString(ctx context.Context, req *pb.ComponentA
 }
 
 func (s *ComponentAdDataServer) WriteToParcel(ctx context.Context, req *pb.ComponentAdDataWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ComponentAdData{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil

@@ -253,20 +253,10 @@ func (s *Server) Proxy(stream pb.JNIService_ProxyServer) error {
 			forwarder.receiveResponse(m.CallbackResponse)
 		case *pb.ProxyClientMessage_RegisterCleanup:
 			ack := &pb.CleanupRegistered{}
-			if err := s.VM.Do(
-				// pinCleanup pins and records one cleanup.
-				//
-				// Example: register_cleanup(unregisterListener, proxy).
-				func(env *jni.Env) error {
-					c, err := cleanupPinner{env: env, handles: streamHandles}.cleanup(m.RegisterCleanup)
-					if err != nil {
-						return err
-					}
-					cleanups = append(cleanups, c)
-					return nil
-				},
-			); err != nil {
+			if c, err := (cleanupPinner{handles: streamHandles}).cleanup(m.RegisterCleanup); err != nil {
 				ack.Error = err.Error()
+			} else {
+				cleanups = append(cleanups, c)
 			}
 			if err := forwarder.send(&pb.ProxyServerMessage{
 				Msg: &pb.ProxyServerMessage_CleanupRegistered{CleanupRegistered: ack},
@@ -298,7 +288,7 @@ func (s *Server) loadClassViaAppClassLoader(
 	}
 	env.ExceptionClear()
 
-	clObj := s.getObject(ctx, s.AppClassLoader)
+	clObj := s.borrowObject(ctx, s.AppClassLoader)
 	if clObj == nil {
 		return nil, fmt.Errorf("AppClassLoader handle %d not found", s.AppClassLoader)
 	}

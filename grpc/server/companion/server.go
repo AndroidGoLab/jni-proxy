@@ -25,7 +25,7 @@ type DevicePresenceEventServer struct {
 }
 
 func (s *DevicePresenceEventServer) NewDevicePresenceEvent(ctx context.Context, req *pb.NewDevicePresenceEventRequest) (*pb.NewDevicePresenceEventResponse, error) {
-	obj, err := jnipkg.NewDevicePresenceEvent(s.Ctx.VM, req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
+	obj, err := jnipkg.NewDevicePresenceEvent(s.Ctx.VM, req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -40,7 +40,7 @@ func (s *DevicePresenceEventServer) NewDevicePresenceEvent(ctx context.Context, 
 }
 
 func (s *DevicePresenceEventServer) DescribeContents(ctx context.Context, req *pb.DevicePresenceEventDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -54,13 +54,13 @@ func (s *DevicePresenceEventServer) DescribeContents(ctx context.Context, req *p
 }
 
 func (s *DevicePresenceEventServer) Equals(ctx context.Context, req *pb.DevicePresenceEventEqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DevicePresenceEvent{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Equals(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -68,7 +68,7 @@ func (s *DevicePresenceEventServer) Equals(ctx context.Context, req *pb.DevicePr
 }
 
 func (s *DevicePresenceEventServer) GetAssociationId(ctx context.Context, req *pb.GetAssociationIdRequest) (*pb.GetAssociationIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -82,7 +82,7 @@ func (s *DevicePresenceEventServer) GetAssociationId(ctx context.Context, req *p
 }
 
 func (s *DevicePresenceEventServer) GetEvent(ctx context.Context, req *pb.GetEventRequest) (*pb.GetEventResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -96,7 +96,7 @@ func (s *DevicePresenceEventServer) GetEvent(ctx context.Context, req *pb.GetEve
 }
 
 func (s *DevicePresenceEventServer) GetUuid(ctx context.Context, req *pb.GetUuidRequest) (*pb.GetUuidResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -119,7 +119,7 @@ func (s *DevicePresenceEventServer) GetUuid(ctx context.Context, req *pb.GetUuid
 }
 
 func (s *DevicePresenceEventServer) HashCode(ctx context.Context, req *pb.DevicePresenceEventHashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -133,7 +133,7 @@ func (s *DevicePresenceEventServer) HashCode(ctx context.Context, req *pb.Device
 }
 
 func (s *DevicePresenceEventServer) ToString(ctx context.Context, req *pb.DevicePresenceEventToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -147,13 +147,13 @@ func (s *DevicePresenceEventServer) ToString(ctx context.Context, req *pb.Device
 }
 
 func (s *DevicePresenceEventServer) WriteToParcel(ctx context.Context, req *pb.DevicePresenceEventWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DevicePresenceEvent{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -173,7 +173,7 @@ func (s *DeviceManagerServer) Associate(ctx context.Context, req *pb.AssociateRe
 	}
 	defer mgr.Close()
 
-	if err := mgr.Associate(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.Associate(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AssociateResponse{}, nil
@@ -186,7 +186,7 @@ func (s *DeviceManagerServer) AttachSystemDataTransport(ctx context.Context, req
 	}
 	defer mgr.Close()
 
-	if err := mgr.AttachSystemDataTransport(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.AttachSystemDataTransport(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AttachSystemDataTransportResponse{}, nil
@@ -356,7 +356,7 @@ func (s *DeviceManagerServer) HasNotificationAccess(ctx context.Context, req *pb
 	}
 	defer mgr.Close()
 
-	result, err := mgr.HasNotificationAccess(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.HasNotificationAccess(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -398,7 +398,7 @@ func (s *DeviceManagerServer) RequestNotificationAccess(ctx context.Context, req
 	}
 	defer mgr.Close()
 
-	if err := mgr.RequestNotificationAccess(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RequestNotificationAccess(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestNotificationAccessResponse{}, nil
@@ -411,7 +411,7 @@ func (s *DeviceManagerServer) SetDeviceId(ctx context.Context, req *pb.SetDevice
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetDeviceId(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetDeviceId(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetDeviceIdResponse{}, nil
@@ -424,7 +424,7 @@ func (s *DeviceManagerServer) StartObservingDevicePresence1(ctx context.Context,
 	}
 	defer mgr.Close()
 
-	if err := mgr.StartObservingDevicePresence1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.StartObservingDevicePresence1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartObservingDevicePresence1Response{}, nil
@@ -450,7 +450,7 @@ func (s *DeviceManagerServer) StopObservingDevicePresence1(ctx context.Context, 
 	}
 	defer mgr.Close()
 
-	if err := mgr.StopObservingDevicePresence1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.StopObservingDevicePresence1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StopObservingDevicePresence1Response{}, nil

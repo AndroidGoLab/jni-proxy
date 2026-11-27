@@ -29,7 +29,7 @@ func (s *ManagerServer) AddOrUpdateStatus(ctx context.Context, req *pb.AddOrUpda
 	}
 	defer mgr.Close()
 
-	if err := mgr.AddOrUpdateStatus(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.AddOrUpdateStatus(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddOrUpdateStatusResponse{}, nil

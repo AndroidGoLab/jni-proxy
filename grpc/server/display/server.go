@@ -53,7 +53,7 @@ func (s *WindowManagerServer) RemoveViewImmediate(ctx context.Context, req *pb.R
 	}
 	defer mgr.Close()
 
-	if err := mgr.RemoveViewImmediate(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RemoveViewImmediate(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveViewImmediateResponse{}, nil
@@ -73,7 +73,7 @@ func (s *ManagerServer) CreateVirtualDisplay1(ctx context.Context, req *pb.Creat
 	}
 	defer mgr.Close()
 
-	result, err := mgr.CreateVirtualDisplay1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.CreateVirtualDisplay1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -96,7 +96,7 @@ func (s *ManagerServer) CreateVirtualDisplay6_1(ctx context.Context, req *pb.Cre
 	}
 	defer mgr.Close()
 
-	result, err := mgr.CreateVirtualDisplay6_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), s.Handles.Get(req.GetArg4(), handlestore.ScopeFrom(ctx)), req.GetArg5())
+	result, err := mgr.CreateVirtualDisplay6_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), s.Handles.Borrow(req.GetArg4(), handlestore.ScopeFrom(ctx)), req.GetArg5())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -225,7 +225,7 @@ func (s *ManagerServer) RegisterDisplayListener(ctx context.Context, req *pb.Reg
 	}
 	defer mgr.Close()
 
-	if err := mgr.RegisterDisplayListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RegisterDisplayListener(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterDisplayListenerResponse{}, nil
@@ -238,7 +238,7 @@ func (s *ManagerServer) UnregisterDisplayListener(ctx context.Context, req *pb.U
 	}
 	defer mgr.Close()
 
-	if err := mgr.UnregisterDisplayListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.UnregisterDisplayListener(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterDisplayListenerResponse{}, nil

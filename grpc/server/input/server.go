@@ -29,7 +29,7 @@ func (s *ManagerServer) GetHostUsiVersion(ctx context.Context, req *pb.GetHostUs
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetHostUsiVersion(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.GetHostUsiVersion(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -149,7 +149,7 @@ func (s *ManagerServer) UnregisterInputDeviceListener(ctx context.Context, req *
 	}
 	defer mgr.Close()
 
-	if err := mgr.UnregisterInputDeviceListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.UnregisterInputDeviceListener(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterInputDeviceListenerResponse{}, nil
@@ -162,7 +162,7 @@ func (s *ManagerServer) VerifyInputEvent(ctx context.Context, req *pb.VerifyInpu
 	}
 	defer mgr.Close()
 
-	result, err := mgr.VerifyInputEvent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.VerifyInputEvent(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}

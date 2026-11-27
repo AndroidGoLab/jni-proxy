@@ -52,7 +52,7 @@ func (s *MediaProjectionManagerServer) CreateScreenCaptureIntent1_1(ctx context.
 	}
 	defer mgr.Close()
 
-	result, err := mgr.CreateScreenCaptureIntent1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.CreateScreenCaptureIntent1_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -75,7 +75,7 @@ func (s *MediaProjectionManagerServer) GetMediaProjection(ctx context.Context, r
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetMediaProjection(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.GetMediaProjection(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}

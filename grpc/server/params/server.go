@@ -40,13 +40,13 @@ func (s *MultiResolutionStreamInfoServer) NewMultiResolutionStreamInfo(ctx conte
 }
 
 func (s *MultiResolutionStreamInfoServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MultiResolutionStreamInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Equals(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -54,7 +54,7 @@ func (s *MultiResolutionStreamInfoServer) Equals(ctx context.Context, req *pb.Eq
 }
 
 func (s *MultiResolutionStreamInfoServer) GetHeight(ctx context.Context, req *pb.GetHeightRequest) (*pb.GetHeightResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -68,7 +68,7 @@ func (s *MultiResolutionStreamInfoServer) GetHeight(ctx context.Context, req *pb
 }
 
 func (s *MultiResolutionStreamInfoServer) GetPhysicalCameraId(ctx context.Context, req *pb.GetPhysicalCameraIdRequest) (*pb.GetPhysicalCameraIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -82,7 +82,7 @@ func (s *MultiResolutionStreamInfoServer) GetPhysicalCameraId(ctx context.Contex
 }
 
 func (s *MultiResolutionStreamInfoServer) GetWidth(ctx context.Context, req *pb.GetWidthRequest) (*pb.GetWidthResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -96,7 +96,7 @@ func (s *MultiResolutionStreamInfoServer) GetWidth(ctx context.Context, req *pb.
 }
 
 func (s *MultiResolutionStreamInfoServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -132,13 +132,13 @@ func (s *InputConfigurationServer) NewInputConfiguration(ctx context.Context, re
 }
 
 func (s *InputConfigurationServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.InputConfiguration{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Equals(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -146,7 +146,7 @@ func (s *InputConfigurationServer) Equals(ctx context.Context, req *pb.EqualsReq
 }
 
 func (s *InputConfigurationServer) GetFormat(ctx context.Context, req *pb.InputConfigurationGetFormatRequest) (*pb.GetFormatResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -160,7 +160,7 @@ func (s *InputConfigurationServer) GetFormat(ctx context.Context, req *pb.InputC
 }
 
 func (s *InputConfigurationServer) GetHeight(ctx context.Context, req *pb.GetHeightRequest) (*pb.GetHeightResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -174,7 +174,7 @@ func (s *InputConfigurationServer) GetHeight(ctx context.Context, req *pb.GetHei
 }
 
 func (s *InputConfigurationServer) GetWidth(ctx context.Context, req *pb.GetWidthRequest) (*pb.GetWidthResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -188,7 +188,7 @@ func (s *InputConfigurationServer) GetWidth(ctx context.Context, req *pb.GetWidt
 }
 
 func (s *InputConfigurationServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -202,7 +202,7 @@ func (s *InputConfigurationServer) HashCode(ctx context.Context, req *pb.HashCod
 }
 
 func (s *InputConfigurationServer) IsMultiResolution(ctx context.Context, req *pb.IsMultiResolutionRequest) (*pb.IsMultiResolutionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -216,7 +216,7 @@ func (s *InputConfigurationServer) IsMultiResolution(ctx context.Context, req *p
 }
 
 func (s *InputConfigurationServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -237,7 +237,7 @@ type MeteringRectangleServer struct {
 }
 
 func (s *MeteringRectangleServer) NewMeteringRectangle(ctx context.Context, req *pb.NewMeteringRectangleRequest) (*pb.NewMeteringRectangleResponse, error) {
-	obj, err := jnipkg.NewMeteringRectangle(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2())
+	obj, err := jnipkg.NewMeteringRectangle(s.Ctx.VM, s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2())
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -252,13 +252,13 @@ func (s *MeteringRectangleServer) NewMeteringRectangle(ctx context.Context, req 
 }
 
 func (s *MeteringRectangleServer) Equals1(ctx context.Context, req *pb.Equals1Request) (*pb.Equals1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MeteringRectangle{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Equals1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -266,13 +266,13 @@ func (s *MeteringRectangleServer) Equals1(ctx context.Context, req *pb.Equals1Re
 }
 
 func (s *MeteringRectangleServer) Equals1_1(ctx context.Context, req *pb.Equals1_1Request) (*pb.Equals1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MeteringRectangle{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Equals1_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -280,7 +280,7 @@ func (s *MeteringRectangleServer) Equals1_1(ctx context.Context, req *pb.Equals1
 }
 
 func (s *MeteringRectangleServer) GetHeight(ctx context.Context, req *pb.GetHeightRequest) (*pb.GetHeightResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -294,7 +294,7 @@ func (s *MeteringRectangleServer) GetHeight(ctx context.Context, req *pb.GetHeig
 }
 
 func (s *MeteringRectangleServer) GetMeteringWeight(ctx context.Context, req *pb.GetMeteringWeightRequest) (*pb.GetMeteringWeightResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -308,7 +308,7 @@ func (s *MeteringRectangleServer) GetMeteringWeight(ctx context.Context, req *pb
 }
 
 func (s *MeteringRectangleServer) GetRect(ctx context.Context, req *pb.GetRectRequest) (*pb.GetRectResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -331,7 +331,7 @@ func (s *MeteringRectangleServer) GetRect(ctx context.Context, req *pb.GetRectRe
 }
 
 func (s *MeteringRectangleServer) GetSize(ctx context.Context, req *pb.GetSizeRequest) (*pb.GetSizeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -354,7 +354,7 @@ func (s *MeteringRectangleServer) GetSize(ctx context.Context, req *pb.GetSizeRe
 }
 
 func (s *MeteringRectangleServer) GetUpperLeftPoint(ctx context.Context, req *pb.GetUpperLeftPointRequest) (*pb.GetUpperLeftPointResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -377,7 +377,7 @@ func (s *MeteringRectangleServer) GetUpperLeftPoint(ctx context.Context, req *pb
 }
 
 func (s *MeteringRectangleServer) GetWidth(ctx context.Context, req *pb.GetWidthRequest) (*pb.GetWidthResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -391,7 +391,7 @@ func (s *MeteringRectangleServer) GetWidth(ctx context.Context, req *pb.GetWidth
 }
 
 func (s *MeteringRectangleServer) GetX(ctx context.Context, req *pb.GetXRequest) (*pb.GetXResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -405,7 +405,7 @@ func (s *MeteringRectangleServer) GetX(ctx context.Context, req *pb.GetXRequest)
 }
 
 func (s *MeteringRectangleServer) GetY(ctx context.Context, req *pb.GetYRequest) (*pb.GetYResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -419,7 +419,7 @@ func (s *MeteringRectangleServer) GetY(ctx context.Context, req *pb.GetYRequest)
 }
 
 func (s *MeteringRectangleServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -433,7 +433,7 @@ func (s *MeteringRectangleServer) HashCode(ctx context.Context, req *pb.HashCode
 }
 
 func (s *MeteringRectangleServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -454,7 +454,7 @@ type DynamicRangeProfilesServer struct {
 }
 
 func (s *DynamicRangeProfilesServer) NewDynamicRangeProfiles(ctx context.Context, req *pb.NewDynamicRangeProfilesRequest) (*pb.NewDynamicRangeProfilesResponse, error) {
-	obj, err := jnipkg.NewDynamicRangeProfiles(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	obj, err := jnipkg.NewDynamicRangeProfiles(s.Ctx.VM, s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -469,7 +469,7 @@ func (s *DynamicRangeProfilesServer) NewDynamicRangeProfiles(ctx context.Context
 }
 
 func (s *DynamicRangeProfilesServer) GetProfileCaptureRequestConstraints(ctx context.Context, req *pb.GetProfileCaptureRequestConstraintsRequest) (*pb.GetProfileCaptureRequestConstraintsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -492,7 +492,7 @@ func (s *DynamicRangeProfilesServer) GetProfileCaptureRequestConstraints(ctx con
 }
 
 func (s *DynamicRangeProfilesServer) GetSupportedProfiles(ctx context.Context, req *pb.GetSupportedProfilesRequest) (*pb.GetSupportedProfilesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -515,7 +515,7 @@ func (s *DynamicRangeProfilesServer) GetSupportedProfiles(ctx context.Context, r
 }
 
 func (s *DynamicRangeProfilesServer) IsExtraLatencyPresent(ctx context.Context, req *pb.IsExtraLatencyPresentRequest) (*pb.IsExtraLatencyPresentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -536,7 +536,7 @@ type CapabilityServer struct {
 }
 
 func (s *CapabilityServer) NewCapability(ctx context.Context, req *pb.NewCapabilityRequest) (*pb.NewCapabilityResponse, error) {
-	obj, err := jnipkg.NewCapability(s.Ctx.VM, req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
+	obj, err := jnipkg.NewCapability(s.Ctx.VM, req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -551,13 +551,13 @@ func (s *CapabilityServer) NewCapability(ctx context.Context, req *pb.NewCapabil
 }
 
 func (s *CapabilityServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Capability{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Equals(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -565,7 +565,7 @@ func (s *CapabilityServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*
 }
 
 func (s *CapabilityServer) GetMaxStreamingSize(ctx context.Context, req *pb.GetMaxStreamingSizeRequest) (*pb.GetMaxStreamingSizeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -588,7 +588,7 @@ func (s *CapabilityServer) GetMaxStreamingSize(ctx context.Context, req *pb.GetM
 }
 
 func (s *CapabilityServer) GetMode(ctx context.Context, req *pb.GetModeRequest) (*pb.GetModeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -602,7 +602,7 @@ func (s *CapabilityServer) GetMode(ctx context.Context, req *pb.GetModeRequest) 
 }
 
 func (s *CapabilityServer) GetZoomRatioRange(ctx context.Context, req *pb.GetZoomRatioRangeRequest) (*pb.GetZoomRatioRangeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -625,7 +625,7 @@ func (s *CapabilityServer) GetZoomRatioRange(ctx context.Context, req *pb.GetZoo
 }
 
 func (s *CapabilityServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -639,7 +639,7 @@ func (s *CapabilityServer) HashCode(ctx context.Context, req *pb.HashCodeRequest
 }
 
 func (s *CapabilityServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -660,7 +660,7 @@ type ExtensionSessionConfigurationServer struct {
 }
 
 func (s *ExtensionSessionConfigurationServer) NewExtensionSessionConfiguration(ctx context.Context, req *pb.NewExtensionSessionConfigurationRequest) (*pb.NewExtensionSessionConfigurationResponse, error) {
-	obj, err := jnipkg.NewExtensionSessionConfiguration(s.Ctx.VM, req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)))
+	obj, err := jnipkg.NewExtensionSessionConfiguration(s.Ctx.VM, req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -675,7 +675,7 @@ func (s *ExtensionSessionConfigurationServer) NewExtensionSessionConfiguration(c
 }
 
 func (s *ExtensionSessionConfigurationServer) ClearColorSpace(ctx context.Context, req *pb.ClearColorSpaceRequest) (*pb.ClearColorSpaceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -688,7 +688,7 @@ func (s *ExtensionSessionConfigurationServer) ClearColorSpace(ctx context.Contex
 }
 
 func (s *ExtensionSessionConfigurationServer) GetColorSpace(ctx context.Context, req *pb.GetColorSpaceRequest) (*pb.GetColorSpaceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -711,7 +711,7 @@ func (s *ExtensionSessionConfigurationServer) GetColorSpace(ctx context.Context,
 }
 
 func (s *ExtensionSessionConfigurationServer) GetExecutor(ctx context.Context, req *pb.GetExecutorRequest) (*pb.GetExecutorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -734,7 +734,7 @@ func (s *ExtensionSessionConfigurationServer) GetExecutor(ctx context.Context, r
 }
 
 func (s *ExtensionSessionConfigurationServer) GetExtension(ctx context.Context, req *pb.GetExtensionRequest) (*pb.GetExtensionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -748,7 +748,7 @@ func (s *ExtensionSessionConfigurationServer) GetExtension(ctx context.Context, 
 }
 
 func (s *ExtensionSessionConfigurationServer) GetOutputConfigurations(ctx context.Context, req *pb.GetOutputConfigurationsRequest) (*pb.GetOutputConfigurationsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -771,7 +771,7 @@ func (s *ExtensionSessionConfigurationServer) GetOutputConfigurations(ctx contex
 }
 
 func (s *ExtensionSessionConfigurationServer) GetPostviewOutputConfiguration(ctx context.Context, req *pb.GetPostviewOutputConfigurationRequest) (*pb.GetPostviewOutputConfigurationResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -794,7 +794,7 @@ func (s *ExtensionSessionConfigurationServer) GetPostviewOutputConfiguration(ctx
 }
 
 func (s *ExtensionSessionConfigurationServer) GetStateCallback(ctx context.Context, req *pb.GetStateCallbackRequest) (*pb.GetStateCallbackResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -817,26 +817,26 @@ func (s *ExtensionSessionConfigurationServer) GetStateCallback(ctx context.Conte
 }
 
 func (s *ExtensionSessionConfigurationServer) SetColorSpace(ctx context.Context, req *pb.SetColorSpaceRequest) (*pb.SetColorSpaceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ExtensionSessionConfiguration{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetColorSpace(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetColorSpace(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetColorSpaceResponse{}, nil
 }
 
 func (s *ExtensionSessionConfigurationServer) SetPostviewOutputConfiguration(ctx context.Context, req *pb.SetPostviewOutputConfigurationRequest) (*pb.SetPostviewOutputConfigurationResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ExtensionSessionConfiguration{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetPostviewOutputConfiguration(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetPostviewOutputConfiguration(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPostviewOutputConfigurationResponse{}, nil
@@ -865,13 +865,13 @@ func (s *OisSampleServer) NewOisSample(ctx context.Context, req *pb.NewOisSample
 }
 
 func (s *OisSampleServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.OisSample{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Equals(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -879,7 +879,7 @@ func (s *OisSampleServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*p
 }
 
 func (s *OisSampleServer) GetTimestamp(ctx context.Context, req *pb.GetTimestampRequest) (*pb.GetTimestampResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -893,7 +893,7 @@ func (s *OisSampleServer) GetTimestamp(ctx context.Context, req *pb.GetTimestamp
 }
 
 func (s *OisSampleServer) GetXshift(ctx context.Context, req *pb.GetXshiftRequest) (*pb.GetXshiftResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -907,7 +907,7 @@ func (s *OisSampleServer) GetXshift(ctx context.Context, req *pb.GetXshiftReques
 }
 
 func (s *OisSampleServer) GetYshift(ctx context.Context, req *pb.GetYshiftRequest) (*pb.GetYshiftResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -921,7 +921,7 @@ func (s *OisSampleServer) GetYshift(ctx context.Context, req *pb.GetYshiftReques
 }
 
 func (s *OisSampleServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -935,7 +935,7 @@ func (s *OisSampleServer) HashCode(ctx context.Context, req *pb.HashCodeRequest)
 }
 
 func (s *OisSampleServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -956,7 +956,7 @@ type LensIntrinsicsSampleServer struct {
 }
 
 func (s *LensIntrinsicsSampleServer) NewLensIntrinsicsSample(ctx context.Context, req *pb.NewLensIntrinsicsSampleRequest) (*pb.NewLensIntrinsicsSampleResponse, error) {
-	obj, err := jnipkg.NewLensIntrinsicsSample(s.Ctx.VM, req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
+	obj, err := jnipkg.NewLensIntrinsicsSample(s.Ctx.VM, req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -971,13 +971,13 @@ func (s *LensIntrinsicsSampleServer) NewLensIntrinsicsSample(ctx context.Context
 }
 
 func (s *LensIntrinsicsSampleServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.LensIntrinsicsSample{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Equals(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -985,7 +985,7 @@ func (s *LensIntrinsicsSampleServer) Equals(ctx context.Context, req *pb.EqualsR
 }
 
 func (s *LensIntrinsicsSampleServer) GetLensIntrinsics(ctx context.Context, req *pb.GetLensIntrinsicsRequest) (*pb.GetLensIntrinsicsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1008,7 +1008,7 @@ func (s *LensIntrinsicsSampleServer) GetLensIntrinsics(ctx context.Context, req 
 }
 
 func (s *LensIntrinsicsSampleServer) GetTimestampNanos(ctx context.Context, req *pb.GetTimestampNanosRequest) (*pb.GetTimestampNanosResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1022,7 +1022,7 @@ func (s *LensIntrinsicsSampleServer) GetTimestampNanos(ctx context.Context, req 
 }
 
 func (s *LensIntrinsicsSampleServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1036,7 +1036,7 @@ func (s *LensIntrinsicsSampleServer) HashCode(ctx context.Context, req *pb.HashC
 }
 
 func (s *LensIntrinsicsSampleServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1057,7 +1057,7 @@ type ColorSpaceProfilesServer struct {
 }
 
 func (s *ColorSpaceProfilesServer) NewColorSpaceProfiles(ctx context.Context, req *pb.NewColorSpaceProfilesRequest) (*pb.NewColorSpaceProfilesResponse, error) {
-	obj, err := jnipkg.NewColorSpaceProfiles(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	obj, err := jnipkg.NewColorSpaceProfiles(s.Ctx.VM, s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -1072,7 +1072,7 @@ func (s *ColorSpaceProfilesServer) NewColorSpaceProfiles(ctx context.Context, re
 }
 
 func (s *ColorSpaceProfilesServer) GetSupportedColorSpaces(ctx context.Context, req *pb.GetSupportedColorSpacesRequest) (*pb.GetSupportedColorSpacesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1095,7 +1095,7 @@ func (s *ColorSpaceProfilesServer) GetSupportedColorSpaces(ctx context.Context, 
 }
 
 func (s *ColorSpaceProfilesServer) GetSupportedColorSpacesForDynamicRange(ctx context.Context, req *pb.GetSupportedColorSpacesForDynamicRangeRequest) (*pb.GetSupportedColorSpacesForDynamicRangeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1118,13 +1118,13 @@ func (s *ColorSpaceProfilesServer) GetSupportedColorSpacesForDynamicRange(ctx co
 }
 
 func (s *ColorSpaceProfilesServer) GetSupportedDynamicRangeProfiles(ctx context.Context, req *pb.GetSupportedDynamicRangeProfilesRequest) (*pb.GetSupportedDynamicRangeProfilesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ColorSpaceProfiles{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GetSupportedDynamicRangeProfiles(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
+	result, err := mgr.GetSupportedDynamicRangeProfiles(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1141,13 +1141,13 @@ func (s *ColorSpaceProfilesServer) GetSupportedDynamicRangeProfiles(ctx context.
 }
 
 func (s *ColorSpaceProfilesServer) GetSupportedImageFormatsForColorSpace(ctx context.Context, req *pb.GetSupportedImageFormatsForColorSpaceRequest) (*pb.GetSupportedImageFormatsForColorSpaceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ColorSpaceProfiles{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GetSupportedImageFormatsForColorSpace(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.GetSupportedImageFormatsForColorSpace(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1171,7 +1171,7 @@ type OutputConfigurationServer struct {
 }
 
 func (s *OutputConfigurationServer) NewOutputConfiguration(ctx context.Context, req *pb.NewOutputConfigurationRequest) (*pb.NewOutputConfigurationResponse, error) {
-	obj, err := jnipkg.NewOutputConfiguration(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	obj, err := jnipkg.NewOutputConfiguration(s.Ctx.VM, s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -1186,7 +1186,7 @@ func (s *OutputConfigurationServer) NewOutputConfiguration(ctx context.Context, 
 }
 
 func (s *OutputConfigurationServer) AddSensorPixelModeUsed(ctx context.Context, req *pb.AddSensorPixelModeUsedRequest) (*pb.AddSensorPixelModeUsedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1199,20 +1199,20 @@ func (s *OutputConfigurationServer) AddSensorPixelModeUsed(ctx context.Context, 
 }
 
 func (s *OutputConfigurationServer) AddSurface(ctx context.Context, req *pb.AddSurfaceRequest) (*pb.AddSurfaceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.OutputConfiguration{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.AddSurface(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.AddSurface(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddSurfaceResponse{}, nil
 }
 
 func (s *OutputConfigurationServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1226,7 +1226,7 @@ func (s *OutputConfigurationServer) DescribeContents(ctx context.Context, req *p
 }
 
 func (s *OutputConfigurationServer) EnableSurfaceSharing(ctx context.Context, req *pb.EnableSurfaceSharingRequest) (*pb.EnableSurfaceSharingResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1239,13 +1239,13 @@ func (s *OutputConfigurationServer) EnableSurfaceSharing(ctx context.Context, re
 }
 
 func (s *OutputConfigurationServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.OutputConfiguration{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Equals(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1253,7 +1253,7 @@ func (s *OutputConfigurationServer) Equals(ctx context.Context, req *pb.EqualsRe
 }
 
 func (s *OutputConfigurationServer) GetDynamicRangeProfile(ctx context.Context, req *pb.GetDynamicRangeProfileRequest) (*pb.GetDynamicRangeProfileResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1267,7 +1267,7 @@ func (s *OutputConfigurationServer) GetDynamicRangeProfile(ctx context.Context, 
 }
 
 func (s *OutputConfigurationServer) GetMaxSharedSurfaceCount(ctx context.Context, req *pb.GetMaxSharedSurfaceCountRequest) (*pb.GetMaxSharedSurfaceCountResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1281,7 +1281,7 @@ func (s *OutputConfigurationServer) GetMaxSharedSurfaceCount(ctx context.Context
 }
 
 func (s *OutputConfigurationServer) GetMirrorMode0(ctx context.Context, req *pb.GetMirrorMode0Request) (*pb.GetMirrorMode0Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1295,13 +1295,13 @@ func (s *OutputConfigurationServer) GetMirrorMode0(ctx context.Context, req *pb.
 }
 
 func (s *OutputConfigurationServer) GetMirrorMode1_1(ctx context.Context, req *pb.GetMirrorMode1_1Request) (*pb.GetMirrorMode1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.OutputConfiguration{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GetMirrorMode1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.GetMirrorMode1_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1309,7 +1309,7 @@ func (s *OutputConfigurationServer) GetMirrorMode1_1(ctx context.Context, req *p
 }
 
 func (s *OutputConfigurationServer) GetStreamUseCase(ctx context.Context, req *pb.OutputConfigurationGetStreamUseCaseRequest) (*pb.GetStreamUseCaseResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1323,7 +1323,7 @@ func (s *OutputConfigurationServer) GetStreamUseCase(ctx context.Context, req *p
 }
 
 func (s *OutputConfigurationServer) GetSurface(ctx context.Context, req *pb.GetSurfaceRequest) (*pb.GetSurfaceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1346,7 +1346,7 @@ func (s *OutputConfigurationServer) GetSurface(ctx context.Context, req *pb.GetS
 }
 
 func (s *OutputConfigurationServer) GetSurfaceGroupId(ctx context.Context, req *pb.GetSurfaceGroupIdRequest) (*pb.GetSurfaceGroupIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1360,7 +1360,7 @@ func (s *OutputConfigurationServer) GetSurfaceGroupId(ctx context.Context, req *
 }
 
 func (s *OutputConfigurationServer) GetSurfaces(ctx context.Context, req *pb.GetSurfacesRequest) (*pb.GetSurfacesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1383,7 +1383,7 @@ func (s *OutputConfigurationServer) GetSurfaces(ctx context.Context, req *pb.Get
 }
 
 func (s *OutputConfigurationServer) GetTimestampBase(ctx context.Context, req *pb.GetTimestampBaseRequest) (*pb.GetTimestampBaseResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1397,7 +1397,7 @@ func (s *OutputConfigurationServer) GetTimestampBase(ctx context.Context, req *p
 }
 
 func (s *OutputConfigurationServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1411,7 +1411,7 @@ func (s *OutputConfigurationServer) HashCode(ctx context.Context, req *pb.HashCo
 }
 
 func (s *OutputConfigurationServer) IsReadoutTimestampEnabled(ctx context.Context, req *pb.IsReadoutTimestampEnabledRequest) (*pb.IsReadoutTimestampEnabledResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1425,7 +1425,7 @@ func (s *OutputConfigurationServer) IsReadoutTimestampEnabled(ctx context.Contex
 }
 
 func (s *OutputConfigurationServer) RemoveSensorPixelModeUsed(ctx context.Context, req *pb.RemoveSensorPixelModeUsedRequest) (*pb.RemoveSensorPixelModeUsedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1438,20 +1438,20 @@ func (s *OutputConfigurationServer) RemoveSensorPixelModeUsed(ctx context.Contex
 }
 
 func (s *OutputConfigurationServer) RemoveSurface(ctx context.Context, req *pb.RemoveSurfaceRequest) (*pb.RemoveSurfaceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.OutputConfiguration{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.RemoveSurface(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RemoveSurface(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveSurfaceResponse{}, nil
 }
 
 func (s *OutputConfigurationServer) SetDynamicRangeProfile(ctx context.Context, req *pb.SetDynamicRangeProfileRequest) (*pb.SetDynamicRangeProfileResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1464,20 +1464,20 @@ func (s *OutputConfigurationServer) SetDynamicRangeProfile(ctx context.Context, 
 }
 
 func (s *OutputConfigurationServer) SetMirrorMode2(ctx context.Context, req *pb.SetMirrorMode2Request) (*pb.SetMirrorMode2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.OutputConfiguration{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetMirrorMode2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.SetMirrorMode2(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetMirrorMode2Response{}, nil
 }
 
 func (s *OutputConfigurationServer) SetMirrorMode1_1(ctx context.Context, req *pb.SetMirrorMode1_1Request) (*pb.SetMirrorMode1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1490,7 +1490,7 @@ func (s *OutputConfigurationServer) SetMirrorMode1_1(ctx context.Context, req *p
 }
 
 func (s *OutputConfigurationServer) SetPhysicalCameraId(ctx context.Context, req *pb.SetPhysicalCameraIdRequest) (*pb.SetPhysicalCameraIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1503,7 +1503,7 @@ func (s *OutputConfigurationServer) SetPhysicalCameraId(ctx context.Context, req
 }
 
 func (s *OutputConfigurationServer) SetReadoutTimestampEnabled(ctx context.Context, req *pb.SetReadoutTimestampEnabledRequest) (*pb.SetReadoutTimestampEnabledResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1516,7 +1516,7 @@ func (s *OutputConfigurationServer) SetReadoutTimestampEnabled(ctx context.Conte
 }
 
 func (s *OutputConfigurationServer) SetStreamUseCase(ctx context.Context, req *pb.SetStreamUseCaseRequest) (*pb.SetStreamUseCaseResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1529,7 +1529,7 @@ func (s *OutputConfigurationServer) SetStreamUseCase(ctx context.Context, req *p
 }
 
 func (s *OutputConfigurationServer) SetTimestampBase(ctx context.Context, req *pb.SetTimestampBaseRequest) (*pb.SetTimestampBaseResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1542,26 +1542,26 @@ func (s *OutputConfigurationServer) SetTimestampBase(ctx context.Context, req *p
 }
 
 func (s *OutputConfigurationServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.OutputConfiguration{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
 
 func (s *OutputConfigurationServer) CreateInstancesForMultiResolutionOutput(ctx context.Context, req *pb.CreateInstancesForMultiResolutionOutputRequest) (*pb.CreateInstancesForMultiResolutionOutputResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.OutputConfiguration{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.CreateInstancesForMultiResolutionOutput(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.CreateInstancesForMultiResolutionOutput(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1585,7 +1585,7 @@ type SessionConfigurationServer struct {
 }
 
 func (s *SessionConfigurationServer) NewSessionConfiguration(ctx context.Context, req *pb.NewSessionConfigurationRequest) (*pb.NewSessionConfigurationResponse, error) {
-	obj, err := jnipkg.NewSessionConfiguration(s.Ctx.VM, req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
+	obj, err := jnipkg.NewSessionConfiguration(s.Ctx.VM, req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -1600,7 +1600,7 @@ func (s *SessionConfigurationServer) NewSessionConfiguration(ctx context.Context
 }
 
 func (s *SessionConfigurationServer) ClearColorSpace(ctx context.Context, req *pb.ClearColorSpaceRequest) (*pb.ClearColorSpaceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1613,7 +1613,7 @@ func (s *SessionConfigurationServer) ClearColorSpace(ctx context.Context, req *p
 }
 
 func (s *SessionConfigurationServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1627,13 +1627,13 @@ func (s *SessionConfigurationServer) DescribeContents(ctx context.Context, req *
 }
 
 func (s *SessionConfigurationServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SessionConfiguration{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Equals(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1641,7 +1641,7 @@ func (s *SessionConfigurationServer) Equals(ctx context.Context, req *pb.EqualsR
 }
 
 func (s *SessionConfigurationServer) GetColorSpace(ctx context.Context, req *pb.GetColorSpaceRequest) (*pb.GetColorSpaceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1664,7 +1664,7 @@ func (s *SessionConfigurationServer) GetColorSpace(ctx context.Context, req *pb.
 }
 
 func (s *SessionConfigurationServer) GetExecutor(ctx context.Context, req *pb.GetExecutorRequest) (*pb.GetExecutorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1687,7 +1687,7 @@ func (s *SessionConfigurationServer) GetExecutor(ctx context.Context, req *pb.Ge
 }
 
 func (s *SessionConfigurationServer) GetInputConfiguration(ctx context.Context, req *pb.GetInputConfigurationRequest) (*pb.GetInputConfigurationResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1710,7 +1710,7 @@ func (s *SessionConfigurationServer) GetInputConfiguration(ctx context.Context, 
 }
 
 func (s *SessionConfigurationServer) GetOutputConfigurations(ctx context.Context, req *pb.GetOutputConfigurationsRequest) (*pb.GetOutputConfigurationsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1733,7 +1733,7 @@ func (s *SessionConfigurationServer) GetOutputConfigurations(ctx context.Context
 }
 
 func (s *SessionConfigurationServer) GetSessionParameters(ctx context.Context, req *pb.GetSessionParametersRequest) (*pb.GetSessionParametersResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1756,7 +1756,7 @@ func (s *SessionConfigurationServer) GetSessionParameters(ctx context.Context, r
 }
 
 func (s *SessionConfigurationServer) GetSessionType(ctx context.Context, req *pb.GetSessionTypeRequest) (*pb.GetSessionTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1770,7 +1770,7 @@ func (s *SessionConfigurationServer) GetSessionType(ctx context.Context, req *pb
 }
 
 func (s *SessionConfigurationServer) GetStateCallback(ctx context.Context, req *pb.GetStateCallbackRequest) (*pb.GetStateCallbackResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1793,7 +1793,7 @@ func (s *SessionConfigurationServer) GetStateCallback(ctx context.Context, req *
 }
 
 func (s *SessionConfigurationServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1807,65 +1807,65 @@ func (s *SessionConfigurationServer) HashCode(ctx context.Context, req *pb.HashC
 }
 
 func (s *SessionConfigurationServer) SetColorSpace(ctx context.Context, req *pb.SetColorSpaceRequest) (*pb.SetColorSpaceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SessionConfiguration{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetColorSpace(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetColorSpace(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetColorSpaceResponse{}, nil
 }
 
 func (s *SessionConfigurationServer) SetInputConfiguration(ctx context.Context, req *pb.SetInputConfigurationRequest) (*pb.SetInputConfigurationResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SessionConfiguration{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetInputConfiguration(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetInputConfiguration(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetInputConfigurationResponse{}, nil
 }
 
 func (s *SessionConfigurationServer) SetSessionParameters(ctx context.Context, req *pb.SetSessionParametersRequest) (*pb.SetSessionParametersResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SessionConfiguration{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetSessionParameters(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetSessionParameters(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetSessionParametersResponse{}, nil
 }
 
 func (s *SessionConfigurationServer) SetStateCallback(ctx context.Context, req *pb.SetStateCallbackRequest) (*pb.SetStateCallbackResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SessionConfiguration{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetStateCallback(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetStateCallback(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetStateCallbackResponse{}, nil
 }
 
 func (s *SessionConfigurationServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SessionConfiguration{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -1879,7 +1879,7 @@ type TonemapCurveServer struct {
 }
 
 func (s *TonemapCurveServer) NewTonemapCurve(ctx context.Context, req *pb.NewTonemapCurveRequest) (*pb.NewTonemapCurveResponse, error) {
-	obj, err := jnipkg.NewTonemapCurve(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
+	obj, err := jnipkg.NewTonemapCurve(s.Ctx.VM, s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -1894,26 +1894,26 @@ func (s *TonemapCurveServer) NewTonemapCurve(ctx context.Context, req *pb.NewTon
 }
 
 func (s *TonemapCurveServer) CopyColorCurve(ctx context.Context, req *pb.CopyColorCurveRequest) (*pb.CopyColorCurveResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.TonemapCurve{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.CopyColorCurve(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.CopyColorCurve(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CopyColorCurveResponse{}, nil
 }
 
 func (s *TonemapCurveServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.TonemapCurve{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Equals(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1921,7 +1921,7 @@ func (s *TonemapCurveServer) Equals(ctx context.Context, req *pb.EqualsRequest) 
 }
 
 func (s *TonemapCurveServer) GetPoint(ctx context.Context, req *pb.GetPointRequest) (*pb.GetPointResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1944,7 +1944,7 @@ func (s *TonemapCurveServer) GetPoint(ctx context.Context, req *pb.GetPointReque
 }
 
 func (s *TonemapCurveServer) GetPointCount(ctx context.Context, req *pb.GetPointCountRequest) (*pb.GetPointCountResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1958,7 +1958,7 @@ func (s *TonemapCurveServer) GetPointCount(ctx context.Context, req *pb.GetPoint
 }
 
 func (s *TonemapCurveServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1972,7 +1972,7 @@ func (s *TonemapCurveServer) HashCode(ctx context.Context, req *pb.HashCodeReque
 }
 
 func (s *TonemapCurveServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2008,26 +2008,26 @@ func (s *RggbChannelVectorServer) NewRggbChannelVector(ctx context.Context, req 
 }
 
 func (s *RggbChannelVectorServer) CopyTo(ctx context.Context, req *pb.CopyToRequest) (*pb.CopyToResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.RggbChannelVector{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.CopyTo(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.CopyTo(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CopyToResponse{}, nil
 }
 
 func (s *RggbChannelVectorServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.RggbChannelVector{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Equals(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2035,7 +2035,7 @@ func (s *RggbChannelVectorServer) Equals(ctx context.Context, req *pb.EqualsRequ
 }
 
 func (s *RggbChannelVectorServer) GetBlue(ctx context.Context, req *pb.GetBlueRequest) (*pb.GetBlueResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2049,7 +2049,7 @@ func (s *RggbChannelVectorServer) GetBlue(ctx context.Context, req *pb.GetBlueRe
 }
 
 func (s *RggbChannelVectorServer) GetComponent(ctx context.Context, req *pb.GetComponentRequest) (*pb.GetComponentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2063,7 +2063,7 @@ func (s *RggbChannelVectorServer) GetComponent(ctx context.Context, req *pb.GetC
 }
 
 func (s *RggbChannelVectorServer) GetGreenEven(ctx context.Context, req *pb.GetGreenEvenRequest) (*pb.GetGreenEvenResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2077,7 +2077,7 @@ func (s *RggbChannelVectorServer) GetGreenEven(ctx context.Context, req *pb.GetG
 }
 
 func (s *RggbChannelVectorServer) GetGreenOdd(ctx context.Context, req *pb.GetGreenOddRequest) (*pb.GetGreenOddResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2091,7 +2091,7 @@ func (s *RggbChannelVectorServer) GetGreenOdd(ctx context.Context, req *pb.GetGr
 }
 
 func (s *RggbChannelVectorServer) GetRed(ctx context.Context, req *pb.GetRedRequest) (*pb.GetRedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2105,7 +2105,7 @@ func (s *RggbChannelVectorServer) GetRed(ctx context.Context, req *pb.GetRedRequ
 }
 
 func (s *RggbChannelVectorServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2119,7 +2119,7 @@ func (s *RggbChannelVectorServer) HashCode(ctx context.Context, req *pb.HashCode
 }
 
 func (s *RggbChannelVectorServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2140,7 +2140,7 @@ type ColorSpaceTransformServer struct {
 }
 
 func (s *ColorSpaceTransformServer) NewColorSpaceTransform(ctx context.Context, req *pb.NewColorSpaceTransformRequest) (*pb.NewColorSpaceTransformResponse, error) {
-	obj, err := jnipkg.NewColorSpaceTransform(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	obj, err := jnipkg.NewColorSpaceTransform(s.Ctx.VM, s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -2155,39 +2155,39 @@ func (s *ColorSpaceTransformServer) NewColorSpaceTransform(ctx context.Context, 
 }
 
 func (s *ColorSpaceTransformServer) CopyElements2(ctx context.Context, req *pb.CopyElements2Request) (*pb.CopyElements2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ColorSpaceTransform{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.CopyElements2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.CopyElements2(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CopyElements2Response{}, nil
 }
 
 func (s *ColorSpaceTransformServer) CopyElements2_1(ctx context.Context, req *pb.CopyElements2_1Request) (*pb.CopyElements2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ColorSpaceTransform{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.CopyElements2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.CopyElements2_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CopyElements2_1Response{}, nil
 }
 
 func (s *ColorSpaceTransformServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ColorSpaceTransform{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Equals(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2195,7 +2195,7 @@ func (s *ColorSpaceTransformServer) Equals(ctx context.Context, req *pb.EqualsRe
 }
 
 func (s *ColorSpaceTransformServer) GetElement(ctx context.Context, req *pb.GetElementRequest) (*pb.GetElementResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2218,7 +2218,7 @@ func (s *ColorSpaceTransformServer) GetElement(ctx context.Context, req *pb.GetE
 }
 
 func (s *ColorSpaceTransformServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2232,7 +2232,7 @@ func (s *ColorSpaceTransformServer) HashCode(ctx context.Context, req *pb.HashCo
 }
 
 func (s *ColorSpaceTransformServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2253,7 +2253,7 @@ type BlackLevelPatternServer struct {
 }
 
 func (s *BlackLevelPatternServer) NewBlackLevelPattern(ctx context.Context, req *pb.NewBlackLevelPatternRequest) (*pb.NewBlackLevelPatternResponse, error) {
-	obj, err := jnipkg.NewBlackLevelPattern(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	obj, err := jnipkg.NewBlackLevelPattern(s.Ctx.VM, s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -2268,26 +2268,26 @@ func (s *BlackLevelPatternServer) NewBlackLevelPattern(ctx context.Context, req 
 }
 
 func (s *BlackLevelPatternServer) CopyTo(ctx context.Context, req *pb.CopyToRequest) (*pb.CopyToResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.BlackLevelPattern{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.CopyTo(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.CopyTo(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CopyToResponse{}, nil
 }
 
 func (s *BlackLevelPatternServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.BlackLevelPattern{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Equals(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2295,7 +2295,7 @@ func (s *BlackLevelPatternServer) Equals(ctx context.Context, req *pb.EqualsRequ
 }
 
 func (s *BlackLevelPatternServer) GetOffsetForIndex(ctx context.Context, req *pb.GetOffsetForIndexRequest) (*pb.GetOffsetForIndexResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2309,7 +2309,7 @@ func (s *BlackLevelPatternServer) GetOffsetForIndex(ctx context.Context, req *pb
 }
 
 func (s *BlackLevelPatternServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2323,7 +2323,7 @@ func (s *BlackLevelPatternServer) HashCode(ctx context.Context, req *pb.HashCode
 }
 
 func (s *BlackLevelPatternServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}

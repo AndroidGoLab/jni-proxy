@@ -151,7 +151,7 @@ func Java_center_dx_jni_jniservice_JNIServiceForeground_setAppContext(
 		// found in APK mode (JNI FindClass from native threads uses
 		// BootClassLoader which can't see APK classes).
 		// Use the global ref from the HandleStore (not the local ref).
-		clGlobalRef := globalHandles.Get(clHandle, globalHandles.ServiceScope())
+		clGlobalRef := globalHandles.Borrow(clHandle, globalHandles.ServiceScope())
 		jni.SetProxyClassLoader(clGlobalRef)
 		fmt.Fprintf(os.Stderr, "jniservice: APK ClassLoader stored (handle=%d)\n", clHandle)
 
@@ -242,7 +242,7 @@ func runServer(cvm *C.JavaVM) {
 	// Explicitly allowing the location ops for uid 0 via setUidMode
 	// ensures the AppOps mode check passes.
 	if os.Getuid() == 0 && appContextHandle != 0 {
-		if ctxObj := handles.Get(appContextHandle, handles.ServiceScope()); ctxObj != nil {
+		if ctxObj := handles.Borrow(appContextHandle, handles.ServiceScope()); ctxObj != nil {
 			if err := grantLocationOpsForRoot(vm, ctxObj); err != nil {
 				fmt.Fprintf(os.Stderr, "jniservice: WARNING: grant location ops for root: %v\n", err)
 			}
@@ -356,7 +356,7 @@ func runServer(cvm *C.JavaVM) {
 	// Create app.Context from the Android Context stored in HandleStore.
 	var appCtx *app.Context
 	if appContextHandle != 0 {
-		if ctxObj := handles.Get(appContextHandle, handles.ServiceScope()); ctxObj != nil {
+		if ctxObj := handles.Borrow(appContextHandle, handles.ServiceScope()); ctxObj != nil {
 			var err error
 			appCtx, err = app.ContextFromObject(vm, ctxObj)
 			if err != nil {
@@ -838,7 +838,7 @@ func launchPermissionDialog(
 		fmt.Fprintf(os.Stderr, "jniservice: no app context for permission dialog\n")
 		return nil
 	}
-	ctx := handles.Get(globalJNIServer.AppContextHandle, handles.ServiceScope())
+	ctx := handles.Borrow(globalJNIServer.AppContextHandle, handles.ServiceScope())
 	if ctx == nil {
 		fmt.Fprintf(os.Stderr, "jniservice: no app context for permission dialog\n")
 		return nil
@@ -854,7 +854,7 @@ func launchPermissionDialog(
 		return fmt.Errorf("finding Context class: %w", err)
 	}
 	// Find PermissionDialogActivity class via ClassLoader.
-	clObj := handles.Get(globalJNIServer.AppClassLoader, handles.ServiceScope())
+	clObj := handles.Borrow(globalJNIServer.AppClassLoader, handles.ServiceScope())
 	if clObj == nil {
 		fmt.Fprintf(os.Stderr, "jniservice: no ClassLoader for permission dialog\n")
 		return nil

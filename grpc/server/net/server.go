@@ -40,7 +40,7 @@ func (s *DhcpInfoServer) NewDhcpInfo(ctx context.Context, req *pb.NewDhcpInfoReq
 }
 
 func (s *DhcpInfoServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -54,7 +54,7 @@ func (s *DhcpInfoServer) DescribeContents(ctx context.Context, req *pb.DescribeC
 }
 
 func (s *DhcpInfoServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -68,13 +68,13 @@ func (s *DhcpInfoServer) ToString(ctx context.Context, req *pb.ToStringRequest) 
 }
 
 func (s *DhcpInfoServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DhcpInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -103,7 +103,7 @@ func (s *CredentialsServer) NewCredentials(ctx context.Context, req *pb.NewCrede
 }
 
 func (s *CredentialsServer) GetGid(ctx context.Context, req *pb.GetGidRequest) (*pb.GetGidResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -117,7 +117,7 @@ func (s *CredentialsServer) GetGid(ctx context.Context, req *pb.GetGidRequest) (
 }
 
 func (s *CredentialsServer) GetPid(ctx context.Context, req *pb.GetPidRequest) (*pb.GetPidResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -131,7 +131,7 @@ func (s *CredentialsServer) GetPid(ctx context.Context, req *pb.GetPidRequest) (
 }
 
 func (s *CredentialsServer) GetUid(ctx context.Context, req *pb.GetUidRequest) (*pb.GetUidResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -167,13 +167,13 @@ func (s *LinkPropertiesServer) NewLinkProperties(ctx context.Context, req *pb.Ne
 }
 
 func (s *LinkPropertiesServer) AddRoute(ctx context.Context, req *pb.AddRouteRequest) (*pb.AddRouteResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.LinkProperties{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.AddRoute(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.AddRoute(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -181,7 +181,7 @@ func (s *LinkPropertiesServer) AddRoute(ctx context.Context, req *pb.AddRouteReq
 }
 
 func (s *LinkPropertiesServer) Clear(ctx context.Context, req *pb.ClearRequest) (*pb.ClearResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -194,7 +194,7 @@ func (s *LinkPropertiesServer) Clear(ctx context.Context, req *pb.ClearRequest) 
 }
 
 func (s *LinkPropertiesServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -208,13 +208,13 @@ func (s *LinkPropertiesServer) DescribeContents(ctx context.Context, req *pb.Des
 }
 
 func (s *LinkPropertiesServer) Equals(ctx context.Context, req *pb.LinkPropertiesEqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.LinkProperties{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Equals(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -222,7 +222,7 @@ func (s *LinkPropertiesServer) Equals(ctx context.Context, req *pb.LinkPropertie
 }
 
 func (s *LinkPropertiesServer) GetDhcpServerAddress(ctx context.Context, req *pb.GetDhcpServerAddressRequest) (*pb.GetDhcpServerAddressResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -245,7 +245,7 @@ func (s *LinkPropertiesServer) GetDhcpServerAddress(ctx context.Context, req *pb
 }
 
 func (s *LinkPropertiesServer) GetDnsServers(ctx context.Context, req *pb.GetDnsServersRequest) (*pb.GetDnsServersResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -268,7 +268,7 @@ func (s *LinkPropertiesServer) GetDnsServers(ctx context.Context, req *pb.GetDns
 }
 
 func (s *LinkPropertiesServer) GetDomains(ctx context.Context, req *pb.GetDomainsRequest) (*pb.GetDomainsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -282,7 +282,7 @@ func (s *LinkPropertiesServer) GetDomains(ctx context.Context, req *pb.GetDomain
 }
 
 func (s *LinkPropertiesServer) GetHttpProxy(ctx context.Context, req *pb.GetHttpProxyRequest) (*pb.GetHttpProxyResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -305,7 +305,7 @@ func (s *LinkPropertiesServer) GetHttpProxy(ctx context.Context, req *pb.GetHttp
 }
 
 func (s *LinkPropertiesServer) GetInterfaceName(ctx context.Context, req *pb.GetInterfaceNameRequest) (*pb.GetInterfaceNameResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -319,7 +319,7 @@ func (s *LinkPropertiesServer) GetInterfaceName(ctx context.Context, req *pb.Get
 }
 
 func (s *LinkPropertiesServer) GetLinkAddresses(ctx context.Context, req *pb.GetLinkAddressesRequest) (*pb.GetLinkAddressesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -342,7 +342,7 @@ func (s *LinkPropertiesServer) GetLinkAddresses(ctx context.Context, req *pb.Get
 }
 
 func (s *LinkPropertiesServer) GetMtu(ctx context.Context, req *pb.GetMtuRequest) (*pb.GetMtuResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -356,7 +356,7 @@ func (s *LinkPropertiesServer) GetMtu(ctx context.Context, req *pb.GetMtuRequest
 }
 
 func (s *LinkPropertiesServer) GetNat64Prefix(ctx context.Context, req *pb.GetNat64PrefixRequest) (*pb.GetNat64PrefixResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -379,7 +379,7 @@ func (s *LinkPropertiesServer) GetNat64Prefix(ctx context.Context, req *pb.GetNa
 }
 
 func (s *LinkPropertiesServer) GetPrivateDnsServerName(ctx context.Context, req *pb.GetPrivateDnsServerNameRequest) (*pb.GetPrivateDnsServerNameResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -393,7 +393,7 @@ func (s *LinkPropertiesServer) GetPrivateDnsServerName(ctx context.Context, req 
 }
 
 func (s *LinkPropertiesServer) GetRoutes(ctx context.Context, req *pb.GetRoutesRequest) (*pb.GetRoutesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -416,7 +416,7 @@ func (s *LinkPropertiesServer) GetRoutes(ctx context.Context, req *pb.GetRoutesR
 }
 
 func (s *LinkPropertiesServer) HashCode(ctx context.Context, req *pb.LinkPropertiesHashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -430,7 +430,7 @@ func (s *LinkPropertiesServer) HashCode(ctx context.Context, req *pb.LinkPropert
 }
 
 func (s *LinkPropertiesServer) IsPrivateDnsActive(ctx context.Context, req *pb.IsPrivateDnsActiveRequest) (*pb.IsPrivateDnsActiveResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -444,7 +444,7 @@ func (s *LinkPropertiesServer) IsPrivateDnsActive(ctx context.Context, req *pb.I
 }
 
 func (s *LinkPropertiesServer) IsWakeOnLanSupported(ctx context.Context, req *pb.IsWakeOnLanSupportedRequest) (*pb.IsWakeOnLanSupportedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -458,20 +458,20 @@ func (s *LinkPropertiesServer) IsWakeOnLanSupported(ctx context.Context, req *pb
 }
 
 func (s *LinkPropertiesServer) SetDhcpServerAddress(ctx context.Context, req *pb.SetDhcpServerAddressRequest) (*pb.SetDhcpServerAddressResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.LinkProperties{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetDhcpServerAddress(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetDhcpServerAddress(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetDhcpServerAddressResponse{}, nil
 }
 
 func (s *LinkPropertiesServer) SetDomains(ctx context.Context, req *pb.SetDomainsRequest) (*pb.SetDomainsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -484,20 +484,20 @@ func (s *LinkPropertiesServer) SetDomains(ctx context.Context, req *pb.SetDomain
 }
 
 func (s *LinkPropertiesServer) SetHttpProxy(ctx context.Context, req *pb.SetHttpProxyRequest) (*pb.SetHttpProxyResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.LinkProperties{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetHttpProxy(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetHttpProxy(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetHttpProxyResponse{}, nil
 }
 
 func (s *LinkPropertiesServer) SetInterfaceName(ctx context.Context, req *pb.SetInterfaceNameRequest) (*pb.SetInterfaceNameResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -510,7 +510,7 @@ func (s *LinkPropertiesServer) SetInterfaceName(ctx context.Context, req *pb.Set
 }
 
 func (s *LinkPropertiesServer) SetMtu(ctx context.Context, req *pb.SetMtuRequest) (*pb.SetMtuResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -523,20 +523,20 @@ func (s *LinkPropertiesServer) SetMtu(ctx context.Context, req *pb.SetMtuRequest
 }
 
 func (s *LinkPropertiesServer) SetNat64Prefix(ctx context.Context, req *pb.SetNat64PrefixRequest) (*pb.SetNat64PrefixResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.LinkProperties{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetNat64Prefix(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetNat64Prefix(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetNat64PrefixResponse{}, nil
 }
 
 func (s *LinkPropertiesServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -550,13 +550,13 @@ func (s *LinkPropertiesServer) ToString(ctx context.Context, req *pb.ToStringReq
 }
 
 func (s *LinkPropertiesServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.LinkProperties{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -570,7 +570,7 @@ type IpPrefixServer struct {
 }
 
 func (s *IpPrefixServer) NewIpPrefix(ctx context.Context, req *pb.NewIpPrefixRequest) (*pb.NewIpPrefixResponse, error) {
-	obj, err := jnipkg.NewIpPrefix(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
+	obj, err := jnipkg.NewIpPrefix(s.Ctx.VM, s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -585,13 +585,13 @@ func (s *IpPrefixServer) NewIpPrefix(ctx context.Context, req *pb.NewIpPrefixReq
 }
 
 func (s *IpPrefixServer) Contains(ctx context.Context, req *pb.ContainsRequest) (*pb.ContainsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.IpPrefix{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Contains(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Contains(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -599,7 +599,7 @@ func (s *IpPrefixServer) Contains(ctx context.Context, req *pb.ContainsRequest) 
 }
 
 func (s *IpPrefixServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -613,13 +613,13 @@ func (s *IpPrefixServer) DescribeContents(ctx context.Context, req *pb.DescribeC
 }
 
 func (s *IpPrefixServer) Equals(ctx context.Context, req *pb.IpPrefixEqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.IpPrefix{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Equals(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -627,7 +627,7 @@ func (s *IpPrefixServer) Equals(ctx context.Context, req *pb.IpPrefixEqualsReque
 }
 
 func (s *IpPrefixServer) GetAddress(ctx context.Context, req *pb.GetAddressRequest) (*pb.GetAddressResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -650,7 +650,7 @@ func (s *IpPrefixServer) GetAddress(ctx context.Context, req *pb.GetAddressReque
 }
 
 func (s *IpPrefixServer) GetPrefixLength(ctx context.Context, req *pb.GetPrefixLengthRequest) (*pb.GetPrefixLengthResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -664,7 +664,7 @@ func (s *IpPrefixServer) GetPrefixLength(ctx context.Context, req *pb.GetPrefixL
 }
 
 func (s *IpPrefixServer) GetRawAddress(ctx context.Context, req *pb.GetRawAddressRequest) (*pb.GetRawAddressResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -687,7 +687,7 @@ func (s *IpPrefixServer) GetRawAddress(ctx context.Context, req *pb.GetRawAddres
 }
 
 func (s *IpPrefixServer) HashCode(ctx context.Context, req *pb.IpPrefixHashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -701,7 +701,7 @@ func (s *IpPrefixServer) HashCode(ctx context.Context, req *pb.IpPrefixHashCodeR
 }
 
 func (s *IpPrefixServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -715,13 +715,13 @@ func (s *IpPrefixServer) ToString(ctx context.Context, req *pb.ToStringRequest) 
 }
 
 func (s *IpPrefixServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.IpPrefix{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -750,7 +750,7 @@ func (s *UrlQuerySanitizerServer) NewUrlQuerySanitizer(ctx context.Context, req 
 }
 
 func (s *UrlQuerySanitizerServer) GetAllowUnregisteredParamaters(ctx context.Context, req *pb.GetAllowUnregisteredParamatersRequest) (*pb.GetAllowUnregisteredParamatersResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -764,7 +764,7 @@ func (s *UrlQuerySanitizerServer) GetAllowUnregisteredParamaters(ctx context.Con
 }
 
 func (s *UrlQuerySanitizerServer) GetEffectiveValueSanitizer(ctx context.Context, req *pb.GetEffectiveValueSanitizerRequest) (*pb.GetEffectiveValueSanitizerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -787,7 +787,7 @@ func (s *UrlQuerySanitizerServer) GetEffectiveValueSanitizer(ctx context.Context
 }
 
 func (s *UrlQuerySanitizerServer) GetParameterList(ctx context.Context, req *pb.GetParameterListRequest) (*pb.GetParameterListResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -810,7 +810,7 @@ func (s *UrlQuerySanitizerServer) GetParameterList(ctx context.Context, req *pb.
 }
 
 func (s *UrlQuerySanitizerServer) GetParameterSet(ctx context.Context, req *pb.GetParameterSetRequest) (*pb.GetParameterSetResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -833,7 +833,7 @@ func (s *UrlQuerySanitizerServer) GetParameterSet(ctx context.Context, req *pb.G
 }
 
 func (s *UrlQuerySanitizerServer) GetPreferFirstRepeatedParameter(ctx context.Context, req *pb.GetPreferFirstRepeatedParameterRequest) (*pb.GetPreferFirstRepeatedParameterResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -847,7 +847,7 @@ func (s *UrlQuerySanitizerServer) GetPreferFirstRepeatedParameter(ctx context.Co
 }
 
 func (s *UrlQuerySanitizerServer) GetUnregisteredParameterValueSanitizer(ctx context.Context, req *pb.GetUnregisteredParameterValueSanitizerRequest) (*pb.GetUnregisteredParameterValueSanitizerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -870,7 +870,7 @@ func (s *UrlQuerySanitizerServer) GetUnregisteredParameterValueSanitizer(ctx con
 }
 
 func (s *UrlQuerySanitizerServer) GetValue(ctx context.Context, req *pb.GetValueRequest) (*pb.GetValueResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -884,7 +884,7 @@ func (s *UrlQuerySanitizerServer) GetValue(ctx context.Context, req *pb.GetValue
 }
 
 func (s *UrlQuerySanitizerServer) GetValueSanitizer(ctx context.Context, req *pb.GetValueSanitizerRequest) (*pb.GetValueSanitizerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -907,7 +907,7 @@ func (s *UrlQuerySanitizerServer) GetValueSanitizer(ctx context.Context, req *pb
 }
 
 func (s *UrlQuerySanitizerServer) HasParameter(ctx context.Context, req *pb.HasParameterRequest) (*pb.HasParameterResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -921,7 +921,7 @@ func (s *UrlQuerySanitizerServer) HasParameter(ctx context.Context, req *pb.HasP
 }
 
 func (s *UrlQuerySanitizerServer) ParseQuery(ctx context.Context, req *pb.ParseQueryRequest) (*pb.ParseQueryResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -934,7 +934,7 @@ func (s *UrlQuerySanitizerServer) ParseQuery(ctx context.Context, req *pb.ParseQ
 }
 
 func (s *UrlQuerySanitizerServer) ParseUrl(ctx context.Context, req *pb.ParseUrlRequest) (*pb.ParseUrlResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -947,33 +947,33 @@ func (s *UrlQuerySanitizerServer) ParseUrl(ctx context.Context, req *pb.ParseUrl
 }
 
 func (s *UrlQuerySanitizerServer) RegisterParameter(ctx context.Context, req *pb.RegisterParameterRequest) (*pb.RegisterParameterResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.UrlQuerySanitizer{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.RegisterParameter(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RegisterParameter(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterParameterResponse{}, nil
 }
 
 func (s *UrlQuerySanitizerServer) RegisterParameters(ctx context.Context, req *pb.RegisterParametersRequest) (*pb.RegisterParametersResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.UrlQuerySanitizer{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.RegisterParameters(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RegisterParameters(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterParametersResponse{}, nil
 }
 
 func (s *UrlQuerySanitizerServer) SetAllowUnregisteredParamaters(ctx context.Context, req *pb.SetAllowUnregisteredParamatersRequest) (*pb.SetAllowUnregisteredParamatersResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -986,7 +986,7 @@ func (s *UrlQuerySanitizerServer) SetAllowUnregisteredParamaters(ctx context.Con
 }
 
 func (s *UrlQuerySanitizerServer) SetPreferFirstRepeatedParameter(ctx context.Context, req *pb.SetPreferFirstRepeatedParameterRequest) (*pb.SetPreferFirstRepeatedParameterResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -999,20 +999,20 @@ func (s *UrlQuerySanitizerServer) SetPreferFirstRepeatedParameter(ctx context.Co
 }
 
 func (s *UrlQuerySanitizerServer) SetUnregisteredParameterValueSanitizer(ctx context.Context, req *pb.SetUnregisteredParameterValueSanitizerRequest) (*pb.SetUnregisteredParameterValueSanitizerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.UrlQuerySanitizer{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetUnregisteredParameterValueSanitizer(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetUnregisteredParameterValueSanitizer(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetUnregisteredParameterValueSanitizerResponse{}, nil
 }
 
 func (s *UrlQuerySanitizerServer) Unescape(ctx context.Context, req *pb.UnescapeRequest) (*pb.UnescapeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1026,7 +1026,7 @@ func (s *UrlQuerySanitizerServer) Unescape(ctx context.Context, req *pb.Unescape
 }
 
 func (s *UrlQuerySanitizerServer) GetAllButNulAndAngleBracketsLegal(ctx context.Context, req *pb.GetAllButNulAndAngleBracketsLegalRequest) (*pb.GetAllButNulAndAngleBracketsLegalResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1049,7 +1049,7 @@ func (s *UrlQuerySanitizerServer) GetAllButNulAndAngleBracketsLegal(ctx context.
 }
 
 func (s *UrlQuerySanitizerServer) GetAllButNulLegal(ctx context.Context, req *pb.GetAllButNulLegalRequest) (*pb.GetAllButNulLegalResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1072,7 +1072,7 @@ func (s *UrlQuerySanitizerServer) GetAllButNulLegal(ctx context.Context, req *pb
 }
 
 func (s *UrlQuerySanitizerServer) GetAllButWhitespaceLegal(ctx context.Context, req *pb.GetAllButWhitespaceLegalRequest) (*pb.GetAllButWhitespaceLegalResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1095,7 +1095,7 @@ func (s *UrlQuerySanitizerServer) GetAllButWhitespaceLegal(ctx context.Context, 
 }
 
 func (s *UrlQuerySanitizerServer) GetAllIllegal(ctx context.Context, req *pb.GetAllIllegalRequest) (*pb.GetAllIllegalResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1118,7 +1118,7 @@ func (s *UrlQuerySanitizerServer) GetAllIllegal(ctx context.Context, req *pb.Get
 }
 
 func (s *UrlQuerySanitizerServer) GetAmpAndSpaceLegal(ctx context.Context, req *pb.GetAmpAndSpaceLegalRequest) (*pb.GetAmpAndSpaceLegalResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1141,7 +1141,7 @@ func (s *UrlQuerySanitizerServer) GetAmpAndSpaceLegal(ctx context.Context, req *
 }
 
 func (s *UrlQuerySanitizerServer) GetAmpLegal(ctx context.Context, req *pb.GetAmpLegalRequest) (*pb.GetAmpLegalResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1164,7 +1164,7 @@ func (s *UrlQuerySanitizerServer) GetAmpLegal(ctx context.Context, req *pb.GetAm
 }
 
 func (s *UrlQuerySanitizerServer) GetSpaceLegal(ctx context.Context, req *pb.GetSpaceLegalRequest) (*pb.GetSpaceLegalResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1187,7 +1187,7 @@ func (s *UrlQuerySanitizerServer) GetSpaceLegal(ctx context.Context, req *pb.Get
 }
 
 func (s *UrlQuerySanitizerServer) GetUrlAndSpaceLegal(ctx context.Context, req *pb.GetUrlAndSpaceLegalRequest) (*pb.GetUrlAndSpaceLegalResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1210,7 +1210,7 @@ func (s *UrlQuerySanitizerServer) GetUrlAndSpaceLegal(ctx context.Context, req *
 }
 
 func (s *UrlQuerySanitizerServer) GetUrlLegal(ctx context.Context, req *pb.GetUrlLegalRequest) (*pb.GetUrlLegalResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1255,7 +1255,7 @@ func (s *LocalSocketAddressServer) NewLocalSocketAddress(ctx context.Context, re
 }
 
 func (s *LocalSocketAddressServer) GetName(ctx context.Context, req *pb.GetNameRequest) (*pb.GetNameResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1269,7 +1269,7 @@ func (s *LocalSocketAddressServer) GetName(ctx context.Context, req *pb.GetNameR
 }
 
 func (s *LocalSocketAddressServer) GetNamespace(ctx context.Context, req *pb.GetNamespaceRequest) (*pb.GetNamespaceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1314,20 +1314,20 @@ func (s *LocalSocketServer) NewLocalSocket(ctx context.Context, req *pb.NewLocal
 }
 
 func (s *LocalSocketServer) Bind(ctx context.Context, req *pb.BindRequest) (*pb.BindResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.LocalSocket{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.Bind(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.Bind(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.BindResponse{}, nil
 }
 
 func (s *LocalSocketServer) Close(ctx context.Context, req *pb.LocalSocketCloseRequest) (*pb.CloseResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1340,33 +1340,33 @@ func (s *LocalSocketServer) Close(ctx context.Context, req *pb.LocalSocketCloseR
 }
 
 func (s *LocalSocketServer) Connect1(ctx context.Context, req *pb.Connect1Request) (*pb.Connect1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.LocalSocket{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.Connect1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.Connect1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Connect1Response{}, nil
 }
 
 func (s *LocalSocketServer) Connect2_1(ctx context.Context, req *pb.Connect2_1Request) (*pb.Connect2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.LocalSocket{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.Connect2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.Connect2_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Connect2_1Response{}, nil
 }
 
 func (s *LocalSocketServer) GetAncillaryFileDescriptors(ctx context.Context, req *pb.GetAncillaryFileDescriptorsRequest) (*pb.GetAncillaryFileDescriptorsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1389,7 +1389,7 @@ func (s *LocalSocketServer) GetAncillaryFileDescriptors(ctx context.Context, req
 }
 
 func (s *LocalSocketServer) GetFileDescriptor(ctx context.Context, req *pb.GetFileDescriptorRequest) (*pb.GetFileDescriptorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1412,7 +1412,7 @@ func (s *LocalSocketServer) GetFileDescriptor(ctx context.Context, req *pb.GetFi
 }
 
 func (s *LocalSocketServer) GetInputStream(ctx context.Context, req *pb.GetInputStreamRequest) (*pb.GetInputStreamResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1435,7 +1435,7 @@ func (s *LocalSocketServer) GetInputStream(ctx context.Context, req *pb.GetInput
 }
 
 func (s *LocalSocketServer) GetLocalSocketAddress(ctx context.Context, req *pb.GetLocalSocketAddressRequest) (*pb.GetLocalSocketAddressResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1458,7 +1458,7 @@ func (s *LocalSocketServer) GetLocalSocketAddress(ctx context.Context, req *pb.G
 }
 
 func (s *LocalSocketServer) GetOutputStream(ctx context.Context, req *pb.GetOutputStreamRequest) (*pb.GetOutputStreamResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1481,7 +1481,7 @@ func (s *LocalSocketServer) GetOutputStream(ctx context.Context, req *pb.GetOutp
 }
 
 func (s *LocalSocketServer) GetPeerCredentials(ctx context.Context, req *pb.GetPeerCredentialsRequest) (*pb.GetPeerCredentialsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1504,7 +1504,7 @@ func (s *LocalSocketServer) GetPeerCredentials(ctx context.Context, req *pb.GetP
 }
 
 func (s *LocalSocketServer) GetReceiveBufferSize(ctx context.Context, req *pb.GetReceiveBufferSizeRequest) (*pb.GetReceiveBufferSizeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1518,7 +1518,7 @@ func (s *LocalSocketServer) GetReceiveBufferSize(ctx context.Context, req *pb.Ge
 }
 
 func (s *LocalSocketServer) GetRemoteSocketAddress(ctx context.Context, req *pb.GetRemoteSocketAddressRequest) (*pb.GetRemoteSocketAddressResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1541,7 +1541,7 @@ func (s *LocalSocketServer) GetRemoteSocketAddress(ctx context.Context, req *pb.
 }
 
 func (s *LocalSocketServer) GetSendBufferSize(ctx context.Context, req *pb.GetSendBufferSizeRequest) (*pb.GetSendBufferSizeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1555,7 +1555,7 @@ func (s *LocalSocketServer) GetSendBufferSize(ctx context.Context, req *pb.GetSe
 }
 
 func (s *LocalSocketServer) GetSoTimeout(ctx context.Context, req *pb.GetSoTimeoutRequest) (*pb.GetSoTimeoutResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1569,7 +1569,7 @@ func (s *LocalSocketServer) GetSoTimeout(ctx context.Context, req *pb.GetSoTimeo
 }
 
 func (s *LocalSocketServer) IsClosed(ctx context.Context, req *pb.IsClosedRequest) (*pb.IsClosedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1583,7 +1583,7 @@ func (s *LocalSocketServer) IsClosed(ctx context.Context, req *pb.IsClosedReques
 }
 
 func (s *LocalSocketServer) IsInputShutdown(ctx context.Context, req *pb.IsInputShutdownRequest) (*pb.IsInputShutdownResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1597,7 +1597,7 @@ func (s *LocalSocketServer) IsInputShutdown(ctx context.Context, req *pb.IsInput
 }
 
 func (s *LocalSocketServer) IsOutputShutdown(ctx context.Context, req *pb.IsOutputShutdownRequest) (*pb.IsOutputShutdownResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1611,20 +1611,20 @@ func (s *LocalSocketServer) IsOutputShutdown(ctx context.Context, req *pb.IsOutp
 }
 
 func (s *LocalSocketServer) SetFileDescriptorsForSend(ctx context.Context, req *pb.SetFileDescriptorsForSendRequest) (*pb.SetFileDescriptorsForSendResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.LocalSocket{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetFileDescriptorsForSend(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetFileDescriptorsForSend(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetFileDescriptorsForSendResponse{}, nil
 }
 
 func (s *LocalSocketServer) SetReceiveBufferSize(ctx context.Context, req *pb.SetReceiveBufferSizeRequest) (*pb.SetReceiveBufferSizeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1637,7 +1637,7 @@ func (s *LocalSocketServer) SetReceiveBufferSize(ctx context.Context, req *pb.Se
 }
 
 func (s *LocalSocketServer) SetSendBufferSize(ctx context.Context, req *pb.SetSendBufferSizeRequest) (*pb.SetSendBufferSizeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1650,7 +1650,7 @@ func (s *LocalSocketServer) SetSendBufferSize(ctx context.Context, req *pb.SetSe
 }
 
 func (s *LocalSocketServer) SetSoTimeout(ctx context.Context, req *pb.SetSoTimeoutRequest) (*pb.SetSoTimeoutResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1663,7 +1663,7 @@ func (s *LocalSocketServer) SetSoTimeout(ctx context.Context, req *pb.SetSoTimeo
 }
 
 func (s *LocalSocketServer) ShutdownInput(ctx context.Context, req *pb.ShutdownInputRequest) (*pb.ShutdownInputResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1676,7 +1676,7 @@ func (s *LocalSocketServer) ShutdownInput(ctx context.Context, req *pb.ShutdownI
 }
 
 func (s *LocalSocketServer) ShutdownOutput(ctx context.Context, req *pb.ShutdownOutputRequest) (*pb.ShutdownOutputResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1689,7 +1689,7 @@ func (s *LocalSocketServer) ShutdownOutput(ctx context.Context, req *pb.Shutdown
 }
 
 func (s *LocalSocketServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1710,7 +1710,7 @@ type ProxyInfoServer struct {
 }
 
 func (s *ProxyInfoServer) NewProxyInfo(ctx context.Context, req *pb.NewProxyInfoRequest) (*pb.NewProxyInfoResponse, error) {
-	obj, err := jnipkg.NewProxyInfo(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	obj, err := jnipkg.NewProxyInfo(s.Ctx.VM, s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -1725,7 +1725,7 @@ func (s *ProxyInfoServer) NewProxyInfo(ctx context.Context, req *pb.NewProxyInfo
 }
 
 func (s *ProxyInfoServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1739,13 +1739,13 @@ func (s *ProxyInfoServer) DescribeContents(ctx context.Context, req *pb.Describe
 }
 
 func (s *ProxyInfoServer) Equals(ctx context.Context, req *pb.ProxyInfoEqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ProxyInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Equals(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1753,7 +1753,7 @@ func (s *ProxyInfoServer) Equals(ctx context.Context, req *pb.ProxyInfoEqualsReq
 }
 
 func (s *ProxyInfoServer) GetExclusionList(ctx context.Context, req *pb.GetExclusionListRequest) (*pb.GetExclusionListResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1776,7 +1776,7 @@ func (s *ProxyInfoServer) GetExclusionList(ctx context.Context, req *pb.GetExclu
 }
 
 func (s *ProxyInfoServer) GetHost(ctx context.Context, req *pb.GetHostRequest) (*pb.GetHostResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1790,7 +1790,7 @@ func (s *ProxyInfoServer) GetHost(ctx context.Context, req *pb.GetHostRequest) (
 }
 
 func (s *ProxyInfoServer) GetPacFileUrl(ctx context.Context, req *pb.GetPacFileUrlRequest) (*pb.GetPacFileUrlResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1813,7 +1813,7 @@ func (s *ProxyInfoServer) GetPacFileUrl(ctx context.Context, req *pb.GetPacFileU
 }
 
 func (s *ProxyInfoServer) GetPort(ctx context.Context, req *pb.GetPortRequest) (*pb.GetPortResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1827,7 +1827,7 @@ func (s *ProxyInfoServer) GetPort(ctx context.Context, req *pb.GetPortRequest) (
 }
 
 func (s *ProxyInfoServer) HashCode(ctx context.Context, req *pb.ProxyInfoHashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1841,7 +1841,7 @@ func (s *ProxyInfoServer) HashCode(ctx context.Context, req *pb.ProxyInfoHashCod
 }
 
 func (s *ProxyInfoServer) IsValid(ctx context.Context, req *pb.IsValidRequest) (*pb.IsValidResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1855,7 +1855,7 @@ func (s *ProxyInfoServer) IsValid(ctx context.Context, req *pb.IsValidRequest) (
 }
 
 func (s *ProxyInfoServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1869,20 +1869,20 @@ func (s *ProxyInfoServer) ToString(ctx context.Context, req *pb.ToStringRequest)
 }
 
 func (s *ProxyInfoServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ProxyInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
 
 func (s *ProxyInfoServer) BuildDirectProxy(ctx context.Context, req *pb.BuildDirectProxyRequest) (*pb.BuildDirectProxyResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1905,13 +1905,13 @@ func (s *ProxyInfoServer) BuildDirectProxy(ctx context.Context, req *pb.BuildDir
 }
 
 func (s *ProxyInfoServer) BuildPacProxy1(ctx context.Context, req *pb.BuildPacProxy1Request) (*pb.BuildPacProxy1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ProxyInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.BuildPacProxy1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.BuildPacProxy1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1928,13 +1928,13 @@ func (s *ProxyInfoServer) BuildPacProxy1(ctx context.Context, req *pb.BuildPacPr
 }
 
 func (s *ProxyInfoServer) BuildPacProxy2_1(ctx context.Context, req *pb.BuildPacProxy2_1Request) (*pb.BuildPacProxy2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ProxyInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.BuildPacProxy2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
+	result, err := mgr.BuildPacProxy2_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1973,7 +1973,7 @@ func (s *TrafficStatsServer) NewTrafficStats(ctx context.Context, req *pb.NewTra
 }
 
 func (s *TrafficStatsServer) ClearThreadStatsTag(ctx context.Context, req *pb.ClearThreadStatsTagRequest) (*pb.ClearThreadStatsTagResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1986,7 +1986,7 @@ func (s *TrafficStatsServer) ClearThreadStatsTag(ctx context.Context, req *pb.Cl
 }
 
 func (s *TrafficStatsServer) ClearThreadStatsUid(ctx context.Context, req *pb.ClearThreadStatsUidRequest) (*pb.ClearThreadStatsUidResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1999,7 +1999,7 @@ func (s *TrafficStatsServer) ClearThreadStatsUid(ctx context.Context, req *pb.Cl
 }
 
 func (s *TrafficStatsServer) GetAndSetThreadStatsTag(ctx context.Context, req *pb.GetAndSetThreadStatsTagRequest) (*pb.GetAndSetThreadStatsTagResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2013,7 +2013,7 @@ func (s *TrafficStatsServer) GetAndSetThreadStatsTag(ctx context.Context, req *p
 }
 
 func (s *TrafficStatsServer) GetMobileRxBytes(ctx context.Context, req *pb.GetMobileRxBytesRequest) (*pb.GetMobileRxBytesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2027,7 +2027,7 @@ func (s *TrafficStatsServer) GetMobileRxBytes(ctx context.Context, req *pb.GetMo
 }
 
 func (s *TrafficStatsServer) GetMobileRxPackets(ctx context.Context, req *pb.GetMobileRxPacketsRequest) (*pb.GetMobileRxPacketsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2041,7 +2041,7 @@ func (s *TrafficStatsServer) GetMobileRxPackets(ctx context.Context, req *pb.Get
 }
 
 func (s *TrafficStatsServer) GetMobileTxBytes(ctx context.Context, req *pb.GetMobileTxBytesRequest) (*pb.GetMobileTxBytesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2055,7 +2055,7 @@ func (s *TrafficStatsServer) GetMobileTxBytes(ctx context.Context, req *pb.GetMo
 }
 
 func (s *TrafficStatsServer) GetMobileTxPackets(ctx context.Context, req *pb.GetMobileTxPacketsRequest) (*pb.GetMobileTxPacketsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2069,7 +2069,7 @@ func (s *TrafficStatsServer) GetMobileTxPackets(ctx context.Context, req *pb.Get
 }
 
 func (s *TrafficStatsServer) GetRxBytes(ctx context.Context, req *pb.GetRxBytesRequest) (*pb.GetRxBytesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2083,7 +2083,7 @@ func (s *TrafficStatsServer) GetRxBytes(ctx context.Context, req *pb.GetRxBytesR
 }
 
 func (s *TrafficStatsServer) GetRxPackets(ctx context.Context, req *pb.GetRxPacketsRequest) (*pb.GetRxPacketsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2097,7 +2097,7 @@ func (s *TrafficStatsServer) GetRxPackets(ctx context.Context, req *pb.GetRxPack
 }
 
 func (s *TrafficStatsServer) GetThreadStatsTag(ctx context.Context, req *pb.GetThreadStatsTagRequest) (*pb.GetThreadStatsTagResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2111,7 +2111,7 @@ func (s *TrafficStatsServer) GetThreadStatsTag(ctx context.Context, req *pb.GetT
 }
 
 func (s *TrafficStatsServer) GetThreadStatsUid(ctx context.Context, req *pb.GetThreadStatsUidRequest) (*pb.GetThreadStatsUidResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2125,7 +2125,7 @@ func (s *TrafficStatsServer) GetThreadStatsUid(ctx context.Context, req *pb.GetT
 }
 
 func (s *TrafficStatsServer) GetTotalRxBytes(ctx context.Context, req *pb.GetTotalRxBytesRequest) (*pb.GetTotalRxBytesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2139,7 +2139,7 @@ func (s *TrafficStatsServer) GetTotalRxBytes(ctx context.Context, req *pb.GetTot
 }
 
 func (s *TrafficStatsServer) GetTotalRxPackets(ctx context.Context, req *pb.GetTotalRxPacketsRequest) (*pb.GetTotalRxPacketsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2153,7 +2153,7 @@ func (s *TrafficStatsServer) GetTotalRxPackets(ctx context.Context, req *pb.GetT
 }
 
 func (s *TrafficStatsServer) GetTotalTxBytes(ctx context.Context, req *pb.GetTotalTxBytesRequest) (*pb.GetTotalTxBytesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2167,7 +2167,7 @@ func (s *TrafficStatsServer) GetTotalTxBytes(ctx context.Context, req *pb.GetTot
 }
 
 func (s *TrafficStatsServer) GetTotalTxPackets(ctx context.Context, req *pb.GetTotalTxPacketsRequest) (*pb.GetTotalTxPacketsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2181,7 +2181,7 @@ func (s *TrafficStatsServer) GetTotalTxPackets(ctx context.Context, req *pb.GetT
 }
 
 func (s *TrafficStatsServer) GetTxBytes(ctx context.Context, req *pb.GetTxBytesRequest) (*pb.GetTxBytesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2195,7 +2195,7 @@ func (s *TrafficStatsServer) GetTxBytes(ctx context.Context, req *pb.GetTxBytesR
 }
 
 func (s *TrafficStatsServer) GetTxPackets(ctx context.Context, req *pb.GetTxPacketsRequest) (*pb.GetTxPacketsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2209,7 +2209,7 @@ func (s *TrafficStatsServer) GetTxPackets(ctx context.Context, req *pb.GetTxPack
 }
 
 func (s *TrafficStatsServer) GetUidRxBytes(ctx context.Context, req *pb.GetUidRxBytesRequest) (*pb.GetUidRxBytesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2223,7 +2223,7 @@ func (s *TrafficStatsServer) GetUidRxBytes(ctx context.Context, req *pb.GetUidRx
 }
 
 func (s *TrafficStatsServer) GetUidRxPackets(ctx context.Context, req *pb.GetUidRxPacketsRequest) (*pb.GetUidRxPacketsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2237,7 +2237,7 @@ func (s *TrafficStatsServer) GetUidRxPackets(ctx context.Context, req *pb.GetUid
 }
 
 func (s *TrafficStatsServer) GetUidTcpRxBytes(ctx context.Context, req *pb.GetUidTcpRxBytesRequest) (*pb.GetUidTcpRxBytesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2251,7 +2251,7 @@ func (s *TrafficStatsServer) GetUidTcpRxBytes(ctx context.Context, req *pb.GetUi
 }
 
 func (s *TrafficStatsServer) GetUidTcpRxSegments(ctx context.Context, req *pb.GetUidTcpRxSegmentsRequest) (*pb.GetUidTcpRxSegmentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2265,7 +2265,7 @@ func (s *TrafficStatsServer) GetUidTcpRxSegments(ctx context.Context, req *pb.Ge
 }
 
 func (s *TrafficStatsServer) GetUidTcpTxBytes(ctx context.Context, req *pb.GetUidTcpTxBytesRequest) (*pb.GetUidTcpTxBytesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2279,7 +2279,7 @@ func (s *TrafficStatsServer) GetUidTcpTxBytes(ctx context.Context, req *pb.GetUi
 }
 
 func (s *TrafficStatsServer) GetUidTcpTxSegments(ctx context.Context, req *pb.GetUidTcpTxSegmentsRequest) (*pb.GetUidTcpTxSegmentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2293,7 +2293,7 @@ func (s *TrafficStatsServer) GetUidTcpTxSegments(ctx context.Context, req *pb.Ge
 }
 
 func (s *TrafficStatsServer) GetUidTxBytes(ctx context.Context, req *pb.GetUidTxBytesRequest) (*pb.GetUidTxBytesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2307,7 +2307,7 @@ func (s *TrafficStatsServer) GetUidTxBytes(ctx context.Context, req *pb.GetUidTx
 }
 
 func (s *TrafficStatsServer) GetUidTxPackets(ctx context.Context, req *pb.GetUidTxPacketsRequest) (*pb.GetUidTxPacketsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2321,7 +2321,7 @@ func (s *TrafficStatsServer) GetUidTxPackets(ctx context.Context, req *pb.GetUid
 }
 
 func (s *TrafficStatsServer) GetUidUdpRxBytes(ctx context.Context, req *pb.GetUidUdpRxBytesRequest) (*pb.GetUidUdpRxBytesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2335,7 +2335,7 @@ func (s *TrafficStatsServer) GetUidUdpRxBytes(ctx context.Context, req *pb.GetUi
 }
 
 func (s *TrafficStatsServer) GetUidUdpRxPackets(ctx context.Context, req *pb.GetUidUdpRxPacketsRequest) (*pb.GetUidUdpRxPacketsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2349,7 +2349,7 @@ func (s *TrafficStatsServer) GetUidUdpRxPackets(ctx context.Context, req *pb.Get
 }
 
 func (s *TrafficStatsServer) GetUidUdpTxBytes(ctx context.Context, req *pb.GetUidUdpTxBytesRequest) (*pb.GetUidUdpTxBytesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2363,7 +2363,7 @@ func (s *TrafficStatsServer) GetUidUdpTxBytes(ctx context.Context, req *pb.GetUi
 }
 
 func (s *TrafficStatsServer) GetUidUdpTxPackets(ctx context.Context, req *pb.GetUidUdpTxPacketsRequest) (*pb.GetUidUdpTxPacketsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2377,7 +2377,7 @@ func (s *TrafficStatsServer) GetUidUdpTxPackets(ctx context.Context, req *pb.Get
 }
 
 func (s *TrafficStatsServer) IncrementOperationCount1(ctx context.Context, req *pb.IncrementOperationCount1Request) (*pb.IncrementOperationCount1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2390,7 +2390,7 @@ func (s *TrafficStatsServer) IncrementOperationCount1(ctx context.Context, req *
 }
 
 func (s *TrafficStatsServer) IncrementOperationCount2_1(ctx context.Context, req *pb.IncrementOperationCount2_1Request) (*pb.IncrementOperationCount2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2403,7 +2403,7 @@ func (s *TrafficStatsServer) IncrementOperationCount2_1(ctx context.Context, req
 }
 
 func (s *TrafficStatsServer) SetThreadStatsTag(ctx context.Context, req *pb.SetThreadStatsTagRequest) (*pb.SetThreadStatsTagResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2416,7 +2416,7 @@ func (s *TrafficStatsServer) SetThreadStatsTag(ctx context.Context, req *pb.SetT
 }
 
 func (s *TrafficStatsServer) SetThreadStatsUid(ctx context.Context, req *pb.SetThreadStatsUidRequest) (*pb.SetThreadStatsUidResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2429,78 +2429,78 @@ func (s *TrafficStatsServer) SetThreadStatsUid(ctx context.Context, req *pb.SetT
 }
 
 func (s *TrafficStatsServer) TagDatagramSocket(ctx context.Context, req *pb.TagDatagramSocketRequest) (*pb.TagDatagramSocketResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.TrafficStats{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.TagDatagramSocket(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.TagDatagramSocket(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.TagDatagramSocketResponse{}, nil
 }
 
 func (s *TrafficStatsServer) TagFileDescriptor(ctx context.Context, req *pb.TagFileDescriptorRequest) (*pb.TagFileDescriptorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.TrafficStats{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.TagFileDescriptor(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.TagFileDescriptor(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.TagFileDescriptorResponse{}, nil
 }
 
 func (s *TrafficStatsServer) TagSocket(ctx context.Context, req *pb.TagSocketRequest) (*pb.TagSocketResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.TrafficStats{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.TagSocket(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.TagSocket(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.TagSocketResponse{}, nil
 }
 
 func (s *TrafficStatsServer) UntagDatagramSocket(ctx context.Context, req *pb.UntagDatagramSocketRequest) (*pb.UntagDatagramSocketResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.TrafficStats{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.UntagDatagramSocket(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.UntagDatagramSocket(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UntagDatagramSocketResponse{}, nil
 }
 
 func (s *TrafficStatsServer) UntagFileDescriptor(ctx context.Context, req *pb.UntagFileDescriptorRequest) (*pb.UntagFileDescriptorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.TrafficStats{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.UntagFileDescriptor(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.UntagFileDescriptor(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UntagFileDescriptorResponse{}, nil
 }
 
 func (s *TrafficStatsServer) UntagSocket(ctx context.Context, req *pb.UntagSocketRequest) (*pb.UntagSocketResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.TrafficStats{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.UntagSocket(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.UntagSocket(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UntagSocketResponse{}, nil
@@ -2520,7 +2520,7 @@ func (s *ConnectivityDiagnosticsManagerServer) RegisterConnectivityDiagnosticsCa
 	}
 	defer mgr.Close()
 
-	if err := mgr.RegisterConnectivityDiagnosticsCallback(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RegisterConnectivityDiagnosticsCallback(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterConnectivityDiagnosticsCallbackResponse{}, nil
@@ -2533,7 +2533,7 @@ func (s *ConnectivityDiagnosticsManagerServer) UnregisterConnectivityDiagnostics
 	}
 	defer mgr.Close()
 
-	if err := mgr.UnregisterConnectivityDiagnosticsCallback(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.UnregisterConnectivityDiagnosticsCallback(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterConnectivityDiagnosticsCallbackResponse{}, nil
@@ -2562,7 +2562,7 @@ func (s *ProxyServer) NewProxy(ctx context.Context, req *pb.NewProxyRequest) (*p
 }
 
 func (s *ProxyServer) GetDefaultHost(ctx context.Context, req *pb.GetDefaultHostRequest) (*pb.GetDefaultHostResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2576,7 +2576,7 @@ func (s *ProxyServer) GetDefaultHost(ctx context.Context, req *pb.GetDefaultHost
 }
 
 func (s *ProxyServer) GetDefaultPort(ctx context.Context, req *pb.GetDefaultPortRequest) (*pb.GetDefaultPortResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2590,7 +2590,7 @@ func (s *ProxyServer) GetDefaultPort(ctx context.Context, req *pb.GetDefaultPort
 }
 
 func (s *ProxyServer) GetHost(ctx context.Context, req *pb.ProxyGetHostRequest) (*pb.GetHostResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2604,7 +2604,7 @@ func (s *ProxyServer) GetHost(ctx context.Context, req *pb.ProxyGetHostRequest) 
 }
 
 func (s *ProxyServer) GetPort(ctx context.Context, req *pb.ProxyGetPortRequest) (*pb.GetPortResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2631,7 +2631,7 @@ func (s *ConnectivityManagerServer) AddDefaultNetworkActiveListener(ctx context.
 	}
 	defer mgr.Close()
 
-	if err := mgr.AddDefaultNetworkActiveListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.AddDefaultNetworkActiveListener(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddDefaultNetworkActiveListenerResponse{}, nil
@@ -2644,7 +2644,7 @@ func (s *ConnectivityManagerServer) BindProcessToNetwork(ctx context.Context, re
 	}
 	defer mgr.Close()
 
-	result, err := mgr.BindProcessToNetwork(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.BindProcessToNetwork(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2658,7 +2658,7 @@ func (s *ConnectivityManagerServer) CreateSocketKeepalive(ctx context.Context, r
 	}
 	defer mgr.Close()
 
-	result, err := mgr.CreateSocketKeepalive(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg4(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg5(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.CreateSocketKeepalive(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg4(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg5(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2810,7 +2810,7 @@ func (s *ConnectivityManagerServer) GetConnectionOwnerUid(ctx context.Context, r
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetConnectionOwnerUid(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.GetConnectionOwnerUid(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2847,7 +2847,7 @@ func (s *ConnectivityManagerServer) GetLinkProperties(ctx context.Context, req *
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetLinkProperties(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.GetLinkProperties(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2870,7 +2870,7 @@ func (s *ConnectivityManagerServer) GetMultipathPreference(ctx context.Context, 
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetMultipathPreference(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.GetMultipathPreference(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2884,7 +2884,7 @@ func (s *ConnectivityManagerServer) GetNetworkCapabilities(ctx context.Context, 
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetNetworkCapabilities(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.GetNetworkCapabilities(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2907,7 +2907,7 @@ func (s *ConnectivityManagerServer) GetNetworkInfo1(ctx context.Context, req *pb
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetNetworkInfo1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.GetNetworkInfo1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3032,7 +3032,7 @@ func (s *ConnectivityManagerServer) RegisterDefaultNetworkCallback(ctx context.C
 	}
 	defer mgr.Close()
 
-	if err := mgr.RegisterDefaultNetworkCallback(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RegisterDefaultNetworkCallback(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterDefaultNetworkCallbackResponse{}, nil
@@ -3045,7 +3045,7 @@ func (s *ConnectivityManagerServer) RegisterNetworkCallback2(ctx context.Context
 	}
 	defer mgr.Close()
 
-	if err := mgr.RegisterNetworkCallback2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RegisterNetworkCallback2(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterNetworkCallback2Response{}, nil
@@ -3058,7 +3058,7 @@ func (s *ConnectivityManagerServer) RegisterNetworkCallback2_1(ctx context.Conte
 	}
 	defer mgr.Close()
 
-	if err := mgr.RegisterNetworkCallback2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RegisterNetworkCallback2_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterNetworkCallback2_1Response{}, nil
@@ -3071,7 +3071,7 @@ func (s *ConnectivityManagerServer) ReleaseNetworkRequest(ctx context.Context, r
 	}
 	defer mgr.Close()
 
-	if err := mgr.ReleaseNetworkRequest(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.ReleaseNetworkRequest(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ReleaseNetworkRequestResponse{}, nil
@@ -3084,7 +3084,7 @@ func (s *ConnectivityManagerServer) RemoveDefaultNetworkActiveListener(ctx conte
 	}
 	defer mgr.Close()
 
-	if err := mgr.RemoveDefaultNetworkActiveListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RemoveDefaultNetworkActiveListener(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveDefaultNetworkActiveListenerResponse{}, nil
@@ -3097,7 +3097,7 @@ func (s *ConnectivityManagerServer) ReportBadNetwork(ctx context.Context, req *p
 	}
 	defer mgr.Close()
 
-	if err := mgr.ReportBadNetwork(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.ReportBadNetwork(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ReportBadNetworkResponse{}, nil
@@ -3110,7 +3110,7 @@ func (s *ConnectivityManagerServer) ReportNetworkConnectivity(ctx context.Contex
 	}
 	defer mgr.Close()
 
-	if err := mgr.ReportNetworkConnectivity(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.ReportNetworkConnectivity(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ReportNetworkConnectivityResponse{}, nil
@@ -3123,7 +3123,7 @@ func (s *ConnectivityManagerServer) RequestBandwidthUpdate(ctx context.Context, 
 	}
 	defer mgr.Close()
 
-	result, err := mgr.RequestBandwidthUpdate(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.RequestBandwidthUpdate(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3137,7 +3137,7 @@ func (s *ConnectivityManagerServer) RequestNetwork2(ctx context.Context, req *pb
 	}
 	defer mgr.Close()
 
-	if err := mgr.RequestNetwork2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RequestNetwork2(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestNetwork2Response{}, nil
@@ -3150,7 +3150,7 @@ func (s *ConnectivityManagerServer) RequestNetwork2_1(ctx context.Context, req *
 	}
 	defer mgr.Close()
 
-	if err := mgr.RequestNetwork2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RequestNetwork2_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestNetwork2_1Response{}, nil
@@ -3163,7 +3163,7 @@ func (s *ConnectivityManagerServer) RequestNetwork3_2(ctx context.Context, req *
 	}
 	defer mgr.Close()
 
-	if err := mgr.RequestNetwork3_2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.RequestNetwork3_2(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestNetwork3_2Response{}, nil
@@ -3189,7 +3189,7 @@ func (s *ConnectivityManagerServer) UnregisterNetworkCallback1(ctx context.Conte
 	}
 	defer mgr.Close()
 
-	if err := mgr.UnregisterNetworkCallback1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.UnregisterNetworkCallback1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterNetworkCallback1Response{}, nil
@@ -3202,7 +3202,7 @@ func (s *ConnectivityManagerServer) UnregisterNetworkCallback1_1(ctx context.Con
 	}
 	defer mgr.Close()
 
-	if err := mgr.UnregisterNetworkCallback1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.UnregisterNetworkCallback1_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterNetworkCallback1_1Response{}, nil
@@ -3252,7 +3252,7 @@ func (s *ConnectivityManagerServer) SetProcessDefaultNetwork(ctx context.Context
 	}
 	defer mgr.Close()
 
-	result, err := mgr.SetProcessDefaultNetwork(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.SetProcessDefaultNetwork(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3267,7 +3267,7 @@ type IpSecAlgorithmServer struct {
 }
 
 func (s *IpSecAlgorithmServer) NewIpSecAlgorithm(ctx context.Context, req *pb.NewIpSecAlgorithmRequest) (*pb.NewIpSecAlgorithmResponse, error) {
-	obj, err := jnipkg.NewIpSecAlgorithm(s.Ctx.VM, req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
+	obj, err := jnipkg.NewIpSecAlgorithm(s.Ctx.VM, req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -3282,7 +3282,7 @@ func (s *IpSecAlgorithmServer) NewIpSecAlgorithm(ctx context.Context, req *pb.Ne
 }
 
 func (s *IpSecAlgorithmServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3296,7 +3296,7 @@ func (s *IpSecAlgorithmServer) DescribeContents(ctx context.Context, req *pb.Des
 }
 
 func (s *IpSecAlgorithmServer) GetKey(ctx context.Context, req *pb.GetKeyRequest) (*pb.GetKeyResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3319,7 +3319,7 @@ func (s *IpSecAlgorithmServer) GetKey(ctx context.Context, req *pb.GetKeyRequest
 }
 
 func (s *IpSecAlgorithmServer) GetName(ctx context.Context, req *pb.GetNameRequest) (*pb.GetNameResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3333,7 +3333,7 @@ func (s *IpSecAlgorithmServer) GetName(ctx context.Context, req *pb.GetNameReque
 }
 
 func (s *IpSecAlgorithmServer) GetTruncationLengthBits(ctx context.Context, req *pb.GetTruncationLengthBitsRequest) (*pb.GetTruncationLengthBitsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3347,7 +3347,7 @@ func (s *IpSecAlgorithmServer) GetTruncationLengthBits(ctx context.Context, req 
 }
 
 func (s *IpSecAlgorithmServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3361,20 +3361,20 @@ func (s *IpSecAlgorithmServer) ToString(ctx context.Context, req *pb.ToStringReq
 }
 
 func (s *IpSecAlgorithmServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.IpSecAlgorithm{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
 
 func (s *IpSecAlgorithmServer) GetSupportedAlgorithms(ctx context.Context, req *pb.GetSupportedAlgorithmsRequest) (*pb.GetSupportedAlgorithmsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3419,7 +3419,7 @@ func (s *SSLCertificateSocketFactoryServer) NewSSLCertificateSocketFactory(ctx c
 }
 
 func (s *SSLCertificateSocketFactoryServer) CreateSocket0(ctx context.Context, req *pb.CreateSocket0Request) (*pb.CreateSocket0Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3442,7 +3442,7 @@ func (s *SSLCertificateSocketFactoryServer) CreateSocket0(ctx context.Context, r
 }
 
 func (s *SSLCertificateSocketFactoryServer) CreateSocket2_1(ctx context.Context, req *pb.CreateSocket2_1Request) (*pb.CreateSocket2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3465,13 +3465,13 @@ func (s *SSLCertificateSocketFactoryServer) CreateSocket2_1(ctx context.Context,
 }
 
 func (s *SSLCertificateSocketFactoryServer) CreateSocket4_2(ctx context.Context, req *pb.CreateSocket4_2Request) (*pb.CreateSocket4_2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SSLCertificateSocketFactory{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.CreateSocket4_2(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3())
+	result, err := mgr.CreateSocket4_2(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3488,13 +3488,13 @@ func (s *SSLCertificateSocketFactoryServer) CreateSocket4_2(ctx context.Context,
 }
 
 func (s *SSLCertificateSocketFactoryServer) CreateSocket2_3(ctx context.Context, req *pb.CreateSocket2_3Request) (*pb.CreateSocket2_3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SSLCertificateSocketFactory{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.CreateSocket2_3(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
+	result, err := mgr.CreateSocket2_3(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3511,13 +3511,13 @@ func (s *SSLCertificateSocketFactoryServer) CreateSocket2_3(ctx context.Context,
 }
 
 func (s *SSLCertificateSocketFactoryServer) CreateSocket4_4(ctx context.Context, req *pb.CreateSocket4_4Request) (*pb.CreateSocket4_4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SSLCertificateSocketFactory{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.CreateSocket4_4(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3())
+	result, err := mgr.CreateSocket4_4(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3534,13 +3534,13 @@ func (s *SSLCertificateSocketFactoryServer) CreateSocket4_4(ctx context.Context,
 }
 
 func (s *SSLCertificateSocketFactoryServer) CreateSocket4_5(ctx context.Context, req *pb.CreateSocket4_5Request) (*pb.CreateSocket4_5Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SSLCertificateSocketFactory{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.CreateSocket4_5(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3())
+	result, err := mgr.CreateSocket4_5(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3557,7 +3557,7 @@ func (s *SSLCertificateSocketFactoryServer) CreateSocket4_5(ctx context.Context,
 }
 
 func (s *SSLCertificateSocketFactoryServer) GetDefaultCipherSuites(ctx context.Context, req *pb.GetDefaultCipherSuitesRequest) (*pb.GetDefaultCipherSuitesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3580,13 +3580,13 @@ func (s *SSLCertificateSocketFactoryServer) GetDefaultCipherSuites(ctx context.C
 }
 
 func (s *SSLCertificateSocketFactoryServer) GetNpnSelectedProtocol(ctx context.Context, req *pb.GetNpnSelectedProtocolRequest) (*pb.GetNpnSelectedProtocolResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SSLCertificateSocketFactory{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GetNpnSelectedProtocol(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.GetNpnSelectedProtocol(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3603,7 +3603,7 @@ func (s *SSLCertificateSocketFactoryServer) GetNpnSelectedProtocol(ctx context.C
 }
 
 func (s *SSLCertificateSocketFactoryServer) GetSupportedCipherSuites(ctx context.Context, req *pb.GetSupportedCipherSuitesRequest) (*pb.GetSupportedCipherSuitesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3626,72 +3626,72 @@ func (s *SSLCertificateSocketFactoryServer) GetSupportedCipherSuites(ctx context
 }
 
 func (s *SSLCertificateSocketFactoryServer) SetHostname(ctx context.Context, req *pb.SetHostnameRequest) (*pb.SetHostnameResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SSLCertificateSocketFactory{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetHostname(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.SetHostname(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetHostnameResponse{}, nil
 }
 
 func (s *SSLCertificateSocketFactoryServer) SetKeyManagers(ctx context.Context, req *pb.SetKeyManagersRequest) (*pb.SetKeyManagersResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SSLCertificateSocketFactory{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetKeyManagers(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetKeyManagers(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetKeyManagersResponse{}, nil
 }
 
 func (s *SSLCertificateSocketFactoryServer) SetNpnProtocols(ctx context.Context, req *pb.SetNpnProtocolsRequest) (*pb.SetNpnProtocolsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SSLCertificateSocketFactory{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetNpnProtocols(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetNpnProtocols(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetNpnProtocolsResponse{}, nil
 }
 
 func (s *SSLCertificateSocketFactoryServer) SetTrustManagers(ctx context.Context, req *pb.SetTrustManagersRequest) (*pb.SetTrustManagersResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SSLCertificateSocketFactory{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetTrustManagers(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetTrustManagers(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetTrustManagersResponse{}, nil
 }
 
 func (s *SSLCertificateSocketFactoryServer) SetUseSessionTickets(ctx context.Context, req *pb.SetUseSessionTicketsRequest) (*pb.SetUseSessionTicketsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SSLCertificateSocketFactory{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetUseSessionTickets(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.SetUseSessionTickets(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetUseSessionTicketsResponse{}, nil
 }
 
 func (s *SSLCertificateSocketFactoryServer) GetDefault1(ctx context.Context, req *pb.GetDefault1Request) (*pb.GetDefault1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3714,13 +3714,13 @@ func (s *SSLCertificateSocketFactoryServer) GetDefault1(ctx context.Context, req
 }
 
 func (s *SSLCertificateSocketFactoryServer) GetDefault2_1(ctx context.Context, req *pb.GetDefault2_1Request) (*pb.GetDefault2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SSLCertificateSocketFactory{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GetDefault2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.GetDefault2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3737,13 +3737,13 @@ func (s *SSLCertificateSocketFactoryServer) GetDefault2_1(ctx context.Context, r
 }
 
 func (s *SSLCertificateSocketFactoryServer) GetInsecure(ctx context.Context, req *pb.GetInsecureRequest) (*pb.GetInsecureResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SSLCertificateSocketFactory{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GetInsecure(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.GetInsecure(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3782,7 +3782,7 @@ func (s *TetheringInterfaceServer) NewTetheringInterface(ctx context.Context, re
 }
 
 func (s *TetheringInterfaceServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3796,13 +3796,13 @@ func (s *TetheringInterfaceServer) DescribeContents(ctx context.Context, req *pb
 }
 
 func (s *TetheringInterfaceServer) Equals(ctx context.Context, req *pb.TetheringInterfaceEqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.TetheringInterface{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Equals(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3810,7 +3810,7 @@ func (s *TetheringInterfaceServer) Equals(ctx context.Context, req *pb.Tethering
 }
 
 func (s *TetheringInterfaceServer) GetInterface(ctx context.Context, req *pb.TetheringInterfaceGetInterfaceRequest) (*pb.GetInterfaceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3824,7 +3824,7 @@ func (s *TetheringInterfaceServer) GetInterface(ctx context.Context, req *pb.Tet
 }
 
 func (s *TetheringInterfaceServer) GetSoftApConfiguration(ctx context.Context, req *pb.GetSoftApConfigurationRequest) (*pb.GetSoftApConfigurationResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3847,7 +3847,7 @@ func (s *TetheringInterfaceServer) GetSoftApConfiguration(ctx context.Context, r
 }
 
 func (s *TetheringInterfaceServer) GetType(ctx context.Context, req *pb.TetheringInterfaceGetTypeRequest) (*pb.GetTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3861,7 +3861,7 @@ func (s *TetheringInterfaceServer) GetType(ctx context.Context, req *pb.Tetherin
 }
 
 func (s *TetheringInterfaceServer) HashCode(ctx context.Context, req *pb.TetheringInterfaceHashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3875,7 +3875,7 @@ func (s *TetheringInterfaceServer) HashCode(ctx context.Context, req *pb.Tetheri
 }
 
 func (s *TetheringInterfaceServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3889,13 +3889,13 @@ func (s *TetheringInterfaceServer) ToString(ctx context.Context, req *pb.ToStrin
 }
 
 func (s *TetheringInterfaceServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.TetheringInterface{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -3924,7 +3924,7 @@ func (s *VpnProfileStateServer) NewVpnProfileState(ctx context.Context, req *pb.
 }
 
 func (s *VpnProfileStateServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3938,13 +3938,13 @@ func (s *VpnProfileStateServer) DescribeContents(ctx context.Context, req *pb.De
 }
 
 func (s *VpnProfileStateServer) Equals(ctx context.Context, req *pb.VpnProfileStateEqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.VpnProfileState{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Equals(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3952,7 +3952,7 @@ func (s *VpnProfileStateServer) Equals(ctx context.Context, req *pb.VpnProfileSt
 }
 
 func (s *VpnProfileStateServer) GetSessionId(ctx context.Context, req *pb.GetSessionIdRequest) (*pb.GetSessionIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3966,7 +3966,7 @@ func (s *VpnProfileStateServer) GetSessionId(ctx context.Context, req *pb.GetSes
 }
 
 func (s *VpnProfileStateServer) GetState(ctx context.Context, req *pb.GetStateRequest) (*pb.VpnProfileStateGetStateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3980,7 +3980,7 @@ func (s *VpnProfileStateServer) GetState(ctx context.Context, req *pb.GetStateRe
 }
 
 func (s *VpnProfileStateServer) HashCode(ctx context.Context, req *pb.VpnProfileStateHashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3994,7 +3994,7 @@ func (s *VpnProfileStateServer) HashCode(ctx context.Context, req *pb.VpnProfile
 }
 
 func (s *VpnProfileStateServer) IsAlwaysOn(ctx context.Context, req *pb.IsAlwaysOnRequest) (*pb.IsAlwaysOnResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4008,7 +4008,7 @@ func (s *VpnProfileStateServer) IsAlwaysOn(ctx context.Context, req *pb.IsAlways
 }
 
 func (s *VpnProfileStateServer) IsLockdownEnabled(ctx context.Context, req *pb.IsLockdownEnabledRequest) (*pb.IsLockdownEnabledResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4022,7 +4022,7 @@ func (s *VpnProfileStateServer) IsLockdownEnabled(ctx context.Context, req *pb.I
 }
 
 func (s *VpnProfileStateServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4036,13 +4036,13 @@ func (s *VpnProfileStateServer) ToString(ctx context.Context, req *pb.ToStringRe
 }
 
 func (s *VpnProfileStateServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.VpnProfileState{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -4062,7 +4062,7 @@ func (s *TetheringManagerServer) RegisterTetheringEventCallback(ctx context.Cont
 	}
 	defer mgr.Close()
 
-	if err := mgr.RegisterTetheringEventCallback(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RegisterTetheringEventCallback(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterTetheringEventCallbackResponse{}, nil
@@ -4075,7 +4075,7 @@ func (s *TetheringManagerServer) StartTethering(ctx context.Context, req *pb.Sta
 	}
 	defer mgr.Close()
 
-	if err := mgr.StartTethering(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.StartTethering(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartTetheringResponse{}, nil
@@ -4088,7 +4088,7 @@ func (s *TetheringManagerServer) StopTethering(ctx context.Context, req *pb.Stop
 	}
 	defer mgr.Close()
 
-	if err := mgr.StopTethering(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.StopTethering(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StopTetheringResponse{}, nil
@@ -4101,7 +4101,7 @@ func (s *TetheringManagerServer) UnregisterTetheringEventCallback(ctx context.Co
 	}
 	defer mgr.Close()
 
-	if err := mgr.UnregisterTetheringEventCallback(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.UnregisterTetheringEventCallback(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterTetheringEventCallbackResponse{}, nil
@@ -4130,13 +4130,13 @@ func (s *EthernetNetworkSpecifierServer) NewEthernetNetworkSpecifier(ctx context
 }
 
 func (s *EthernetNetworkSpecifierServer) CanBeSatisfiedBy(ctx context.Context, req *pb.EthernetNetworkSpecifierCanBeSatisfiedByRequest) (*pb.CanBeSatisfiedByResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.EthernetNetworkSpecifier{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.CanBeSatisfiedBy(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.CanBeSatisfiedBy(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -4144,7 +4144,7 @@ func (s *EthernetNetworkSpecifierServer) CanBeSatisfiedBy(ctx context.Context, r
 }
 
 func (s *EthernetNetworkSpecifierServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4158,13 +4158,13 @@ func (s *EthernetNetworkSpecifierServer) DescribeContents(ctx context.Context, r
 }
 
 func (s *EthernetNetworkSpecifierServer) Equals(ctx context.Context, req *pb.EthernetNetworkSpecifierEqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.EthernetNetworkSpecifier{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Equals(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -4172,7 +4172,7 @@ func (s *EthernetNetworkSpecifierServer) Equals(ctx context.Context, req *pb.Eth
 }
 
 func (s *EthernetNetworkSpecifierServer) GetInterfaceName(ctx context.Context, req *pb.GetInterfaceNameRequest) (*pb.GetInterfaceNameResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4186,7 +4186,7 @@ func (s *EthernetNetworkSpecifierServer) GetInterfaceName(ctx context.Context, r
 }
 
 func (s *EthernetNetworkSpecifierServer) HashCode(ctx context.Context, req *pb.EthernetNetworkSpecifierHashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4200,7 +4200,7 @@ func (s *EthernetNetworkSpecifierServer) HashCode(ctx context.Context, req *pb.E
 }
 
 func (s *EthernetNetworkSpecifierServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4214,13 +4214,13 @@ func (s *EthernetNetworkSpecifierServer) ToString(ctx context.Context, req *pb.T
 }
 
 func (s *EthernetNetworkSpecifierServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.EthernetNetworkSpecifier{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -4234,7 +4234,7 @@ type LocalServerSocketServer struct {
 }
 
 func (s *LocalServerSocketServer) NewLocalServerSocket(ctx context.Context, req *pb.NewLocalServerSocketRequest) (*pb.NewLocalServerSocketResponse, error) {
-	obj, err := jnipkg.NewLocalServerSocket(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	obj, err := jnipkg.NewLocalServerSocket(s.Ctx.VM, s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -4249,7 +4249,7 @@ func (s *LocalServerSocketServer) NewLocalServerSocket(ctx context.Context, req 
 }
 
 func (s *LocalServerSocketServer) Accept(ctx context.Context, req *pb.AcceptRequest) (*pb.AcceptResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4272,7 +4272,7 @@ func (s *LocalServerSocketServer) Accept(ctx context.Context, req *pb.AcceptRequ
 }
 
 func (s *LocalServerSocketServer) Close(ctx context.Context, req *pb.LocalServerSocketCloseRequest) (*pb.CloseResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4285,7 +4285,7 @@ func (s *LocalServerSocketServer) Close(ctx context.Context, req *pb.LocalServer
 }
 
 func (s *LocalServerSocketServer) GetFileDescriptor(ctx context.Context, req *pb.GetFileDescriptorRequest) (*pb.GetFileDescriptorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4308,7 +4308,7 @@ func (s *LocalServerSocketServer) GetFileDescriptor(ctx context.Context, req *pb
 }
 
 func (s *LocalServerSocketServer) GetLocalSocketAddress(ctx context.Context, req *pb.GetLocalSocketAddressRequest) (*pb.GetLocalSocketAddressResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4344,7 +4344,7 @@ func (s *IpSecManagerServer) AllocateSecurityParameterIndex1(ctx context.Context
 	}
 	defer mgr.Close()
 
-	result, err := mgr.AllocateSecurityParameterIndex1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.AllocateSecurityParameterIndex1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -4367,7 +4367,7 @@ func (s *IpSecManagerServer) AllocateSecurityParameterIndex2_1(ctx context.Conte
 	}
 	defer mgr.Close()
 
-	result, err := mgr.AllocateSecurityParameterIndex2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
+	result, err := mgr.AllocateSecurityParameterIndex2_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -4390,7 +4390,7 @@ func (s *IpSecManagerServer) ApplyTransportModeTransform3(ctx context.Context, r
 	}
 	defer mgr.Close()
 
-	if err := mgr.ApplyTransportModeTransform3(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.ApplyTransportModeTransform3(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ApplyTransportModeTransform3Response{}, nil
@@ -4403,7 +4403,7 @@ func (s *IpSecManagerServer) ApplyTransportModeTransform3_1(ctx context.Context,
 	}
 	defer mgr.Close()
 
-	if err := mgr.ApplyTransportModeTransform3_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.ApplyTransportModeTransform3_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ApplyTransportModeTransform3_1Response{}, nil
@@ -4416,7 +4416,7 @@ func (s *IpSecManagerServer) ApplyTransportModeTransform3_2(ctx context.Context,
 	}
 	defer mgr.Close()
 
-	if err := mgr.ApplyTransportModeTransform3_2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.ApplyTransportModeTransform3_2(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ApplyTransportModeTransform3_2Response{}, nil
@@ -4475,7 +4475,7 @@ func (s *IpSecManagerServer) RemoveTransportModeTransforms1(ctx context.Context,
 	}
 	defer mgr.Close()
 
-	if err := mgr.RemoveTransportModeTransforms1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RemoveTransportModeTransforms1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveTransportModeTransforms1Response{}, nil
@@ -4488,7 +4488,7 @@ func (s *IpSecManagerServer) RemoveTransportModeTransforms1_1(ctx context.Contex
 	}
 	defer mgr.Close()
 
-	if err := mgr.RemoveTransportModeTransforms1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RemoveTransportModeTransforms1_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveTransportModeTransforms1_1Response{}, nil
@@ -4501,7 +4501,7 @@ func (s *IpSecManagerServer) RemoveTransportModeTransforms1_2(ctx context.Contex
 	}
 	defer mgr.Close()
 
-	if err := mgr.RemoveTransportModeTransforms1_2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RemoveTransportModeTransforms1_2(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveTransportModeTransforms1_2Response{}, nil

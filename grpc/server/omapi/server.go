@@ -25,7 +25,7 @@ type SEServiceServer struct {
 }
 
 func (s *SEServiceServer) NewSEService(ctx context.Context, req *pb.NewSEServiceRequest) (*pb.NewSEServiceResponse, error) {
-	obj, err := jnipkg.NewSEService(s.Ctx.VM, s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
+	obj, err := jnipkg.NewSEService(s.Ctx.VM, s.Ctx.Obj, s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -40,7 +40,7 @@ func (s *SEServiceServer) NewSEService(ctx context.Context, req *pb.NewSEService
 }
 
 func (s *SEServiceServer) GetReaders(ctx context.Context, req *pb.GetReadersRequest) (*pb.GetReadersResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -63,7 +63,7 @@ func (s *SEServiceServer) GetReaders(ctx context.Context, req *pb.GetReadersRequ
 }
 
 func (s *SEServiceServer) GetUiccReader(ctx context.Context, req *pb.GetUiccReaderRequest) (*pb.GetUiccReaderResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -86,7 +86,7 @@ func (s *SEServiceServer) GetUiccReader(ctx context.Context, req *pb.GetUiccRead
 }
 
 func (s *SEServiceServer) GetVersion(ctx context.Context, req *pb.GetVersionRequest) (*pb.GetVersionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -100,7 +100,7 @@ func (s *SEServiceServer) GetVersion(ctx context.Context, req *pb.GetVersionRequ
 }
 
 func (s *SEServiceServer) IsConnected(ctx context.Context, req *pb.IsConnectedRequest) (*pb.IsConnectedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -114,7 +114,7 @@ func (s *SEServiceServer) IsConnected(ctx context.Context, req *pb.IsConnectedRe
 }
 
 func (s *SEServiceServer) Shutdown(ctx context.Context, req *pb.ShutdownRequest) (*pb.ShutdownResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}

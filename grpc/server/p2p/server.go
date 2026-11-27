@@ -29,7 +29,7 @@ func (s *WifiP2pManagerServer) AddExternalApprover(ctx context.Context, req *pb.
 	}
 	defer mgr.Close()
 
-	if err := mgr.AddExternalApprover(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.AddExternalApprover(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddExternalApproverResponse{}, nil
@@ -42,7 +42,7 @@ func (s *WifiP2pManagerServer) AddLocalService(ctx context.Context, req *pb.AddL
 	}
 	defer mgr.Close()
 
-	if err := mgr.AddLocalService(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.AddLocalService(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddLocalServiceResponse{}, nil
@@ -55,7 +55,7 @@ func (s *WifiP2pManagerServer) AddServiceRequest(ctx context.Context, req *pb.Ad
 	}
 	defer mgr.Close()
 
-	if err := mgr.AddServiceRequest(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.AddServiceRequest(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddServiceRequestResponse{}, nil
@@ -68,7 +68,7 @@ func (s *WifiP2pManagerServer) CancelConnect(ctx context.Context, req *pb.Cancel
 	}
 	defer mgr.Close()
 
-	if err := mgr.CancelConnect(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.CancelConnect(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CancelConnectResponse{}, nil
@@ -81,7 +81,7 @@ func (s *WifiP2pManagerServer) ClearLocalServices(ctx context.Context, req *pb.C
 	}
 	defer mgr.Close()
 
-	if err := mgr.ClearLocalServices(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.ClearLocalServices(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ClearLocalServicesResponse{}, nil
@@ -94,7 +94,7 @@ func (s *WifiP2pManagerServer) ClearServiceRequests(ctx context.Context, req *pb
 	}
 	defer mgr.Close()
 
-	if err := mgr.ClearServiceRequests(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.ClearServiceRequests(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ClearServiceRequestsResponse{}, nil
@@ -107,7 +107,7 @@ func (s *WifiP2pManagerServer) Connect(ctx context.Context, req *pb.ConnectReque
 	}
 	defer mgr.Close()
 
-	if err := mgr.Connect(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.Connect(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ConnectResponse{}, nil
@@ -120,7 +120,7 @@ func (s *WifiP2pManagerServer) CreateGroup3(ctx context.Context, req *pb.CreateG
 	}
 	defer mgr.Close()
 
-	if err := mgr.CreateGroup3(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.CreateGroup3(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CreateGroup3Response{}, nil
@@ -133,7 +133,7 @@ func (s *WifiP2pManagerServer) CreateGroup2_1(ctx context.Context, req *pb.Creat
 	}
 	defer mgr.Close()
 
-	if err := mgr.CreateGroup2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.CreateGroup2_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CreateGroup2_1Response{}, nil
@@ -146,7 +146,7 @@ func (s *WifiP2pManagerServer) DiscoverPeers(ctx context.Context, req *pb.Discov
 	}
 	defer mgr.Close()
 
-	if err := mgr.DiscoverPeers(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.DiscoverPeers(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DiscoverPeersResponse{}, nil
@@ -159,7 +159,7 @@ func (s *WifiP2pManagerServer) DiscoverPeersOnSocialChannels(ctx context.Context
 	}
 	defer mgr.Close()
 
-	if err := mgr.DiscoverPeersOnSocialChannels(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.DiscoverPeersOnSocialChannels(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DiscoverPeersOnSocialChannelsResponse{}, nil
@@ -172,7 +172,7 @@ func (s *WifiP2pManagerServer) DiscoverPeersOnSpecificFrequency(ctx context.Cont
 	}
 	defer mgr.Close()
 
-	if err := mgr.DiscoverPeersOnSpecificFrequency(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.DiscoverPeersOnSpecificFrequency(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DiscoverPeersOnSpecificFrequencyResponse{}, nil
@@ -185,7 +185,7 @@ func (s *WifiP2pManagerServer) DiscoverServices(ctx context.Context, req *pb.Dis
 	}
 	defer mgr.Close()
 
-	if err := mgr.DiscoverServices(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.DiscoverServices(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DiscoverServicesResponse{}, nil
@@ -198,7 +198,7 @@ func (s *WifiP2pManagerServer) DiscoverUsdBasedServices(ctx context.Context, req
 	}
 	defer mgr.Close()
 
-	if err := mgr.DiscoverUsdBasedServices(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.DiscoverUsdBasedServices(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DiscoverUsdBasedServicesResponse{}, nil
@@ -211,7 +211,7 @@ func (s *WifiP2pManagerServer) Initialize(ctx context.Context, req *pb.Initializ
 	}
 	defer mgr.Close()
 
-	result, err := mgr.Initialize(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Initialize(s.Ctx.Obj, s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -318,7 +318,7 @@ func (s *WifiP2pManagerServer) RegisterWifiP2PListener(ctx context.Context, req 
 	}
 	defer mgr.Close()
 
-	if err := mgr.RegisterWifiP2pListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RegisterWifiP2pListener(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterWifiP2PListenerResponse{}, nil
@@ -331,7 +331,7 @@ func (s *WifiP2pManagerServer) RemoveClient(ctx context.Context, req *pb.RemoveC
 	}
 	defer mgr.Close()
 
-	if err := mgr.RemoveClient(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RemoveClient(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveClientResponse{}, nil
@@ -344,7 +344,7 @@ func (s *WifiP2pManagerServer) RemoveExternalApprover(ctx context.Context, req *
 	}
 	defer mgr.Close()
 
-	if err := mgr.RemoveExternalApprover(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RemoveExternalApprover(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveExternalApproverResponse{}, nil
@@ -357,7 +357,7 @@ func (s *WifiP2pManagerServer) RemoveGroup(ctx context.Context, req *pb.RemoveGr
 	}
 	defer mgr.Close()
 
-	if err := mgr.RemoveGroup(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RemoveGroup(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveGroupResponse{}, nil
@@ -370,7 +370,7 @@ func (s *WifiP2pManagerServer) RemoveLocalService(ctx context.Context, req *pb.R
 	}
 	defer mgr.Close()
 
-	if err := mgr.RemoveLocalService(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RemoveLocalService(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveLocalServiceResponse{}, nil
@@ -383,7 +383,7 @@ func (s *WifiP2pManagerServer) RemoveServiceRequest(ctx context.Context, req *pb
 	}
 	defer mgr.Close()
 
-	if err := mgr.RemoveServiceRequest(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RemoveServiceRequest(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveServiceRequestResponse{}, nil
@@ -396,7 +396,7 @@ func (s *WifiP2pManagerServer) RequestConnectionInfo(ctx context.Context, req *p
 	}
 	defer mgr.Close()
 
-	if err := mgr.RequestConnectionInfo(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RequestConnectionInfo(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestConnectionInfoResponse{}, nil
@@ -409,7 +409,7 @@ func (s *WifiP2pManagerServer) RequestDeviceInfo(ctx context.Context, req *pb.Re
 	}
 	defer mgr.Close()
 
-	if err := mgr.RequestDeviceInfo(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RequestDeviceInfo(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestDeviceInfoResponse{}, nil
@@ -422,7 +422,7 @@ func (s *WifiP2pManagerServer) RequestDiscoveryState(ctx context.Context, req *p
 	}
 	defer mgr.Close()
 
-	if err := mgr.RequestDiscoveryState(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RequestDiscoveryState(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestDiscoveryStateResponse{}, nil
@@ -435,7 +435,7 @@ func (s *WifiP2pManagerServer) RequestGroupInfo(ctx context.Context, req *pb.Req
 	}
 	defer mgr.Close()
 
-	if err := mgr.RequestGroupInfo(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RequestGroupInfo(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestGroupInfoResponse{}, nil
@@ -448,7 +448,7 @@ func (s *WifiP2pManagerServer) RequestNetworkInfo(ctx context.Context, req *pb.R
 	}
 	defer mgr.Close()
 
-	if err := mgr.RequestNetworkInfo(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RequestNetworkInfo(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestNetworkInfoResponse{}, nil
@@ -461,7 +461,7 @@ func (s *WifiP2pManagerServer) RequestP2PState(ctx context.Context, req *pb.Requ
 	}
 	defer mgr.Close()
 
-	if err := mgr.RequestP2pState(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RequestP2pState(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestP2PStateResponse{}, nil
@@ -474,7 +474,7 @@ func (s *WifiP2pManagerServer) RequestPeers(ctx context.Context, req *pb.Request
 	}
 	defer mgr.Close()
 
-	if err := mgr.RequestPeers(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RequestPeers(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestPeersResponse{}, nil
@@ -487,7 +487,7 @@ func (s *WifiP2pManagerServer) SetConnectionRequestResult4(ctx context.Context, 
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetConnectionRequestResult4(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetConnectionRequestResult4(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetConnectionRequestResult4Response{}, nil
@@ -500,7 +500,7 @@ func (s *WifiP2pManagerServer) SetConnectionRequestResult5_1(ctx context.Context
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetConnectionRequestResult5_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), req.GetArg3(), s.Handles.Get(req.GetArg4(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetConnectionRequestResult5_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), req.GetArg3(), s.Handles.Borrow(req.GetArg4(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetConnectionRequestResult5_1Response{}, nil
@@ -513,7 +513,7 @@ func (s *WifiP2pManagerServer) SetDnsSdResponseListeners(ctx context.Context, re
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetDnsSdResponseListeners(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetDnsSdResponseListeners(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetDnsSdResponseListenersResponse{}, nil
@@ -526,7 +526,7 @@ func (s *WifiP2pManagerServer) SetServiceResponseListener(ctx context.Context, r
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetServiceResponseListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetServiceResponseListener(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetServiceResponseListenerResponse{}, nil
@@ -539,7 +539,7 @@ func (s *WifiP2pManagerServer) SetUpnpServiceResponseListener(ctx context.Contex
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetUpnpServiceResponseListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetUpnpServiceResponseListener(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetUpnpServiceResponseListenerResponse{}, nil
@@ -552,7 +552,7 @@ func (s *WifiP2pManagerServer) SetWfdInfo(ctx context.Context, req *pb.SetWfdInf
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetWfdInfo(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetWfdInfo(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetWfdInfoResponse{}, nil
@@ -565,7 +565,7 @@ func (s *WifiP2pManagerServer) StartListening(ctx context.Context, req *pb.Start
 	}
 	defer mgr.Close()
 
-	if err := mgr.StartListening(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.StartListening(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartListeningResponse{}, nil
@@ -578,7 +578,7 @@ func (s *WifiP2pManagerServer) StartPeerDiscovery(ctx context.Context, req *pb.S
 	}
 	defer mgr.Close()
 
-	if err := mgr.StartPeerDiscovery(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.StartPeerDiscovery(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartPeerDiscoveryResponse{}, nil
@@ -591,7 +591,7 @@ func (s *WifiP2pManagerServer) StartUsdBasedLocalServiceAdvertisement(ctx contex
 	}
 	defer mgr.Close()
 
-	if err := mgr.StartUsdBasedLocalServiceAdvertisement(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.StartUsdBasedLocalServiceAdvertisement(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartUsdBasedLocalServiceAdvertisementResponse{}, nil
@@ -604,7 +604,7 @@ func (s *WifiP2pManagerServer) StopListening(ctx context.Context, req *pb.StopLi
 	}
 	defer mgr.Close()
 
-	if err := mgr.StopListening(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.StopListening(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StopListeningResponse{}, nil
@@ -617,7 +617,7 @@ func (s *WifiP2pManagerServer) StopPeerDiscovery(ctx context.Context, req *pb.St
 	}
 	defer mgr.Close()
 
-	if err := mgr.StopPeerDiscovery(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.StopPeerDiscovery(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StopPeerDiscoveryResponse{}, nil
@@ -630,7 +630,7 @@ func (s *WifiP2pManagerServer) UnregisterWifiP2PListener(ctx context.Context, re
 	}
 	defer mgr.Close()
 
-	if err := mgr.UnregisterWifiP2pListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.UnregisterWifiP2pListener(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterWifiP2PListenerResponse{}, nil

@@ -25,7 +25,7 @@ type AccountAuthenticatorResponseServer struct {
 }
 
 func (s *AccountAuthenticatorResponseServer) NewAccountAuthenticatorResponse(ctx context.Context, req *pb.NewAccountAuthenticatorResponseRequest) (*pb.NewAccountAuthenticatorResponseResponse, error) {
-	obj, err := jnipkg.NewAccountAuthenticatorResponse(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	obj, err := jnipkg.NewAccountAuthenticatorResponse(s.Ctx.VM, s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -40,7 +40,7 @@ func (s *AccountAuthenticatorResponseServer) NewAccountAuthenticatorResponse(ctx
 }
 
 func (s *AccountAuthenticatorResponseServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -54,7 +54,7 @@ func (s *AccountAuthenticatorResponseServer) DescribeContents(ctx context.Contex
 }
 
 func (s *AccountAuthenticatorResponseServer) OnError(ctx context.Context, req *pb.OnErrorRequest) (*pb.OnErrorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -67,7 +67,7 @@ func (s *AccountAuthenticatorResponseServer) OnError(ctx context.Context, req *p
 }
 
 func (s *AccountAuthenticatorResponseServer) OnRequestContinued(ctx context.Context, req *pb.OnRequestContinuedRequest) (*pb.OnRequestContinuedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -80,26 +80,26 @@ func (s *AccountAuthenticatorResponseServer) OnRequestContinued(ctx context.Cont
 }
 
 func (s *AccountAuthenticatorResponseServer) OnResult(ctx context.Context, req *pb.OnResultRequest) (*pb.OnResultResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AccountAuthenticatorResponse{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnResult(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.OnResult(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnResultResponse{}, nil
 }
 
 func (s *AccountAuthenticatorResponseServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AccountAuthenticatorResponse{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -128,7 +128,7 @@ func (s *AuthenticatorDescriptionServer) NewAuthenticatorDescription(ctx context
 }
 
 func (s *AuthenticatorDescriptionServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -142,13 +142,13 @@ func (s *AuthenticatorDescriptionServer) DescribeContents(ctx context.Context, r
 }
 
 func (s *AuthenticatorDescriptionServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AuthenticatorDescription{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Equals(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -156,7 +156,7 @@ func (s *AuthenticatorDescriptionServer) Equals(ctx context.Context, req *pb.Equ
 }
 
 func (s *AuthenticatorDescriptionServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -170,7 +170,7 @@ func (s *AuthenticatorDescriptionServer) HashCode(ctx context.Context, req *pb.H
 }
 
 func (s *AuthenticatorDescriptionServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -184,20 +184,20 @@ func (s *AuthenticatorDescriptionServer) ToString(ctx context.Context, req *pb.T
 }
 
 func (s *AuthenticatorDescriptionServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AuthenticatorDescription{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
 
 func (s *AuthenticatorDescriptionServer) NewKey(ctx context.Context, req *pb.NewKeyRequest) (*pb.NewKeyResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -242,7 +242,7 @@ func (s *AccountAuthenticatorActivityServer) NewAccountAuthenticatorActivity(ctx
 }
 
 func (s *AccountAuthenticatorActivityServer) Finish(ctx context.Context, req *pb.FinishRequest) (*pb.FinishResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -255,13 +255,13 @@ func (s *AccountAuthenticatorActivityServer) Finish(ctx context.Context, req *pb
 }
 
 func (s *AccountAuthenticatorActivityServer) SetAccountAuthenticatorResult(ctx context.Context, req *pb.SetAccountAuthenticatorResultRequest) (*pb.SetAccountAuthenticatorResultResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AccountAuthenticatorActivity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetAccountAuthenticatorResult(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetAccountAuthenticatorResult(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetAccountAuthenticatorResultResponse{}, nil
@@ -275,7 +275,7 @@ type AccountServer struct {
 }
 
 func (s *AccountServer) NewAccount(ctx context.Context, req *pb.NewAccountRequest) (*pb.NewAccountResponse, error) {
-	obj, err := jnipkg.NewAccount(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	obj, err := jnipkg.NewAccount(s.Ctx.VM, s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -290,7 +290,7 @@ func (s *AccountServer) NewAccount(ctx context.Context, req *pb.NewAccountReques
 }
 
 func (s *AccountServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -304,13 +304,13 @@ func (s *AccountServer) DescribeContents(ctx context.Context, req *pb.DescribeCo
 }
 
 func (s *AccountServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Account{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Equals(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -318,7 +318,7 @@ func (s *AccountServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.
 }
 
 func (s *AccountServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -332,7 +332,7 @@ func (s *AccountServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (
 }
 
 func (s *AccountServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -346,13 +346,13 @@ func (s *AccountServer) ToString(ctx context.Context, req *pb.ToStringRequest) (
 }
 
 func (s *AccountServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Account{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -372,7 +372,7 @@ func (s *AccountManagerServer) AddAccountExplicitly(ctx context.Context, req *pb
 	}
 	defer mgr.Close()
 
-	result, err := mgr.AddAccountExplicitly(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.AddAccountExplicitly(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -386,7 +386,7 @@ func (s *AccountManagerServer) BlockingGetAuthToken(ctx context.Context, req *pb
 	}
 	defer mgr.Close()
 
-	result, err := mgr.BlockingGetAuthToken(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2())
+	result, err := mgr.BlockingGetAuthToken(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -400,7 +400,7 @@ func (s *AccountManagerServer) ClearPassword(ctx context.Context, req *pb.ClearP
 	}
 	defer mgr.Close()
 
-	if err := mgr.ClearPassword(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.ClearPassword(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ClearPasswordResponse{}, nil
@@ -413,7 +413,7 @@ func (s *AccountManagerServer) GetAccountVisibility(ctx context.Context, req *pb
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetAccountVisibility(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
+	result, err := mgr.GetAccountVisibility(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -519,7 +519,7 @@ func (s *AccountManagerServer) GetPassword(ctx context.Context, req *pb.GetPassw
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetPassword(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.GetPassword(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -533,7 +533,7 @@ func (s *AccountManagerServer) GetPreviousName(ctx context.Context, req *pb.GetP
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetPreviousName(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.GetPreviousName(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -547,7 +547,7 @@ func (s *AccountManagerServer) GetUserData(ctx context.Context, req *pb.GetUserD
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetUserData(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
+	result, err := mgr.GetUserData(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -574,7 +574,7 @@ func (s *AccountManagerServer) NotifyAccountAuthenticated(ctx context.Context, r
 	}
 	defer mgr.Close()
 
-	result, err := mgr.NotifyAccountAuthenticated(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.NotifyAccountAuthenticated(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -588,7 +588,7 @@ func (s *AccountManagerServer) PeekAuthToken(ctx context.Context, req *pb.PeekAu
 	}
 	defer mgr.Close()
 
-	result, err := mgr.PeekAuthToken(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
+	result, err := mgr.PeekAuthToken(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -602,7 +602,7 @@ func (s *AccountManagerServer) RemoveAccountExplicitly(ctx context.Context, req 
 	}
 	defer mgr.Close()
 
-	result, err := mgr.RemoveAccountExplicitly(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.RemoveAccountExplicitly(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -616,7 +616,7 @@ func (s *AccountManagerServer) RemoveOnAccountsUpdatedListener(ctx context.Conte
 	}
 	defer mgr.Close()
 
-	if err := mgr.RemoveOnAccountsUpdatedListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RemoveOnAccountsUpdatedListener(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveOnAccountsUpdatedListenerResponse{}, nil
@@ -629,7 +629,7 @@ func (s *AccountManagerServer) SetAccountVisibility(ctx context.Context, req *pb
 	}
 	defer mgr.Close()
 
-	result, err := mgr.SetAccountVisibility(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2())
+	result, err := mgr.SetAccountVisibility(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -643,7 +643,7 @@ func (s *AccountManagerServer) SetAuthToken(ctx context.Context, req *pb.SetAuth
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetAuthToken(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2()); err != nil {
+	if err := mgr.SetAuthToken(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetAuthTokenResponse{}, nil
@@ -656,7 +656,7 @@ func (s *AccountManagerServer) SetPassword(ctx context.Context, req *pb.SetPassw
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetPassword(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.SetPassword(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPasswordResponse{}, nil
@@ -669,7 +669,7 @@ func (s *AccountManagerServer) SetUserData(ctx context.Context, req *pb.SetUserD
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetUserData(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2()); err != nil {
+	if err := mgr.SetUserData(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetUserDataResponse{}, nil

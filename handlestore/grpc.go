@@ -31,9 +31,11 @@ type EnvRunner interface {
 // StreamScopeInterceptor on the same server and HandleStore: the
 // interceptors create their call and stream scopes under the connection
 // scope it adds, and ScopeFrom panics in any RPC served without them.
-// gRPC reports ConnEnd without waiting for running handlers; their open
-// call and stream scopes defer the connection scope's release until they
-// settle.
+// gRPC cancels the connection's streams and reports ConnEnd without
+// waiting for running handlers. The connection scope is released at once:
+// a handler's later lookups of its handles return nil, while the objects
+// it already borrowed stay valid until its own call or stream scope is
+// released.
 //
 // Example: grpc.StatsHandler(&handlestore.ConnScopeHandler{VM: vm, Handles: handles}).
 type ConnScopeHandler struct {
@@ -121,42 +123,60 @@ func UnaryScopeInterceptor(
 		_ *grpc.UnaryServerInfo,
 		handler grpc.UnaryHandler,
 	) (any, error) {
-		if err := ctx.Err(); err != nil {
-			return nil, status.FromContextError(err).Err()
-		}
-		scope := handles.NewScope(ScopeFrom(ctx))
-		resp, err := handler(WithScope(ctx, scope), req)
-		// Read once: the same value decides both the settle and the reply,
-		// so a committed call is never answered as cancelled.
-		ctxErr := ctx.Err()
-		keep := err == nil && ctxErr == nil
-		if doErr := vm.Do(
-			// settleCall commits or releases the call scope.
-			//
-			// Example: run once per finished unary call.
-			func(env *jni.Env) error {
-				if keep {
-					handles.CommitScope(env, scope)
-				} else {
-					handles.ReleaseScope(env, scope)
-				}
-				return nil
-			},
-		); doErr != nil {
-			if err != nil {
-				slog.WarnContext(ctx, "handlestore: release call scope", "error", doErr)
-				return nil, err
+		return RunCallScope(ctx, vm, handles, req, handler)
+	}
+}
+
+// RunCallScope runs handler in a new call scope, child of the scope ctx
+// carries, with UnaryScopeInterceptor's rules: a done ctx is refused; a
+// failed or cancelled call has its handles released and returns its error
+// (the context's status when cancelled); a successful call's handles are
+// committed to the parent scope.
+//
+// Example: a batch RPC runs each of its ops through RunCallScope so every
+// op gets the same handle lifetime as a standalone call.
+func RunCallScope(
+	ctx context.Context,
+	vm EnvRunner,
+	handles *HandleStore,
+	req any,
+	handler grpc.UnaryHandler,
+) (any, error) {
+	if err := ctx.Err(); err != nil {
+		return nil, status.FromContextError(err).Err()
+	}
+	scope := handles.NewScope(ScopeFrom(ctx))
+	resp, err := handler(WithScope(ctx, scope), req)
+	// Read once: the same value decides both the settle and the reply,
+	// so a committed call is never answered as cancelled.
+	ctxErr := ctx.Err()
+	keep := err == nil && ctxErr == nil
+	if doErr := vm.Do(
+		// settleCall commits or releases the call scope.
+		//
+		// Example: run once per finished call.
+		func(env *jni.Env) error {
+			if keep {
+				handles.CommitScope(env, scope)
+			} else {
+				handles.ReleaseScope(env, scope)
 			}
-			return nil, status.Errorf(codes.Internal, "settle call handles: %v", doErr)
-		}
+			return nil
+		},
+	); doErr != nil {
 		if err != nil {
+			slog.WarnContext(ctx, "handlestore: release call scope", "error", doErr)
 			return nil, err
 		}
-		if ctxErr != nil {
-			return nil, status.FromContextError(ctxErr).Err()
-		}
-		return resp, nil
+		return nil, status.Errorf(codes.Internal, "settle call handles: %v", doErr)
 	}
+	if err != nil {
+		return nil, err
+	}
+	if ctxErr != nil {
+		return nil, status.FromContextError(ctxErr).Err()
+	}
+	return resp, nil
 }
 
 // StreamScopeInterceptor gives each stream its own scope, child of the

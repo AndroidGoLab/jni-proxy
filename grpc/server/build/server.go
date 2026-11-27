@@ -40,7 +40,7 @@ func (s *BuildServer) NewBuild(ctx context.Context, req *pb.NewBuildRequest) (*p
 }
 
 func (s *BuildServer) GetFingerprintedPartitions(ctx context.Context, req *pb.GetFingerprintedPartitionsRequest) (*pb.GetFingerprintedPartitionsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -63,7 +63,7 @@ func (s *BuildServer) GetFingerprintedPartitions(ctx context.Context, req *pb.Ge
 }
 
 func (s *BuildServer) GetMajorSdkVersion(ctx context.Context, req *pb.GetMajorSdkVersionRequest) (*pb.GetMajorSdkVersionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -77,7 +77,7 @@ func (s *BuildServer) GetMajorSdkVersion(ctx context.Context, req *pb.GetMajorSd
 }
 
 func (s *BuildServer) GetMinorSdkVersion(ctx context.Context, req *pb.GetMinorSdkVersionRequest) (*pb.GetMinorSdkVersionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -91,7 +91,7 @@ func (s *BuildServer) GetMinorSdkVersion(ctx context.Context, req *pb.GetMinorSd
 }
 
 func (s *BuildServer) GetRadioVersion(ctx context.Context, req *pb.GetRadioVersionRequest) (*pb.GetRadioVersionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -105,7 +105,7 @@ func (s *BuildServer) GetRadioVersion(ctx context.Context, req *pb.GetRadioVersi
 }
 
 func (s *BuildServer) GetSerial(ctx context.Context, req *pb.GetSerialRequest) (*pb.GetSerialResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}

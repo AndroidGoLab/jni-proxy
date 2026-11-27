@@ -25,7 +25,7 @@ type X509TrustManagerExtensionsServer struct {
 }
 
 func (s *X509TrustManagerExtensionsServer) NewX509TrustManagerExtensions(ctx context.Context, req *pb.NewX509TrustManagerExtensionsRequest) (*pb.NewX509TrustManagerExtensionsResponse, error) {
-	obj, err := jnipkg.NewX509TrustManagerExtensions(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	obj, err := jnipkg.NewX509TrustManagerExtensions(s.Ctx.VM, s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -40,13 +40,13 @@ func (s *X509TrustManagerExtensionsServer) NewX509TrustManagerExtensions(ctx con
 }
 
 func (s *X509TrustManagerExtensionsServer) CheckServerTrusted5(ctx context.Context, req *pb.CheckServerTrusted5Request) (*pb.CheckServerTrusted5Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.X509TrustManagerExtensions{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.CheckServerTrusted5(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), req.GetArg4())
+	result, err := mgr.CheckServerTrusted5(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), req.GetArg4())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -63,13 +63,13 @@ func (s *X509TrustManagerExtensionsServer) CheckServerTrusted5(ctx context.Conte
 }
 
 func (s *X509TrustManagerExtensionsServer) CheckServerTrusted3_1(ctx context.Context, req *pb.CheckServerTrusted3_1Request) (*pb.CheckServerTrusted3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.X509TrustManagerExtensions{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.CheckServerTrusted3_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2())
+	result, err := mgr.CheckServerTrusted3_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -86,7 +86,7 @@ func (s *X509TrustManagerExtensionsServer) CheckServerTrusted3_1(ctx context.Con
 }
 
 func (s *X509TrustManagerExtensionsServer) IsSameTrustConfiguration(ctx context.Context, req *pb.IsSameTrustConfigurationRequest) (*pb.IsSameTrustConfigurationResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -100,13 +100,13 @@ func (s *X509TrustManagerExtensionsServer) IsSameTrustConfiguration(ctx context.
 }
 
 func (s *X509TrustManagerExtensionsServer) IsUserAddedCertificate(ctx context.Context, req *pb.IsUserAddedCertificateRequest) (*pb.IsUserAddedCertificateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.X509TrustManagerExtensions{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.IsUserAddedCertificate(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.IsUserAddedCertificate(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -121,7 +121,7 @@ type SslErrorServer struct {
 }
 
 func (s *SslErrorServer) NewSslError(ctx context.Context, req *pb.NewSslErrorRequest) (*pb.NewSslErrorResponse, error) {
-	obj, err := jnipkg.NewSslError(s.Ctx.VM, req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
+	obj, err := jnipkg.NewSslError(s.Ctx.VM, req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -136,7 +136,7 @@ func (s *SslErrorServer) NewSslError(ctx context.Context, req *pb.NewSslErrorReq
 }
 
 func (s *SslErrorServer) AddError(ctx context.Context, req *pb.AddErrorRequest) (*pb.AddErrorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -150,7 +150,7 @@ func (s *SslErrorServer) AddError(ctx context.Context, req *pb.AddErrorRequest) 
 }
 
 func (s *SslErrorServer) GetCertificate(ctx context.Context, req *pb.GetCertificateRequest) (*pb.GetCertificateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -173,7 +173,7 @@ func (s *SslErrorServer) GetCertificate(ctx context.Context, req *pb.GetCertific
 }
 
 func (s *SslErrorServer) GetPrimaryError(ctx context.Context, req *pb.GetPrimaryErrorRequest) (*pb.GetPrimaryErrorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -187,7 +187,7 @@ func (s *SslErrorServer) GetPrimaryError(ctx context.Context, req *pb.GetPrimary
 }
 
 func (s *SslErrorServer) GetUrl(ctx context.Context, req *pb.GetUrlRequest) (*pb.GetUrlResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -201,7 +201,7 @@ func (s *SslErrorServer) GetUrl(ctx context.Context, req *pb.GetUrlRequest) (*pb
 }
 
 func (s *SslErrorServer) HasError(ctx context.Context, req *pb.HasErrorRequest) (*pb.HasErrorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -215,7 +215,7 @@ func (s *SslErrorServer) HasError(ctx context.Context, req *pb.HasErrorRequest) 
 }
 
 func (s *SslErrorServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -251,7 +251,7 @@ func (s *SslCertificateServer) NewSslCertificate(ctx context.Context, req *pb.Ne
 }
 
 func (s *SslCertificateServer) GetIssuedBy(ctx context.Context, req *pb.GetIssuedByRequest) (*pb.GetIssuedByResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -274,7 +274,7 @@ func (s *SslCertificateServer) GetIssuedBy(ctx context.Context, req *pb.GetIssue
 }
 
 func (s *SslCertificateServer) GetIssuedTo(ctx context.Context, req *pb.GetIssuedToRequest) (*pb.GetIssuedToResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -297,7 +297,7 @@ func (s *SslCertificateServer) GetIssuedTo(ctx context.Context, req *pb.GetIssue
 }
 
 func (s *SslCertificateServer) GetValidNotAfter(ctx context.Context, req *pb.GetValidNotAfterRequest) (*pb.GetValidNotAfterResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -311,7 +311,7 @@ func (s *SslCertificateServer) GetValidNotAfter(ctx context.Context, req *pb.Get
 }
 
 func (s *SslCertificateServer) GetValidNotAfterDate(ctx context.Context, req *pb.GetValidNotAfterDateRequest) (*pb.GetValidNotAfterDateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -334,7 +334,7 @@ func (s *SslCertificateServer) GetValidNotAfterDate(ctx context.Context, req *pb
 }
 
 func (s *SslCertificateServer) GetValidNotBefore(ctx context.Context, req *pb.GetValidNotBeforeRequest) (*pb.GetValidNotBeforeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -348,7 +348,7 @@ func (s *SslCertificateServer) GetValidNotBefore(ctx context.Context, req *pb.Ge
 }
 
 func (s *SslCertificateServer) GetValidNotBeforeDate(ctx context.Context, req *pb.GetValidNotBeforeDateRequest) (*pb.GetValidNotBeforeDateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -371,7 +371,7 @@ func (s *SslCertificateServer) GetValidNotBeforeDate(ctx context.Context, req *p
 }
 
 func (s *SslCertificateServer) GetX509Certificate(ctx context.Context, req *pb.GetX509CertificateRequest) (*pb.GetX509CertificateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -394,7 +394,7 @@ func (s *SslCertificateServer) GetX509Certificate(ctx context.Context, req *pb.G
 }
 
 func (s *SslCertificateServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -408,13 +408,13 @@ func (s *SslCertificateServer) ToString(ctx context.Context, req *pb.ToStringReq
 }
 
 func (s *SslCertificateServer) RestoreState(ctx context.Context, req *pb.RestoreStateRequest) (*pb.RestoreStateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SslCertificate{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.RestoreState(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.RestoreState(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -431,13 +431,13 @@ func (s *SslCertificateServer) RestoreState(ctx context.Context, req *pb.Restore
 }
 
 func (s *SslCertificateServer) SaveState(ctx context.Context, req *pb.SaveStateRequest) (*pb.SaveStateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SslCertificate{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.SaveState(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.SaveState(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}

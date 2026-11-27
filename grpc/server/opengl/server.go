@@ -40,72 +40,72 @@ func (s *ETC1Server) NewETC1(ctx context.Context, req *pb.NewETC1Request) (*pb.N
 }
 
 func (s *ETC1Server) DecodeBlock(ctx context.Context, req *pb.DecodeBlockRequest) (*pb.DecodeBlockResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ETC1{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.DecodeBlock(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.DecodeBlock(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DecodeBlockResponse{}, nil
 }
 
 func (s *ETC1Server) DecodeImage(ctx context.Context, req *pb.DecodeImageRequest) (*pb.DecodeImageResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ETC1{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.DecodeImage(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5()); err != nil {
+	if err := mgr.DecodeImage(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DecodeImageResponse{}, nil
 }
 
 func (s *ETC1Server) EncodeBlock(ctx context.Context, req *pb.EncodeBlockRequest) (*pb.EncodeBlockResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ETC1{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.EncodeBlock(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.EncodeBlock(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EncodeBlockResponse{}, nil
 }
 
 func (s *ETC1Server) EncodeImage(ctx context.Context, req *pb.EncodeImageRequest) (*pb.EncodeImageResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ETC1{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.EncodeImage(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), s.Handles.Get(req.GetArg5(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.EncodeImage(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), s.Handles.Borrow(req.GetArg5(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EncodeImageResponse{}, nil
 }
 
 func (s *ETC1Server) FormatHeader(ctx context.Context, req *pb.FormatHeaderRequest) (*pb.FormatHeaderResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ETC1{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.FormatHeader(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2()); err != nil {
+	if err := mgr.FormatHeader(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.FormatHeaderResponse{}, nil
 }
 
 func (s *ETC1Server) GetEncodedDataSize(ctx context.Context, req *pb.GetEncodedDataSizeRequest) (*pb.GetEncodedDataSizeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -119,13 +119,13 @@ func (s *ETC1Server) GetEncodedDataSize(ctx context.Context, req *pb.GetEncodedD
 }
 
 func (s *ETC1Server) GetHeight(ctx context.Context, req *pb.GetHeightRequest) (*pb.GetHeightResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ETC1{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GetHeight(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.GetHeight(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -133,13 +133,13 @@ func (s *ETC1Server) GetHeight(ctx context.Context, req *pb.GetHeightRequest) (*
 }
 
 func (s *ETC1Server) GetWidth(ctx context.Context, req *pb.GetWidthRequest) (*pb.GetWidthResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ETC1{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GetWidth(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.GetWidth(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -147,13 +147,13 @@ func (s *ETC1Server) GetWidth(ctx context.Context, req *pb.GetWidthRequest) (*pb
 }
 
 func (s *ETC1Server) IsValid(ctx context.Context, req *pb.IsValidRequest) (*pb.IsValidResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ETC1{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.IsValid(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.IsValid(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -183,26 +183,26 @@ func (s *VisibilityServer) NewVisibility(ctx context.Context, req *pb.NewVisibil
 }
 
 func (s *VisibilityServer) ComputeBoundingSphere(ctx context.Context, req *pb.ComputeBoundingSphereRequest) (*pb.ComputeBoundingSphereResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Visibility{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.ComputeBoundingSphere(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4()); err != nil {
+	if err := mgr.ComputeBoundingSphere(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ComputeBoundingSphereResponse{}, nil
 }
 
 func (s *VisibilityServer) FrustumCullSpheres(ctx context.Context, req *pb.FrustumCullSpheresRequest) (*pb.FrustumCullSpheresResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Visibility{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.FrustumCullSpheres(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), req.GetArg4(), s.Handles.Get(req.GetArg5(), handlestore.ScopeFrom(ctx)), req.GetArg6(), req.GetArg7())
+	result, err := mgr.FrustumCullSpheres(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), req.GetArg4(), s.Handles.Borrow(req.GetArg5(), handlestore.ScopeFrom(ctx)), req.GetArg6(), req.GetArg7())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -210,13 +210,13 @@ func (s *VisibilityServer) FrustumCullSpheres(ctx context.Context, req *pb.Frust
 }
 
 func (s *VisibilityServer) VisibilityTest(ctx context.Context, req *pb.VisibilityTestRequest) (*pb.VisibilityTestResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Visibility{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.VisibilityTest(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), s.Handles.Get(req.GetArg4(), handlestore.ScopeFrom(ctx)), req.GetArg5(), req.GetArg6())
+	result, err := mgr.VisibilityTest(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), s.Handles.Borrow(req.GetArg4(), handlestore.ScopeFrom(ctx)), req.GetArg5(), req.GetArg6())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -246,7 +246,7 @@ func (s *GLES11Server) NewGLES11(ctx context.Context, req *pb.NewGLES11Request) 
 }
 
 func (s *GLES11Server) GlBindBuffer(ctx context.Context, req *pb.GlBindBufferRequest) (*pb.GlBindBufferResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -259,85 +259,85 @@ func (s *GLES11Server) GlBindBuffer(ctx context.Context, req *pb.GlBindBufferReq
 }
 
 func (s *GLES11Server) GlBufferData(ctx context.Context, req *pb.GlBufferDataRequest) (*pb.GlBufferDataResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlBufferData(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlBufferData(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlBufferDataResponse{}, nil
 }
 
 func (s *GLES11Server) GlBufferSubData(ctx context.Context, req *pb.GlBufferSubDataRequest) (*pb.GlBufferSubDataResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlBufferSubData(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlBufferSubData(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlBufferSubDataResponse{}, nil
 }
 
 func (s *GLES11Server) GlClipPlanef3(ctx context.Context, req *pb.GlClipPlanef3Request) (*pb.GlClipPlanef3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlClipPlanef3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlClipPlanef3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlClipPlanef3Response{}, nil
 }
 
 func (s *GLES11Server) GlClipPlanef2_1(ctx context.Context, req *pb.GlClipPlanef2_1Request) (*pb.GlClipPlanef2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlClipPlanef2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlClipPlanef2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlClipPlanef2_1Response{}, nil
 }
 
 func (s *GLES11Server) GlClipPlanex3(ctx context.Context, req *pb.GlClipPlanex3Request) (*pb.GlClipPlanex3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlClipPlanex3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlClipPlanex3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlClipPlanex3Response{}, nil
 }
 
 func (s *GLES11Server) GlClipPlanex2_1(ctx context.Context, req *pb.GlClipPlanex2_1Request) (*pb.GlClipPlanex2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlClipPlanex2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlClipPlanex2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlClipPlanex2_1Response{}, nil
 }
 
 func (s *GLES11Server) GlColor4Ub(ctx context.Context, req *pb.GlColor4UbRequest) (*pb.GlColor4UbResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -350,7 +350,7 @@ func (s *GLES11Server) GlColor4Ub(ctx context.Context, req *pb.GlColor4UbRequest
 }
 
 func (s *GLES11Server) GlColorPointer(ctx context.Context, req *pb.GlColorPointerRequest) (*pb.GlColorPointerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -363,33 +363,33 @@ func (s *GLES11Server) GlColorPointer(ctx context.Context, req *pb.GlColorPointe
 }
 
 func (s *GLES11Server) GlDeleteBuffers3(ctx context.Context, req *pb.GlDeleteBuffers3Request) (*pb.GlDeleteBuffers3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlDeleteBuffers3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlDeleteBuffers3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlDeleteBuffers3Response{}, nil
 }
 
 func (s *GLES11Server) GlDeleteBuffers2_1(ctx context.Context, req *pb.GlDeleteBuffers2_1Request) (*pb.GlDeleteBuffers2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlDeleteBuffers2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlDeleteBuffers2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlDeleteBuffers2_1Response{}, nil
 }
 
 func (s *GLES11Server) GlDrawElements(ctx context.Context, req *pb.GlDrawElementsRequest) (*pb.GlDrawElementsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -402,449 +402,449 @@ func (s *GLES11Server) GlDrawElements(ctx context.Context, req *pb.GlDrawElement
 }
 
 func (s *GLES11Server) GlGenBuffers3(ctx context.Context, req *pb.GlGenBuffers3Request) (*pb.GlGenBuffers3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGenBuffers3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlGenBuffers3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGenBuffers3Response{}, nil
 }
 
 func (s *GLES11Server) GlGenBuffers2_1(ctx context.Context, req *pb.GlGenBuffers2_1Request) (*pb.GlGenBuffers2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGenBuffers2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGenBuffers2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGenBuffers2_1Response{}, nil
 }
 
 func (s *GLES11Server) GlGetBooleanv3(ctx context.Context, req *pb.GlGetBooleanv3Request) (*pb.GlGetBooleanv3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetBooleanv3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlGetBooleanv3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetBooleanv3Response{}, nil
 }
 
 func (s *GLES11Server) GlGetBooleanv2_1(ctx context.Context, req *pb.GlGetBooleanv2_1Request) (*pb.GlGetBooleanv2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetBooleanv2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetBooleanv2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetBooleanv2_1Response{}, nil
 }
 
 func (s *GLES11Server) GlGetBufferParameteriv4(ctx context.Context, req *pb.GlGetBufferParameteriv4Request) (*pb.GlGetBufferParameteriv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetBufferParameteriv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlGetBufferParameteriv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetBufferParameteriv4Response{}, nil
 }
 
 func (s *GLES11Server) GlGetBufferParameteriv3_1(ctx context.Context, req *pb.GlGetBufferParameteriv3_1Request) (*pb.GlGetBufferParameteriv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetBufferParameteriv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetBufferParameteriv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetBufferParameteriv3_1Response{}, nil
 }
 
 func (s *GLES11Server) GlGetClipPlanef3(ctx context.Context, req *pb.GlGetClipPlanef3Request) (*pb.GlGetClipPlanef3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetClipPlanef3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlGetClipPlanef3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetClipPlanef3Response{}, nil
 }
 
 func (s *GLES11Server) GlGetClipPlanef2_1(ctx context.Context, req *pb.GlGetClipPlanef2_1Request) (*pb.GlGetClipPlanef2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetClipPlanef2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetClipPlanef2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetClipPlanef2_1Response{}, nil
 }
 
 func (s *GLES11Server) GlGetClipPlanex3(ctx context.Context, req *pb.GlGetClipPlanex3Request) (*pb.GlGetClipPlanex3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetClipPlanex3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlGetClipPlanex3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetClipPlanex3Response{}, nil
 }
 
 func (s *GLES11Server) GlGetClipPlanex2_1(ctx context.Context, req *pb.GlGetClipPlanex2_1Request) (*pb.GlGetClipPlanex2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetClipPlanex2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetClipPlanex2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetClipPlanex2_1Response{}, nil
 }
 
 func (s *GLES11Server) GlGetFixedv3(ctx context.Context, req *pb.GlGetFixedv3Request) (*pb.GlGetFixedv3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetFixedv3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlGetFixedv3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetFixedv3Response{}, nil
 }
 
 func (s *GLES11Server) GlGetFixedv2_1(ctx context.Context, req *pb.GlGetFixedv2_1Request) (*pb.GlGetFixedv2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetFixedv2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetFixedv2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetFixedv2_1Response{}, nil
 }
 
 func (s *GLES11Server) GlGetFloatv3(ctx context.Context, req *pb.GlGetFloatv3Request) (*pb.GlGetFloatv3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetFloatv3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlGetFloatv3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetFloatv3Response{}, nil
 }
 
 func (s *GLES11Server) GlGetFloatv2_1(ctx context.Context, req *pb.GlGetFloatv2_1Request) (*pb.GlGetFloatv2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetFloatv2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetFloatv2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetFloatv2_1Response{}, nil
 }
 
 func (s *GLES11Server) GlGetLightfv4(ctx context.Context, req *pb.GlGetLightfv4Request) (*pb.GlGetLightfv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetLightfv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlGetLightfv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetLightfv4Response{}, nil
 }
 
 func (s *GLES11Server) GlGetLightfv3_1(ctx context.Context, req *pb.GlGetLightfv3_1Request) (*pb.GlGetLightfv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetLightfv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetLightfv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetLightfv3_1Response{}, nil
 }
 
 func (s *GLES11Server) GlGetLightxv4(ctx context.Context, req *pb.GlGetLightxv4Request) (*pb.GlGetLightxv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetLightxv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlGetLightxv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetLightxv4Response{}, nil
 }
 
 func (s *GLES11Server) GlGetLightxv3_1(ctx context.Context, req *pb.GlGetLightxv3_1Request) (*pb.GlGetLightxv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetLightxv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetLightxv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetLightxv3_1Response{}, nil
 }
 
 func (s *GLES11Server) GlGetMaterialfv4(ctx context.Context, req *pb.GlGetMaterialfv4Request) (*pb.GlGetMaterialfv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetMaterialfv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlGetMaterialfv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetMaterialfv4Response{}, nil
 }
 
 func (s *GLES11Server) GlGetMaterialfv3_1(ctx context.Context, req *pb.GlGetMaterialfv3_1Request) (*pb.GlGetMaterialfv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetMaterialfv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetMaterialfv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetMaterialfv3_1Response{}, nil
 }
 
 func (s *GLES11Server) GlGetMaterialxv4(ctx context.Context, req *pb.GlGetMaterialxv4Request) (*pb.GlGetMaterialxv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetMaterialxv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlGetMaterialxv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetMaterialxv4Response{}, nil
 }
 
 func (s *GLES11Server) GlGetMaterialxv3_1(ctx context.Context, req *pb.GlGetMaterialxv3_1Request) (*pb.GlGetMaterialxv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetMaterialxv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetMaterialxv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetMaterialxv3_1Response{}, nil
 }
 
 func (s *GLES11Server) GlGetTexEnvfv4(ctx context.Context, req *pb.GlGetTexEnvfv4Request) (*pb.GlGetTexEnvfv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetTexEnvfv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlGetTexEnvfv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetTexEnvfv4Response{}, nil
 }
 
 func (s *GLES11Server) GlGetTexEnvfv3_1(ctx context.Context, req *pb.GlGetTexEnvfv3_1Request) (*pb.GlGetTexEnvfv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetTexEnvfv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetTexEnvfv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetTexEnvfv3_1Response{}, nil
 }
 
 func (s *GLES11Server) GlGetTexEnviv4(ctx context.Context, req *pb.GlGetTexEnviv4Request) (*pb.GlGetTexEnviv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetTexEnviv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlGetTexEnviv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetTexEnviv4Response{}, nil
 }
 
 func (s *GLES11Server) GlGetTexEnviv3_1(ctx context.Context, req *pb.GlGetTexEnviv3_1Request) (*pb.GlGetTexEnviv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetTexEnviv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetTexEnviv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetTexEnviv3_1Response{}, nil
 }
 
 func (s *GLES11Server) GlGetTexEnvxv4(ctx context.Context, req *pb.GlGetTexEnvxv4Request) (*pb.GlGetTexEnvxv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetTexEnvxv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlGetTexEnvxv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetTexEnvxv4Response{}, nil
 }
 
 func (s *GLES11Server) GlGetTexEnvxv3_1(ctx context.Context, req *pb.GlGetTexEnvxv3_1Request) (*pb.GlGetTexEnvxv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetTexEnvxv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetTexEnvxv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetTexEnvxv3_1Response{}, nil
 }
 
 func (s *GLES11Server) GlGetTexParameterfv4(ctx context.Context, req *pb.GlGetTexParameterfv4Request) (*pb.GlGetTexParameterfv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetTexParameterfv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlGetTexParameterfv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetTexParameterfv4Response{}, nil
 }
 
 func (s *GLES11Server) GlGetTexParameterfv3_1(ctx context.Context, req *pb.GlGetTexParameterfv3_1Request) (*pb.GlGetTexParameterfv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetTexParameterfv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetTexParameterfv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetTexParameterfv3_1Response{}, nil
 }
 
 func (s *GLES11Server) GlGetTexParameteriv4(ctx context.Context, req *pb.GlGetTexParameteriv4Request) (*pb.GlGetTexParameteriv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetTexParameteriv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlGetTexParameteriv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetTexParameteriv4Response{}, nil
 }
 
 func (s *GLES11Server) GlGetTexParameteriv3_1(ctx context.Context, req *pb.GlGetTexParameteriv3_1Request) (*pb.GlGetTexParameteriv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetTexParameteriv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetTexParameteriv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetTexParameteriv3_1Response{}, nil
 }
 
 func (s *GLES11Server) GlGetTexParameterxv4(ctx context.Context, req *pb.GlGetTexParameterxv4Request) (*pb.GlGetTexParameterxv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetTexParameterxv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlGetTexParameterxv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetTexParameterxv4Response{}, nil
 }
 
 func (s *GLES11Server) GlGetTexParameterxv3_1(ctx context.Context, req *pb.GlGetTexParameterxv3_1Request) (*pb.GlGetTexParameterxv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetTexParameterxv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetTexParameterxv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetTexParameterxv3_1Response{}, nil
 }
 
 func (s *GLES11Server) GlIsBuffer(ctx context.Context, req *pb.GlIsBufferRequest) (*pb.GlIsBufferResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -858,7 +858,7 @@ func (s *GLES11Server) GlIsBuffer(ctx context.Context, req *pb.GlIsBufferRequest
 }
 
 func (s *GLES11Server) GlIsEnabled(ctx context.Context, req *pb.GlIsEnabledRequest) (*pb.GlIsEnabledResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -872,7 +872,7 @@ func (s *GLES11Server) GlIsEnabled(ctx context.Context, req *pb.GlIsEnabledReque
 }
 
 func (s *GLES11Server) GlIsTexture(ctx context.Context, req *pb.GlIsTextureRequest) (*pb.GlIsTextureResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -886,7 +886,7 @@ func (s *GLES11Server) GlIsTexture(ctx context.Context, req *pb.GlIsTextureReque
 }
 
 func (s *GLES11Server) GlNormalPointer(ctx context.Context, req *pb.GlNormalPointerRequest) (*pb.GlNormalPointerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -899,7 +899,7 @@ func (s *GLES11Server) GlNormalPointer(ctx context.Context, req *pb.GlNormalPoin
 }
 
 func (s *GLES11Server) GlPointParameterf(ctx context.Context, req *pb.GlPointParameterfRequest) (*pb.GlPointParameterfResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -912,33 +912,33 @@ func (s *GLES11Server) GlPointParameterf(ctx context.Context, req *pb.GlPointPar
 }
 
 func (s *GLES11Server) GlPointParameterfv3(ctx context.Context, req *pb.GlPointParameterfv3Request) (*pb.GlPointParameterfv3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlPointParameterfv3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlPointParameterfv3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlPointParameterfv3Response{}, nil
 }
 
 func (s *GLES11Server) GlPointParameterfv2_1(ctx context.Context, req *pb.GlPointParameterfv2_1Request) (*pb.GlPointParameterfv2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlPointParameterfv2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlPointParameterfv2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlPointParameterfv2_1Response{}, nil
 }
 
 func (s *GLES11Server) GlPointParameterx(ctx context.Context, req *pb.GlPointParameterxRequest) (*pb.GlPointParameterxResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -951,46 +951,46 @@ func (s *GLES11Server) GlPointParameterx(ctx context.Context, req *pb.GlPointPar
 }
 
 func (s *GLES11Server) GlPointParameterxv3(ctx context.Context, req *pb.GlPointParameterxv3Request) (*pb.GlPointParameterxv3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlPointParameterxv3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlPointParameterxv3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlPointParameterxv3Response{}, nil
 }
 
 func (s *GLES11Server) GlPointParameterxv2_1(ctx context.Context, req *pb.GlPointParameterxv2_1Request) (*pb.GlPointParameterxv2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlPointParameterxv2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlPointParameterxv2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlPointParameterxv2_1Response{}, nil
 }
 
 func (s *GLES11Server) GlPointSizePointerOES(ctx context.Context, req *pb.GlPointSizePointerOESRequest) (*pb.GlPointSizePointerOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlPointSizePointerOES(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlPointSizePointerOES(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlPointSizePointerOESResponse{}, nil
 }
 
 func (s *GLES11Server) GlTexCoordPointer(ctx context.Context, req *pb.GlTexCoordPointerRequest) (*pb.GlTexCoordPointerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1003,7 +1003,7 @@ func (s *GLES11Server) GlTexCoordPointer(ctx context.Context, req *pb.GlTexCoord
 }
 
 func (s *GLES11Server) GlTexEnvi(ctx context.Context, req *pb.GlTexEnviRequest) (*pb.GlTexEnviResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1016,59 +1016,59 @@ func (s *GLES11Server) GlTexEnvi(ctx context.Context, req *pb.GlTexEnviRequest) 
 }
 
 func (s *GLES11Server) GlTexEnviv4(ctx context.Context, req *pb.GlTexEnviv4Request) (*pb.GlTexEnviv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlTexEnviv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlTexEnviv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlTexEnviv4Response{}, nil
 }
 
 func (s *GLES11Server) GlTexEnviv3_1(ctx context.Context, req *pb.GlTexEnviv3_1Request) (*pb.GlTexEnviv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlTexEnviv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlTexEnviv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlTexEnviv3_1Response{}, nil
 }
 
 func (s *GLES11Server) GlTexParameterfv4(ctx context.Context, req *pb.GlTexParameterfv4Request) (*pb.GlTexParameterfv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlTexParameterfv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlTexParameterfv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlTexParameterfv4Response{}, nil
 }
 
 func (s *GLES11Server) GlTexParameterfv3_1(ctx context.Context, req *pb.GlTexParameterfv3_1Request) (*pb.GlTexParameterfv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlTexParameterfv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlTexParameterfv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlTexParameterfv3_1Response{}, nil
 }
 
 func (s *GLES11Server) GlTexParameteri(ctx context.Context, req *pb.GlTexParameteriRequest) (*pb.GlTexParameteriResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1081,59 +1081,59 @@ func (s *GLES11Server) GlTexParameteri(ctx context.Context, req *pb.GlTexParamet
 }
 
 func (s *GLES11Server) GlTexParameteriv4(ctx context.Context, req *pb.GlTexParameteriv4Request) (*pb.GlTexParameteriv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlTexParameteriv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlTexParameteriv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlTexParameteriv4Response{}, nil
 }
 
 func (s *GLES11Server) GlTexParameteriv3_1(ctx context.Context, req *pb.GlTexParameteriv3_1Request) (*pb.GlTexParameteriv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlTexParameteriv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlTexParameteriv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlTexParameteriv3_1Response{}, nil
 }
 
 func (s *GLES11Server) GlTexParameterxv4(ctx context.Context, req *pb.GlTexParameterxv4Request) (*pb.GlTexParameterxv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlTexParameterxv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlTexParameterxv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlTexParameterxv4Response{}, nil
 }
 
 func (s *GLES11Server) GlTexParameterxv3_1(ctx context.Context, req *pb.GlTexParameterxv3_1Request) (*pb.GlTexParameterxv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlTexParameterxv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlTexParameterxv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlTexParameterxv3_1Response{}, nil
 }
 
 func (s *GLES11Server) GlVertexPointer(ctx context.Context, req *pb.GlVertexPointerRequest) (*pb.GlVertexPointerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1168,7 +1168,7 @@ func (s *EGL14Server) NewEGL14(ctx context.Context, req *pb.NewEGL14Request) (*p
 }
 
 func (s *EGL14Server) EglBindAPI(ctx context.Context, req *pb.EglBindAPIRequest) (*pb.EglBindAPIResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1182,13 +1182,13 @@ func (s *EGL14Server) EglBindAPI(ctx context.Context, req *pb.EglBindAPIRequest)
 }
 
 func (s *EGL14Server) EglBindTexImage(ctx context.Context, req *pb.EglBindTexImageRequest) (*pb.EglBindTexImageResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.EGL14{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.EglBindTexImage(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2())
+	result, err := mgr.EglBindTexImage(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1196,13 +1196,13 @@ func (s *EGL14Server) EglBindTexImage(ctx context.Context, req *pb.EglBindTexIma
 }
 
 func (s *EGL14Server) EglChooseConfig(ctx context.Context, req *pb.EglChooseConfigRequest) (*pb.EglChooseConfigResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.EGL14{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.EglChooseConfig(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4(), req.GetArg5(), s.Handles.Get(req.GetArg6(), handlestore.ScopeFrom(ctx)), req.GetArg7())
+	result, err := mgr.EglChooseConfig(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4(), req.GetArg5(), s.Handles.Borrow(req.GetArg6(), handlestore.ScopeFrom(ctx)), req.GetArg7())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1210,13 +1210,13 @@ func (s *EGL14Server) EglChooseConfig(ctx context.Context, req *pb.EglChooseConf
 }
 
 func (s *EGL14Server) EglCopyBuffers(ctx context.Context, req *pb.EglCopyBuffersRequest) (*pb.EglCopyBuffersResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.EGL14{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.EglCopyBuffers(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2())
+	result, err := mgr.EglCopyBuffers(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1224,13 +1224,13 @@ func (s *EGL14Server) EglCopyBuffers(ctx context.Context, req *pb.EglCopyBuffers
 }
 
 func (s *EGL14Server) EglCreateContext(ctx context.Context, req *pb.EglCreateContextRequest) (*pb.EglCreateContextResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.EGL14{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.EglCreateContext(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4())
+	result, err := mgr.EglCreateContext(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1247,13 +1247,13 @@ func (s *EGL14Server) EglCreateContext(ctx context.Context, req *pb.EglCreateCon
 }
 
 func (s *EGL14Server) EglCreatePbufferFromClientBuffer(ctx context.Context, req *pb.EglCreatePbufferFromClientBufferRequest) (*pb.EglCreatePbufferFromClientBufferResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.EGL14{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.EglCreatePbufferFromClientBuffer(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg4(), handlestore.ScopeFrom(ctx)), req.GetArg5())
+	result, err := mgr.EglCreatePbufferFromClientBuffer(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg4(), handlestore.ScopeFrom(ctx)), req.GetArg5())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1270,13 +1270,13 @@ func (s *EGL14Server) EglCreatePbufferFromClientBuffer(ctx context.Context, req 
 }
 
 func (s *EGL14Server) EglCreatePbufferSurface(ctx context.Context, req *pb.EglCreatePbufferSurfaceRequest) (*pb.EglCreatePbufferSurfaceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.EGL14{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.EglCreatePbufferSurface(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3())
+	result, err := mgr.EglCreatePbufferSurface(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1293,13 +1293,13 @@ func (s *EGL14Server) EglCreatePbufferSurface(ctx context.Context, req *pb.EglCr
 }
 
 func (s *EGL14Server) EglCreatePixmapSurface(ctx context.Context, req *pb.EglCreatePixmapSurfaceRequest) (*pb.EglCreatePixmapSurfaceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.EGL14{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.EglCreatePixmapSurface(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4())
+	result, err := mgr.EglCreatePixmapSurface(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1316,13 +1316,13 @@ func (s *EGL14Server) EglCreatePixmapSurface(ctx context.Context, req *pb.EglCre
 }
 
 func (s *EGL14Server) EglCreateWindowSurface(ctx context.Context, req *pb.EglCreateWindowSurfaceRequest) (*pb.EglCreateWindowSurfaceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.EGL14{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.EglCreateWindowSurface(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4())
+	result, err := mgr.EglCreateWindowSurface(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1339,13 +1339,13 @@ func (s *EGL14Server) EglCreateWindowSurface(ctx context.Context, req *pb.EglCre
 }
 
 func (s *EGL14Server) EglDestroyContext(ctx context.Context, req *pb.EglDestroyContextRequest) (*pb.EglDestroyContextResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.EGL14{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.EglDestroyContext(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.EglDestroyContext(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1353,13 +1353,13 @@ func (s *EGL14Server) EglDestroyContext(ctx context.Context, req *pb.EglDestroyC
 }
 
 func (s *EGL14Server) EglDestroySurface(ctx context.Context, req *pb.EglDestroySurfaceRequest) (*pb.EglDestroySurfaceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.EGL14{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.EglDestroySurface(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.EglDestroySurface(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1367,13 +1367,13 @@ func (s *EGL14Server) EglDestroySurface(ctx context.Context, req *pb.EglDestroyS
 }
 
 func (s *EGL14Server) EglGetConfigAttrib(ctx context.Context, req *pb.EglGetConfigAttribRequest) (*pb.EglGetConfigAttribResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.EGL14{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.EglGetConfigAttrib(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4())
+	result, err := mgr.EglGetConfigAttrib(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1381,13 +1381,13 @@ func (s *EGL14Server) EglGetConfigAttrib(ctx context.Context, req *pb.EglGetConf
 }
 
 func (s *EGL14Server) EglGetConfigs(ctx context.Context, req *pb.EglGetConfigsRequest) (*pb.EglGetConfigsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.EGL14{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.EglGetConfigs(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), req.GetArg3(), s.Handles.Get(req.GetArg4(), handlestore.ScopeFrom(ctx)), req.GetArg5())
+	result, err := mgr.EglGetConfigs(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), req.GetArg3(), s.Handles.Borrow(req.GetArg4(), handlestore.ScopeFrom(ctx)), req.GetArg5())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1395,7 +1395,7 @@ func (s *EGL14Server) EglGetConfigs(ctx context.Context, req *pb.EglGetConfigsRe
 }
 
 func (s *EGL14Server) EglGetCurrentContext(ctx context.Context, req *pb.EglGetCurrentContextRequest) (*pb.EglGetCurrentContextResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1418,7 +1418,7 @@ func (s *EGL14Server) EglGetCurrentContext(ctx context.Context, req *pb.EglGetCu
 }
 
 func (s *EGL14Server) EglGetCurrentDisplay(ctx context.Context, req *pb.EglGetCurrentDisplayRequest) (*pb.EglGetCurrentDisplayResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1441,7 +1441,7 @@ func (s *EGL14Server) EglGetCurrentDisplay(ctx context.Context, req *pb.EglGetCu
 }
 
 func (s *EGL14Server) EglGetCurrentSurface(ctx context.Context, req *pb.EglGetCurrentSurfaceRequest) (*pb.EglGetCurrentSurfaceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1464,7 +1464,7 @@ func (s *EGL14Server) EglGetCurrentSurface(ctx context.Context, req *pb.EglGetCu
 }
 
 func (s *EGL14Server) EglGetDisplay(ctx context.Context, req *pb.EglGetDisplayRequest) (*pb.EglGetDisplayResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1487,7 +1487,7 @@ func (s *EGL14Server) EglGetDisplay(ctx context.Context, req *pb.EglGetDisplayRe
 }
 
 func (s *EGL14Server) EglGetError(ctx context.Context, req *pb.EglGetErrorRequest) (*pb.EglGetErrorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1501,13 +1501,13 @@ func (s *EGL14Server) EglGetError(ctx context.Context, req *pb.EglGetErrorReques
 }
 
 func (s *EGL14Server) EglInitialize(ctx context.Context, req *pb.EglInitializeRequest) (*pb.EglInitializeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.EGL14{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.EglInitialize(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4())
+	result, err := mgr.EglInitialize(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1515,13 +1515,13 @@ func (s *EGL14Server) EglInitialize(ctx context.Context, req *pb.EglInitializeRe
 }
 
 func (s *EGL14Server) EglMakeCurrent(ctx context.Context, req *pb.EglMakeCurrentRequest) (*pb.EglMakeCurrentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.EGL14{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.EglMakeCurrent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.EglMakeCurrent(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1529,7 +1529,7 @@ func (s *EGL14Server) EglMakeCurrent(ctx context.Context, req *pb.EglMakeCurrent
 }
 
 func (s *EGL14Server) EglQueryAPI(ctx context.Context, req *pb.EglQueryAPIRequest) (*pb.EglQueryAPIResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1543,13 +1543,13 @@ func (s *EGL14Server) EglQueryAPI(ctx context.Context, req *pb.EglQueryAPIReques
 }
 
 func (s *EGL14Server) EglQueryContext(ctx context.Context, req *pb.EglQueryContextRequest) (*pb.EglQueryContextResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.EGL14{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.EglQueryContext(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4())
+	result, err := mgr.EglQueryContext(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1557,13 +1557,13 @@ func (s *EGL14Server) EglQueryContext(ctx context.Context, req *pb.EglQueryConte
 }
 
 func (s *EGL14Server) EglQueryString(ctx context.Context, req *pb.EglQueryStringRequest) (*pb.EglQueryStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.EGL14{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.EglQueryString(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
+	result, err := mgr.EglQueryString(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1571,13 +1571,13 @@ func (s *EGL14Server) EglQueryString(ctx context.Context, req *pb.EglQueryString
 }
 
 func (s *EGL14Server) EglQuerySurface(ctx context.Context, req *pb.EglQuerySurfaceRequest) (*pb.EglQuerySurfaceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.EGL14{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.EglQuerySurface(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4())
+	result, err := mgr.EglQuerySurface(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1585,13 +1585,13 @@ func (s *EGL14Server) EglQuerySurface(ctx context.Context, req *pb.EglQuerySurfa
 }
 
 func (s *EGL14Server) EglReleaseTexImage(ctx context.Context, req *pb.EglReleaseTexImageRequest) (*pb.EglReleaseTexImageResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.EGL14{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.EglReleaseTexImage(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2())
+	result, err := mgr.EglReleaseTexImage(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1599,7 +1599,7 @@ func (s *EGL14Server) EglReleaseTexImage(ctx context.Context, req *pb.EglRelease
 }
 
 func (s *EGL14Server) EglReleaseThread(ctx context.Context, req *pb.EglReleaseThreadRequest) (*pb.EglReleaseThreadResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1613,13 +1613,13 @@ func (s *EGL14Server) EglReleaseThread(ctx context.Context, req *pb.EglReleaseTh
 }
 
 func (s *EGL14Server) EglSurfaceAttrib(ctx context.Context, req *pb.EglSurfaceAttribRequest) (*pb.EglSurfaceAttribResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.EGL14{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.EglSurfaceAttrib(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), req.GetArg3())
+	result, err := mgr.EglSurfaceAttrib(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), req.GetArg3())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1627,13 +1627,13 @@ func (s *EGL14Server) EglSurfaceAttrib(ctx context.Context, req *pb.EglSurfaceAt
 }
 
 func (s *EGL14Server) EglSwapBuffers(ctx context.Context, req *pb.EglSwapBuffersRequest) (*pb.EglSwapBuffersResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.EGL14{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.EglSwapBuffers(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.EglSwapBuffers(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1641,13 +1641,13 @@ func (s *EGL14Server) EglSwapBuffers(ctx context.Context, req *pb.EglSwapBuffers
 }
 
 func (s *EGL14Server) EglSwapInterval(ctx context.Context, req *pb.EglSwapIntervalRequest) (*pb.EglSwapIntervalResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.EGL14{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.EglSwapInterval(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
+	result, err := mgr.EglSwapInterval(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1655,13 +1655,13 @@ func (s *EGL14Server) EglSwapInterval(ctx context.Context, req *pb.EglSwapInterv
 }
 
 func (s *EGL14Server) EglTerminate(ctx context.Context, req *pb.EglTerminateRequest) (*pb.EglTerminateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.EGL14{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.EglTerminate(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.EglTerminate(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1669,7 +1669,7 @@ func (s *EGL14Server) EglTerminate(ctx context.Context, req *pb.EglTerminateRequ
 }
 
 func (s *EGL14Server) EglWaitClient(ctx context.Context, req *pb.EglWaitClientRequest) (*pb.EglWaitClientResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1683,7 +1683,7 @@ func (s *EGL14Server) EglWaitClient(ctx context.Context, req *pb.EglWaitClientRe
 }
 
 func (s *EGL14Server) EglWaitGL(ctx context.Context, req *pb.EglWaitGLRequest) (*pb.EglWaitGLResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1697,7 +1697,7 @@ func (s *EGL14Server) EglWaitGL(ctx context.Context, req *pb.EglWaitGLRequest) (
 }
 
 func (s *EGL14Server) EglWaitNative(ctx context.Context, req *pb.EglWaitNativeRequest) (*pb.EglWaitNativeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1733,7 +1733,7 @@ func (s *GLES10Server) NewGLES10(ctx context.Context, req *pb.NewGLES10Request) 
 }
 
 func (s *GLES10Server) GlActiveTexture(ctx context.Context, req *pb.GlActiveTextureRequest) (*pb.GlActiveTextureResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1746,7 +1746,7 @@ func (s *GLES10Server) GlActiveTexture(ctx context.Context, req *pb.GlActiveText
 }
 
 func (s *GLES10Server) GlAlphaFunc(ctx context.Context, req *pb.GlAlphaFuncRequest) (*pb.GlAlphaFuncResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1759,7 +1759,7 @@ func (s *GLES10Server) GlAlphaFunc(ctx context.Context, req *pb.GlAlphaFuncReque
 }
 
 func (s *GLES10Server) GlAlphaFuncx(ctx context.Context, req *pb.GlAlphaFuncxRequest) (*pb.GlAlphaFuncxResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1772,7 +1772,7 @@ func (s *GLES10Server) GlAlphaFuncx(ctx context.Context, req *pb.GlAlphaFuncxReq
 }
 
 func (s *GLES10Server) GlBindTexture(ctx context.Context, req *pb.GlBindTextureRequest) (*pb.GlBindTextureResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1785,7 +1785,7 @@ func (s *GLES10Server) GlBindTexture(ctx context.Context, req *pb.GlBindTextureR
 }
 
 func (s *GLES10Server) GlBlendFunc(ctx context.Context, req *pb.GlBlendFuncRequest) (*pb.GlBlendFuncResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1798,7 +1798,7 @@ func (s *GLES10Server) GlBlendFunc(ctx context.Context, req *pb.GlBlendFuncReque
 }
 
 func (s *GLES10Server) GlClear(ctx context.Context, req *pb.GlClearRequest) (*pb.GlClearResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1811,7 +1811,7 @@ func (s *GLES10Server) GlClear(ctx context.Context, req *pb.GlClearRequest) (*pb
 }
 
 func (s *GLES10Server) GlClearColor(ctx context.Context, req *pb.GlClearColorRequest) (*pb.GlClearColorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1824,7 +1824,7 @@ func (s *GLES10Server) GlClearColor(ctx context.Context, req *pb.GlClearColorReq
 }
 
 func (s *GLES10Server) GlClearColorx(ctx context.Context, req *pb.GlClearColorxRequest) (*pb.GlClearColorxResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1837,7 +1837,7 @@ func (s *GLES10Server) GlClearColorx(ctx context.Context, req *pb.GlClearColorxR
 }
 
 func (s *GLES10Server) GlClearDepthf(ctx context.Context, req *pb.GlClearDepthfRequest) (*pb.GlClearDepthfResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1850,7 +1850,7 @@ func (s *GLES10Server) GlClearDepthf(ctx context.Context, req *pb.GlClearDepthfR
 }
 
 func (s *GLES10Server) GlClearDepthx(ctx context.Context, req *pb.GlClearDepthxRequest) (*pb.GlClearDepthxResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1863,7 +1863,7 @@ func (s *GLES10Server) GlClearDepthx(ctx context.Context, req *pb.GlClearDepthxR
 }
 
 func (s *GLES10Server) GlClearStencil(ctx context.Context, req *pb.GlClearStencilRequest) (*pb.GlClearStencilResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1876,7 +1876,7 @@ func (s *GLES10Server) GlClearStencil(ctx context.Context, req *pb.GlClearStenci
 }
 
 func (s *GLES10Server) GlClientActiveTexture(ctx context.Context, req *pb.GlClientActiveTextureRequest) (*pb.GlClientActiveTextureResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1889,7 +1889,7 @@ func (s *GLES10Server) GlClientActiveTexture(ctx context.Context, req *pb.GlClie
 }
 
 func (s *GLES10Server) GlColor4F(ctx context.Context, req *pb.GlColor4FRequest) (*pb.GlColor4FResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1902,7 +1902,7 @@ func (s *GLES10Server) GlColor4F(ctx context.Context, req *pb.GlColor4FRequest) 
 }
 
 func (s *GLES10Server) GlColor4X(ctx context.Context, req *pb.GlColor4XRequest) (*pb.GlColor4XResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1915,7 +1915,7 @@ func (s *GLES10Server) GlColor4X(ctx context.Context, req *pb.GlColor4XRequest) 
 }
 
 func (s *GLES10Server) GlColorMask(ctx context.Context, req *pb.GlColorMaskRequest) (*pb.GlColorMaskResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1928,46 +1928,46 @@ func (s *GLES10Server) GlColorMask(ctx context.Context, req *pb.GlColorMaskReque
 }
 
 func (s *GLES10Server) GlColorPointer(ctx context.Context, req *pb.GLES10GlColorPointerRequest) (*pb.GlColorPointerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlColorPointer(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlColorPointer(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlColorPointerResponse{}, nil
 }
 
 func (s *GLES10Server) GlCompressedTexImage2D(ctx context.Context, req *pb.GlCompressedTexImage2DRequest) (*pb.GlCompressedTexImage2DResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlCompressedTexImage2D(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), s.Handles.Get(req.GetArg7(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlCompressedTexImage2D(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), s.Handles.Borrow(req.GetArg7(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlCompressedTexImage2DResponse{}, nil
 }
 
 func (s *GLES10Server) GlCompressedTexSubImage2D(ctx context.Context, req *pb.GlCompressedTexSubImage2DRequest) (*pb.GlCompressedTexSubImage2DResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlCompressedTexSubImage2D(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7(), s.Handles.Get(req.GetArg8(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlCompressedTexSubImage2D(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7(), s.Handles.Borrow(req.GetArg8(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlCompressedTexSubImage2DResponse{}, nil
 }
 
 func (s *GLES10Server) GlCopyTexImage2D(ctx context.Context, req *pb.GlCopyTexImage2DRequest) (*pb.GlCopyTexImage2DResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1980,7 +1980,7 @@ func (s *GLES10Server) GlCopyTexImage2D(ctx context.Context, req *pb.GlCopyTexIm
 }
 
 func (s *GLES10Server) GlCopyTexSubImage2D(ctx context.Context, req *pb.GlCopyTexSubImage2DRequest) (*pb.GlCopyTexSubImage2DResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1993,7 +1993,7 @@ func (s *GLES10Server) GlCopyTexSubImage2D(ctx context.Context, req *pb.GlCopyTe
 }
 
 func (s *GLES10Server) GlCullFace(ctx context.Context, req *pb.GlCullFaceRequest) (*pb.GlCullFaceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2006,33 +2006,33 @@ func (s *GLES10Server) GlCullFace(ctx context.Context, req *pb.GlCullFaceRequest
 }
 
 func (s *GLES10Server) GlDeleteTextures3(ctx context.Context, req *pb.GlDeleteTextures3Request) (*pb.GlDeleteTextures3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlDeleteTextures3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlDeleteTextures3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlDeleteTextures3Response{}, nil
 }
 
 func (s *GLES10Server) GlDeleteTextures2_1(ctx context.Context, req *pb.GlDeleteTextures2_1Request) (*pb.GlDeleteTextures2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlDeleteTextures2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlDeleteTextures2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlDeleteTextures2_1Response{}, nil
 }
 
 func (s *GLES10Server) GlDepthFunc(ctx context.Context, req *pb.GlDepthFuncRequest) (*pb.GlDepthFuncResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2045,7 +2045,7 @@ func (s *GLES10Server) GlDepthFunc(ctx context.Context, req *pb.GlDepthFuncReque
 }
 
 func (s *GLES10Server) GlDepthMask(ctx context.Context, req *pb.GlDepthMaskRequest) (*pb.GlDepthMaskResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2058,7 +2058,7 @@ func (s *GLES10Server) GlDepthMask(ctx context.Context, req *pb.GlDepthMaskReque
 }
 
 func (s *GLES10Server) GlDepthRangef(ctx context.Context, req *pb.GlDepthRangefRequest) (*pb.GlDepthRangefResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2071,7 +2071,7 @@ func (s *GLES10Server) GlDepthRangef(ctx context.Context, req *pb.GlDepthRangefR
 }
 
 func (s *GLES10Server) GlDepthRangex(ctx context.Context, req *pb.GlDepthRangexRequest) (*pb.GlDepthRangexResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2084,7 +2084,7 @@ func (s *GLES10Server) GlDepthRangex(ctx context.Context, req *pb.GlDepthRangexR
 }
 
 func (s *GLES10Server) GlDisable(ctx context.Context, req *pb.GlDisableRequest) (*pb.GlDisableResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2097,7 +2097,7 @@ func (s *GLES10Server) GlDisable(ctx context.Context, req *pb.GlDisableRequest) 
 }
 
 func (s *GLES10Server) GlDisableClientState(ctx context.Context, req *pb.GlDisableClientStateRequest) (*pb.GlDisableClientStateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2110,7 +2110,7 @@ func (s *GLES10Server) GlDisableClientState(ctx context.Context, req *pb.GlDisab
 }
 
 func (s *GLES10Server) GlDrawArrays(ctx context.Context, req *pb.GlDrawArraysRequest) (*pb.GlDrawArraysResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2123,20 +2123,20 @@ func (s *GLES10Server) GlDrawArrays(ctx context.Context, req *pb.GlDrawArraysReq
 }
 
 func (s *GLES10Server) GlDrawElements(ctx context.Context, req *pb.GLES10GlDrawElementsRequest) (*pb.GlDrawElementsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlDrawElements(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlDrawElements(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlDrawElementsResponse{}, nil
 }
 
 func (s *GLES10Server) GlEnable(ctx context.Context, req *pb.GlEnableRequest) (*pb.GlEnableResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2149,7 +2149,7 @@ func (s *GLES10Server) GlEnable(ctx context.Context, req *pb.GlEnableRequest) (*
 }
 
 func (s *GLES10Server) GlEnableClientState(ctx context.Context, req *pb.GlEnableClientStateRequest) (*pb.GlEnableClientStateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2162,7 +2162,7 @@ func (s *GLES10Server) GlEnableClientState(ctx context.Context, req *pb.GlEnable
 }
 
 func (s *GLES10Server) GlFinish(ctx context.Context, req *pb.GlFinishRequest) (*pb.GlFinishResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2175,7 +2175,7 @@ func (s *GLES10Server) GlFinish(ctx context.Context, req *pb.GlFinishRequest) (*
 }
 
 func (s *GLES10Server) GlFlush(ctx context.Context, req *pb.GlFlushRequest) (*pb.GlFlushResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2188,7 +2188,7 @@ func (s *GLES10Server) GlFlush(ctx context.Context, req *pb.GlFlushRequest) (*pb
 }
 
 func (s *GLES10Server) GlFogf(ctx context.Context, req *pb.GlFogfRequest) (*pb.GlFogfResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2201,33 +2201,33 @@ func (s *GLES10Server) GlFogf(ctx context.Context, req *pb.GlFogfRequest) (*pb.G
 }
 
 func (s *GLES10Server) GlFogfv3(ctx context.Context, req *pb.GlFogfv3Request) (*pb.GlFogfv3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlFogfv3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlFogfv3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlFogfv3Response{}, nil
 }
 
 func (s *GLES10Server) GlFogfv2_1(ctx context.Context, req *pb.GlFogfv2_1Request) (*pb.GlFogfv2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlFogfv2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlFogfv2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlFogfv2_1Response{}, nil
 }
 
 func (s *GLES10Server) GlFogx(ctx context.Context, req *pb.GlFogxRequest) (*pb.GlFogxResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2240,33 +2240,33 @@ func (s *GLES10Server) GlFogx(ctx context.Context, req *pb.GlFogxRequest) (*pb.G
 }
 
 func (s *GLES10Server) GlFogxv3(ctx context.Context, req *pb.GlFogxv3Request) (*pb.GlFogxv3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlFogxv3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlFogxv3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlFogxv3Response{}, nil
 }
 
 func (s *GLES10Server) GlFogxv2_1(ctx context.Context, req *pb.GlFogxv2_1Request) (*pb.GlFogxv2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlFogxv2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlFogxv2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlFogxv2_1Response{}, nil
 }
 
 func (s *GLES10Server) GlFrontFace(ctx context.Context, req *pb.GlFrontFaceRequest) (*pb.GlFrontFaceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2279,7 +2279,7 @@ func (s *GLES10Server) GlFrontFace(ctx context.Context, req *pb.GlFrontFaceReque
 }
 
 func (s *GLES10Server) GlFrustumf(ctx context.Context, req *pb.GlFrustumfRequest) (*pb.GlFrustumfResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2292,7 +2292,7 @@ func (s *GLES10Server) GlFrustumf(ctx context.Context, req *pb.GlFrustumfRequest
 }
 
 func (s *GLES10Server) GlFrustumx(ctx context.Context, req *pb.GlFrustumxRequest) (*pb.GlFrustumxResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2305,33 +2305,33 @@ func (s *GLES10Server) GlFrustumx(ctx context.Context, req *pb.GlFrustumxRequest
 }
 
 func (s *GLES10Server) GlGenTextures3(ctx context.Context, req *pb.GlGenTextures3Request) (*pb.GlGenTextures3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGenTextures3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlGenTextures3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGenTextures3Response{}, nil
 }
 
 func (s *GLES10Server) GlGenTextures2_1(ctx context.Context, req *pb.GlGenTextures2_1Request) (*pb.GlGenTextures2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGenTextures2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGenTextures2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGenTextures2_1Response{}, nil
 }
 
 func (s *GLES10Server) GlGetError(ctx context.Context, req *pb.GlGetErrorRequest) (*pb.GlGetErrorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2345,33 +2345,33 @@ func (s *GLES10Server) GlGetError(ctx context.Context, req *pb.GlGetErrorRequest
 }
 
 func (s *GLES10Server) GlGetIntegerv3(ctx context.Context, req *pb.GlGetIntegerv3Request) (*pb.GlGetIntegerv3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetIntegerv3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlGetIntegerv3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetIntegerv3Response{}, nil
 }
 
 func (s *GLES10Server) GlGetIntegerv2_1(ctx context.Context, req *pb.GlGetIntegerv2_1Request) (*pb.GlGetIntegerv2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetIntegerv2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetIntegerv2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetIntegerv2_1Response{}, nil
 }
 
 func (s *GLES10Server) GlGetString(ctx context.Context, req *pb.GlGetStringRequest) (*pb.GlGetStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2385,7 +2385,7 @@ func (s *GLES10Server) GlGetString(ctx context.Context, req *pb.GlGetStringReque
 }
 
 func (s *GLES10Server) GlHint(ctx context.Context, req *pb.GlHintRequest) (*pb.GlHintResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2398,7 +2398,7 @@ func (s *GLES10Server) GlHint(ctx context.Context, req *pb.GlHintRequest) (*pb.G
 }
 
 func (s *GLES10Server) GlLightModelf(ctx context.Context, req *pb.GlLightModelfRequest) (*pb.GlLightModelfResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2411,33 +2411,33 @@ func (s *GLES10Server) GlLightModelf(ctx context.Context, req *pb.GlLightModelfR
 }
 
 func (s *GLES10Server) GlLightModelfv3(ctx context.Context, req *pb.GlLightModelfv3Request) (*pb.GlLightModelfv3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlLightModelfv3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlLightModelfv3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlLightModelfv3Response{}, nil
 }
 
 func (s *GLES10Server) GlLightModelfv2_1(ctx context.Context, req *pb.GlLightModelfv2_1Request) (*pb.GlLightModelfv2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlLightModelfv2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlLightModelfv2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlLightModelfv2_1Response{}, nil
 }
 
 func (s *GLES10Server) GlLightModelx(ctx context.Context, req *pb.GlLightModelxRequest) (*pb.GlLightModelxResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2450,33 +2450,33 @@ func (s *GLES10Server) GlLightModelx(ctx context.Context, req *pb.GlLightModelxR
 }
 
 func (s *GLES10Server) GlLightModelxv3(ctx context.Context, req *pb.GlLightModelxv3Request) (*pb.GlLightModelxv3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlLightModelxv3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlLightModelxv3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlLightModelxv3Response{}, nil
 }
 
 func (s *GLES10Server) GlLightModelxv2_1(ctx context.Context, req *pb.GlLightModelxv2_1Request) (*pb.GlLightModelxv2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlLightModelxv2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlLightModelxv2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlLightModelxv2_1Response{}, nil
 }
 
 func (s *GLES10Server) GlLightf(ctx context.Context, req *pb.GlLightfRequest) (*pb.GlLightfResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2489,33 +2489,33 @@ func (s *GLES10Server) GlLightf(ctx context.Context, req *pb.GlLightfRequest) (*
 }
 
 func (s *GLES10Server) GlLightfv4(ctx context.Context, req *pb.GlLightfv4Request) (*pb.GlLightfv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlLightfv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlLightfv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlLightfv4Response{}, nil
 }
 
 func (s *GLES10Server) GlLightfv3_1(ctx context.Context, req *pb.GlLightfv3_1Request) (*pb.GlLightfv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlLightfv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlLightfv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlLightfv3_1Response{}, nil
 }
 
 func (s *GLES10Server) GlLightx(ctx context.Context, req *pb.GlLightxRequest) (*pb.GlLightxResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2528,33 +2528,33 @@ func (s *GLES10Server) GlLightx(ctx context.Context, req *pb.GlLightxRequest) (*
 }
 
 func (s *GLES10Server) GlLightxv4(ctx context.Context, req *pb.GlLightxv4Request) (*pb.GlLightxv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlLightxv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlLightxv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlLightxv4Response{}, nil
 }
 
 func (s *GLES10Server) GlLightxv3_1(ctx context.Context, req *pb.GlLightxv3_1Request) (*pb.GlLightxv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlLightxv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlLightxv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlLightxv3_1Response{}, nil
 }
 
 func (s *GLES10Server) GlLineWidth(ctx context.Context, req *pb.GlLineWidthRequest) (*pb.GlLineWidthResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2567,7 +2567,7 @@ func (s *GLES10Server) GlLineWidth(ctx context.Context, req *pb.GlLineWidthReque
 }
 
 func (s *GLES10Server) GlLineWidthx(ctx context.Context, req *pb.GlLineWidthxRequest) (*pb.GlLineWidthxResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2580,7 +2580,7 @@ func (s *GLES10Server) GlLineWidthx(ctx context.Context, req *pb.GlLineWidthxReq
 }
 
 func (s *GLES10Server) GlLoadIdentity(ctx context.Context, req *pb.GlLoadIdentityRequest) (*pb.GlLoadIdentityResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2593,59 +2593,59 @@ func (s *GLES10Server) GlLoadIdentity(ctx context.Context, req *pb.GlLoadIdentit
 }
 
 func (s *GLES10Server) GlLoadMatrixf2(ctx context.Context, req *pb.GlLoadMatrixf2Request) (*pb.GlLoadMatrixf2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlLoadMatrixf2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.GlLoadMatrixf2(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlLoadMatrixf2Response{}, nil
 }
 
 func (s *GLES10Server) GlLoadMatrixf1_1(ctx context.Context, req *pb.GlLoadMatrixf1_1Request) (*pb.GlLoadMatrixf1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlLoadMatrixf1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlLoadMatrixf1_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlLoadMatrixf1_1Response{}, nil
 }
 
 func (s *GLES10Server) GlLoadMatrixx2(ctx context.Context, req *pb.GlLoadMatrixx2Request) (*pb.GlLoadMatrixx2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlLoadMatrixx2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.GlLoadMatrixx2(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlLoadMatrixx2Response{}, nil
 }
 
 func (s *GLES10Server) GlLoadMatrixx1_1(ctx context.Context, req *pb.GlLoadMatrixx1_1Request) (*pb.GlLoadMatrixx1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlLoadMatrixx1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlLoadMatrixx1_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlLoadMatrixx1_1Response{}, nil
 }
 
 func (s *GLES10Server) GlLogicOp(ctx context.Context, req *pb.GlLogicOpRequest) (*pb.GlLogicOpResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2658,7 +2658,7 @@ func (s *GLES10Server) GlLogicOp(ctx context.Context, req *pb.GlLogicOpRequest) 
 }
 
 func (s *GLES10Server) GlMaterialf(ctx context.Context, req *pb.GlMaterialfRequest) (*pb.GlMaterialfResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2671,33 +2671,33 @@ func (s *GLES10Server) GlMaterialf(ctx context.Context, req *pb.GlMaterialfReque
 }
 
 func (s *GLES10Server) GlMaterialfv4(ctx context.Context, req *pb.GlMaterialfv4Request) (*pb.GlMaterialfv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlMaterialfv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlMaterialfv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlMaterialfv4Response{}, nil
 }
 
 func (s *GLES10Server) GlMaterialfv3_1(ctx context.Context, req *pb.GlMaterialfv3_1Request) (*pb.GlMaterialfv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlMaterialfv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlMaterialfv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlMaterialfv3_1Response{}, nil
 }
 
 func (s *GLES10Server) GlMaterialx(ctx context.Context, req *pb.GlMaterialxRequest) (*pb.GlMaterialxResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2710,33 +2710,33 @@ func (s *GLES10Server) GlMaterialx(ctx context.Context, req *pb.GlMaterialxReque
 }
 
 func (s *GLES10Server) GlMaterialxv4(ctx context.Context, req *pb.GlMaterialxv4Request) (*pb.GlMaterialxv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlMaterialxv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlMaterialxv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlMaterialxv4Response{}, nil
 }
 
 func (s *GLES10Server) GlMaterialxv3_1(ctx context.Context, req *pb.GlMaterialxv3_1Request) (*pb.GlMaterialxv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlMaterialxv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlMaterialxv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlMaterialxv3_1Response{}, nil
 }
 
 func (s *GLES10Server) GlMatrixMode(ctx context.Context, req *pb.GlMatrixModeRequest) (*pb.GlMatrixModeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2749,59 +2749,59 @@ func (s *GLES10Server) GlMatrixMode(ctx context.Context, req *pb.GlMatrixModeReq
 }
 
 func (s *GLES10Server) GlMultMatrixf2(ctx context.Context, req *pb.GlMultMatrixf2Request) (*pb.GlMultMatrixf2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlMultMatrixf2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.GlMultMatrixf2(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlMultMatrixf2Response{}, nil
 }
 
 func (s *GLES10Server) GlMultMatrixf1_1(ctx context.Context, req *pb.GlMultMatrixf1_1Request) (*pb.GlMultMatrixf1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlMultMatrixf1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlMultMatrixf1_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlMultMatrixf1_1Response{}, nil
 }
 
 func (s *GLES10Server) GlMultMatrixx2(ctx context.Context, req *pb.GlMultMatrixx2Request) (*pb.GlMultMatrixx2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlMultMatrixx2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.GlMultMatrixx2(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlMultMatrixx2Response{}, nil
 }
 
 func (s *GLES10Server) GlMultMatrixx1_1(ctx context.Context, req *pb.GlMultMatrixx1_1Request) (*pb.GlMultMatrixx1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlMultMatrixx1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlMultMatrixx1_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlMultMatrixx1_1Response{}, nil
 }
 
 func (s *GLES10Server) GlMultiTexCoord4F(ctx context.Context, req *pb.GlMultiTexCoord4FRequest) (*pb.GlMultiTexCoord4FResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2814,7 +2814,7 @@ func (s *GLES10Server) GlMultiTexCoord4F(ctx context.Context, req *pb.GlMultiTex
 }
 
 func (s *GLES10Server) GlMultiTexCoord4X(ctx context.Context, req *pb.GlMultiTexCoord4XRequest) (*pb.GlMultiTexCoord4XResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2827,7 +2827,7 @@ func (s *GLES10Server) GlMultiTexCoord4X(ctx context.Context, req *pb.GlMultiTex
 }
 
 func (s *GLES10Server) GlNormal3F(ctx context.Context, req *pb.GlNormal3FRequest) (*pb.GlNormal3FResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2840,7 +2840,7 @@ func (s *GLES10Server) GlNormal3F(ctx context.Context, req *pb.GlNormal3FRequest
 }
 
 func (s *GLES10Server) GlNormal3X(ctx context.Context, req *pb.GlNormal3XRequest) (*pb.GlNormal3XResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2853,20 +2853,20 @@ func (s *GLES10Server) GlNormal3X(ctx context.Context, req *pb.GlNormal3XRequest
 }
 
 func (s *GLES10Server) GlNormalPointer(ctx context.Context, req *pb.GLES10GlNormalPointerRequest) (*pb.GlNormalPointerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlNormalPointer(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlNormalPointer(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlNormalPointerResponse{}, nil
 }
 
 func (s *GLES10Server) GlOrthof(ctx context.Context, req *pb.GlOrthofRequest) (*pb.GlOrthofResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2879,7 +2879,7 @@ func (s *GLES10Server) GlOrthof(ctx context.Context, req *pb.GlOrthofRequest) (*
 }
 
 func (s *GLES10Server) GlOrthox(ctx context.Context, req *pb.GlOrthoxRequest) (*pb.GlOrthoxResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2892,7 +2892,7 @@ func (s *GLES10Server) GlOrthox(ctx context.Context, req *pb.GlOrthoxRequest) (*
 }
 
 func (s *GLES10Server) GlPixelStorei(ctx context.Context, req *pb.GlPixelStoreiRequest) (*pb.GlPixelStoreiResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2905,7 +2905,7 @@ func (s *GLES10Server) GlPixelStorei(ctx context.Context, req *pb.GlPixelStoreiR
 }
 
 func (s *GLES10Server) GlPointSize(ctx context.Context, req *pb.GlPointSizeRequest) (*pb.GlPointSizeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2918,7 +2918,7 @@ func (s *GLES10Server) GlPointSize(ctx context.Context, req *pb.GlPointSizeReque
 }
 
 func (s *GLES10Server) GlPointSizex(ctx context.Context, req *pb.GlPointSizexRequest) (*pb.GlPointSizexResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2931,7 +2931,7 @@ func (s *GLES10Server) GlPointSizex(ctx context.Context, req *pb.GlPointSizexReq
 }
 
 func (s *GLES10Server) GlPolygonOffset(ctx context.Context, req *pb.GlPolygonOffsetRequest) (*pb.GlPolygonOffsetResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2944,7 +2944,7 @@ func (s *GLES10Server) GlPolygonOffset(ctx context.Context, req *pb.GlPolygonOff
 }
 
 func (s *GLES10Server) GlPolygonOffsetx(ctx context.Context, req *pb.GlPolygonOffsetxRequest) (*pb.GlPolygonOffsetxResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2957,7 +2957,7 @@ func (s *GLES10Server) GlPolygonOffsetx(ctx context.Context, req *pb.GlPolygonOf
 }
 
 func (s *GLES10Server) GlPopMatrix(ctx context.Context, req *pb.GlPopMatrixRequest) (*pb.GlPopMatrixResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2970,7 +2970,7 @@ func (s *GLES10Server) GlPopMatrix(ctx context.Context, req *pb.GlPopMatrixReque
 }
 
 func (s *GLES10Server) GlPushMatrix(ctx context.Context, req *pb.GlPushMatrixRequest) (*pb.GlPushMatrixResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2983,20 +2983,20 @@ func (s *GLES10Server) GlPushMatrix(ctx context.Context, req *pb.GlPushMatrixReq
 }
 
 func (s *GLES10Server) GlReadPixels(ctx context.Context, req *pb.GlReadPixelsRequest) (*pb.GlReadPixelsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlReadPixels(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), s.Handles.Get(req.GetArg6(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlReadPixels(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), s.Handles.Borrow(req.GetArg6(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlReadPixelsResponse{}, nil
 }
 
 func (s *GLES10Server) GlRotatef(ctx context.Context, req *pb.GlRotatefRequest) (*pb.GlRotatefResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3009,7 +3009,7 @@ func (s *GLES10Server) GlRotatef(ctx context.Context, req *pb.GlRotatefRequest) 
 }
 
 func (s *GLES10Server) GlRotatex(ctx context.Context, req *pb.GlRotatexRequest) (*pb.GlRotatexResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3022,7 +3022,7 @@ func (s *GLES10Server) GlRotatex(ctx context.Context, req *pb.GlRotatexRequest) 
 }
 
 func (s *GLES10Server) GlSampleCoverage(ctx context.Context, req *pb.GlSampleCoverageRequest) (*pb.GlSampleCoverageResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3035,7 +3035,7 @@ func (s *GLES10Server) GlSampleCoverage(ctx context.Context, req *pb.GlSampleCov
 }
 
 func (s *GLES10Server) GlSampleCoveragex(ctx context.Context, req *pb.GlSampleCoveragexRequest) (*pb.GlSampleCoveragexResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3048,7 +3048,7 @@ func (s *GLES10Server) GlSampleCoveragex(ctx context.Context, req *pb.GlSampleCo
 }
 
 func (s *GLES10Server) GlScalef(ctx context.Context, req *pb.GlScalefRequest) (*pb.GlScalefResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3061,7 +3061,7 @@ func (s *GLES10Server) GlScalef(ctx context.Context, req *pb.GlScalefRequest) (*
 }
 
 func (s *GLES10Server) GlScalex(ctx context.Context, req *pb.GlScalexRequest) (*pb.GlScalexResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3074,7 +3074,7 @@ func (s *GLES10Server) GlScalex(ctx context.Context, req *pb.GlScalexRequest) (*
 }
 
 func (s *GLES10Server) GlScissor(ctx context.Context, req *pb.GlScissorRequest) (*pb.GlScissorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3087,7 +3087,7 @@ func (s *GLES10Server) GlScissor(ctx context.Context, req *pb.GlScissorRequest) 
 }
 
 func (s *GLES10Server) GlShadeModel(ctx context.Context, req *pb.GlShadeModelRequest) (*pb.GlShadeModelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3100,7 +3100,7 @@ func (s *GLES10Server) GlShadeModel(ctx context.Context, req *pb.GlShadeModelReq
 }
 
 func (s *GLES10Server) GlStencilFunc(ctx context.Context, req *pb.GlStencilFuncRequest) (*pb.GlStencilFuncResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3113,7 +3113,7 @@ func (s *GLES10Server) GlStencilFunc(ctx context.Context, req *pb.GlStencilFuncR
 }
 
 func (s *GLES10Server) GlStencilMask(ctx context.Context, req *pb.GlStencilMaskRequest) (*pb.GlStencilMaskResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3126,7 +3126,7 @@ func (s *GLES10Server) GlStencilMask(ctx context.Context, req *pb.GlStencilMaskR
 }
 
 func (s *GLES10Server) GlStencilOp(ctx context.Context, req *pb.GlStencilOpRequest) (*pb.GlStencilOpResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3139,20 +3139,20 @@ func (s *GLES10Server) GlStencilOp(ctx context.Context, req *pb.GlStencilOpReque
 }
 
 func (s *GLES10Server) GlTexCoordPointer(ctx context.Context, req *pb.GLES10GlTexCoordPointerRequest) (*pb.GlTexCoordPointerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlTexCoordPointer(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlTexCoordPointer(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlTexCoordPointerResponse{}, nil
 }
 
 func (s *GLES10Server) GlTexEnvf(ctx context.Context, req *pb.GlTexEnvfRequest) (*pb.GlTexEnvfResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3165,33 +3165,33 @@ func (s *GLES10Server) GlTexEnvf(ctx context.Context, req *pb.GlTexEnvfRequest) 
 }
 
 func (s *GLES10Server) GlTexEnvfv4(ctx context.Context, req *pb.GlTexEnvfv4Request) (*pb.GlTexEnvfv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlTexEnvfv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlTexEnvfv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlTexEnvfv4Response{}, nil
 }
 
 func (s *GLES10Server) GlTexEnvfv3_1(ctx context.Context, req *pb.GlTexEnvfv3_1Request) (*pb.GlTexEnvfv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlTexEnvfv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlTexEnvfv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlTexEnvfv3_1Response{}, nil
 }
 
 func (s *GLES10Server) GlTexEnvx(ctx context.Context, req *pb.GlTexEnvxRequest) (*pb.GlTexEnvxResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3204,46 +3204,46 @@ func (s *GLES10Server) GlTexEnvx(ctx context.Context, req *pb.GlTexEnvxRequest) 
 }
 
 func (s *GLES10Server) GlTexEnvxv4(ctx context.Context, req *pb.GlTexEnvxv4Request) (*pb.GlTexEnvxv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlTexEnvxv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlTexEnvxv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlTexEnvxv4Response{}, nil
 }
 
 func (s *GLES10Server) GlTexEnvxv3_1(ctx context.Context, req *pb.GlTexEnvxv3_1Request) (*pb.GlTexEnvxv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlTexEnvxv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlTexEnvxv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlTexEnvxv3_1Response{}, nil
 }
 
 func (s *GLES10Server) GlTexImage2D(ctx context.Context, req *pb.GlTexImage2DRequest) (*pb.GlTexImage2DResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlTexImage2D(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7(), s.Handles.Get(req.GetArg8(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlTexImage2D(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7(), s.Handles.Borrow(req.GetArg8(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlTexImage2DResponse{}, nil
 }
 
 func (s *GLES10Server) GlTexParameterf(ctx context.Context, req *pb.GlTexParameterfRequest) (*pb.GlTexParameterfResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3256,7 +3256,7 @@ func (s *GLES10Server) GlTexParameterf(ctx context.Context, req *pb.GlTexParamet
 }
 
 func (s *GLES10Server) GlTexParameterx(ctx context.Context, req *pb.GlTexParameterxRequest) (*pb.GlTexParameterxResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3269,20 +3269,20 @@ func (s *GLES10Server) GlTexParameterx(ctx context.Context, req *pb.GlTexParamet
 }
 
 func (s *GLES10Server) GlTexSubImage2D(ctx context.Context, req *pb.GlTexSubImage2DRequest) (*pb.GlTexSubImage2DResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlTexSubImage2D(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7(), s.Handles.Get(req.GetArg8(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlTexSubImage2D(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7(), s.Handles.Borrow(req.GetArg8(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlTexSubImage2DResponse{}, nil
 }
 
 func (s *GLES10Server) GlTranslatef(ctx context.Context, req *pb.GlTranslatefRequest) (*pb.GlTranslatefResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3295,7 +3295,7 @@ func (s *GLES10Server) GlTranslatef(ctx context.Context, req *pb.GlTranslatefReq
 }
 
 func (s *GLES10Server) GlTranslatex(ctx context.Context, req *pb.GlTranslatexRequest) (*pb.GlTranslatexResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3308,20 +3308,20 @@ func (s *GLES10Server) GlTranslatex(ctx context.Context, req *pb.GlTranslatexReq
 }
 
 func (s *GLES10Server) GlVertexPointer(ctx context.Context, req *pb.GLES10GlVertexPointerRequest) (*pb.GlVertexPointerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlVertexPointer(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlVertexPointer(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlVertexPointerResponse{}, nil
 }
 
 func (s *GLES10Server) GlViewport(ctx context.Context, req *pb.GlViewportRequest) (*pb.GlViewportResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3356,13 +3356,13 @@ func (s *GLDebugHelperServer) NewGLDebugHelper(ctx context.Context, req *pb.NewG
 }
 
 func (s *GLDebugHelperServer) Wrap3(ctx context.Context, req *pb.Wrap3Request) (*pb.Wrap3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLDebugHelper{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Wrap3(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Wrap3(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3379,13 +3379,13 @@ func (s *GLDebugHelperServer) Wrap3(ctx context.Context, req *pb.Wrap3Request) (
 }
 
 func (s *GLDebugHelperServer) Wrap3_1(ctx context.Context, req *pb.Wrap3_1Request) (*pb.Wrap3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLDebugHelper{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Wrap3_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Wrap3_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3424,13 +3424,13 @@ func (s *EGLExtServer) NewEGLExt(ctx context.Context, req *pb.NewEGLExtRequest) 
 }
 
 func (s *EGLExtServer) EglDupNativeFenceFDANDROID(ctx context.Context, req *pb.EglDupNativeFenceFDANDROIDRequest) (*pb.EglDupNativeFenceFDANDROIDResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.EGLExt{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.EglDupNativeFenceFDANDROID(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.EglDupNativeFenceFDANDROID(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3447,13 +3447,13 @@ func (s *EGLExtServer) EglDupNativeFenceFDANDROID(ctx context.Context, req *pb.E
 }
 
 func (s *EGLExtServer) EglPresentationTimeANDROID(ctx context.Context, req *pb.EglPresentationTimeANDROIDRequest) (*pb.EglPresentationTimeANDROIDResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.EGLExt{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.EglPresentationTimeANDROID(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2())
+	result, err := mgr.EglPresentationTimeANDROID(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3483,13 +3483,13 @@ func (s *ETC1UtilServer) NewETC1Util(ctx context.Context, req *pb.NewETC1UtilReq
 }
 
 func (s *ETC1UtilServer) CompressTexture(ctx context.Context, req *pb.CompressTextureRequest) (*pb.CompressTextureResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ETC1Util{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.CompressTexture(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4())
+	result, err := mgr.CompressTexture(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3506,13 +3506,13 @@ func (s *ETC1UtilServer) CompressTexture(ctx context.Context, req *pb.CompressTe
 }
 
 func (s *ETC1UtilServer) CreateTexture(ctx context.Context, req *pb.CreateTextureRequest) (*pb.CreateTextureResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ETC1Util{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.CreateTexture(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.CreateTexture(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3529,7 +3529,7 @@ func (s *ETC1UtilServer) CreateTexture(ctx context.Context, req *pb.CreateTextur
 }
 
 func (s *ETC1UtilServer) IsETC1Supported(ctx context.Context, req *pb.IsETC1SupportedRequest) (*pb.IsETC1SupportedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3543,39 +3543,39 @@ func (s *ETC1UtilServer) IsETC1Supported(ctx context.Context, req *pb.IsETC1Supp
 }
 
 func (s *ETC1UtilServer) LoadTexture6(ctx context.Context, req *pb.LoadTexture6Request) (*pb.LoadTexture6Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ETC1Util{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.LoadTexture6(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), s.Handles.Get(req.GetArg5(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.LoadTexture6(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), s.Handles.Borrow(req.GetArg5(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LoadTexture6Response{}, nil
 }
 
 func (s *ETC1UtilServer) LoadTexture6_1(ctx context.Context, req *pb.LoadTexture6_1Request) (*pb.LoadTexture6_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ETC1Util{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.LoadTexture6_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), s.Handles.Get(req.GetArg5(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.LoadTexture6_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), s.Handles.Borrow(req.GetArg5(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.LoadTexture6_1Response{}, nil
 }
 
 func (s *ETC1UtilServer) WriteTexture(ctx context.Context, req *pb.WriteTextureRequest) (*pb.WriteTextureResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ETC1Util{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteTexture(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.WriteTexture(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteTextureResponse{}, nil
@@ -3604,26 +3604,26 @@ func (s *MatrixServer) NewMatrix(ctx context.Context, req *pb.NewMatrixRequest) 
 }
 
 func (s *MatrixServer) FrustumM(ctx context.Context, req *pb.FrustumMRequest) (*pb.FrustumMResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Matrix{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.FrustumM(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7()); err != nil {
+	if err := mgr.FrustumM(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.FrustumMResponse{}, nil
 }
 
 func (s *MatrixServer) InvertM(ctx context.Context, req *pb.InvertMRequest) (*pb.InvertMResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Matrix{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.InvertM(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3())
+	result, err := mgr.InvertM(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3631,7 +3631,7 @@ func (s *MatrixServer) InvertM(ctx context.Context, req *pb.InvertMRequest) (*pb
 }
 
 func (s *MatrixServer) Length(ctx context.Context, req *pb.LengthRequest) (*pb.LengthResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3645,208 +3645,208 @@ func (s *MatrixServer) Length(ctx context.Context, req *pb.LengthRequest) (*pb.L
 }
 
 func (s *MatrixServer) MultiplyMM(ctx context.Context, req *pb.MultiplyMMRequest) (*pb.MultiplyMMResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Matrix{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.MultiplyMM(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), s.Handles.Get(req.GetArg4(), handlestore.ScopeFrom(ctx)), req.GetArg5()); err != nil {
+	if err := mgr.MultiplyMM(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), s.Handles.Borrow(req.GetArg4(), handlestore.ScopeFrom(ctx)), req.GetArg5()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.MultiplyMMResponse{}, nil
 }
 
 func (s *MatrixServer) MultiplyMV(ctx context.Context, req *pb.MultiplyMVRequest) (*pb.MultiplyMVResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Matrix{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.MultiplyMV(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), s.Handles.Get(req.GetArg4(), handlestore.ScopeFrom(ctx)), req.GetArg5()); err != nil {
+	if err := mgr.MultiplyMV(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), s.Handles.Borrow(req.GetArg4(), handlestore.ScopeFrom(ctx)), req.GetArg5()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.MultiplyMVResponse{}, nil
 }
 
 func (s *MatrixServer) OrthoM(ctx context.Context, req *pb.OrthoMRequest) (*pb.OrthoMResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Matrix{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OrthoM(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7()); err != nil {
+	if err := mgr.OrthoM(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OrthoMResponse{}, nil
 }
 
 func (s *MatrixServer) PerspectiveM(ctx context.Context, req *pb.PerspectiveMRequest) (*pb.PerspectiveMResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Matrix{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.PerspectiveM(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5()); err != nil {
+	if err := mgr.PerspectiveM(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PerspectiveMResponse{}, nil
 }
 
 func (s *MatrixServer) RotateM6(ctx context.Context, req *pb.RotateM6Request) (*pb.RotateM6Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Matrix{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.RotateM6(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5()); err != nil {
+	if err := mgr.RotateM6(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RotateM6Response{}, nil
 }
 
 func (s *MatrixServer) RotateM8_1(ctx context.Context, req *pb.RotateM8_1Request) (*pb.RotateM8_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Matrix{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.RotateM8_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7()); err != nil {
+	if err := mgr.RotateM8_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RotateM8_1Response{}, nil
 }
 
 func (s *MatrixServer) ScaleM5(ctx context.Context, req *pb.ScaleM5Request) (*pb.ScaleM5Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Matrix{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.ScaleM5(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4()); err != nil {
+	if err := mgr.ScaleM5(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ScaleM5Response{}, nil
 }
 
 func (s *MatrixServer) ScaleM7_1(ctx context.Context, req *pb.ScaleM7_1Request) (*pb.ScaleM7_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Matrix{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.ScaleM7_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6()); err != nil {
+	if err := mgr.ScaleM7_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ScaleM7_1Response{}, nil
 }
 
 func (s *MatrixServer) SetIdentityM(ctx context.Context, req *pb.SetIdentityMRequest) (*pb.SetIdentityMResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Matrix{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetIdentityM(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.SetIdentityM(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetIdentityMResponse{}, nil
 }
 
 func (s *MatrixServer) SetLookAtM(ctx context.Context, req *pb.SetLookAtMRequest) (*pb.SetLookAtMResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Matrix{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetLookAtM(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7(), req.GetArg8(), req.GetArg9(), req.GetArg10()); err != nil {
+	if err := mgr.SetLookAtM(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7(), req.GetArg8(), req.GetArg9(), req.GetArg10()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetLookAtMResponse{}, nil
 }
 
 func (s *MatrixServer) SetRotateEulerM(ctx context.Context, req *pb.SetRotateEulerMRequest) (*pb.SetRotateEulerMResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Matrix{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetRotateEulerM(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4()); err != nil {
+	if err := mgr.SetRotateEulerM(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetRotateEulerMResponse{}, nil
 }
 
 func (s *MatrixServer) SetRotateEulerM2(ctx context.Context, req *pb.SetRotateEulerM2Request) (*pb.SetRotateEulerM2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Matrix{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetRotateEulerM2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4()); err != nil {
+	if err := mgr.SetRotateEulerM2(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetRotateEulerM2Response{}, nil
 }
 
 func (s *MatrixServer) SetRotateM(ctx context.Context, req *pb.SetRotateMRequest) (*pb.SetRotateMResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Matrix{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetRotateM(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5()); err != nil {
+	if err := mgr.SetRotateM(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetRotateMResponse{}, nil
 }
 
 func (s *MatrixServer) TranslateM5(ctx context.Context, req *pb.TranslateM5Request) (*pb.TranslateM5Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Matrix{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.TranslateM5(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4()); err != nil {
+	if err := mgr.TranslateM5(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.TranslateM5Response{}, nil
 }
 
 func (s *MatrixServer) TranslateM7_1(ctx context.Context, req *pb.TranslateM7_1Request) (*pb.TranslateM7_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Matrix{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.TranslateM7_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6()); err != nil {
+	if err := mgr.TranslateM7_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.TranslateM7_1Response{}, nil
 }
 
 func (s *MatrixServer) TransposeM(ctx context.Context, req *pb.TransposeMRequest) (*pb.TransposeMResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Matrix{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.TransposeM(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.TransposeM(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.TransposeMResponse{}, nil
@@ -3875,7 +3875,7 @@ func (s *GLES20Server) NewGLES20(ctx context.Context, req *pb.NewGLES20Request) 
 }
 
 func (s *GLES20Server) GlActiveTexture(ctx context.Context, req *pb.GlActiveTextureRequest) (*pb.GlActiveTextureResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3888,7 +3888,7 @@ func (s *GLES20Server) GlActiveTexture(ctx context.Context, req *pb.GlActiveText
 }
 
 func (s *GLES20Server) GlAttachShader(ctx context.Context, req *pb.GlAttachShaderRequest) (*pb.GlAttachShaderResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3901,7 +3901,7 @@ func (s *GLES20Server) GlAttachShader(ctx context.Context, req *pb.GlAttachShade
 }
 
 func (s *GLES20Server) GlBindAttribLocation(ctx context.Context, req *pb.GlBindAttribLocationRequest) (*pb.GlBindAttribLocationResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3914,7 +3914,7 @@ func (s *GLES20Server) GlBindAttribLocation(ctx context.Context, req *pb.GlBindA
 }
 
 func (s *GLES20Server) GlBindBuffer(ctx context.Context, req *pb.GlBindBufferRequest) (*pb.GlBindBufferResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3927,7 +3927,7 @@ func (s *GLES20Server) GlBindBuffer(ctx context.Context, req *pb.GlBindBufferReq
 }
 
 func (s *GLES20Server) GlBindFramebuffer(ctx context.Context, req *pb.GlBindFramebufferRequest) (*pb.GlBindFramebufferResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3940,7 +3940,7 @@ func (s *GLES20Server) GlBindFramebuffer(ctx context.Context, req *pb.GlBindFram
 }
 
 func (s *GLES20Server) GlBindRenderbuffer(ctx context.Context, req *pb.GlBindRenderbufferRequest) (*pb.GlBindRenderbufferResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3953,7 +3953,7 @@ func (s *GLES20Server) GlBindRenderbuffer(ctx context.Context, req *pb.GlBindRen
 }
 
 func (s *GLES20Server) GlBindTexture(ctx context.Context, req *pb.GlBindTextureRequest) (*pb.GlBindTextureResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3966,7 +3966,7 @@ func (s *GLES20Server) GlBindTexture(ctx context.Context, req *pb.GlBindTextureR
 }
 
 func (s *GLES20Server) GlBlendColor(ctx context.Context, req *pb.GlBlendColorRequest) (*pb.GlBlendColorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3979,7 +3979,7 @@ func (s *GLES20Server) GlBlendColor(ctx context.Context, req *pb.GlBlendColorReq
 }
 
 func (s *GLES20Server) GlBlendEquation(ctx context.Context, req *pb.GlBlendEquationRequest) (*pb.GlBlendEquationResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3992,7 +3992,7 @@ func (s *GLES20Server) GlBlendEquation(ctx context.Context, req *pb.GlBlendEquat
 }
 
 func (s *GLES20Server) GlBlendEquationSeparate(ctx context.Context, req *pb.GlBlendEquationSeparateRequest) (*pb.GlBlendEquationSeparateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4005,7 +4005,7 @@ func (s *GLES20Server) GlBlendEquationSeparate(ctx context.Context, req *pb.GlBl
 }
 
 func (s *GLES20Server) GlBlendFunc(ctx context.Context, req *pb.GlBlendFuncRequest) (*pb.GlBlendFuncResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4018,7 +4018,7 @@ func (s *GLES20Server) GlBlendFunc(ctx context.Context, req *pb.GlBlendFuncReque
 }
 
 func (s *GLES20Server) GlBlendFuncSeparate(ctx context.Context, req *pb.GlBlendFuncSeparateRequest) (*pb.GlBlendFuncSeparateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4031,33 +4031,33 @@ func (s *GLES20Server) GlBlendFuncSeparate(ctx context.Context, req *pb.GlBlendF
 }
 
 func (s *GLES20Server) GlBufferData(ctx context.Context, req *pb.GlBufferDataRequest) (*pb.GlBufferDataResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlBufferData(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlBufferData(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlBufferDataResponse{}, nil
 }
 
 func (s *GLES20Server) GlBufferSubData(ctx context.Context, req *pb.GlBufferSubDataRequest) (*pb.GlBufferSubDataResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlBufferSubData(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlBufferSubData(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlBufferSubDataResponse{}, nil
 }
 
 func (s *GLES20Server) GlCheckFramebufferStatus(ctx context.Context, req *pb.GlCheckFramebufferStatusRequest) (*pb.GlCheckFramebufferStatusResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4071,7 +4071,7 @@ func (s *GLES20Server) GlCheckFramebufferStatus(ctx context.Context, req *pb.GlC
 }
 
 func (s *GLES20Server) GlClear(ctx context.Context, req *pb.GlClearRequest) (*pb.GlClearResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4084,7 +4084,7 @@ func (s *GLES20Server) GlClear(ctx context.Context, req *pb.GlClearRequest) (*pb
 }
 
 func (s *GLES20Server) GlClearColor(ctx context.Context, req *pb.GlClearColorRequest) (*pb.GlClearColorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4097,7 +4097,7 @@ func (s *GLES20Server) GlClearColor(ctx context.Context, req *pb.GlClearColorReq
 }
 
 func (s *GLES20Server) GlClearDepthf(ctx context.Context, req *pb.GlClearDepthfRequest) (*pb.GlClearDepthfResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4110,7 +4110,7 @@ func (s *GLES20Server) GlClearDepthf(ctx context.Context, req *pb.GlClearDepthfR
 }
 
 func (s *GLES20Server) GlClearStencil(ctx context.Context, req *pb.GlClearStencilRequest) (*pb.GlClearStencilResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4123,7 +4123,7 @@ func (s *GLES20Server) GlClearStencil(ctx context.Context, req *pb.GlClearStenci
 }
 
 func (s *GLES20Server) GlColorMask(ctx context.Context, req *pb.GlColorMaskRequest) (*pb.GlColorMaskResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4136,7 +4136,7 @@ func (s *GLES20Server) GlColorMask(ctx context.Context, req *pb.GlColorMaskReque
 }
 
 func (s *GLES20Server) GlCompileShader(ctx context.Context, req *pb.GlCompileShaderRequest) (*pb.GlCompileShaderResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4149,33 +4149,33 @@ func (s *GLES20Server) GlCompileShader(ctx context.Context, req *pb.GlCompileSha
 }
 
 func (s *GLES20Server) GlCompressedTexImage2D(ctx context.Context, req *pb.GlCompressedTexImage2DRequest) (*pb.GlCompressedTexImage2DResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlCompressedTexImage2D(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), s.Handles.Get(req.GetArg7(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlCompressedTexImage2D(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), s.Handles.Borrow(req.GetArg7(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlCompressedTexImage2DResponse{}, nil
 }
 
 func (s *GLES20Server) GlCompressedTexSubImage2D(ctx context.Context, req *pb.GlCompressedTexSubImage2DRequest) (*pb.GlCompressedTexSubImage2DResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlCompressedTexSubImage2D(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7(), s.Handles.Get(req.GetArg8(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlCompressedTexSubImage2D(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7(), s.Handles.Borrow(req.GetArg8(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlCompressedTexSubImage2DResponse{}, nil
 }
 
 func (s *GLES20Server) GlCopyTexImage2D(ctx context.Context, req *pb.GlCopyTexImage2DRequest) (*pb.GlCopyTexImage2DResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4188,7 +4188,7 @@ func (s *GLES20Server) GlCopyTexImage2D(ctx context.Context, req *pb.GlCopyTexIm
 }
 
 func (s *GLES20Server) GlCopyTexSubImage2D(ctx context.Context, req *pb.GlCopyTexSubImage2DRequest) (*pb.GlCopyTexSubImage2DResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4201,7 +4201,7 @@ func (s *GLES20Server) GlCopyTexSubImage2D(ctx context.Context, req *pb.GlCopyTe
 }
 
 func (s *GLES20Server) GlCreateProgram(ctx context.Context, req *pb.GlCreateProgramRequest) (*pb.GlCreateProgramResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4215,7 +4215,7 @@ func (s *GLES20Server) GlCreateProgram(ctx context.Context, req *pb.GlCreateProg
 }
 
 func (s *GLES20Server) GlCreateShader(ctx context.Context, req *pb.GlCreateShaderRequest) (*pb.GlCreateShaderResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4229,7 +4229,7 @@ func (s *GLES20Server) GlCreateShader(ctx context.Context, req *pb.GlCreateShade
 }
 
 func (s *GLES20Server) GlCullFace(ctx context.Context, req *pb.GlCullFaceRequest) (*pb.GlCullFaceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4242,59 +4242,59 @@ func (s *GLES20Server) GlCullFace(ctx context.Context, req *pb.GlCullFaceRequest
 }
 
 func (s *GLES20Server) GlDeleteBuffers3(ctx context.Context, req *pb.GlDeleteBuffers3Request) (*pb.GlDeleteBuffers3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlDeleteBuffers3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlDeleteBuffers3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlDeleteBuffers3Response{}, nil
 }
 
 func (s *GLES20Server) GlDeleteBuffers2_1(ctx context.Context, req *pb.GlDeleteBuffers2_1Request) (*pb.GlDeleteBuffers2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlDeleteBuffers2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlDeleteBuffers2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlDeleteBuffers2_1Response{}, nil
 }
 
 func (s *GLES20Server) GlDeleteFramebuffers3(ctx context.Context, req *pb.GlDeleteFramebuffers3Request) (*pb.GlDeleteFramebuffers3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlDeleteFramebuffers3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlDeleteFramebuffers3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlDeleteFramebuffers3Response{}, nil
 }
 
 func (s *GLES20Server) GlDeleteFramebuffers2_1(ctx context.Context, req *pb.GlDeleteFramebuffers2_1Request) (*pb.GlDeleteFramebuffers2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlDeleteFramebuffers2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlDeleteFramebuffers2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlDeleteFramebuffers2_1Response{}, nil
 }
 
 func (s *GLES20Server) GlDeleteProgram(ctx context.Context, req *pb.GlDeleteProgramRequest) (*pb.GlDeleteProgramResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4307,33 +4307,33 @@ func (s *GLES20Server) GlDeleteProgram(ctx context.Context, req *pb.GlDeleteProg
 }
 
 func (s *GLES20Server) GlDeleteRenderbuffers3(ctx context.Context, req *pb.GlDeleteRenderbuffers3Request) (*pb.GlDeleteRenderbuffers3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlDeleteRenderbuffers3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlDeleteRenderbuffers3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlDeleteRenderbuffers3Response{}, nil
 }
 
 func (s *GLES20Server) GlDeleteRenderbuffers2_1(ctx context.Context, req *pb.GlDeleteRenderbuffers2_1Request) (*pb.GlDeleteRenderbuffers2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlDeleteRenderbuffers2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlDeleteRenderbuffers2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlDeleteRenderbuffers2_1Response{}, nil
 }
 
 func (s *GLES20Server) GlDeleteShader(ctx context.Context, req *pb.GlDeleteShaderRequest) (*pb.GlDeleteShaderResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4346,33 +4346,33 @@ func (s *GLES20Server) GlDeleteShader(ctx context.Context, req *pb.GlDeleteShade
 }
 
 func (s *GLES20Server) GlDeleteTextures3(ctx context.Context, req *pb.GlDeleteTextures3Request) (*pb.GlDeleteTextures3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlDeleteTextures3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlDeleteTextures3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlDeleteTextures3Response{}, nil
 }
 
 func (s *GLES20Server) GlDeleteTextures2_1(ctx context.Context, req *pb.GlDeleteTextures2_1Request) (*pb.GlDeleteTextures2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlDeleteTextures2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlDeleteTextures2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlDeleteTextures2_1Response{}, nil
 }
 
 func (s *GLES20Server) GlDepthFunc(ctx context.Context, req *pb.GlDepthFuncRequest) (*pb.GlDepthFuncResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4385,7 +4385,7 @@ func (s *GLES20Server) GlDepthFunc(ctx context.Context, req *pb.GlDepthFuncReque
 }
 
 func (s *GLES20Server) GlDepthMask(ctx context.Context, req *pb.GlDepthMaskRequest) (*pb.GlDepthMaskResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4398,7 +4398,7 @@ func (s *GLES20Server) GlDepthMask(ctx context.Context, req *pb.GlDepthMaskReque
 }
 
 func (s *GLES20Server) GlDepthRangef(ctx context.Context, req *pb.GlDepthRangefRequest) (*pb.GlDepthRangefResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4411,7 +4411,7 @@ func (s *GLES20Server) GlDepthRangef(ctx context.Context, req *pb.GlDepthRangefR
 }
 
 func (s *GLES20Server) GlDetachShader(ctx context.Context, req *pb.GlDetachShaderRequest) (*pb.GlDetachShaderResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4424,7 +4424,7 @@ func (s *GLES20Server) GlDetachShader(ctx context.Context, req *pb.GlDetachShade
 }
 
 func (s *GLES20Server) GlDisable(ctx context.Context, req *pb.GlDisableRequest) (*pb.GlDisableResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4437,7 +4437,7 @@ func (s *GLES20Server) GlDisable(ctx context.Context, req *pb.GlDisableRequest) 
 }
 
 func (s *GLES20Server) GlDisableVertexAttribArray(ctx context.Context, req *pb.GlDisableVertexAttribArrayRequest) (*pb.GlDisableVertexAttribArrayResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4450,7 +4450,7 @@ func (s *GLES20Server) GlDisableVertexAttribArray(ctx context.Context, req *pb.G
 }
 
 func (s *GLES20Server) GlDrawArrays(ctx context.Context, req *pb.GlDrawArraysRequest) (*pb.GlDrawArraysResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4463,7 +4463,7 @@ func (s *GLES20Server) GlDrawArrays(ctx context.Context, req *pb.GlDrawArraysReq
 }
 
 func (s *GLES20Server) GlDrawElements4(ctx context.Context, req *pb.GlDrawElements4Request) (*pb.GlDrawElements4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4476,20 +4476,20 @@ func (s *GLES20Server) GlDrawElements4(ctx context.Context, req *pb.GlDrawElemen
 }
 
 func (s *GLES20Server) GlDrawElements4_1(ctx context.Context, req *pb.GlDrawElements4_1Request) (*pb.GlDrawElements4_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlDrawElements4_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlDrawElements4_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlDrawElements4_1Response{}, nil
 }
 
 func (s *GLES20Server) GlEnable(ctx context.Context, req *pb.GlEnableRequest) (*pb.GlEnableResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4502,7 +4502,7 @@ func (s *GLES20Server) GlEnable(ctx context.Context, req *pb.GlEnableRequest) (*
 }
 
 func (s *GLES20Server) GlEnableVertexAttribArray(ctx context.Context, req *pb.GlEnableVertexAttribArrayRequest) (*pb.GlEnableVertexAttribArrayResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4515,7 +4515,7 @@ func (s *GLES20Server) GlEnableVertexAttribArray(ctx context.Context, req *pb.Gl
 }
 
 func (s *GLES20Server) GlFinish(ctx context.Context, req *pb.GlFinishRequest) (*pb.GlFinishResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4528,7 +4528,7 @@ func (s *GLES20Server) GlFinish(ctx context.Context, req *pb.GlFinishRequest) (*
 }
 
 func (s *GLES20Server) GlFlush(ctx context.Context, req *pb.GlFlushRequest) (*pb.GlFlushResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4541,7 +4541,7 @@ func (s *GLES20Server) GlFlush(ctx context.Context, req *pb.GlFlushRequest) (*pb
 }
 
 func (s *GLES20Server) GlFramebufferRenderbuffer(ctx context.Context, req *pb.GlFramebufferRenderbufferRequest) (*pb.GlFramebufferRenderbufferResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4554,7 +4554,7 @@ func (s *GLES20Server) GlFramebufferRenderbuffer(ctx context.Context, req *pb.Gl
 }
 
 func (s *GLES20Server) GlFramebufferTexture2D(ctx context.Context, req *pb.GlFramebufferTexture2DRequest) (*pb.GlFramebufferTexture2DResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4567,7 +4567,7 @@ func (s *GLES20Server) GlFramebufferTexture2D(ctx context.Context, req *pb.GlFra
 }
 
 func (s *GLES20Server) GlFrontFace(ctx context.Context, req *pb.GlFrontFaceRequest) (*pb.GlFrontFaceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4580,111 +4580,111 @@ func (s *GLES20Server) GlFrontFace(ctx context.Context, req *pb.GlFrontFaceReque
 }
 
 func (s *GLES20Server) GlGenBuffers3(ctx context.Context, req *pb.GlGenBuffers3Request) (*pb.GlGenBuffers3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGenBuffers3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlGenBuffers3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGenBuffers3Response{}, nil
 }
 
 func (s *GLES20Server) GlGenBuffers2_1(ctx context.Context, req *pb.GlGenBuffers2_1Request) (*pb.GlGenBuffers2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGenBuffers2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGenBuffers2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGenBuffers2_1Response{}, nil
 }
 
 func (s *GLES20Server) GlGenFramebuffers3(ctx context.Context, req *pb.GlGenFramebuffers3Request) (*pb.GlGenFramebuffers3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGenFramebuffers3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlGenFramebuffers3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGenFramebuffers3Response{}, nil
 }
 
 func (s *GLES20Server) GlGenFramebuffers2_1(ctx context.Context, req *pb.GlGenFramebuffers2_1Request) (*pb.GlGenFramebuffers2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGenFramebuffers2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGenFramebuffers2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGenFramebuffers2_1Response{}, nil
 }
 
 func (s *GLES20Server) GlGenRenderbuffers3(ctx context.Context, req *pb.GlGenRenderbuffers3Request) (*pb.GlGenRenderbuffers3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGenRenderbuffers3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlGenRenderbuffers3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGenRenderbuffers3Response{}, nil
 }
 
 func (s *GLES20Server) GlGenRenderbuffers2_1(ctx context.Context, req *pb.GlGenRenderbuffers2_1Request) (*pb.GlGenRenderbuffers2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGenRenderbuffers2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGenRenderbuffers2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGenRenderbuffers2_1Response{}, nil
 }
 
 func (s *GLES20Server) GlGenTextures3(ctx context.Context, req *pb.GlGenTextures3Request) (*pb.GlGenTextures3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGenTextures3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlGenTextures3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGenTextures3Response{}, nil
 }
 
 func (s *GLES20Server) GlGenTextures2_1(ctx context.Context, req *pb.GlGenTextures2_1Request) (*pb.GlGenTextures2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGenTextures2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGenTextures2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGenTextures2_1Response{}, nil
 }
 
 func (s *GLES20Server) GlGenerateMipmap(ctx context.Context, req *pb.GlGenerateMipmapRequest) (*pb.GlGenerateMipmapResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4697,26 +4697,26 @@ func (s *GLES20Server) GlGenerateMipmap(ctx context.Context, req *pb.GlGenerateM
 }
 
 func (s *GLES20Server) GlGetActiveAttrib11(ctx context.Context, req *pb.GlGetActiveAttrib11Request) (*pb.GlGetActiveAttrib11Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetActiveAttrib11(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4(), s.Handles.Get(req.GetArg5(), handlestore.ScopeFrom(ctx)), req.GetArg6(), s.Handles.Get(req.GetArg7(), handlestore.ScopeFrom(ctx)), req.GetArg8(), s.Handles.Get(req.GetArg9(), handlestore.ScopeFrom(ctx)), req.GetArg10()); err != nil {
+	if err := mgr.GlGetActiveAttrib11(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4(), s.Handles.Borrow(req.GetArg5(), handlestore.ScopeFrom(ctx)), req.GetArg6(), s.Handles.Borrow(req.GetArg7(), handlestore.ScopeFrom(ctx)), req.GetArg8(), s.Handles.Borrow(req.GetArg9(), handlestore.ScopeFrom(ctx)), req.GetArg10()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetActiveAttrib11Response{}, nil
 }
 
 func (s *GLES20Server) GlGetActiveAttrib6_1(ctx context.Context, req *pb.GlGetActiveAttrib6_1Request) (*pb.GlGetActiveAttrib6_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GlGetActiveAttrib6_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), s.Handles.Get(req.GetArg4(), handlestore.ScopeFrom(ctx)), req.GetArg5())
+	result, err := mgr.GlGetActiveAttrib6_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), s.Handles.Borrow(req.GetArg4(), handlestore.ScopeFrom(ctx)), req.GetArg5())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -4724,13 +4724,13 @@ func (s *GLES20Server) GlGetActiveAttrib6_1(ctx context.Context, req *pb.GlGetAc
 }
 
 func (s *GLES20Server) GlGetActiveAttrib4_2(ctx context.Context, req *pb.GlGetActiveAttrib4_2Request) (*pb.GlGetActiveAttrib4_2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GlGetActiveAttrib4_2(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.GlGetActiveAttrib4_2(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -4738,26 +4738,26 @@ func (s *GLES20Server) GlGetActiveAttrib4_2(ctx context.Context, req *pb.GlGetAc
 }
 
 func (s *GLES20Server) GlGetActiveUniform11(ctx context.Context, req *pb.GlGetActiveUniform11Request) (*pb.GlGetActiveUniform11Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetActiveUniform11(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4(), s.Handles.Get(req.GetArg5(), handlestore.ScopeFrom(ctx)), req.GetArg6(), s.Handles.Get(req.GetArg7(), handlestore.ScopeFrom(ctx)), req.GetArg8(), s.Handles.Get(req.GetArg9(), handlestore.ScopeFrom(ctx)), req.GetArg10()); err != nil {
+	if err := mgr.GlGetActiveUniform11(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4(), s.Handles.Borrow(req.GetArg5(), handlestore.ScopeFrom(ctx)), req.GetArg6(), s.Handles.Borrow(req.GetArg7(), handlestore.ScopeFrom(ctx)), req.GetArg8(), s.Handles.Borrow(req.GetArg9(), handlestore.ScopeFrom(ctx)), req.GetArg10()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetActiveUniform11Response{}, nil
 }
 
 func (s *GLES20Server) GlGetActiveUniform6_1(ctx context.Context, req *pb.GlGetActiveUniform6_1Request) (*pb.GlGetActiveUniform6_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GlGetActiveUniform6_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), s.Handles.Get(req.GetArg4(), handlestore.ScopeFrom(ctx)), req.GetArg5())
+	result, err := mgr.GlGetActiveUniform6_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), s.Handles.Borrow(req.GetArg4(), handlestore.ScopeFrom(ctx)), req.GetArg5())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -4765,13 +4765,13 @@ func (s *GLES20Server) GlGetActiveUniform6_1(ctx context.Context, req *pb.GlGetA
 }
 
 func (s *GLES20Server) GlGetActiveUniform4_2(ctx context.Context, req *pb.GlGetActiveUniform4_2Request) (*pb.GlGetActiveUniform4_2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GlGetActiveUniform4_2(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.GlGetActiveUniform4_2(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -4779,33 +4779,33 @@ func (s *GLES20Server) GlGetActiveUniform4_2(ctx context.Context, req *pb.GlGetA
 }
 
 func (s *GLES20Server) GlGetAttachedShaders6(ctx context.Context, req *pb.GlGetAttachedShaders6Request) (*pb.GlGetAttachedShaders6Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetAttachedShaders6(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), s.Handles.Get(req.GetArg4(), handlestore.ScopeFrom(ctx)), req.GetArg5()); err != nil {
+	if err := mgr.GlGetAttachedShaders6(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), s.Handles.Borrow(req.GetArg4(), handlestore.ScopeFrom(ctx)), req.GetArg5()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetAttachedShaders6Response{}, nil
 }
 
 func (s *GLES20Server) GlGetAttachedShaders4_1(ctx context.Context, req *pb.GlGetAttachedShaders4_1Request) (*pb.GlGetAttachedShaders4_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetAttachedShaders4_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetAttachedShaders4_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetAttachedShaders4_1Response{}, nil
 }
 
 func (s *GLES20Server) GlGetAttribLocation(ctx context.Context, req *pb.GlGetAttribLocationRequest) (*pb.GlGetAttribLocationResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4819,59 +4819,59 @@ func (s *GLES20Server) GlGetAttribLocation(ctx context.Context, req *pb.GlGetAtt
 }
 
 func (s *GLES20Server) GlGetBooleanv3(ctx context.Context, req *pb.GlGetBooleanv3Request) (*pb.GlGetBooleanv3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetBooleanv3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlGetBooleanv3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetBooleanv3Response{}, nil
 }
 
 func (s *GLES20Server) GlGetBooleanv2_1(ctx context.Context, req *pb.GlGetBooleanv2_1Request) (*pb.GlGetBooleanv2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetBooleanv2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetBooleanv2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetBooleanv2_1Response{}, nil
 }
 
 func (s *GLES20Server) GlGetBufferParameteriv4(ctx context.Context, req *pb.GlGetBufferParameteriv4Request) (*pb.GlGetBufferParameteriv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetBufferParameteriv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlGetBufferParameteriv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetBufferParameteriv4Response{}, nil
 }
 
 func (s *GLES20Server) GlGetBufferParameteriv3_1(ctx context.Context, req *pb.GlGetBufferParameteriv3_1Request) (*pb.GlGetBufferParameteriv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetBufferParameteriv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetBufferParameteriv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetBufferParameteriv3_1Response{}, nil
 }
 
 func (s *GLES20Server) GlGetError(ctx context.Context, req *pb.GlGetErrorRequest) (*pb.GlGetErrorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4885,85 +4885,85 @@ func (s *GLES20Server) GlGetError(ctx context.Context, req *pb.GlGetErrorRequest
 }
 
 func (s *GLES20Server) GlGetFloatv3(ctx context.Context, req *pb.GlGetFloatv3Request) (*pb.GlGetFloatv3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetFloatv3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlGetFloatv3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetFloatv3Response{}, nil
 }
 
 func (s *GLES20Server) GlGetFloatv2_1(ctx context.Context, req *pb.GlGetFloatv2_1Request) (*pb.GlGetFloatv2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetFloatv2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetFloatv2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetFloatv2_1Response{}, nil
 }
 
 func (s *GLES20Server) GlGetFramebufferAttachmentParameteriv5(ctx context.Context, req *pb.GlGetFramebufferAttachmentParameteriv5Request) (*pb.GlGetFramebufferAttachmentParameteriv5Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetFramebufferAttachmentParameteriv5(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4()); err != nil {
+	if err := mgr.GlGetFramebufferAttachmentParameteriv5(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetFramebufferAttachmentParameteriv5Response{}, nil
 }
 
 func (s *GLES20Server) GlGetFramebufferAttachmentParameteriv4_1(ctx context.Context, req *pb.GlGetFramebufferAttachmentParameteriv4_1Request) (*pb.GlGetFramebufferAttachmentParameteriv4_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetFramebufferAttachmentParameteriv4_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetFramebufferAttachmentParameteriv4_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetFramebufferAttachmentParameteriv4_1Response{}, nil
 }
 
 func (s *GLES20Server) GlGetIntegerv3(ctx context.Context, req *pb.GlGetIntegerv3Request) (*pb.GlGetIntegerv3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetIntegerv3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlGetIntegerv3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetIntegerv3Response{}, nil
 }
 
 func (s *GLES20Server) GlGetIntegerv2_1(ctx context.Context, req *pb.GlGetIntegerv2_1Request) (*pb.GlGetIntegerv2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetIntegerv2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetIntegerv2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetIntegerv2_1Response{}, nil
 }
 
 func (s *GLES20Server) GlGetProgramInfoLog(ctx context.Context, req *pb.GlGetProgramInfoLogRequest) (*pb.GlGetProgramInfoLogResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4977,59 +4977,59 @@ func (s *GLES20Server) GlGetProgramInfoLog(ctx context.Context, req *pb.GlGetPro
 }
 
 func (s *GLES20Server) GlGetProgramiv4(ctx context.Context, req *pb.GlGetProgramiv4Request) (*pb.GlGetProgramiv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetProgramiv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlGetProgramiv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetProgramiv4Response{}, nil
 }
 
 func (s *GLES20Server) GlGetProgramiv3_1(ctx context.Context, req *pb.GlGetProgramiv3_1Request) (*pb.GlGetProgramiv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetProgramiv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetProgramiv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetProgramiv3_1Response{}, nil
 }
 
 func (s *GLES20Server) GlGetRenderbufferParameteriv4(ctx context.Context, req *pb.GlGetRenderbufferParameteriv4Request) (*pb.GlGetRenderbufferParameteriv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetRenderbufferParameteriv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlGetRenderbufferParameteriv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetRenderbufferParameteriv4Response{}, nil
 }
 
 func (s *GLES20Server) GlGetRenderbufferParameteriv3_1(ctx context.Context, req *pb.GlGetRenderbufferParameteriv3_1Request) (*pb.GlGetRenderbufferParameteriv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetRenderbufferParameteriv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetRenderbufferParameteriv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetRenderbufferParameteriv3_1Response{}, nil
 }
 
 func (s *GLES20Server) GlGetShaderInfoLog(ctx context.Context, req *pb.GlGetShaderInfoLogRequest) (*pb.GlGetShaderInfoLogResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5043,33 +5043,33 @@ func (s *GLES20Server) GlGetShaderInfoLog(ctx context.Context, req *pb.GlGetShad
 }
 
 func (s *GLES20Server) GlGetShaderPrecisionFormat6(ctx context.Context, req *pb.GlGetShaderPrecisionFormat6Request) (*pb.GlGetShaderPrecisionFormat6Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetShaderPrecisionFormat6(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), s.Handles.Get(req.GetArg4(), handlestore.ScopeFrom(ctx)), req.GetArg5()); err != nil {
+	if err := mgr.GlGetShaderPrecisionFormat6(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), s.Handles.Borrow(req.GetArg4(), handlestore.ScopeFrom(ctx)), req.GetArg5()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetShaderPrecisionFormat6Response{}, nil
 }
 
 func (s *GLES20Server) GlGetShaderPrecisionFormat4_1(ctx context.Context, req *pb.GlGetShaderPrecisionFormat4_1Request) (*pb.GlGetShaderPrecisionFormat4_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetShaderPrecisionFormat4_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetShaderPrecisionFormat4_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetShaderPrecisionFormat4_1Response{}, nil
 }
 
 func (s *GLES20Server) GlGetShaderSource1(ctx context.Context, req *pb.GlGetShaderSource1Request) (*pb.GlGetShaderSource1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5083,46 +5083,46 @@ func (s *GLES20Server) GlGetShaderSource1(ctx context.Context, req *pb.GlGetShad
 }
 
 func (s *GLES20Server) GlGetShaderSource6_1(ctx context.Context, req *pb.GlGetShaderSource6_1Request) (*pb.GlGetShaderSource6_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetShaderSource6_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), s.Handles.Get(req.GetArg4(), handlestore.ScopeFrom(ctx)), req.GetArg5()); err != nil {
+	if err := mgr.GlGetShaderSource6_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), s.Handles.Borrow(req.GetArg4(), handlestore.ScopeFrom(ctx)), req.GetArg5()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetShaderSource6_1Response{}, nil
 }
 
 func (s *GLES20Server) GlGetShaderiv4(ctx context.Context, req *pb.GlGetShaderiv4Request) (*pb.GlGetShaderiv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetShaderiv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlGetShaderiv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetShaderiv4Response{}, nil
 }
 
 func (s *GLES20Server) GlGetShaderiv3_1(ctx context.Context, req *pb.GlGetShaderiv3_1Request) (*pb.GlGetShaderiv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetShaderiv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetShaderiv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetShaderiv3_1Response{}, nil
 }
 
 func (s *GLES20Server) GlGetString(ctx context.Context, req *pb.GlGetStringRequest) (*pb.GlGetStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5136,59 +5136,59 @@ func (s *GLES20Server) GlGetString(ctx context.Context, req *pb.GlGetStringReque
 }
 
 func (s *GLES20Server) GlGetTexParameterfv4(ctx context.Context, req *pb.GlGetTexParameterfv4Request) (*pb.GlGetTexParameterfv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetTexParameterfv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlGetTexParameterfv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetTexParameterfv4Response{}, nil
 }
 
 func (s *GLES20Server) GlGetTexParameterfv3_1(ctx context.Context, req *pb.GlGetTexParameterfv3_1Request) (*pb.GlGetTexParameterfv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetTexParameterfv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetTexParameterfv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetTexParameterfv3_1Response{}, nil
 }
 
 func (s *GLES20Server) GlGetTexParameteriv4(ctx context.Context, req *pb.GlGetTexParameteriv4Request) (*pb.GlGetTexParameteriv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetTexParameteriv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlGetTexParameteriv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetTexParameteriv4Response{}, nil
 }
 
 func (s *GLES20Server) GlGetTexParameteriv3_1(ctx context.Context, req *pb.GlGetTexParameteriv3_1Request) (*pb.GlGetTexParameteriv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetTexParameteriv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetTexParameteriv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetTexParameteriv3_1Response{}, nil
 }
 
 func (s *GLES20Server) GlGetUniformLocation(ctx context.Context, req *pb.GlGetUniformLocationRequest) (*pb.GlGetUniformLocationResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5202,111 +5202,111 @@ func (s *GLES20Server) GlGetUniformLocation(ctx context.Context, req *pb.GlGetUn
 }
 
 func (s *GLES20Server) GlGetUniformfv4(ctx context.Context, req *pb.GlGetUniformfv4Request) (*pb.GlGetUniformfv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetUniformfv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlGetUniformfv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetUniformfv4Response{}, nil
 }
 
 func (s *GLES20Server) GlGetUniformfv3_1(ctx context.Context, req *pb.GlGetUniformfv3_1Request) (*pb.GlGetUniformfv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetUniformfv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetUniformfv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetUniformfv3_1Response{}, nil
 }
 
 func (s *GLES20Server) GlGetUniformiv4(ctx context.Context, req *pb.GlGetUniformiv4Request) (*pb.GlGetUniformiv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetUniformiv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlGetUniformiv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetUniformiv4Response{}, nil
 }
 
 func (s *GLES20Server) GlGetUniformiv3_1(ctx context.Context, req *pb.GlGetUniformiv3_1Request) (*pb.GlGetUniformiv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetUniformiv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetUniformiv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetUniformiv3_1Response{}, nil
 }
 
 func (s *GLES20Server) GlGetVertexAttribfv4(ctx context.Context, req *pb.GlGetVertexAttribfv4Request) (*pb.GlGetVertexAttribfv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetVertexAttribfv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlGetVertexAttribfv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetVertexAttribfv4Response{}, nil
 }
 
 func (s *GLES20Server) GlGetVertexAttribfv3_1(ctx context.Context, req *pb.GlGetVertexAttribfv3_1Request) (*pb.GlGetVertexAttribfv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetVertexAttribfv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetVertexAttribfv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetVertexAttribfv3_1Response{}, nil
 }
 
 func (s *GLES20Server) GlGetVertexAttribiv4(ctx context.Context, req *pb.GlGetVertexAttribiv4Request) (*pb.GlGetVertexAttribiv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetVertexAttribiv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlGetVertexAttribiv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetVertexAttribiv4Response{}, nil
 }
 
 func (s *GLES20Server) GlGetVertexAttribiv3_1(ctx context.Context, req *pb.GlGetVertexAttribiv3_1Request) (*pb.GlGetVertexAttribiv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetVertexAttribiv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetVertexAttribiv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetVertexAttribiv3_1Response{}, nil
 }
 
 func (s *GLES20Server) GlHint(ctx context.Context, req *pb.GlHintRequest) (*pb.GlHintResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5319,7 +5319,7 @@ func (s *GLES20Server) GlHint(ctx context.Context, req *pb.GlHintRequest) (*pb.G
 }
 
 func (s *GLES20Server) GlIsBuffer(ctx context.Context, req *pb.GlIsBufferRequest) (*pb.GlIsBufferResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5333,7 +5333,7 @@ func (s *GLES20Server) GlIsBuffer(ctx context.Context, req *pb.GlIsBufferRequest
 }
 
 func (s *GLES20Server) GlIsEnabled(ctx context.Context, req *pb.GlIsEnabledRequest) (*pb.GlIsEnabledResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5347,7 +5347,7 @@ func (s *GLES20Server) GlIsEnabled(ctx context.Context, req *pb.GlIsEnabledReque
 }
 
 func (s *GLES20Server) GlIsFramebuffer(ctx context.Context, req *pb.GlIsFramebufferRequest) (*pb.GlIsFramebufferResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5361,7 +5361,7 @@ func (s *GLES20Server) GlIsFramebuffer(ctx context.Context, req *pb.GlIsFramebuf
 }
 
 func (s *GLES20Server) GlIsProgram(ctx context.Context, req *pb.GlIsProgramRequest) (*pb.GlIsProgramResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5375,7 +5375,7 @@ func (s *GLES20Server) GlIsProgram(ctx context.Context, req *pb.GlIsProgramReque
 }
 
 func (s *GLES20Server) GlIsRenderbuffer(ctx context.Context, req *pb.GlIsRenderbufferRequest) (*pb.GlIsRenderbufferResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5389,7 +5389,7 @@ func (s *GLES20Server) GlIsRenderbuffer(ctx context.Context, req *pb.GlIsRenderb
 }
 
 func (s *GLES20Server) GlIsShader(ctx context.Context, req *pb.GlIsShaderRequest) (*pb.GlIsShaderResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5403,7 +5403,7 @@ func (s *GLES20Server) GlIsShader(ctx context.Context, req *pb.GlIsShaderRequest
 }
 
 func (s *GLES20Server) GlIsTexture(ctx context.Context, req *pb.GlIsTextureRequest) (*pb.GlIsTextureResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5417,7 +5417,7 @@ func (s *GLES20Server) GlIsTexture(ctx context.Context, req *pb.GlIsTextureReque
 }
 
 func (s *GLES20Server) GlLineWidth(ctx context.Context, req *pb.GlLineWidthRequest) (*pb.GlLineWidthResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5430,7 +5430,7 @@ func (s *GLES20Server) GlLineWidth(ctx context.Context, req *pb.GlLineWidthReque
 }
 
 func (s *GLES20Server) GlLinkProgram(ctx context.Context, req *pb.GlLinkProgramRequest) (*pb.GlLinkProgramResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5443,7 +5443,7 @@ func (s *GLES20Server) GlLinkProgram(ctx context.Context, req *pb.GlLinkProgramR
 }
 
 func (s *GLES20Server) GlPixelStorei(ctx context.Context, req *pb.GlPixelStoreiRequest) (*pb.GlPixelStoreiResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5456,7 +5456,7 @@ func (s *GLES20Server) GlPixelStorei(ctx context.Context, req *pb.GlPixelStoreiR
 }
 
 func (s *GLES20Server) GlPolygonOffset(ctx context.Context, req *pb.GlPolygonOffsetRequest) (*pb.GlPolygonOffsetResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5469,20 +5469,20 @@ func (s *GLES20Server) GlPolygonOffset(ctx context.Context, req *pb.GlPolygonOff
 }
 
 func (s *GLES20Server) GlReadPixels(ctx context.Context, req *pb.GlReadPixelsRequest) (*pb.GlReadPixelsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlReadPixels(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), s.Handles.Get(req.GetArg6(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlReadPixels(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), s.Handles.Borrow(req.GetArg6(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlReadPixelsResponse{}, nil
 }
 
 func (s *GLES20Server) GlReleaseShaderCompiler(ctx context.Context, req *pb.GlReleaseShaderCompilerRequest) (*pb.GlReleaseShaderCompilerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5495,7 +5495,7 @@ func (s *GLES20Server) GlReleaseShaderCompiler(ctx context.Context, req *pb.GlRe
 }
 
 func (s *GLES20Server) GlRenderbufferStorage(ctx context.Context, req *pb.GlRenderbufferStorageRequest) (*pb.GlRenderbufferStorageResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5508,7 +5508,7 @@ func (s *GLES20Server) GlRenderbufferStorage(ctx context.Context, req *pb.GlRend
 }
 
 func (s *GLES20Server) GlSampleCoverage(ctx context.Context, req *pb.GlSampleCoverageRequest) (*pb.GlSampleCoverageResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5521,7 +5521,7 @@ func (s *GLES20Server) GlSampleCoverage(ctx context.Context, req *pb.GlSampleCov
 }
 
 func (s *GLES20Server) GlScissor(ctx context.Context, req *pb.GlScissorRequest) (*pb.GlScissorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5534,33 +5534,33 @@ func (s *GLES20Server) GlScissor(ctx context.Context, req *pb.GlScissorRequest) 
 }
 
 func (s *GLES20Server) GlShaderBinary6(ctx context.Context, req *pb.GlShaderBinary6Request) (*pb.GlShaderBinary6Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlShaderBinary6(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), req.GetArg3(), s.Handles.Get(req.GetArg4(), handlestore.ScopeFrom(ctx)), req.GetArg5()); err != nil {
+	if err := mgr.GlShaderBinary6(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), req.GetArg3(), s.Handles.Borrow(req.GetArg4(), handlestore.ScopeFrom(ctx)), req.GetArg5()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlShaderBinary6Response{}, nil
 }
 
 func (s *GLES20Server) GlShaderBinary5_1(ctx context.Context, req *pb.GlShaderBinary5_1Request) (*pb.GlShaderBinary5_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlShaderBinary5_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4()); err != nil {
+	if err := mgr.GlShaderBinary5_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlShaderBinary5_1Response{}, nil
 }
 
 func (s *GLES20Server) GlShaderSource(ctx context.Context, req *pb.GlShaderSourceRequest) (*pb.GlShaderSourceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5573,7 +5573,7 @@ func (s *GLES20Server) GlShaderSource(ctx context.Context, req *pb.GlShaderSourc
 }
 
 func (s *GLES20Server) GlStencilFunc(ctx context.Context, req *pb.GlStencilFuncRequest) (*pb.GlStencilFuncResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5586,7 +5586,7 @@ func (s *GLES20Server) GlStencilFunc(ctx context.Context, req *pb.GlStencilFuncR
 }
 
 func (s *GLES20Server) GlStencilFuncSeparate(ctx context.Context, req *pb.GlStencilFuncSeparateRequest) (*pb.GlStencilFuncSeparateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5599,7 +5599,7 @@ func (s *GLES20Server) GlStencilFuncSeparate(ctx context.Context, req *pb.GlSten
 }
 
 func (s *GLES20Server) GlStencilMask(ctx context.Context, req *pb.GlStencilMaskRequest) (*pb.GlStencilMaskResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5612,7 +5612,7 @@ func (s *GLES20Server) GlStencilMask(ctx context.Context, req *pb.GlStencilMaskR
 }
 
 func (s *GLES20Server) GlStencilMaskSeparate(ctx context.Context, req *pb.GlStencilMaskSeparateRequest) (*pb.GlStencilMaskSeparateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5625,7 +5625,7 @@ func (s *GLES20Server) GlStencilMaskSeparate(ctx context.Context, req *pb.GlSten
 }
 
 func (s *GLES20Server) GlStencilOp(ctx context.Context, req *pb.GlStencilOpRequest) (*pb.GlStencilOpResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5638,7 +5638,7 @@ func (s *GLES20Server) GlStencilOp(ctx context.Context, req *pb.GlStencilOpReque
 }
 
 func (s *GLES20Server) GlStencilOpSeparate(ctx context.Context, req *pb.GlStencilOpSeparateRequest) (*pb.GlStencilOpSeparateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5651,20 +5651,20 @@ func (s *GLES20Server) GlStencilOpSeparate(ctx context.Context, req *pb.GlStenci
 }
 
 func (s *GLES20Server) GlTexImage2D(ctx context.Context, req *pb.GlTexImage2DRequest) (*pb.GlTexImage2DResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlTexImage2D(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7(), s.Handles.Get(req.GetArg8(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlTexImage2D(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7(), s.Handles.Borrow(req.GetArg8(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlTexImage2DResponse{}, nil
 }
 
 func (s *GLES20Server) GlTexParameterf(ctx context.Context, req *pb.GlTexParameterfRequest) (*pb.GlTexParameterfResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5677,33 +5677,33 @@ func (s *GLES20Server) GlTexParameterf(ctx context.Context, req *pb.GlTexParamet
 }
 
 func (s *GLES20Server) GlTexParameterfv4(ctx context.Context, req *pb.GlTexParameterfv4Request) (*pb.GlTexParameterfv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlTexParameterfv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlTexParameterfv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlTexParameterfv4Response{}, nil
 }
 
 func (s *GLES20Server) GlTexParameterfv3_1(ctx context.Context, req *pb.GlTexParameterfv3_1Request) (*pb.GlTexParameterfv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlTexParameterfv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlTexParameterfv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlTexParameterfv3_1Response{}, nil
 }
 
 func (s *GLES20Server) GlTexParameteri(ctx context.Context, req *pb.GlTexParameteriRequest) (*pb.GlTexParameteriResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5716,46 +5716,46 @@ func (s *GLES20Server) GlTexParameteri(ctx context.Context, req *pb.GlTexParamet
 }
 
 func (s *GLES20Server) GlTexParameteriv4(ctx context.Context, req *pb.GlTexParameteriv4Request) (*pb.GlTexParameteriv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlTexParameteriv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlTexParameteriv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlTexParameteriv4Response{}, nil
 }
 
 func (s *GLES20Server) GlTexParameteriv3_1(ctx context.Context, req *pb.GlTexParameteriv3_1Request) (*pb.GlTexParameteriv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlTexParameteriv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlTexParameteriv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlTexParameteriv3_1Response{}, nil
 }
 
 func (s *GLES20Server) GlTexSubImage2D(ctx context.Context, req *pb.GlTexSubImage2DRequest) (*pb.GlTexSubImage2DResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlTexSubImage2D(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7(), s.Handles.Get(req.GetArg8(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlTexSubImage2D(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7(), s.Handles.Borrow(req.GetArg8(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlTexSubImage2DResponse{}, nil
 }
 
 func (s *GLES20Server) GlUniform1F(ctx context.Context, req *pb.GlUniform1FRequest) (*pb.GlUniform1FResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5768,33 +5768,33 @@ func (s *GLES20Server) GlUniform1F(ctx context.Context, req *pb.GlUniform1FReque
 }
 
 func (s *GLES20Server) GlUniform1Fv4(ctx context.Context, req *pb.GlUniform1Fv4Request) (*pb.GlUniform1Fv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlUniform1fv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlUniform1fv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlUniform1Fv4Response{}, nil
 }
 
 func (s *GLES20Server) GlUniform1Fv3_1(ctx context.Context, req *pb.GlUniform1Fv3_1Request) (*pb.GlUniform1Fv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlUniform1fv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlUniform1fv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlUniform1Fv3_1Response{}, nil
 }
 
 func (s *GLES20Server) GlUniform1I(ctx context.Context, req *pb.GlUniform1IRequest) (*pb.GlUniform1IResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5807,33 +5807,33 @@ func (s *GLES20Server) GlUniform1I(ctx context.Context, req *pb.GlUniform1IReque
 }
 
 func (s *GLES20Server) GlUniform1Iv4(ctx context.Context, req *pb.GlUniform1Iv4Request) (*pb.GlUniform1Iv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlUniform1iv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlUniform1iv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlUniform1Iv4Response{}, nil
 }
 
 func (s *GLES20Server) GlUniform1Iv3_1(ctx context.Context, req *pb.GlUniform1Iv3_1Request) (*pb.GlUniform1Iv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlUniform1iv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlUniform1iv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlUniform1Iv3_1Response{}, nil
 }
 
 func (s *GLES20Server) GlUniform2F(ctx context.Context, req *pb.GlUniform2FRequest) (*pb.GlUniform2FResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5846,33 +5846,33 @@ func (s *GLES20Server) GlUniform2F(ctx context.Context, req *pb.GlUniform2FReque
 }
 
 func (s *GLES20Server) GlUniform2Fv4(ctx context.Context, req *pb.GlUniform2Fv4Request) (*pb.GlUniform2Fv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlUniform2fv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlUniform2fv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlUniform2Fv4Response{}, nil
 }
 
 func (s *GLES20Server) GlUniform2Fv3_1(ctx context.Context, req *pb.GlUniform2Fv3_1Request) (*pb.GlUniform2Fv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlUniform2fv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlUniform2fv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlUniform2Fv3_1Response{}, nil
 }
 
 func (s *GLES20Server) GlUniform2I(ctx context.Context, req *pb.GlUniform2IRequest) (*pb.GlUniform2IResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5885,33 +5885,33 @@ func (s *GLES20Server) GlUniform2I(ctx context.Context, req *pb.GlUniform2IReque
 }
 
 func (s *GLES20Server) GlUniform2Iv4(ctx context.Context, req *pb.GlUniform2Iv4Request) (*pb.GlUniform2Iv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlUniform2iv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlUniform2iv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlUniform2Iv4Response{}, nil
 }
 
 func (s *GLES20Server) GlUniform2Iv3_1(ctx context.Context, req *pb.GlUniform2Iv3_1Request) (*pb.GlUniform2Iv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlUniform2iv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlUniform2iv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlUniform2Iv3_1Response{}, nil
 }
 
 func (s *GLES20Server) GlUniform3F(ctx context.Context, req *pb.GlUniform3FRequest) (*pb.GlUniform3FResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5924,33 +5924,33 @@ func (s *GLES20Server) GlUniform3F(ctx context.Context, req *pb.GlUniform3FReque
 }
 
 func (s *GLES20Server) GlUniform3Fv4(ctx context.Context, req *pb.GlUniform3Fv4Request) (*pb.GlUniform3Fv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlUniform3fv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlUniform3fv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlUniform3Fv4Response{}, nil
 }
 
 func (s *GLES20Server) GlUniform3Fv3_1(ctx context.Context, req *pb.GlUniform3Fv3_1Request) (*pb.GlUniform3Fv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlUniform3fv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlUniform3fv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlUniform3Fv3_1Response{}, nil
 }
 
 func (s *GLES20Server) GlUniform3I(ctx context.Context, req *pb.GlUniform3IRequest) (*pb.GlUniform3IResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5963,33 +5963,33 @@ func (s *GLES20Server) GlUniform3I(ctx context.Context, req *pb.GlUniform3IReque
 }
 
 func (s *GLES20Server) GlUniform3Iv4(ctx context.Context, req *pb.GlUniform3Iv4Request) (*pb.GlUniform3Iv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlUniform3iv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlUniform3iv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlUniform3Iv4Response{}, nil
 }
 
 func (s *GLES20Server) GlUniform3Iv3_1(ctx context.Context, req *pb.GlUniform3Iv3_1Request) (*pb.GlUniform3Iv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlUniform3iv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlUniform3iv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlUniform3Iv3_1Response{}, nil
 }
 
 func (s *GLES20Server) GlUniform4F(ctx context.Context, req *pb.GlUniform4FRequest) (*pb.GlUniform4FResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6002,33 +6002,33 @@ func (s *GLES20Server) GlUniform4F(ctx context.Context, req *pb.GlUniform4FReque
 }
 
 func (s *GLES20Server) GlUniform4Fv4(ctx context.Context, req *pb.GlUniform4Fv4Request) (*pb.GlUniform4Fv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlUniform4fv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlUniform4fv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlUniform4Fv4Response{}, nil
 }
 
 func (s *GLES20Server) GlUniform4Fv3_1(ctx context.Context, req *pb.GlUniform4Fv3_1Request) (*pb.GlUniform4Fv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlUniform4fv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlUniform4fv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlUniform4Fv3_1Response{}, nil
 }
 
 func (s *GLES20Server) GlUniform4I(ctx context.Context, req *pb.GlUniform4IRequest) (*pb.GlUniform4IResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6041,111 +6041,111 @@ func (s *GLES20Server) GlUniform4I(ctx context.Context, req *pb.GlUniform4IReque
 }
 
 func (s *GLES20Server) GlUniform4Iv4(ctx context.Context, req *pb.GlUniform4Iv4Request) (*pb.GlUniform4Iv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlUniform4iv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlUniform4iv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlUniform4Iv4Response{}, nil
 }
 
 func (s *GLES20Server) GlUniform4Iv3_1(ctx context.Context, req *pb.GlUniform4Iv3_1Request) (*pb.GlUniform4Iv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlUniform4iv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlUniform4iv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlUniform4Iv3_1Response{}, nil
 }
 
 func (s *GLES20Server) GlUniformMatrix2Fv5(ctx context.Context, req *pb.GlUniformMatrix2Fv5Request) (*pb.GlUniformMatrix2Fv5Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlUniformMatrix2fv5(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4()); err != nil {
+	if err := mgr.GlUniformMatrix2fv5(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlUniformMatrix2Fv5Response{}, nil
 }
 
 func (s *GLES20Server) GlUniformMatrix2Fv4_1(ctx context.Context, req *pb.GlUniformMatrix2Fv4_1Request) (*pb.GlUniformMatrix2Fv4_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlUniformMatrix2fv4_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlUniformMatrix2fv4_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlUniformMatrix2Fv4_1Response{}, nil
 }
 
 func (s *GLES20Server) GlUniformMatrix3Fv5(ctx context.Context, req *pb.GlUniformMatrix3Fv5Request) (*pb.GlUniformMatrix3Fv5Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlUniformMatrix3fv5(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4()); err != nil {
+	if err := mgr.GlUniformMatrix3fv5(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlUniformMatrix3Fv5Response{}, nil
 }
 
 func (s *GLES20Server) GlUniformMatrix3Fv4_1(ctx context.Context, req *pb.GlUniformMatrix3Fv4_1Request) (*pb.GlUniformMatrix3Fv4_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlUniformMatrix3fv4_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlUniformMatrix3fv4_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlUniformMatrix3Fv4_1Response{}, nil
 }
 
 func (s *GLES20Server) GlUniformMatrix4Fv5(ctx context.Context, req *pb.GlUniformMatrix4Fv5Request) (*pb.GlUniformMatrix4Fv5Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlUniformMatrix4fv5(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4()); err != nil {
+	if err := mgr.GlUniformMatrix4fv5(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlUniformMatrix4Fv5Response{}, nil
 }
 
 func (s *GLES20Server) GlUniformMatrix4Fv4_1(ctx context.Context, req *pb.GlUniformMatrix4Fv4_1Request) (*pb.GlUniformMatrix4Fv4_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlUniformMatrix4fv4_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlUniformMatrix4fv4_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlUniformMatrix4Fv4_1Response{}, nil
 }
 
 func (s *GLES20Server) GlUseProgram(ctx context.Context, req *pb.GlUseProgramRequest) (*pb.GlUseProgramResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6158,7 +6158,7 @@ func (s *GLES20Server) GlUseProgram(ctx context.Context, req *pb.GlUseProgramReq
 }
 
 func (s *GLES20Server) GlValidateProgram(ctx context.Context, req *pb.GlValidateProgramRequest) (*pb.GlValidateProgramResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6171,7 +6171,7 @@ func (s *GLES20Server) GlValidateProgram(ctx context.Context, req *pb.GlValidate
 }
 
 func (s *GLES20Server) GlVertexAttrib1F(ctx context.Context, req *pb.GlVertexAttrib1FRequest) (*pb.GlVertexAttrib1FResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6184,33 +6184,33 @@ func (s *GLES20Server) GlVertexAttrib1F(ctx context.Context, req *pb.GlVertexAtt
 }
 
 func (s *GLES20Server) GlVertexAttrib1Fv3(ctx context.Context, req *pb.GlVertexAttrib1Fv3Request) (*pb.GlVertexAttrib1Fv3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlVertexAttrib1fv3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlVertexAttrib1fv3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlVertexAttrib1Fv3Response{}, nil
 }
 
 func (s *GLES20Server) GlVertexAttrib1Fv2_1(ctx context.Context, req *pb.GlVertexAttrib1Fv2_1Request) (*pb.GlVertexAttrib1Fv2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlVertexAttrib1fv2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlVertexAttrib1fv2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlVertexAttrib1Fv2_1Response{}, nil
 }
 
 func (s *GLES20Server) GlVertexAttrib2F(ctx context.Context, req *pb.GlVertexAttrib2FRequest) (*pb.GlVertexAttrib2FResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6223,33 +6223,33 @@ func (s *GLES20Server) GlVertexAttrib2F(ctx context.Context, req *pb.GlVertexAtt
 }
 
 func (s *GLES20Server) GlVertexAttrib2Fv3(ctx context.Context, req *pb.GlVertexAttrib2Fv3Request) (*pb.GlVertexAttrib2Fv3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlVertexAttrib2fv3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlVertexAttrib2fv3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlVertexAttrib2Fv3Response{}, nil
 }
 
 func (s *GLES20Server) GlVertexAttrib2Fv2_1(ctx context.Context, req *pb.GlVertexAttrib2Fv2_1Request) (*pb.GlVertexAttrib2Fv2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlVertexAttrib2fv2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlVertexAttrib2fv2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlVertexAttrib2Fv2_1Response{}, nil
 }
 
 func (s *GLES20Server) GlVertexAttrib3F(ctx context.Context, req *pb.GlVertexAttrib3FRequest) (*pb.GlVertexAttrib3FResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6262,33 +6262,33 @@ func (s *GLES20Server) GlVertexAttrib3F(ctx context.Context, req *pb.GlVertexAtt
 }
 
 func (s *GLES20Server) GlVertexAttrib3Fv3(ctx context.Context, req *pb.GlVertexAttrib3Fv3Request) (*pb.GlVertexAttrib3Fv3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlVertexAttrib3fv3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlVertexAttrib3fv3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlVertexAttrib3Fv3Response{}, nil
 }
 
 func (s *GLES20Server) GlVertexAttrib3Fv2_1(ctx context.Context, req *pb.GlVertexAttrib3Fv2_1Request) (*pb.GlVertexAttrib3Fv2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlVertexAttrib3fv2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlVertexAttrib3fv2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlVertexAttrib3Fv2_1Response{}, nil
 }
 
 func (s *GLES20Server) GlVertexAttrib4F(ctx context.Context, req *pb.GlVertexAttrib4FRequest) (*pb.GlVertexAttrib4FResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6301,33 +6301,33 @@ func (s *GLES20Server) GlVertexAttrib4F(ctx context.Context, req *pb.GlVertexAtt
 }
 
 func (s *GLES20Server) GlVertexAttrib4Fv3(ctx context.Context, req *pb.GlVertexAttrib4Fv3Request) (*pb.GlVertexAttrib4Fv3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlVertexAttrib4fv3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlVertexAttrib4fv3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlVertexAttrib4Fv3Response{}, nil
 }
 
 func (s *GLES20Server) GlVertexAttrib4Fv2_1(ctx context.Context, req *pb.GlVertexAttrib4Fv2_1Request) (*pb.GlVertexAttrib4Fv2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlVertexAttrib4fv2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlVertexAttrib4fv2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlVertexAttrib4Fv2_1Response{}, nil
 }
 
 func (s *GLES20Server) GlVertexAttribPointer6(ctx context.Context, req *pb.GlVertexAttribPointer6Request) (*pb.GlVertexAttribPointer6Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6340,20 +6340,20 @@ func (s *GLES20Server) GlVertexAttribPointer6(ctx context.Context, req *pb.GlVer
 }
 
 func (s *GLES20Server) GlVertexAttribPointer6_1(ctx context.Context, req *pb.GlVertexAttribPointer6_1Request) (*pb.GlVertexAttribPointer6_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES20{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlVertexAttribPointer6_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), s.Handles.Get(req.GetArg5(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlVertexAttribPointer6_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), s.Handles.Borrow(req.GetArg5(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlVertexAttribPointer6_1Response{}, nil
 }
 
 func (s *GLES20Server) GlViewport(ctx context.Context, req *pb.GlViewportRequest) (*pb.GlViewportResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6388,13 +6388,13 @@ func (s *GLES10ExtServer) NewGLES10Ext(ctx context.Context, req *pb.NewGLES10Ext
 }
 
 func (s *GLES10ExtServer) GlQueryMatrixxOES4(ctx context.Context, req *pb.GlQueryMatrixxOES4Request) (*pb.GlQueryMatrixxOES4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GlQueryMatrixxOES4(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3())
+	result, err := mgr.GlQueryMatrixxOES4(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -6402,13 +6402,13 @@ func (s *GLES10ExtServer) GlQueryMatrixxOES4(ctx context.Context, req *pb.GlQuer
 }
 
 func (s *GLES10ExtServer) GlQueryMatrixxOES2_1(ctx context.Context, req *pb.GlQueryMatrixxOES2_1Request) (*pb.GlQueryMatrixxOES2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES10Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GlQueryMatrixxOES2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.GlQueryMatrixxOES2_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -6438,7 +6438,7 @@ func (s *GLSurfaceViewServer) NewGLSurfaceView(ctx context.Context, req *pb.NewG
 }
 
 func (s *GLSurfaceViewServer) GetDebugFlags(ctx context.Context, req *pb.GetDebugFlagsRequest) (*pb.GetDebugFlagsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6452,7 +6452,7 @@ func (s *GLSurfaceViewServer) GetDebugFlags(ctx context.Context, req *pb.GetDebu
 }
 
 func (s *GLSurfaceViewServer) GetPreserveEGLContextOnPause(ctx context.Context, req *pb.GetPreserveEGLContextOnPauseRequest) (*pb.GetPreserveEGLContextOnPauseResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6466,7 +6466,7 @@ func (s *GLSurfaceViewServer) GetPreserveEGLContextOnPause(ctx context.Context, 
 }
 
 func (s *GLSurfaceViewServer) GetRenderMode(ctx context.Context, req *pb.GetRenderModeRequest) (*pb.GetRenderModeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6480,7 +6480,7 @@ func (s *GLSurfaceViewServer) GetRenderMode(ctx context.Context, req *pb.GetRend
 }
 
 func (s *GLSurfaceViewServer) OnPause(ctx context.Context, req *pb.OnPauseRequest) (*pb.OnPauseResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6493,7 +6493,7 @@ func (s *GLSurfaceViewServer) OnPause(ctx context.Context, req *pb.OnPauseReques
 }
 
 func (s *GLSurfaceViewServer) OnResume(ctx context.Context, req *pb.OnResumeRequest) (*pb.OnResumeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6506,20 +6506,20 @@ func (s *GLSurfaceViewServer) OnResume(ctx context.Context, req *pb.OnResumeRequ
 }
 
 func (s *GLSurfaceViewServer) QueueEvent(ctx context.Context, req *pb.QueueEventRequest) (*pb.QueueEventResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLSurfaceView{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.QueueEvent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.QueueEvent(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.QueueEventResponse{}, nil
 }
 
 func (s *GLSurfaceViewServer) RequestRender(ctx context.Context, req *pb.RequestRenderRequest) (*pb.RequestRenderResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6532,7 +6532,7 @@ func (s *GLSurfaceViewServer) RequestRender(ctx context.Context, req *pb.Request
 }
 
 func (s *GLSurfaceViewServer) SetDebugFlags(ctx context.Context, req *pb.SetDebugFlagsRequest) (*pb.SetDebugFlagsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6545,20 +6545,20 @@ func (s *GLSurfaceViewServer) SetDebugFlags(ctx context.Context, req *pb.SetDebu
 }
 
 func (s *GLSurfaceViewServer) SetEGLConfigChooser1(ctx context.Context, req *pb.SetEGLConfigChooser1Request) (*pb.SetEGLConfigChooser1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLSurfaceView{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetEGLConfigChooser1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetEGLConfigChooser1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetEGLConfigChooser1Response{}, nil
 }
 
 func (s *GLSurfaceViewServer) SetEGLConfigChooser1_1(ctx context.Context, req *pb.SetEGLConfigChooser1_1Request) (*pb.SetEGLConfigChooser1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6571,7 +6571,7 @@ func (s *GLSurfaceViewServer) SetEGLConfigChooser1_1(ctx context.Context, req *p
 }
 
 func (s *GLSurfaceViewServer) SetEGLConfigChooser6_2(ctx context.Context, req *pb.SetEGLConfigChooser6_2Request) (*pb.SetEGLConfigChooser6_2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6584,7 +6584,7 @@ func (s *GLSurfaceViewServer) SetEGLConfigChooser6_2(ctx context.Context, req *p
 }
 
 func (s *GLSurfaceViewServer) SetEGLContextClientVersion(ctx context.Context, req *pb.SetEGLContextClientVersionRequest) (*pb.SetEGLContextClientVersionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6597,46 +6597,46 @@ func (s *GLSurfaceViewServer) SetEGLContextClientVersion(ctx context.Context, re
 }
 
 func (s *GLSurfaceViewServer) SetEGLContextFactory(ctx context.Context, req *pb.SetEGLContextFactoryRequest) (*pb.SetEGLContextFactoryResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLSurfaceView{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetEGLContextFactory(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetEGLContextFactory(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetEGLContextFactoryResponse{}, nil
 }
 
 func (s *GLSurfaceViewServer) SetEGLWindowSurfaceFactory(ctx context.Context, req *pb.SetEGLWindowSurfaceFactoryRequest) (*pb.SetEGLWindowSurfaceFactoryResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLSurfaceView{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetEGLWindowSurfaceFactory(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetEGLWindowSurfaceFactory(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetEGLWindowSurfaceFactoryResponse{}, nil
 }
 
 func (s *GLSurfaceViewServer) SetGLWrapper(ctx context.Context, req *pb.SetGLWrapperRequest) (*pb.SetGLWrapperResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLSurfaceView{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetGLWrapper(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetGLWrapper(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetGLWrapperResponse{}, nil
 }
 
 func (s *GLSurfaceViewServer) SetPreserveEGLContextOnPause(ctx context.Context, req *pb.SetPreserveEGLContextOnPauseRequest) (*pb.SetPreserveEGLContextOnPauseResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6649,7 +6649,7 @@ func (s *GLSurfaceViewServer) SetPreserveEGLContextOnPause(ctx context.Context, 
 }
 
 func (s *GLSurfaceViewServer) SetRenderMode(ctx context.Context, req *pb.SetRenderModeRequest) (*pb.SetRenderModeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6662,78 +6662,78 @@ func (s *GLSurfaceViewServer) SetRenderMode(ctx context.Context, req *pb.SetRend
 }
 
 func (s *GLSurfaceViewServer) SetRenderer(ctx context.Context, req *pb.SetRendererRequest) (*pb.SetRendererResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLSurfaceView{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetRenderer(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetRenderer(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetRendererResponse{}, nil
 }
 
 func (s *GLSurfaceViewServer) SurfaceChanged(ctx context.Context, req *pb.SurfaceChangedRequest) (*pb.SurfaceChangedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLSurfaceView{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SurfaceChanged(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3()); err != nil {
+	if err := mgr.SurfaceChanged(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SurfaceChangedResponse{}, nil
 }
 
 func (s *GLSurfaceViewServer) SurfaceCreated(ctx context.Context, req *pb.SurfaceCreatedRequest) (*pb.SurfaceCreatedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLSurfaceView{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SurfaceCreated(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SurfaceCreated(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SurfaceCreatedResponse{}, nil
 }
 
 func (s *GLSurfaceViewServer) SurfaceDestroyed(ctx context.Context, req *pb.SurfaceDestroyedRequest) (*pb.SurfaceDestroyedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLSurfaceView{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SurfaceDestroyed(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SurfaceDestroyed(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SurfaceDestroyedResponse{}, nil
 }
 
 func (s *GLSurfaceViewServer) SurfaceRedrawNeeded(ctx context.Context, req *pb.SurfaceRedrawNeededRequest) (*pb.SurfaceRedrawNeededResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLSurfaceView{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SurfaceRedrawNeeded(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SurfaceRedrawNeeded(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SurfaceRedrawNeededResponse{}, nil
 }
 
 func (s *GLSurfaceViewServer) SurfaceRedrawNeededAsync(ctx context.Context, req *pb.SurfaceRedrawNeededAsyncRequest) (*pb.SurfaceRedrawNeededAsyncResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLSurfaceView{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SurfaceRedrawNeededAsync(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SurfaceRedrawNeededAsync(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SurfaceRedrawNeededAsyncResponse{}, nil
@@ -6762,7 +6762,7 @@ func (s *GLUServer) NewGLU(ctx context.Context, req *pb.NewGLURequest) (*pb.NewG
 }
 
 func (s *GLUServer) GluErrorString(ctx context.Context, req *pb.GluErrorStringRequest) (*pb.GluErrorStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6776,52 +6776,52 @@ func (s *GLUServer) GluErrorString(ctx context.Context, req *pb.GluErrorStringRe
 }
 
 func (s *GLUServer) GluLookAt(ctx context.Context, req *pb.GluLookAtRequest) (*pb.GluLookAtResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLU{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GluLookAt(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7(), req.GetArg8(), req.GetArg9()); err != nil {
+	if err := mgr.GluLookAt(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7(), req.GetArg8(), req.GetArg9()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GluLookAtResponse{}, nil
 }
 
 func (s *GLUServer) GluOrtho2D(ctx context.Context, req *pb.GluOrtho2DRequest) (*pb.GluOrtho2DResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLU{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GluOrtho2D(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4()); err != nil {
+	if err := mgr.GluOrtho2D(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GluOrtho2DResponse{}, nil
 }
 
 func (s *GLUServer) GluPerspective(ctx context.Context, req *pb.GluPerspectiveRequest) (*pb.GluPerspectiveResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLU{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GluPerspective(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4()); err != nil {
+	if err := mgr.GluPerspective(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GluPerspectiveResponse{}, nil
 }
 
 func (s *GLUServer) GluProject(ctx context.Context, req *pb.GluProjectRequest) (*pb.GluProjectResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLU{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GluProject(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4(), s.Handles.Get(req.GetArg5(), handlestore.ScopeFrom(ctx)), req.GetArg6(), s.Handles.Get(req.GetArg7(), handlestore.ScopeFrom(ctx)), req.GetArg8(), s.Handles.Get(req.GetArg9(), handlestore.ScopeFrom(ctx)), req.GetArg10())
+	result, err := mgr.GluProject(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4(), s.Handles.Borrow(req.GetArg5(), handlestore.ScopeFrom(ctx)), req.GetArg6(), s.Handles.Borrow(req.GetArg7(), handlestore.ScopeFrom(ctx)), req.GetArg8(), s.Handles.Borrow(req.GetArg9(), handlestore.ScopeFrom(ctx)), req.GetArg10())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -6829,13 +6829,13 @@ func (s *GLUServer) GluProject(ctx context.Context, req *pb.GluProjectRequest) (
 }
 
 func (s *GLUServer) GluUnProject(ctx context.Context, req *pb.GluUnProjectRequest) (*pb.GluUnProjectResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLU{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GluUnProject(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4(), s.Handles.Get(req.GetArg5(), handlestore.ScopeFrom(ctx)), req.GetArg6(), s.Handles.Get(req.GetArg7(), handlestore.ScopeFrom(ctx)), req.GetArg8(), s.Handles.Get(req.GetArg9(), handlestore.ScopeFrom(ctx)), req.GetArg10())
+	result, err := mgr.GluUnProject(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4(), s.Handles.Borrow(req.GetArg5(), handlestore.ScopeFrom(ctx)), req.GetArg6(), s.Handles.Borrow(req.GetArg7(), handlestore.ScopeFrom(ctx)), req.GetArg8(), s.Handles.Borrow(req.GetArg9(), handlestore.ScopeFrom(ctx)), req.GetArg10())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -6865,7 +6865,7 @@ func (s *GLES11ExtServer) NewGLES11Ext(ctx context.Context, req *pb.NewGLES11Ext
 }
 
 func (s *GLES11ExtServer) GlAlphaFuncxOES(ctx context.Context, req *pb.GlAlphaFuncxOESRequest) (*pb.GlAlphaFuncxOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6878,7 +6878,7 @@ func (s *GLES11ExtServer) GlAlphaFuncxOES(ctx context.Context, req *pb.GlAlphaFu
 }
 
 func (s *GLES11ExtServer) GlBindFramebufferOES(ctx context.Context, req *pb.GlBindFramebufferOESRequest) (*pb.GlBindFramebufferOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6891,7 +6891,7 @@ func (s *GLES11ExtServer) GlBindFramebufferOES(ctx context.Context, req *pb.GlBi
 }
 
 func (s *GLES11ExtServer) GlBindRenderbufferOES(ctx context.Context, req *pb.GlBindRenderbufferOESRequest) (*pb.GlBindRenderbufferOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6904,7 +6904,7 @@ func (s *GLES11ExtServer) GlBindRenderbufferOES(ctx context.Context, req *pb.GlB
 }
 
 func (s *GLES11ExtServer) GlBlendEquationOES(ctx context.Context, req *pb.GlBlendEquationOESRequest) (*pb.GlBlendEquationOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6917,7 +6917,7 @@ func (s *GLES11ExtServer) GlBlendEquationOES(ctx context.Context, req *pb.GlBlen
 }
 
 func (s *GLES11ExtServer) GlBlendEquationSeparateOES(ctx context.Context, req *pb.GlBlendEquationSeparateOESRequest) (*pb.GlBlendEquationSeparateOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6930,7 +6930,7 @@ func (s *GLES11ExtServer) GlBlendEquationSeparateOES(ctx context.Context, req *p
 }
 
 func (s *GLES11ExtServer) GlBlendFuncSeparateOES(ctx context.Context, req *pb.GlBlendFuncSeparateOESRequest) (*pb.GlBlendFuncSeparateOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6943,7 +6943,7 @@ func (s *GLES11ExtServer) GlBlendFuncSeparateOES(ctx context.Context, req *pb.Gl
 }
 
 func (s *GLES11ExtServer) GlCheckFramebufferStatusOES(ctx context.Context, req *pb.GlCheckFramebufferStatusOESRequest) (*pb.GlCheckFramebufferStatusOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6957,7 +6957,7 @@ func (s *GLES11ExtServer) GlCheckFramebufferStatusOES(ctx context.Context, req *
 }
 
 func (s *GLES11ExtServer) GlClearColorxOES(ctx context.Context, req *pb.GlClearColorxOESRequest) (*pb.GlClearColorxOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6970,7 +6970,7 @@ func (s *GLES11ExtServer) GlClearColorxOES(ctx context.Context, req *pb.GlClearC
 }
 
 func (s *GLES11ExtServer) GlClearDepthfOES(ctx context.Context, req *pb.GlClearDepthfOESRequest) (*pb.GlClearDepthfOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6983,7 +6983,7 @@ func (s *GLES11ExtServer) GlClearDepthfOES(ctx context.Context, req *pb.GlClearD
 }
 
 func (s *GLES11ExtServer) GlClearDepthxOES(ctx context.Context, req *pb.GlClearDepthxOESRequest) (*pb.GlClearDepthxOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6996,59 +6996,59 @@ func (s *GLES11ExtServer) GlClearDepthxOES(ctx context.Context, req *pb.GlClearD
 }
 
 func (s *GLES11ExtServer) GlClipPlanefOES3(ctx context.Context, req *pb.GlClipPlanefOES3Request) (*pb.GlClipPlanefOES3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlClipPlanefOES3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlClipPlanefOES3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlClipPlanefOES3Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlClipPlanefOES2_1(ctx context.Context, req *pb.GlClipPlanefOES2_1Request) (*pb.GlClipPlanefOES2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlClipPlanefOES2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlClipPlanefOES2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlClipPlanefOES2_1Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlClipPlanexOES3(ctx context.Context, req *pb.GlClipPlanexOES3Request) (*pb.GlClipPlanexOES3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlClipPlanexOES3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlClipPlanexOES3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlClipPlanexOES3Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlClipPlanexOES2_1(ctx context.Context, req *pb.GlClipPlanexOES2_1Request) (*pb.GlClipPlanexOES2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlClipPlanexOES2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlClipPlanexOES2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlClipPlanexOES2_1Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlColor4XOES(ctx context.Context, req *pb.GlColor4XOESRequest) (*pb.GlColor4XOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7061,7 +7061,7 @@ func (s *GLES11ExtServer) GlColor4XOES(ctx context.Context, req *pb.GlColor4XOES
 }
 
 func (s *GLES11ExtServer) GlCurrentPaletteMatrixOES(ctx context.Context, req *pb.GlCurrentPaletteMatrixOESRequest) (*pb.GlCurrentPaletteMatrixOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7074,59 +7074,59 @@ func (s *GLES11ExtServer) GlCurrentPaletteMatrixOES(ctx context.Context, req *pb
 }
 
 func (s *GLES11ExtServer) GlDeleteFramebuffersOES3(ctx context.Context, req *pb.GlDeleteFramebuffersOES3Request) (*pb.GlDeleteFramebuffersOES3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlDeleteFramebuffersOES3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlDeleteFramebuffersOES3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlDeleteFramebuffersOES3Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlDeleteFramebuffersOES2_1(ctx context.Context, req *pb.GlDeleteFramebuffersOES2_1Request) (*pb.GlDeleteFramebuffersOES2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlDeleteFramebuffersOES2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlDeleteFramebuffersOES2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlDeleteFramebuffersOES2_1Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlDeleteRenderbuffersOES3(ctx context.Context, req *pb.GlDeleteRenderbuffersOES3Request) (*pb.GlDeleteRenderbuffersOES3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlDeleteRenderbuffersOES3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlDeleteRenderbuffersOES3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlDeleteRenderbuffersOES3Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlDeleteRenderbuffersOES2_1(ctx context.Context, req *pb.GlDeleteRenderbuffersOES2_1Request) (*pb.GlDeleteRenderbuffersOES2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlDeleteRenderbuffersOES2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlDeleteRenderbuffersOES2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlDeleteRenderbuffersOES2_1Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlDepthRangefOES(ctx context.Context, req *pb.GlDepthRangefOESRequest) (*pb.GlDepthRangefOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7139,7 +7139,7 @@ func (s *GLES11ExtServer) GlDepthRangefOES(ctx context.Context, req *pb.GlDepthR
 }
 
 func (s *GLES11ExtServer) GlDepthRangexOES(ctx context.Context, req *pb.GlDepthRangexOESRequest) (*pb.GlDepthRangexOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7152,7 +7152,7 @@ func (s *GLES11ExtServer) GlDepthRangexOES(ctx context.Context, req *pb.GlDepthR
 }
 
 func (s *GLES11ExtServer) GlDrawTexfOES(ctx context.Context, req *pb.GlDrawTexfOESRequest) (*pb.GlDrawTexfOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7165,33 +7165,33 @@ func (s *GLES11ExtServer) GlDrawTexfOES(ctx context.Context, req *pb.GlDrawTexfO
 }
 
 func (s *GLES11ExtServer) GlDrawTexfvOES2(ctx context.Context, req *pb.GlDrawTexfvOES2Request) (*pb.GlDrawTexfvOES2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlDrawTexfvOES2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.GlDrawTexfvOES2(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlDrawTexfvOES2Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlDrawTexfvOES1_1(ctx context.Context, req *pb.GlDrawTexfvOES1_1Request) (*pb.GlDrawTexfvOES1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlDrawTexfvOES1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlDrawTexfvOES1_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlDrawTexfvOES1_1Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlDrawTexiOES(ctx context.Context, req *pb.GlDrawTexiOESRequest) (*pb.GlDrawTexiOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7204,33 +7204,33 @@ func (s *GLES11ExtServer) GlDrawTexiOES(ctx context.Context, req *pb.GlDrawTexiO
 }
 
 func (s *GLES11ExtServer) GlDrawTexivOES2(ctx context.Context, req *pb.GlDrawTexivOES2Request) (*pb.GlDrawTexivOES2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlDrawTexivOES2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.GlDrawTexivOES2(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlDrawTexivOES2Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlDrawTexivOES1_1(ctx context.Context, req *pb.GlDrawTexivOES1_1Request) (*pb.GlDrawTexivOES1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlDrawTexivOES1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlDrawTexivOES1_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlDrawTexivOES1_1Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlDrawTexsOES(ctx context.Context, req *pb.GlDrawTexsOESRequest) (*pb.GlDrawTexsOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7243,33 +7243,33 @@ func (s *GLES11ExtServer) GlDrawTexsOES(ctx context.Context, req *pb.GlDrawTexsO
 }
 
 func (s *GLES11ExtServer) GlDrawTexsvOES1(ctx context.Context, req *pb.GlDrawTexsvOES1Request) (*pb.GlDrawTexsvOES1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlDrawTexsvOES1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlDrawTexsvOES1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlDrawTexsvOES1Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlDrawTexsvOES2_1(ctx context.Context, req *pb.GlDrawTexsvOES2_1Request) (*pb.GlDrawTexsvOES2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlDrawTexsvOES2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.GlDrawTexsvOES2_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlDrawTexsvOES2_1Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlDrawTexxOES(ctx context.Context, req *pb.GlDrawTexxOESRequest) (*pb.GlDrawTexxOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7282,59 +7282,59 @@ func (s *GLES11ExtServer) GlDrawTexxOES(ctx context.Context, req *pb.GlDrawTexxO
 }
 
 func (s *GLES11ExtServer) GlDrawTexxvOES2(ctx context.Context, req *pb.GlDrawTexxvOES2Request) (*pb.GlDrawTexxvOES2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlDrawTexxvOES2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.GlDrawTexxvOES2(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlDrawTexxvOES2Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlDrawTexxvOES1_1(ctx context.Context, req *pb.GlDrawTexxvOES1_1Request) (*pb.GlDrawTexxvOES1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlDrawTexxvOES1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlDrawTexxvOES1_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlDrawTexxvOES1_1Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlEGLImageTargetRenderbufferStorageOES(ctx context.Context, req *pb.GlEGLImageTargetRenderbufferStorageOESRequest) (*pb.GlEGLImageTargetRenderbufferStorageOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlEGLImageTargetRenderbufferStorageOES(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlEGLImageTargetRenderbufferStorageOES(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlEGLImageTargetRenderbufferStorageOESResponse{}, nil
 }
 
 func (s *GLES11ExtServer) GlEGLImageTargetTexture2DOES(ctx context.Context, req *pb.GlEGLImageTargetTexture2DOESRequest) (*pb.GlEGLImageTargetTexture2DOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlEGLImageTargetTexture2DOES(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlEGLImageTargetTexture2DOES(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlEGLImageTargetTexture2DOESResponse{}, nil
 }
 
 func (s *GLES11ExtServer) GlFogxOES(ctx context.Context, req *pb.GlFogxOESRequest) (*pb.GlFogxOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7347,33 +7347,33 @@ func (s *GLES11ExtServer) GlFogxOES(ctx context.Context, req *pb.GlFogxOESReques
 }
 
 func (s *GLES11ExtServer) GlFogxvOES3(ctx context.Context, req *pb.GlFogxvOES3Request) (*pb.GlFogxvOES3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlFogxvOES3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlFogxvOES3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlFogxvOES3Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlFogxvOES2_1(ctx context.Context, req *pb.GlFogxvOES2_1Request) (*pb.GlFogxvOES2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlFogxvOES2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlFogxvOES2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlFogxvOES2_1Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlFramebufferRenderbufferOES(ctx context.Context, req *pb.GlFramebufferRenderbufferOESRequest) (*pb.GlFramebufferRenderbufferOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7386,7 +7386,7 @@ func (s *GLES11ExtServer) GlFramebufferRenderbufferOES(ctx context.Context, req 
 }
 
 func (s *GLES11ExtServer) GlFramebufferTexture2DOES(ctx context.Context, req *pb.GlFramebufferTexture2DOESRequest) (*pb.GlFramebufferTexture2DOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7399,7 +7399,7 @@ func (s *GLES11ExtServer) GlFramebufferTexture2DOES(ctx context.Context, req *pb
 }
 
 func (s *GLES11ExtServer) GlFrustumfOES(ctx context.Context, req *pb.GlFrustumfOESRequest) (*pb.GlFrustumfOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7412,7 +7412,7 @@ func (s *GLES11ExtServer) GlFrustumfOES(ctx context.Context, req *pb.GlFrustumfO
 }
 
 func (s *GLES11ExtServer) GlFrustumxOES(ctx context.Context, req *pb.GlFrustumxOESRequest) (*pb.GlFrustumxOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7425,59 +7425,59 @@ func (s *GLES11ExtServer) GlFrustumxOES(ctx context.Context, req *pb.GlFrustumxO
 }
 
 func (s *GLES11ExtServer) GlGenFramebuffersOES3(ctx context.Context, req *pb.GlGenFramebuffersOES3Request) (*pb.GlGenFramebuffersOES3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGenFramebuffersOES3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlGenFramebuffersOES3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGenFramebuffersOES3Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlGenFramebuffersOES2_1(ctx context.Context, req *pb.GlGenFramebuffersOES2_1Request) (*pb.GlGenFramebuffersOES2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGenFramebuffersOES2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGenFramebuffersOES2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGenFramebuffersOES2_1Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlGenRenderbuffersOES3(ctx context.Context, req *pb.GlGenRenderbuffersOES3Request) (*pb.GlGenRenderbuffersOES3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGenRenderbuffersOES3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlGenRenderbuffersOES3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGenRenderbuffersOES3Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlGenRenderbuffersOES2_1(ctx context.Context, req *pb.GlGenRenderbuffersOES2_1Request) (*pb.GlGenRenderbuffersOES2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGenRenderbuffersOES2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGenRenderbuffersOES2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGenRenderbuffersOES2_1Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlGenerateMipmapOES(ctx context.Context, req *pb.GlGenerateMipmapOESRequest) (*pb.GlGenerateMipmapOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7490,319 +7490,319 @@ func (s *GLES11ExtServer) GlGenerateMipmapOES(ctx context.Context, req *pb.GlGen
 }
 
 func (s *GLES11ExtServer) GlGetClipPlanefOES3(ctx context.Context, req *pb.GlGetClipPlanefOES3Request) (*pb.GlGetClipPlanefOES3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetClipPlanefOES3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlGetClipPlanefOES3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetClipPlanefOES3Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlGetClipPlanefOES2_1(ctx context.Context, req *pb.GlGetClipPlanefOES2_1Request) (*pb.GlGetClipPlanefOES2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetClipPlanefOES2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetClipPlanefOES2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetClipPlanefOES2_1Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlGetClipPlanexOES3(ctx context.Context, req *pb.GlGetClipPlanexOES3Request) (*pb.GlGetClipPlanexOES3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetClipPlanexOES3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlGetClipPlanexOES3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetClipPlanexOES3Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlGetClipPlanexOES2_1(ctx context.Context, req *pb.GlGetClipPlanexOES2_1Request) (*pb.GlGetClipPlanexOES2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetClipPlanexOES2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetClipPlanexOES2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetClipPlanexOES2_1Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlGetFixedvOES3(ctx context.Context, req *pb.GlGetFixedvOES3Request) (*pb.GlGetFixedvOES3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetFixedvOES3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlGetFixedvOES3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetFixedvOES3Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlGetFixedvOES2_1(ctx context.Context, req *pb.GlGetFixedvOES2_1Request) (*pb.GlGetFixedvOES2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetFixedvOES2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetFixedvOES2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetFixedvOES2_1Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlGetFramebufferAttachmentParameterivOES5(ctx context.Context, req *pb.GlGetFramebufferAttachmentParameterivOES5Request) (*pb.GlGetFramebufferAttachmentParameterivOES5Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetFramebufferAttachmentParameterivOES5(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4()); err != nil {
+	if err := mgr.GlGetFramebufferAttachmentParameterivOES5(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetFramebufferAttachmentParameterivOES5Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlGetFramebufferAttachmentParameterivOES4_1(ctx context.Context, req *pb.GlGetFramebufferAttachmentParameterivOES4_1Request) (*pb.GlGetFramebufferAttachmentParameterivOES4_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetFramebufferAttachmentParameterivOES4_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetFramebufferAttachmentParameterivOES4_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetFramebufferAttachmentParameterivOES4_1Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlGetLightxvOES4(ctx context.Context, req *pb.GlGetLightxvOES4Request) (*pb.GlGetLightxvOES4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetLightxvOES4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlGetLightxvOES4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetLightxvOES4Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlGetLightxvOES3_1(ctx context.Context, req *pb.GlGetLightxvOES3_1Request) (*pb.GlGetLightxvOES3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetLightxvOES3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetLightxvOES3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetLightxvOES3_1Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlGetMaterialxvOES4(ctx context.Context, req *pb.GlGetMaterialxvOES4Request) (*pb.GlGetMaterialxvOES4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetMaterialxvOES4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlGetMaterialxvOES4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetMaterialxvOES4Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlGetMaterialxvOES3_1(ctx context.Context, req *pb.GlGetMaterialxvOES3_1Request) (*pb.GlGetMaterialxvOES3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetMaterialxvOES3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetMaterialxvOES3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetMaterialxvOES3_1Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlGetRenderbufferParameterivOES4(ctx context.Context, req *pb.GlGetRenderbufferParameterivOES4Request) (*pb.GlGetRenderbufferParameterivOES4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetRenderbufferParameterivOES4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlGetRenderbufferParameterivOES4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetRenderbufferParameterivOES4Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlGetRenderbufferParameterivOES3_1(ctx context.Context, req *pb.GlGetRenderbufferParameterivOES3_1Request) (*pb.GlGetRenderbufferParameterivOES3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetRenderbufferParameterivOES3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetRenderbufferParameterivOES3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetRenderbufferParameterivOES3_1Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlGetTexEnvxvOES4(ctx context.Context, req *pb.GlGetTexEnvxvOES4Request) (*pb.GlGetTexEnvxvOES4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetTexEnvxvOES4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlGetTexEnvxvOES4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetTexEnvxvOES4Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlGetTexEnvxvOES3_1(ctx context.Context, req *pb.GlGetTexEnvxvOES3_1Request) (*pb.GlGetTexEnvxvOES3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetTexEnvxvOES3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetTexEnvxvOES3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetTexEnvxvOES3_1Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlGetTexGenfvOES4(ctx context.Context, req *pb.GlGetTexGenfvOES4Request) (*pb.GlGetTexGenfvOES4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetTexGenfvOES4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlGetTexGenfvOES4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetTexGenfvOES4Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlGetTexGenfvOES3_1(ctx context.Context, req *pb.GlGetTexGenfvOES3_1Request) (*pb.GlGetTexGenfvOES3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetTexGenfvOES3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetTexGenfvOES3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetTexGenfvOES3_1Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlGetTexGenivOES4(ctx context.Context, req *pb.GlGetTexGenivOES4Request) (*pb.GlGetTexGenivOES4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetTexGenivOES4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlGetTexGenivOES4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetTexGenivOES4Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlGetTexGenivOES3_1(ctx context.Context, req *pb.GlGetTexGenivOES3_1Request) (*pb.GlGetTexGenivOES3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetTexGenivOES3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetTexGenivOES3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetTexGenivOES3_1Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlGetTexGenxvOES4(ctx context.Context, req *pb.GlGetTexGenxvOES4Request) (*pb.GlGetTexGenxvOES4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetTexGenxvOES4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlGetTexGenxvOES4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetTexGenxvOES4Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlGetTexGenxvOES3_1(ctx context.Context, req *pb.GlGetTexGenxvOES3_1Request) (*pb.GlGetTexGenxvOES3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetTexGenxvOES3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetTexGenxvOES3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetTexGenxvOES3_1Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlGetTexParameterxvOES4(ctx context.Context, req *pb.GlGetTexParameterxvOES4Request) (*pb.GlGetTexParameterxvOES4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetTexParameterxvOES4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlGetTexParameterxvOES4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetTexParameterxvOES4Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlGetTexParameterxvOES3_1(ctx context.Context, req *pb.GlGetTexParameterxvOES3_1Request) (*pb.GlGetTexParameterxvOES3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetTexParameterxvOES3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetTexParameterxvOES3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetTexParameterxvOES3_1Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlIsFramebufferOES(ctx context.Context, req *pb.GlIsFramebufferOESRequest) (*pb.GlIsFramebufferOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7816,7 +7816,7 @@ func (s *GLES11ExtServer) GlIsFramebufferOES(ctx context.Context, req *pb.GlIsFr
 }
 
 func (s *GLES11ExtServer) GlIsRenderbufferOES(ctx context.Context, req *pb.GlIsRenderbufferOESRequest) (*pb.GlIsRenderbufferOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7830,7 +7830,7 @@ func (s *GLES11ExtServer) GlIsRenderbufferOES(ctx context.Context, req *pb.GlIsR
 }
 
 func (s *GLES11ExtServer) GlLightModelxOES(ctx context.Context, req *pb.GlLightModelxOESRequest) (*pb.GlLightModelxOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7843,33 +7843,33 @@ func (s *GLES11ExtServer) GlLightModelxOES(ctx context.Context, req *pb.GlLightM
 }
 
 func (s *GLES11ExtServer) GlLightModelxvOES3(ctx context.Context, req *pb.GlLightModelxvOES3Request) (*pb.GlLightModelxvOES3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlLightModelxvOES3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlLightModelxvOES3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlLightModelxvOES3Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlLightModelxvOES2_1(ctx context.Context, req *pb.GlLightModelxvOES2_1Request) (*pb.GlLightModelxvOES2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlLightModelxvOES2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlLightModelxvOES2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlLightModelxvOES2_1Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlLightxOES(ctx context.Context, req *pb.GlLightxOESRequest) (*pb.GlLightxOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7882,33 +7882,33 @@ func (s *GLES11ExtServer) GlLightxOES(ctx context.Context, req *pb.GlLightxOESRe
 }
 
 func (s *GLES11ExtServer) GlLightxvOES4(ctx context.Context, req *pb.GlLightxvOES4Request) (*pb.GlLightxvOES4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlLightxvOES4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlLightxvOES4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlLightxvOES4Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlLightxvOES3_1(ctx context.Context, req *pb.GlLightxvOES3_1Request) (*pb.GlLightxvOES3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlLightxvOES3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlLightxvOES3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlLightxvOES3_1Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlLineWidthxOES(ctx context.Context, req *pb.GlLineWidthxOESRequest) (*pb.GlLineWidthxOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7921,33 +7921,33 @@ func (s *GLES11ExtServer) GlLineWidthxOES(ctx context.Context, req *pb.GlLineWid
 }
 
 func (s *GLES11ExtServer) GlLoadMatrixxOES2(ctx context.Context, req *pb.GlLoadMatrixxOES2Request) (*pb.GlLoadMatrixxOES2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlLoadMatrixxOES2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.GlLoadMatrixxOES2(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlLoadMatrixxOES2Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlLoadMatrixxOES1_1(ctx context.Context, req *pb.GlLoadMatrixxOES1_1Request) (*pb.GlLoadMatrixxOES1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlLoadMatrixxOES1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlLoadMatrixxOES1_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlLoadMatrixxOES1_1Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlLoadPaletteFromModelViewMatrixOES(ctx context.Context, req *pb.GlLoadPaletteFromModelViewMatrixOESRequest) (*pb.GlLoadPaletteFromModelViewMatrixOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7960,7 +7960,7 @@ func (s *GLES11ExtServer) GlLoadPaletteFromModelViewMatrixOES(ctx context.Contex
 }
 
 func (s *GLES11ExtServer) GlMaterialxOES(ctx context.Context, req *pb.GlMaterialxOESRequest) (*pb.GlMaterialxOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7973,72 +7973,72 @@ func (s *GLES11ExtServer) GlMaterialxOES(ctx context.Context, req *pb.GlMaterial
 }
 
 func (s *GLES11ExtServer) GlMaterialxvOES4(ctx context.Context, req *pb.GlMaterialxvOES4Request) (*pb.GlMaterialxvOES4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlMaterialxvOES4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlMaterialxvOES4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlMaterialxvOES4Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlMaterialxvOES3_1(ctx context.Context, req *pb.GlMaterialxvOES3_1Request) (*pb.GlMaterialxvOES3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlMaterialxvOES3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlMaterialxvOES3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlMaterialxvOES3_1Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlMatrixIndexPointerOES(ctx context.Context, req *pb.GlMatrixIndexPointerOESRequest) (*pb.GlMatrixIndexPointerOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlMatrixIndexPointerOES(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlMatrixIndexPointerOES(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlMatrixIndexPointerOESResponse{}, nil
 }
 
 func (s *GLES11ExtServer) GlMultMatrixxOES2(ctx context.Context, req *pb.GlMultMatrixxOES2Request) (*pb.GlMultMatrixxOES2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlMultMatrixxOES2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.GlMultMatrixxOES2(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlMultMatrixxOES2Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlMultMatrixxOES1_1(ctx context.Context, req *pb.GlMultMatrixxOES1_1Request) (*pb.GlMultMatrixxOES1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlMultMatrixxOES1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlMultMatrixxOES1_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlMultMatrixxOES1_1Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlMultiTexCoord4XOES(ctx context.Context, req *pb.GlMultiTexCoord4XOESRequest) (*pb.GlMultiTexCoord4XOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8051,7 +8051,7 @@ func (s *GLES11ExtServer) GlMultiTexCoord4XOES(ctx context.Context, req *pb.GlMu
 }
 
 func (s *GLES11ExtServer) GlNormal3XOES(ctx context.Context, req *pb.GlNormal3XOESRequest) (*pb.GlNormal3XOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8064,7 +8064,7 @@ func (s *GLES11ExtServer) GlNormal3XOES(ctx context.Context, req *pb.GlNormal3XO
 }
 
 func (s *GLES11ExtServer) GlOrthofOES(ctx context.Context, req *pb.GlOrthofOESRequest) (*pb.GlOrthofOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8077,7 +8077,7 @@ func (s *GLES11ExtServer) GlOrthofOES(ctx context.Context, req *pb.GlOrthofOESRe
 }
 
 func (s *GLES11ExtServer) GlOrthoxOES(ctx context.Context, req *pb.GlOrthoxOESRequest) (*pb.GlOrthoxOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8090,7 +8090,7 @@ func (s *GLES11ExtServer) GlOrthoxOES(ctx context.Context, req *pb.GlOrthoxOESRe
 }
 
 func (s *GLES11ExtServer) GlPointParameterxOES(ctx context.Context, req *pb.GlPointParameterxOESRequest) (*pb.GlPointParameterxOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8103,33 +8103,33 @@ func (s *GLES11ExtServer) GlPointParameterxOES(ctx context.Context, req *pb.GlPo
 }
 
 func (s *GLES11ExtServer) GlPointParameterxvOES3(ctx context.Context, req *pb.GlPointParameterxvOES3Request) (*pb.GlPointParameterxvOES3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlPointParameterxvOES3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlPointParameterxvOES3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlPointParameterxvOES3Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlPointParameterxvOES2_1(ctx context.Context, req *pb.GlPointParameterxvOES2_1Request) (*pb.GlPointParameterxvOES2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlPointParameterxvOES2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlPointParameterxvOES2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlPointParameterxvOES2_1Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlPointSizexOES(ctx context.Context, req *pb.GlPointSizexOESRequest) (*pb.GlPointSizexOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8142,7 +8142,7 @@ func (s *GLES11ExtServer) GlPointSizexOES(ctx context.Context, req *pb.GlPointSi
 }
 
 func (s *GLES11ExtServer) GlPolygonOffsetxOES(ctx context.Context, req *pb.GlPolygonOffsetxOESRequest) (*pb.GlPolygonOffsetxOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8155,7 +8155,7 @@ func (s *GLES11ExtServer) GlPolygonOffsetxOES(ctx context.Context, req *pb.GlPol
 }
 
 func (s *GLES11ExtServer) GlRenderbufferStorageOES(ctx context.Context, req *pb.GlRenderbufferStorageOESRequest) (*pb.GlRenderbufferStorageOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8168,7 +8168,7 @@ func (s *GLES11ExtServer) GlRenderbufferStorageOES(ctx context.Context, req *pb.
 }
 
 func (s *GLES11ExtServer) GlRotatexOES(ctx context.Context, req *pb.GlRotatexOESRequest) (*pb.GlRotatexOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8181,7 +8181,7 @@ func (s *GLES11ExtServer) GlRotatexOES(ctx context.Context, req *pb.GlRotatexOES
 }
 
 func (s *GLES11ExtServer) GlSampleCoveragexOES(ctx context.Context, req *pb.GlSampleCoveragexOESRequest) (*pb.GlSampleCoveragexOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8194,7 +8194,7 @@ func (s *GLES11ExtServer) GlSampleCoveragexOES(ctx context.Context, req *pb.GlSa
 }
 
 func (s *GLES11ExtServer) GlScalexOES(ctx context.Context, req *pb.GlScalexOESRequest) (*pb.GlScalexOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8207,7 +8207,7 @@ func (s *GLES11ExtServer) GlScalexOES(ctx context.Context, req *pb.GlScalexOESRe
 }
 
 func (s *GLES11ExtServer) GlTexEnvxOES(ctx context.Context, req *pb.GlTexEnvxOESRequest) (*pb.GlTexEnvxOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8220,33 +8220,33 @@ func (s *GLES11ExtServer) GlTexEnvxOES(ctx context.Context, req *pb.GlTexEnvxOES
 }
 
 func (s *GLES11ExtServer) GlTexEnvxvOES4(ctx context.Context, req *pb.GlTexEnvxvOES4Request) (*pb.GlTexEnvxvOES4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlTexEnvxvOES4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlTexEnvxvOES4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlTexEnvxvOES4Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlTexEnvxvOES3_1(ctx context.Context, req *pb.GlTexEnvxvOES3_1Request) (*pb.GlTexEnvxvOES3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlTexEnvxvOES3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlTexEnvxvOES3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlTexEnvxvOES3_1Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlTexGenfOES(ctx context.Context, req *pb.GlTexGenfOESRequest) (*pb.GlTexGenfOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8259,33 +8259,33 @@ func (s *GLES11ExtServer) GlTexGenfOES(ctx context.Context, req *pb.GlTexGenfOES
 }
 
 func (s *GLES11ExtServer) GlTexGenfvOES4(ctx context.Context, req *pb.GlTexGenfvOES4Request) (*pb.GlTexGenfvOES4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlTexGenfvOES4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlTexGenfvOES4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlTexGenfvOES4Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlTexGenfvOES3_1(ctx context.Context, req *pb.GlTexGenfvOES3_1Request) (*pb.GlTexGenfvOES3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlTexGenfvOES3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlTexGenfvOES3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlTexGenfvOES3_1Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlTexGeniOES(ctx context.Context, req *pb.GlTexGeniOESRequest) (*pb.GlTexGeniOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8298,33 +8298,33 @@ func (s *GLES11ExtServer) GlTexGeniOES(ctx context.Context, req *pb.GlTexGeniOES
 }
 
 func (s *GLES11ExtServer) GlTexGenivOES4(ctx context.Context, req *pb.GlTexGenivOES4Request) (*pb.GlTexGenivOES4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlTexGenivOES4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlTexGenivOES4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlTexGenivOES4Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlTexGenivOES3_1(ctx context.Context, req *pb.GlTexGenivOES3_1Request) (*pb.GlTexGenivOES3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlTexGenivOES3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlTexGenivOES3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlTexGenivOES3_1Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlTexGenxOES(ctx context.Context, req *pb.GlTexGenxOESRequest) (*pb.GlTexGenxOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8337,33 +8337,33 @@ func (s *GLES11ExtServer) GlTexGenxOES(ctx context.Context, req *pb.GlTexGenxOES
 }
 
 func (s *GLES11ExtServer) GlTexGenxvOES4(ctx context.Context, req *pb.GlTexGenxvOES4Request) (*pb.GlTexGenxvOES4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlTexGenxvOES4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlTexGenxvOES4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlTexGenxvOES4Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlTexGenxvOES3_1(ctx context.Context, req *pb.GlTexGenxvOES3_1Request) (*pb.GlTexGenxvOES3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlTexGenxvOES3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlTexGenxvOES3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlTexGenxvOES3_1Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlTexParameterxOES(ctx context.Context, req *pb.GlTexParameterxOESRequest) (*pb.GlTexParameterxOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8376,33 +8376,33 @@ func (s *GLES11ExtServer) GlTexParameterxOES(ctx context.Context, req *pb.GlTexP
 }
 
 func (s *GLES11ExtServer) GlTexParameterxvOES4(ctx context.Context, req *pb.GlTexParameterxvOES4Request) (*pb.GlTexParameterxvOES4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlTexParameterxvOES4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlTexParameterxvOES4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlTexParameterxvOES4Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlTexParameterxvOES3_1(ctx context.Context, req *pb.GlTexParameterxvOES3_1Request) (*pb.GlTexParameterxvOES3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlTexParameterxvOES3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlTexParameterxvOES3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlTexParameterxvOES3_1Response{}, nil
 }
 
 func (s *GLES11ExtServer) GlTranslatexOES(ctx context.Context, req *pb.GlTranslatexOESRequest) (*pb.GlTranslatexOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8415,13 +8415,13 @@ func (s *GLES11ExtServer) GlTranslatexOES(ctx context.Context, req *pb.GlTransla
 }
 
 func (s *GLES11ExtServer) GlWeightPointerOES(ctx context.Context, req *pb.GlWeightPointerOESRequest) (*pb.GlWeightPointerOESResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES11Ext{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlWeightPointerOES(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlWeightPointerOES(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlWeightPointerOESResponse{}, nil
@@ -8450,7 +8450,7 @@ func (s *GLES30Server) NewGLES30(ctx context.Context, req *pb.NewGLES30Request) 
 }
 
 func (s *GLES30Server) GlBeginQuery(ctx context.Context, req *pb.GlBeginQueryRequest) (*pb.GlBeginQueryResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8463,7 +8463,7 @@ func (s *GLES30Server) GlBeginQuery(ctx context.Context, req *pb.GlBeginQueryReq
 }
 
 func (s *GLES30Server) GlBeginTransformFeedback(ctx context.Context, req *pb.GlBeginTransformFeedbackRequest) (*pb.GlBeginTransformFeedbackResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8476,7 +8476,7 @@ func (s *GLES30Server) GlBeginTransformFeedback(ctx context.Context, req *pb.GlB
 }
 
 func (s *GLES30Server) GlBindBufferBase(ctx context.Context, req *pb.GlBindBufferBaseRequest) (*pb.GlBindBufferBaseResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8489,7 +8489,7 @@ func (s *GLES30Server) GlBindBufferBase(ctx context.Context, req *pb.GlBindBuffe
 }
 
 func (s *GLES30Server) GlBindBufferRange(ctx context.Context, req *pb.GlBindBufferRangeRequest) (*pb.GlBindBufferRangeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8502,7 +8502,7 @@ func (s *GLES30Server) GlBindBufferRange(ctx context.Context, req *pb.GlBindBuff
 }
 
 func (s *GLES30Server) GlBindSampler(ctx context.Context, req *pb.GlBindSamplerRequest) (*pb.GlBindSamplerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8515,7 +8515,7 @@ func (s *GLES30Server) GlBindSampler(ctx context.Context, req *pb.GlBindSamplerR
 }
 
 func (s *GLES30Server) GlBindTransformFeedback(ctx context.Context, req *pb.GlBindTransformFeedbackRequest) (*pb.GlBindTransformFeedbackResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8528,7 +8528,7 @@ func (s *GLES30Server) GlBindTransformFeedback(ctx context.Context, req *pb.GlBi
 }
 
 func (s *GLES30Server) GlBindVertexArray(ctx context.Context, req *pb.GlBindVertexArrayRequest) (*pb.GlBindVertexArrayResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8541,7 +8541,7 @@ func (s *GLES30Server) GlBindVertexArray(ctx context.Context, req *pb.GlBindVert
 }
 
 func (s *GLES30Server) GlBlitFramebuffer(ctx context.Context, req *pb.GlBlitFramebufferRequest) (*pb.GlBlitFramebufferResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8554,7 +8554,7 @@ func (s *GLES30Server) GlBlitFramebuffer(ctx context.Context, req *pb.GlBlitFram
 }
 
 func (s *GLES30Server) GlClearBufferfi(ctx context.Context, req *pb.GlClearBufferfiRequest) (*pb.GlClearBufferfiResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8567,85 +8567,85 @@ func (s *GLES30Server) GlClearBufferfi(ctx context.Context, req *pb.GlClearBuffe
 }
 
 func (s *GLES30Server) GlClearBufferfv4(ctx context.Context, req *pb.GlClearBufferfv4Request) (*pb.GlClearBufferfv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlClearBufferfv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlClearBufferfv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlClearBufferfv4Response{}, nil
 }
 
 func (s *GLES30Server) GlClearBufferfv3_1(ctx context.Context, req *pb.GlClearBufferfv3_1Request) (*pb.GlClearBufferfv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlClearBufferfv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlClearBufferfv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlClearBufferfv3_1Response{}, nil
 }
 
 func (s *GLES30Server) GlClearBufferiv4(ctx context.Context, req *pb.GlClearBufferiv4Request) (*pb.GlClearBufferiv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlClearBufferiv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlClearBufferiv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlClearBufferiv4Response{}, nil
 }
 
 func (s *GLES30Server) GlClearBufferiv3_1(ctx context.Context, req *pb.GlClearBufferiv3_1Request) (*pb.GlClearBufferiv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlClearBufferiv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlClearBufferiv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlClearBufferiv3_1Response{}, nil
 }
 
 func (s *GLES30Server) GlClearBufferuiv4(ctx context.Context, req *pb.GlClearBufferuiv4Request) (*pb.GlClearBufferuiv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlClearBufferuiv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlClearBufferuiv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlClearBufferuiv4Response{}, nil
 }
 
 func (s *GLES30Server) GlClearBufferuiv3_1(ctx context.Context, req *pb.GlClearBufferuiv3_1Request) (*pb.GlClearBufferuiv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlClearBufferuiv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlClearBufferuiv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlClearBufferuiv3_1Response{}, nil
 }
 
 func (s *GLES30Server) GlClientWaitSync(ctx context.Context, req *pb.GlClientWaitSyncRequest) (*pb.GlClientWaitSyncResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8659,7 +8659,7 @@ func (s *GLES30Server) GlClientWaitSync(ctx context.Context, req *pb.GlClientWai
 }
 
 func (s *GLES30Server) GlCompressedTexImage3D9(ctx context.Context, req *pb.GlCompressedTexImage3D9Request) (*pb.GlCompressedTexImage3D9Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8672,20 +8672,20 @@ func (s *GLES30Server) GlCompressedTexImage3D9(ctx context.Context, req *pb.GlCo
 }
 
 func (s *GLES30Server) GlCompressedTexImage3D9_1(ctx context.Context, req *pb.GlCompressedTexImage3D9_1Request) (*pb.GlCompressedTexImage3D9_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlCompressedTexImage3D9_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7(), s.Handles.Get(req.GetArg8(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlCompressedTexImage3D9_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7(), s.Handles.Borrow(req.GetArg8(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlCompressedTexImage3D9_1Response{}, nil
 }
 
 func (s *GLES30Server) GlCompressedTexSubImage3D11(ctx context.Context, req *pb.GlCompressedTexSubImage3D11Request) (*pb.GlCompressedTexSubImage3D11Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8698,20 +8698,20 @@ func (s *GLES30Server) GlCompressedTexSubImage3D11(ctx context.Context, req *pb.
 }
 
 func (s *GLES30Server) GlCompressedTexSubImage3D11_1(ctx context.Context, req *pb.GlCompressedTexSubImage3D11_1Request) (*pb.GlCompressedTexSubImage3D11_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlCompressedTexSubImage3D11_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7(), req.GetArg8(), req.GetArg9(), s.Handles.Get(req.GetArg10(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlCompressedTexSubImage3D11_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7(), req.GetArg8(), req.GetArg9(), s.Handles.Borrow(req.GetArg10(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlCompressedTexSubImage3D11_1Response{}, nil
 }
 
 func (s *GLES30Server) GlCopyBufferSubData(ctx context.Context, req *pb.GlCopyBufferSubDataRequest) (*pb.GlCopyBufferSubDataResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8724,7 +8724,7 @@ func (s *GLES30Server) GlCopyBufferSubData(ctx context.Context, req *pb.GlCopyBu
 }
 
 func (s *GLES30Server) GlCopyTexSubImage3D(ctx context.Context, req *pb.GlCopyTexSubImage3DRequest) (*pb.GlCopyTexSubImage3DResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8737,59 +8737,59 @@ func (s *GLES30Server) GlCopyTexSubImage3D(ctx context.Context, req *pb.GlCopyTe
 }
 
 func (s *GLES30Server) GlDeleteQueries3(ctx context.Context, req *pb.GlDeleteQueries3Request) (*pb.GlDeleteQueries3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlDeleteQueries3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlDeleteQueries3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlDeleteQueries3Response{}, nil
 }
 
 func (s *GLES30Server) GlDeleteQueries2_1(ctx context.Context, req *pb.GlDeleteQueries2_1Request) (*pb.GlDeleteQueries2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlDeleteQueries2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlDeleteQueries2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlDeleteQueries2_1Response{}, nil
 }
 
 func (s *GLES30Server) GlDeleteSamplers3(ctx context.Context, req *pb.GlDeleteSamplers3Request) (*pb.GlDeleteSamplers3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlDeleteSamplers3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlDeleteSamplers3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlDeleteSamplers3Response{}, nil
 }
 
 func (s *GLES30Server) GlDeleteSamplers2_1(ctx context.Context, req *pb.GlDeleteSamplers2_1Request) (*pb.GlDeleteSamplers2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlDeleteSamplers2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlDeleteSamplers2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlDeleteSamplers2_1Response{}, nil
 }
 
 func (s *GLES30Server) GlDeleteSync(ctx context.Context, req *pb.GlDeleteSyncRequest) (*pb.GlDeleteSyncResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8802,59 +8802,59 @@ func (s *GLES30Server) GlDeleteSync(ctx context.Context, req *pb.GlDeleteSyncReq
 }
 
 func (s *GLES30Server) GlDeleteTransformFeedbacks3(ctx context.Context, req *pb.GlDeleteTransformFeedbacks3Request) (*pb.GlDeleteTransformFeedbacks3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlDeleteTransformFeedbacks3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlDeleteTransformFeedbacks3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlDeleteTransformFeedbacks3Response{}, nil
 }
 
 func (s *GLES30Server) GlDeleteTransformFeedbacks2_1(ctx context.Context, req *pb.GlDeleteTransformFeedbacks2_1Request) (*pb.GlDeleteTransformFeedbacks2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlDeleteTransformFeedbacks2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlDeleteTransformFeedbacks2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlDeleteTransformFeedbacks2_1Response{}, nil
 }
 
 func (s *GLES30Server) GlDeleteVertexArrays3(ctx context.Context, req *pb.GlDeleteVertexArrays3Request) (*pb.GlDeleteVertexArrays3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlDeleteVertexArrays3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlDeleteVertexArrays3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlDeleteVertexArrays3Response{}, nil
 }
 
 func (s *GLES30Server) GlDeleteVertexArrays2_1(ctx context.Context, req *pb.GlDeleteVertexArrays2_1Request) (*pb.GlDeleteVertexArrays2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlDeleteVertexArrays2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlDeleteVertexArrays2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlDeleteVertexArrays2_1Response{}, nil
 }
 
 func (s *GLES30Server) GlDrawArraysInstanced(ctx context.Context, req *pb.GlDrawArraysInstancedRequest) (*pb.GlDrawArraysInstancedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8867,33 +8867,33 @@ func (s *GLES30Server) GlDrawArraysInstanced(ctx context.Context, req *pb.GlDraw
 }
 
 func (s *GLES30Server) GlDrawBuffers3(ctx context.Context, req *pb.GlDrawBuffers3Request) (*pb.GlDrawBuffers3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlDrawBuffers3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlDrawBuffers3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlDrawBuffers3Response{}, nil
 }
 
 func (s *GLES30Server) GlDrawBuffers2_1(ctx context.Context, req *pb.GlDrawBuffers2_1Request) (*pb.GlDrawBuffers2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlDrawBuffers2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlDrawBuffers2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlDrawBuffers2_1Response{}, nil
 }
 
 func (s *GLES30Server) GlDrawElementsInstanced5(ctx context.Context, req *pb.GlDrawElementsInstanced5Request) (*pb.GlDrawElementsInstanced5Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8906,20 +8906,20 @@ func (s *GLES30Server) GlDrawElementsInstanced5(ctx context.Context, req *pb.GlD
 }
 
 func (s *GLES30Server) GlDrawElementsInstanced5_1(ctx context.Context, req *pb.GlDrawElementsInstanced5_1Request) (*pb.GlDrawElementsInstanced5_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlDrawElementsInstanced5_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4()); err != nil {
+	if err := mgr.GlDrawElementsInstanced5_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlDrawElementsInstanced5_1Response{}, nil
 }
 
 func (s *GLES30Server) GlDrawRangeElements6(ctx context.Context, req *pb.GlDrawRangeElements6Request) (*pb.GlDrawRangeElements6Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8932,20 +8932,20 @@ func (s *GLES30Server) GlDrawRangeElements6(ctx context.Context, req *pb.GlDrawR
 }
 
 func (s *GLES30Server) GlDrawRangeElements6_1(ctx context.Context, req *pb.GlDrawRangeElements6_1Request) (*pb.GlDrawRangeElements6_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlDrawRangeElements6_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), s.Handles.Get(req.GetArg5(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlDrawRangeElements6_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), s.Handles.Borrow(req.GetArg5(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlDrawRangeElements6_1Response{}, nil
 }
 
 func (s *GLES30Server) GlEndQuery(ctx context.Context, req *pb.GlEndQueryRequest) (*pb.GlEndQueryResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8958,7 +8958,7 @@ func (s *GLES30Server) GlEndQuery(ctx context.Context, req *pb.GlEndQueryRequest
 }
 
 func (s *GLES30Server) GlEndTransformFeedback(ctx context.Context, req *pb.GlEndTransformFeedbackRequest) (*pb.GlEndTransformFeedbackResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8971,7 +8971,7 @@ func (s *GLES30Server) GlEndTransformFeedback(ctx context.Context, req *pb.GlEnd
 }
 
 func (s *GLES30Server) GlFenceSync(ctx context.Context, req *pb.GlFenceSyncRequest) (*pb.GlFenceSyncResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8985,7 +8985,7 @@ func (s *GLES30Server) GlFenceSync(ctx context.Context, req *pb.GlFenceSyncReque
 }
 
 func (s *GLES30Server) GlFlushMappedBufferRange(ctx context.Context, req *pb.GlFlushMappedBufferRangeRequest) (*pb.GlFlushMappedBufferRangeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8998,7 +8998,7 @@ func (s *GLES30Server) GlFlushMappedBufferRange(ctx context.Context, req *pb.GlF
 }
 
 func (s *GLES30Server) GlFramebufferTextureLayer(ctx context.Context, req *pb.GlFramebufferTextureLayerRequest) (*pb.GlFramebufferTextureLayerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9011,111 +9011,111 @@ func (s *GLES30Server) GlFramebufferTextureLayer(ctx context.Context, req *pb.Gl
 }
 
 func (s *GLES30Server) GlGenQueries3(ctx context.Context, req *pb.GlGenQueries3Request) (*pb.GlGenQueries3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGenQueries3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlGenQueries3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGenQueries3Response{}, nil
 }
 
 func (s *GLES30Server) GlGenQueries2_1(ctx context.Context, req *pb.GlGenQueries2_1Request) (*pb.GlGenQueries2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGenQueries2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGenQueries2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGenQueries2_1Response{}, nil
 }
 
 func (s *GLES30Server) GlGenSamplers3(ctx context.Context, req *pb.GlGenSamplers3Request) (*pb.GlGenSamplers3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGenSamplers3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlGenSamplers3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGenSamplers3Response{}, nil
 }
 
 func (s *GLES30Server) GlGenSamplers2_1(ctx context.Context, req *pb.GlGenSamplers2_1Request) (*pb.GlGenSamplers2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGenSamplers2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGenSamplers2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGenSamplers2_1Response{}, nil
 }
 
 func (s *GLES30Server) GlGenTransformFeedbacks3(ctx context.Context, req *pb.GlGenTransformFeedbacks3Request) (*pb.GlGenTransformFeedbacks3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGenTransformFeedbacks3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlGenTransformFeedbacks3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGenTransformFeedbacks3Response{}, nil
 }
 
 func (s *GLES30Server) GlGenTransformFeedbacks2_1(ctx context.Context, req *pb.GlGenTransformFeedbacks2_1Request) (*pb.GlGenTransformFeedbacks2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGenTransformFeedbacks2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGenTransformFeedbacks2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGenTransformFeedbacks2_1Response{}, nil
 }
 
 func (s *GLES30Server) GlGenVertexArrays3(ctx context.Context, req *pb.GlGenVertexArrays3Request) (*pb.GlGenVertexArrays3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGenVertexArrays3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlGenVertexArrays3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGenVertexArrays3Response{}, nil
 }
 
 func (s *GLES30Server) GlGenVertexArrays2_1(ctx context.Context, req *pb.GlGenVertexArrays2_1Request) (*pb.GlGenVertexArrays2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGenVertexArrays2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGenVertexArrays2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGenVertexArrays2_1Response{}, nil
 }
 
 func (s *GLES30Server) GlGetActiveUniformBlockName2(ctx context.Context, req *pb.GlGetActiveUniformBlockName2Request) (*pb.GlGetActiveUniformBlockName2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9129,111 +9129,111 @@ func (s *GLES30Server) GlGetActiveUniformBlockName2(ctx context.Context, req *pb
 }
 
 func (s *GLES30Server) GlGetActiveUniformBlockName7_1(ctx context.Context, req *pb.GlGetActiveUniformBlockName7_1Request) (*pb.GlGetActiveUniformBlockName7_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetActiveUniformBlockName7_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4(), s.Handles.Get(req.GetArg5(), handlestore.ScopeFrom(ctx)), req.GetArg6()); err != nil {
+	if err := mgr.GlGetActiveUniformBlockName7_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4(), s.Handles.Borrow(req.GetArg5(), handlestore.ScopeFrom(ctx)), req.GetArg6()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetActiveUniformBlockName7_1Response{}, nil
 }
 
 func (s *GLES30Server) GlGetActiveUniformBlockName4_2(ctx context.Context, req *pb.GlGetActiveUniformBlockName4_2Request) (*pb.GlGetActiveUniformBlockName4_2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetActiveUniformBlockName4_2(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetActiveUniformBlockName4_2(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetActiveUniformBlockName4_2Response{}, nil
 }
 
 func (s *GLES30Server) GlGetActiveUniformBlockiv5(ctx context.Context, req *pb.GlGetActiveUniformBlockiv5Request) (*pb.GlGetActiveUniformBlockiv5Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetActiveUniformBlockiv5(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4()); err != nil {
+	if err := mgr.GlGetActiveUniformBlockiv5(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetActiveUniformBlockiv5Response{}, nil
 }
 
 func (s *GLES30Server) GlGetActiveUniformBlockiv4_1(ctx context.Context, req *pb.GlGetActiveUniformBlockiv4_1Request) (*pb.GlGetActiveUniformBlockiv4_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetActiveUniformBlockiv4_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetActiveUniformBlockiv4_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetActiveUniformBlockiv4_1Response{}, nil
 }
 
 func (s *GLES30Server) GlGetActiveUniformsiv7(ctx context.Context, req *pb.GlGetActiveUniformsiv7Request) (*pb.GlGetActiveUniformsiv7Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetActiveUniformsiv7(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), req.GetArg4(), s.Handles.Get(req.GetArg5(), handlestore.ScopeFrom(ctx)), req.GetArg6()); err != nil {
+	if err := mgr.GlGetActiveUniformsiv7(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), req.GetArg4(), s.Handles.Borrow(req.GetArg5(), handlestore.ScopeFrom(ctx)), req.GetArg6()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetActiveUniformsiv7Response{}, nil
 }
 
 func (s *GLES30Server) GlGetActiveUniformsiv5_1(ctx context.Context, req *pb.GlGetActiveUniformsiv5_1Request) (*pb.GlGetActiveUniformsiv5_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetActiveUniformsiv5_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), s.Handles.Get(req.GetArg4(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetActiveUniformsiv5_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), s.Handles.Borrow(req.GetArg4(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetActiveUniformsiv5_1Response{}, nil
 }
 
 func (s *GLES30Server) GlGetBufferParameteri64V3(ctx context.Context, req *pb.GlGetBufferParameteri64V3Request) (*pb.GlGetBufferParameteri64V3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetBufferParameteri64v3(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetBufferParameteri64v3(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetBufferParameteri64V3Response{}, nil
 }
 
 func (s *GLES30Server) GlGetBufferParameteri64V4_1(ctx context.Context, req *pb.GlGetBufferParameteri64V4_1Request) (*pb.GlGetBufferParameteri64V4_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetBufferParameteri64v4_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlGetBufferParameteri64v4_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetBufferParameteri64V4_1Response{}, nil
 }
 
 func (s *GLES30Server) GlGetBufferPointerv(ctx context.Context, req *pb.GlGetBufferPointervRequest) (*pb.GlGetBufferPointervResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9256,7 +9256,7 @@ func (s *GLES30Server) GlGetBufferPointerv(ctx context.Context, req *pb.GlGetBuf
 }
 
 func (s *GLES30Server) GlGetFragDataLocation(ctx context.Context, req *pb.GlGetFragDataLocationRequest) (*pb.GlGetFragDataLocationResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9270,241 +9270,241 @@ func (s *GLES30Server) GlGetFragDataLocation(ctx context.Context, req *pb.GlGetF
 }
 
 func (s *GLES30Server) GlGetInteger64IV3(ctx context.Context, req *pb.GlGetInteger64IV3Request) (*pb.GlGetInteger64IV3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetInteger64i_v3(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetInteger64i_v3(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetInteger64IV3Response{}, nil
 }
 
 func (s *GLES30Server) GlGetInteger64IV4_1(ctx context.Context, req *pb.GlGetInteger64IV4_1Request) (*pb.GlGetInteger64IV4_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetInteger64i_v4_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlGetInteger64i_v4_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetInteger64IV4_1Response{}, nil
 }
 
 func (s *GLES30Server) GlGetInteger64V2(ctx context.Context, req *pb.GlGetInteger64V2Request) (*pb.GlGetInteger64V2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetInteger64v2(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetInteger64v2(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetInteger64V2Response{}, nil
 }
 
 func (s *GLES30Server) GlGetInteger64V3_1(ctx context.Context, req *pb.GlGetInteger64V3_1Request) (*pb.GlGetInteger64V3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetInteger64v3_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlGetInteger64v3_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetInteger64V3_1Response{}, nil
 }
 
 func (s *GLES30Server) GlGetIntegeriV4(ctx context.Context, req *pb.GlGetIntegeriV4Request) (*pb.GlGetIntegeriV4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetIntegeri_v4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlGetIntegeri_v4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetIntegeriV4Response{}, nil
 }
 
 func (s *GLES30Server) GlGetIntegeriV3_1(ctx context.Context, req *pb.GlGetIntegeriV3_1Request) (*pb.GlGetIntegeriV3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetIntegeri_v3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetIntegeri_v3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetIntegeriV3_1Response{}, nil
 }
 
 func (s *GLES30Server) GlGetInternalformativ6(ctx context.Context, req *pb.GlGetInternalformativ6Request) (*pb.GlGetInternalformativ6Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetInternalformativ6(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), s.Handles.Get(req.GetArg4(), handlestore.ScopeFrom(ctx)), req.GetArg5()); err != nil {
+	if err := mgr.GlGetInternalformativ6(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), s.Handles.Borrow(req.GetArg4(), handlestore.ScopeFrom(ctx)), req.GetArg5()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetInternalformativ6Response{}, nil
 }
 
 func (s *GLES30Server) GlGetInternalformativ5_1(ctx context.Context, req *pb.GlGetInternalformativ5_1Request) (*pb.GlGetInternalformativ5_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetInternalformativ5_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), s.Handles.Get(req.GetArg4(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetInternalformativ5_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), s.Handles.Borrow(req.GetArg4(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetInternalformativ5_1Response{}, nil
 }
 
 func (s *GLES30Server) GlGetProgramBinary7(ctx context.Context, req *pb.GlGetProgramBinary7Request) (*pb.GlGetProgramBinary7Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetProgramBinary7(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), s.Handles.Get(req.GetArg4(), handlestore.ScopeFrom(ctx)), req.GetArg5(), s.Handles.Get(req.GetArg6(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetProgramBinary7(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), s.Handles.Borrow(req.GetArg4(), handlestore.ScopeFrom(ctx)), req.GetArg5(), s.Handles.Borrow(req.GetArg6(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetProgramBinary7Response{}, nil
 }
 
 func (s *GLES30Server) GlGetProgramBinary5_1(ctx context.Context, req *pb.GlGetProgramBinary5_1Request) (*pb.GlGetProgramBinary5_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetProgramBinary5_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg4(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetProgramBinary5_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg4(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetProgramBinary5_1Response{}, nil
 }
 
 func (s *GLES30Server) GlGetQueryObjectuiv4(ctx context.Context, req *pb.GlGetQueryObjectuiv4Request) (*pb.GlGetQueryObjectuiv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetQueryObjectuiv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlGetQueryObjectuiv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetQueryObjectuiv4Response{}, nil
 }
 
 func (s *GLES30Server) GlGetQueryObjectuiv3_1(ctx context.Context, req *pb.GlGetQueryObjectuiv3_1Request) (*pb.GlGetQueryObjectuiv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetQueryObjectuiv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetQueryObjectuiv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetQueryObjectuiv3_1Response{}, nil
 }
 
 func (s *GLES30Server) GlGetQueryiv4(ctx context.Context, req *pb.GlGetQueryiv4Request) (*pb.GlGetQueryiv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetQueryiv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlGetQueryiv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetQueryiv4Response{}, nil
 }
 
 func (s *GLES30Server) GlGetQueryiv3_1(ctx context.Context, req *pb.GlGetQueryiv3_1Request) (*pb.GlGetQueryiv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetQueryiv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetQueryiv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetQueryiv3_1Response{}, nil
 }
 
 func (s *GLES30Server) GlGetSamplerParameterfv4(ctx context.Context, req *pb.GlGetSamplerParameterfv4Request) (*pb.GlGetSamplerParameterfv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetSamplerParameterfv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlGetSamplerParameterfv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetSamplerParameterfv4Response{}, nil
 }
 
 func (s *GLES30Server) GlGetSamplerParameterfv3_1(ctx context.Context, req *pb.GlGetSamplerParameterfv3_1Request) (*pb.GlGetSamplerParameterfv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetSamplerParameterfv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetSamplerParameterfv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetSamplerParameterfv3_1Response{}, nil
 }
 
 func (s *GLES30Server) GlGetSamplerParameteriv4(ctx context.Context, req *pb.GlGetSamplerParameteriv4Request) (*pb.GlGetSamplerParameteriv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetSamplerParameteriv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlGetSamplerParameteriv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetSamplerParameteriv4Response{}, nil
 }
 
 func (s *GLES30Server) GlGetSamplerParameteriv3_1(ctx context.Context, req *pb.GlGetSamplerParameteriv3_1Request) (*pb.GlGetSamplerParameteriv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetSamplerParameteriv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetSamplerParameteriv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetSamplerParameteriv3_1Response{}, nil
 }
 
 func (s *GLES30Server) GlGetStringi(ctx context.Context, req *pb.GlGetStringiRequest) (*pb.GlGetStringiResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9518,65 +9518,65 @@ func (s *GLES30Server) GlGetStringi(ctx context.Context, req *pb.GlGetStringiReq
 }
 
 func (s *GLES30Server) GlGetSynciv7(ctx context.Context, req *pb.GlGetSynciv7Request) (*pb.GlGetSynciv7Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetSynciv7(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4(), s.Handles.Get(req.GetArg5(), handlestore.ScopeFrom(ctx)), req.GetArg6()); err != nil {
+	if err := mgr.GlGetSynciv7(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4(), s.Handles.Borrow(req.GetArg5(), handlestore.ScopeFrom(ctx)), req.GetArg6()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetSynciv7Response{}, nil
 }
 
 func (s *GLES30Server) GlGetSynciv5_1(ctx context.Context, req *pb.GlGetSynciv5_1Request) (*pb.GlGetSynciv5_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetSynciv5_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg4(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetSynciv5_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg4(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetSynciv5_1Response{}, nil
 }
 
 func (s *GLES30Server) GlGetTransformFeedbackVarying11(ctx context.Context, req *pb.GlGetTransformFeedbackVarying11Request) (*pb.GlGetTransformFeedbackVarying11Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetTransformFeedbackVarying11(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4(), s.Handles.Get(req.GetArg5(), handlestore.ScopeFrom(ctx)), req.GetArg6(), s.Handles.Get(req.GetArg7(), handlestore.ScopeFrom(ctx)), req.GetArg8(), s.Handles.Get(req.GetArg9(), handlestore.ScopeFrom(ctx)), req.GetArg10()); err != nil {
+	if err := mgr.GlGetTransformFeedbackVarying11(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4(), s.Handles.Borrow(req.GetArg5(), handlestore.ScopeFrom(ctx)), req.GetArg6(), s.Handles.Borrow(req.GetArg7(), handlestore.ScopeFrom(ctx)), req.GetArg8(), s.Handles.Borrow(req.GetArg9(), handlestore.ScopeFrom(ctx)), req.GetArg10()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetTransformFeedbackVarying11Response{}, nil
 }
 
 func (s *GLES30Server) GlGetTransformFeedbackVarying7_1(ctx context.Context, req *pb.GlGetTransformFeedbackVarying7_1Request) (*pb.GlGetTransformFeedbackVarying7_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetTransformFeedbackVarying7_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg4(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg5(), handlestore.ScopeFrom(ctx)), int8(req.GetArg6())); err != nil {
+	if err := mgr.GlGetTransformFeedbackVarying7_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg4(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg5(), handlestore.ScopeFrom(ctx)), int8(req.GetArg6())); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetTransformFeedbackVarying7_1Response{}, nil
 }
 
 func (s *GLES30Server) GlGetTransformFeedbackVarying6_2(ctx context.Context, req *pb.GlGetTransformFeedbackVarying6_2Request) (*pb.GlGetTransformFeedbackVarying6_2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GlGetTransformFeedbackVarying6_2(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), s.Handles.Get(req.GetArg4(), handlestore.ScopeFrom(ctx)), req.GetArg5())
+	result, err := mgr.GlGetTransformFeedbackVarying6_2(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), s.Handles.Borrow(req.GetArg4(), handlestore.ScopeFrom(ctx)), req.GetArg5())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -9584,13 +9584,13 @@ func (s *GLES30Server) GlGetTransformFeedbackVarying6_2(ctx context.Context, req
 }
 
 func (s *GLES30Server) GlGetTransformFeedbackVarying4_3(ctx context.Context, req *pb.GlGetTransformFeedbackVarying4_3Request) (*pb.GlGetTransformFeedbackVarying4_3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GlGetTransformFeedbackVarying4_3(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.GlGetTransformFeedbackVarying4_3(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -9598,7 +9598,7 @@ func (s *GLES30Server) GlGetTransformFeedbackVarying4_3(ctx context.Context, req
 }
 
 func (s *GLES30Server) GlGetUniformBlockIndex(ctx context.Context, req *pb.GlGetUniformBlockIndexRequest) (*pb.GlGetUniformBlockIndexResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9612,163 +9612,163 @@ func (s *GLES30Server) GlGetUniformBlockIndex(ctx context.Context, req *pb.GlGet
 }
 
 func (s *GLES30Server) GlGetUniformIndices4(ctx context.Context, req *pb.GlGetUniformIndices4Request) (*pb.GlGetUniformIndices4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetUniformIndices4(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlGetUniformIndices4(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetUniformIndices4Response{}, nil
 }
 
 func (s *GLES30Server) GlGetUniformIndices3_1(ctx context.Context, req *pb.GlGetUniformIndices3_1Request) (*pb.GlGetUniformIndices3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetUniformIndices3_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetUniformIndices3_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetUniformIndices3_1Response{}, nil
 }
 
 func (s *GLES30Server) GlGetUniformuiv4(ctx context.Context, req *pb.GlGetUniformuiv4Request) (*pb.GlGetUniformuiv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetUniformuiv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlGetUniformuiv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetUniformuiv4Response{}, nil
 }
 
 func (s *GLES30Server) GlGetUniformuiv3_1(ctx context.Context, req *pb.GlGetUniformuiv3_1Request) (*pb.GlGetUniformuiv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetUniformuiv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetUniformuiv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetUniformuiv3_1Response{}, nil
 }
 
 func (s *GLES30Server) GlGetVertexAttribIiv4(ctx context.Context, req *pb.GlGetVertexAttribIiv4Request) (*pb.GlGetVertexAttribIiv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetVertexAttribIiv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlGetVertexAttribIiv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetVertexAttribIiv4Response{}, nil
 }
 
 func (s *GLES30Server) GlGetVertexAttribIiv3_1(ctx context.Context, req *pb.GlGetVertexAttribIiv3_1Request) (*pb.GlGetVertexAttribIiv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetVertexAttribIiv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetVertexAttribIiv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetVertexAttribIiv3_1Response{}, nil
 }
 
 func (s *GLES30Server) GlGetVertexAttribIuiv4(ctx context.Context, req *pb.GlGetVertexAttribIuiv4Request) (*pb.GlGetVertexAttribIuiv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetVertexAttribIuiv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlGetVertexAttribIuiv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetVertexAttribIuiv4Response{}, nil
 }
 
 func (s *GLES30Server) GlGetVertexAttribIuiv3_1(ctx context.Context, req *pb.GlGetVertexAttribIuiv3_1Request) (*pb.GlGetVertexAttribIuiv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlGetVertexAttribIuiv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlGetVertexAttribIuiv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlGetVertexAttribIuiv3_1Response{}, nil
 }
 
 func (s *GLES30Server) GlInvalidateFramebuffer4(ctx context.Context, req *pb.GlInvalidateFramebuffer4Request) (*pb.GlInvalidateFramebuffer4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlInvalidateFramebuffer4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlInvalidateFramebuffer4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlInvalidateFramebuffer4Response{}, nil
 }
 
 func (s *GLES30Server) GlInvalidateFramebuffer3_1(ctx context.Context, req *pb.GlInvalidateFramebuffer3_1Request) (*pb.GlInvalidateFramebuffer3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlInvalidateFramebuffer3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlInvalidateFramebuffer3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlInvalidateFramebuffer3_1Response{}, nil
 }
 
 func (s *GLES30Server) GlInvalidateSubFramebuffer8(ctx context.Context, req *pb.GlInvalidateSubFramebuffer8Request) (*pb.GlInvalidateSubFramebuffer8Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlInvalidateSubFramebuffer8(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7()); err != nil {
+	if err := mgr.GlInvalidateSubFramebuffer8(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlInvalidateSubFramebuffer8Response{}, nil
 }
 
 func (s *GLES30Server) GlInvalidateSubFramebuffer7_1(ctx context.Context, req *pb.GlInvalidateSubFramebuffer7_1Request) (*pb.GlInvalidateSubFramebuffer7_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlInvalidateSubFramebuffer7_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6()); err != nil {
+	if err := mgr.GlInvalidateSubFramebuffer7_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlInvalidateSubFramebuffer7_1Response{}, nil
 }
 
 func (s *GLES30Server) GlIsQuery(ctx context.Context, req *pb.GlIsQueryRequest) (*pb.GlIsQueryResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9782,7 +9782,7 @@ func (s *GLES30Server) GlIsQuery(ctx context.Context, req *pb.GlIsQueryRequest) 
 }
 
 func (s *GLES30Server) GlIsSampler(ctx context.Context, req *pb.GlIsSamplerRequest) (*pb.GlIsSamplerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9796,7 +9796,7 @@ func (s *GLES30Server) GlIsSampler(ctx context.Context, req *pb.GlIsSamplerReque
 }
 
 func (s *GLES30Server) GlIsSync(ctx context.Context, req *pb.GlIsSyncRequest) (*pb.GlIsSyncResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9810,7 +9810,7 @@ func (s *GLES30Server) GlIsSync(ctx context.Context, req *pb.GlIsSyncRequest) (*
 }
 
 func (s *GLES30Server) GlIsTransformFeedback(ctx context.Context, req *pb.GlIsTransformFeedbackRequest) (*pb.GlIsTransformFeedbackResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9824,7 +9824,7 @@ func (s *GLES30Server) GlIsTransformFeedback(ctx context.Context, req *pb.GlIsTr
 }
 
 func (s *GLES30Server) GlIsVertexArray(ctx context.Context, req *pb.GlIsVertexArrayRequest) (*pb.GlIsVertexArrayResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9838,7 +9838,7 @@ func (s *GLES30Server) GlIsVertexArray(ctx context.Context, req *pb.GlIsVertexAr
 }
 
 func (s *GLES30Server) GlMapBufferRange(ctx context.Context, req *pb.GlMapBufferRangeRequest) (*pb.GlMapBufferRangeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9861,7 +9861,7 @@ func (s *GLES30Server) GlMapBufferRange(ctx context.Context, req *pb.GlMapBuffer
 }
 
 func (s *GLES30Server) GlPauseTransformFeedback(ctx context.Context, req *pb.GlPauseTransformFeedbackRequest) (*pb.GlPauseTransformFeedbackResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9874,20 +9874,20 @@ func (s *GLES30Server) GlPauseTransformFeedback(ctx context.Context, req *pb.GlP
 }
 
 func (s *GLES30Server) GlProgramBinary(ctx context.Context, req *pb.GlProgramBinaryRequest) (*pb.GlProgramBinaryResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlProgramBinary(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlProgramBinary(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlProgramBinaryResponse{}, nil
 }
 
 func (s *GLES30Server) GlProgramParameteri(ctx context.Context, req *pb.GlProgramParameteriRequest) (*pb.GlProgramParameteriResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9900,7 +9900,7 @@ func (s *GLES30Server) GlProgramParameteri(ctx context.Context, req *pb.GlProgra
 }
 
 func (s *GLES30Server) GlReadBuffer(ctx context.Context, req *pb.GlReadBufferRequest) (*pb.GlReadBufferResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9913,7 +9913,7 @@ func (s *GLES30Server) GlReadBuffer(ctx context.Context, req *pb.GlReadBufferReq
 }
 
 func (s *GLES30Server) GlReadPixels(ctx context.Context, req *pb.GLES30GlReadPixelsRequest) (*pb.GlReadPixelsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9926,7 +9926,7 @@ func (s *GLES30Server) GlReadPixels(ctx context.Context, req *pb.GLES30GlReadPix
 }
 
 func (s *GLES30Server) GlRenderbufferStorageMultisample(ctx context.Context, req *pb.GlRenderbufferStorageMultisampleRequest) (*pb.GlRenderbufferStorageMultisampleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9939,7 +9939,7 @@ func (s *GLES30Server) GlRenderbufferStorageMultisample(ctx context.Context, req
 }
 
 func (s *GLES30Server) GlResumeTransformFeedback(ctx context.Context, req *pb.GlResumeTransformFeedbackRequest) (*pb.GlResumeTransformFeedbackResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9952,7 +9952,7 @@ func (s *GLES30Server) GlResumeTransformFeedback(ctx context.Context, req *pb.Gl
 }
 
 func (s *GLES30Server) GlSamplerParameterf(ctx context.Context, req *pb.GlSamplerParameterfRequest) (*pb.GlSamplerParameterfResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9965,33 +9965,33 @@ func (s *GLES30Server) GlSamplerParameterf(ctx context.Context, req *pb.GlSample
 }
 
 func (s *GLES30Server) GlSamplerParameterfv4(ctx context.Context, req *pb.GlSamplerParameterfv4Request) (*pb.GlSamplerParameterfv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlSamplerParameterfv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlSamplerParameterfv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlSamplerParameterfv4Response{}, nil
 }
 
 func (s *GLES30Server) GlSamplerParameterfv3_1(ctx context.Context, req *pb.GlSamplerParameterfv3_1Request) (*pb.GlSamplerParameterfv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlSamplerParameterfv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlSamplerParameterfv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlSamplerParameterfv3_1Response{}, nil
 }
 
 func (s *GLES30Server) GlSamplerParameteri(ctx context.Context, req *pb.GlSamplerParameteriRequest) (*pb.GlSamplerParameteriResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10004,33 +10004,33 @@ func (s *GLES30Server) GlSamplerParameteri(ctx context.Context, req *pb.GlSample
 }
 
 func (s *GLES30Server) GlSamplerParameteriv4(ctx context.Context, req *pb.GlSamplerParameteriv4Request) (*pb.GlSamplerParameteriv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlSamplerParameteriv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlSamplerParameteriv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlSamplerParameteriv4Response{}, nil
 }
 
 func (s *GLES30Server) GlSamplerParameteriv3_1(ctx context.Context, req *pb.GlSamplerParameteriv3_1Request) (*pb.GlSamplerParameteriv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlSamplerParameteriv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlSamplerParameteriv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlSamplerParameteriv3_1Response{}, nil
 }
 
 func (s *GLES30Server) GlTexImage3D10(ctx context.Context, req *pb.GlTexImage3D10Request) (*pb.GlTexImage3D10Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10043,20 +10043,20 @@ func (s *GLES30Server) GlTexImage3D10(ctx context.Context, req *pb.GlTexImage3D1
 }
 
 func (s *GLES30Server) GlTexImage3D10_1(ctx context.Context, req *pb.GlTexImage3D10_1Request) (*pb.GlTexImage3D10_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlTexImage3D10_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7(), req.GetArg8(), s.Handles.Get(req.GetArg9(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlTexImage3D10_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7(), req.GetArg8(), s.Handles.Borrow(req.GetArg9(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlTexImage3D10_1Response{}, nil
 }
 
 func (s *GLES30Server) GlTexStorage2D(ctx context.Context, req *pb.GlTexStorage2DRequest) (*pb.GlTexStorage2DResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10069,7 +10069,7 @@ func (s *GLES30Server) GlTexStorage2D(ctx context.Context, req *pb.GlTexStorage2
 }
 
 func (s *GLES30Server) GlTexStorage3D(ctx context.Context, req *pb.GlTexStorage3DRequest) (*pb.GlTexStorage3DResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10082,7 +10082,7 @@ func (s *GLES30Server) GlTexStorage3D(ctx context.Context, req *pb.GlTexStorage3
 }
 
 func (s *GLES30Server) GlTexSubImage3D11(ctx context.Context, req *pb.GlTexSubImage3D11Request) (*pb.GlTexSubImage3D11Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10095,33 +10095,33 @@ func (s *GLES30Server) GlTexSubImage3D11(ctx context.Context, req *pb.GlTexSubIm
 }
 
 func (s *GLES30Server) GlTexSubImage3D11_1(ctx context.Context, req *pb.GlTexSubImage3D11_1Request) (*pb.GlTexSubImage3D11_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlTexSubImage3D11_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7(), req.GetArg8(), req.GetArg9(), s.Handles.Get(req.GetArg10(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlTexSubImage3D11_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7(), req.GetArg8(), req.GetArg9(), s.Handles.Borrow(req.GetArg10(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlTexSubImage3D11_1Response{}, nil
 }
 
 func (s *GLES30Server) GlTransformFeedbackVaryings(ctx context.Context, req *pb.GlTransformFeedbackVaryingsRequest) (*pb.GlTransformFeedbackVaryingsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlTransformFeedbackVaryings(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlTransformFeedbackVaryings(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlTransformFeedbackVaryingsResponse{}, nil
 }
 
 func (s *GLES30Server) GlUniform1Ui(ctx context.Context, req *pb.GlUniform1UiRequest) (*pb.GlUniform1UiResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10134,33 +10134,33 @@ func (s *GLES30Server) GlUniform1Ui(ctx context.Context, req *pb.GlUniform1UiReq
 }
 
 func (s *GLES30Server) GlUniform1Uiv4(ctx context.Context, req *pb.GlUniform1Uiv4Request) (*pb.GlUniform1Uiv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlUniform1uiv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlUniform1uiv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlUniform1Uiv4Response{}, nil
 }
 
 func (s *GLES30Server) GlUniform1Uiv3_1(ctx context.Context, req *pb.GlUniform1Uiv3_1Request) (*pb.GlUniform1Uiv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlUniform1uiv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlUniform1uiv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlUniform1Uiv3_1Response{}, nil
 }
 
 func (s *GLES30Server) GlUniform2Ui(ctx context.Context, req *pb.GlUniform2UiRequest) (*pb.GlUniform2UiResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10173,33 +10173,33 @@ func (s *GLES30Server) GlUniform2Ui(ctx context.Context, req *pb.GlUniform2UiReq
 }
 
 func (s *GLES30Server) GlUniform2Uiv4(ctx context.Context, req *pb.GlUniform2Uiv4Request) (*pb.GlUniform2Uiv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlUniform2uiv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlUniform2uiv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlUniform2Uiv4Response{}, nil
 }
 
 func (s *GLES30Server) GlUniform2Uiv3_1(ctx context.Context, req *pb.GlUniform2Uiv3_1Request) (*pb.GlUniform2Uiv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlUniform2uiv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlUniform2uiv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlUniform2Uiv3_1Response{}, nil
 }
 
 func (s *GLES30Server) GlUniform3Ui(ctx context.Context, req *pb.GlUniform3UiRequest) (*pb.GlUniform3UiResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10212,33 +10212,33 @@ func (s *GLES30Server) GlUniform3Ui(ctx context.Context, req *pb.GlUniform3UiReq
 }
 
 func (s *GLES30Server) GlUniform3Uiv4(ctx context.Context, req *pb.GlUniform3Uiv4Request) (*pb.GlUniform3Uiv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlUniform3uiv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlUniform3uiv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlUniform3Uiv4Response{}, nil
 }
 
 func (s *GLES30Server) GlUniform3Uiv3_1(ctx context.Context, req *pb.GlUniform3Uiv3_1Request) (*pb.GlUniform3Uiv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlUniform3uiv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlUniform3uiv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlUniform3Uiv3_1Response{}, nil
 }
 
 func (s *GLES30Server) GlUniform4Ui(ctx context.Context, req *pb.GlUniform4UiRequest) (*pb.GlUniform4UiResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10251,33 +10251,33 @@ func (s *GLES30Server) GlUniform4Ui(ctx context.Context, req *pb.GlUniform4UiReq
 }
 
 func (s *GLES30Server) GlUniform4Uiv4(ctx context.Context, req *pb.GlUniform4Uiv4Request) (*pb.GlUniform4Uiv4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlUniform4uiv4(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
+	if err := mgr.GlUniform4uiv4(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlUniform4Uiv4Response{}, nil
 }
 
 func (s *GLES30Server) GlUniform4Uiv3_1(ctx context.Context, req *pb.GlUniform4Uiv3_1Request) (*pb.GlUniform4Uiv3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlUniform4uiv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlUniform4uiv3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlUniform4Uiv3_1Response{}, nil
 }
 
 func (s *GLES30Server) GlUniformBlockBinding(ctx context.Context, req *pb.GlUniformBlockBindingRequest) (*pb.GlUniformBlockBindingResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10290,163 +10290,163 @@ func (s *GLES30Server) GlUniformBlockBinding(ctx context.Context, req *pb.GlUnif
 }
 
 func (s *GLES30Server) GlUniformMatrix2X3Fv5(ctx context.Context, req *pb.GlUniformMatrix2X3Fv5Request) (*pb.GlUniformMatrix2X3Fv5Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlUniformMatrix2x3fv5(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4()); err != nil {
+	if err := mgr.GlUniformMatrix2x3fv5(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlUniformMatrix2X3Fv5Response{}, nil
 }
 
 func (s *GLES30Server) GlUniformMatrix2X3Fv4_1(ctx context.Context, req *pb.GlUniformMatrix2X3Fv4_1Request) (*pb.GlUniformMatrix2X3Fv4_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlUniformMatrix2x3fv4_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlUniformMatrix2x3fv4_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlUniformMatrix2X3Fv4_1Response{}, nil
 }
 
 func (s *GLES30Server) GlUniformMatrix2X4Fv5(ctx context.Context, req *pb.GlUniformMatrix2X4Fv5Request) (*pb.GlUniformMatrix2X4Fv5Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlUniformMatrix2x4fv5(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4()); err != nil {
+	if err := mgr.GlUniformMatrix2x4fv5(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlUniformMatrix2X4Fv5Response{}, nil
 }
 
 func (s *GLES30Server) GlUniformMatrix2X4Fv4_1(ctx context.Context, req *pb.GlUniformMatrix2X4Fv4_1Request) (*pb.GlUniformMatrix2X4Fv4_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlUniformMatrix2x4fv4_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlUniformMatrix2x4fv4_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlUniformMatrix2X4Fv4_1Response{}, nil
 }
 
 func (s *GLES30Server) GlUniformMatrix3X2Fv5(ctx context.Context, req *pb.GlUniformMatrix3X2Fv5Request) (*pb.GlUniformMatrix3X2Fv5Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlUniformMatrix3x2fv5(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4()); err != nil {
+	if err := mgr.GlUniformMatrix3x2fv5(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlUniformMatrix3X2Fv5Response{}, nil
 }
 
 func (s *GLES30Server) GlUniformMatrix3X2Fv4_1(ctx context.Context, req *pb.GlUniformMatrix3X2Fv4_1Request) (*pb.GlUniformMatrix3X2Fv4_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlUniformMatrix3x2fv4_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlUniformMatrix3x2fv4_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlUniformMatrix3X2Fv4_1Response{}, nil
 }
 
 func (s *GLES30Server) GlUniformMatrix3X4Fv5(ctx context.Context, req *pb.GlUniformMatrix3X4Fv5Request) (*pb.GlUniformMatrix3X4Fv5Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlUniformMatrix3x4fv5(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4()); err != nil {
+	if err := mgr.GlUniformMatrix3x4fv5(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlUniformMatrix3X4Fv5Response{}, nil
 }
 
 func (s *GLES30Server) GlUniformMatrix3X4Fv4_1(ctx context.Context, req *pb.GlUniformMatrix3X4Fv4_1Request) (*pb.GlUniformMatrix3X4Fv4_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlUniformMatrix3x4fv4_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlUniformMatrix3x4fv4_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlUniformMatrix3X4Fv4_1Response{}, nil
 }
 
 func (s *GLES30Server) GlUniformMatrix4X2Fv5(ctx context.Context, req *pb.GlUniformMatrix4X2Fv5Request) (*pb.GlUniformMatrix4X2Fv5Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlUniformMatrix4x2fv5(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4()); err != nil {
+	if err := mgr.GlUniformMatrix4x2fv5(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlUniformMatrix4X2Fv5Response{}, nil
 }
 
 func (s *GLES30Server) GlUniformMatrix4X2Fv4_1(ctx context.Context, req *pb.GlUniformMatrix4X2Fv4_1Request) (*pb.GlUniformMatrix4X2Fv4_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlUniformMatrix4x2fv4_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlUniformMatrix4x2fv4_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlUniformMatrix4X2Fv4_1Response{}, nil
 }
 
 func (s *GLES30Server) GlUniformMatrix4X3Fv5(ctx context.Context, req *pb.GlUniformMatrix4X3Fv5Request) (*pb.GlUniformMatrix4X3Fv5Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlUniformMatrix4x3fv5(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4()); err != nil {
+	if err := mgr.GlUniformMatrix4x3fv5(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlUniformMatrix4X3Fv5Response{}, nil
 }
 
 func (s *GLES30Server) GlUniformMatrix4X3Fv4_1(ctx context.Context, req *pb.GlUniformMatrix4X3Fv4_1Request) (*pb.GlUniformMatrix4X3Fv4_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlUniformMatrix4x3fv4_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlUniformMatrix4x3fv4_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlUniformMatrix4X3Fv4_1Response{}, nil
 }
 
 func (s *GLES30Server) GlUnmapBuffer(ctx context.Context, req *pb.GlUnmapBufferRequest) (*pb.GlUnmapBufferResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10460,7 +10460,7 @@ func (s *GLES30Server) GlUnmapBuffer(ctx context.Context, req *pb.GlUnmapBufferR
 }
 
 func (s *GLES30Server) GlVertexAttribDivisor(ctx context.Context, req *pb.GlVertexAttribDivisorRequest) (*pb.GlVertexAttribDivisorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10473,7 +10473,7 @@ func (s *GLES30Server) GlVertexAttribDivisor(ctx context.Context, req *pb.GlVert
 }
 
 func (s *GLES30Server) GlVertexAttribI4I(ctx context.Context, req *pb.GlVertexAttribI4IRequest) (*pb.GlVertexAttribI4IResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10486,33 +10486,33 @@ func (s *GLES30Server) GlVertexAttribI4I(ctx context.Context, req *pb.GlVertexAt
 }
 
 func (s *GLES30Server) GlVertexAttribI4Iv3(ctx context.Context, req *pb.GlVertexAttribI4Iv3Request) (*pb.GlVertexAttribI4Iv3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlVertexAttribI4iv3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlVertexAttribI4iv3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlVertexAttribI4Iv3Response{}, nil
 }
 
 func (s *GLES30Server) GlVertexAttribI4Iv2_1(ctx context.Context, req *pb.GlVertexAttribI4Iv2_1Request) (*pb.GlVertexAttribI4Iv2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlVertexAttribI4iv2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlVertexAttribI4iv2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlVertexAttribI4Iv2_1Response{}, nil
 }
 
 func (s *GLES30Server) GlVertexAttribI4Ui(ctx context.Context, req *pb.GlVertexAttribI4UiRequest) (*pb.GlVertexAttribI4UiResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10525,33 +10525,33 @@ func (s *GLES30Server) GlVertexAttribI4Ui(ctx context.Context, req *pb.GlVertexA
 }
 
 func (s *GLES30Server) GlVertexAttribI4Uiv3(ctx context.Context, req *pb.GlVertexAttribI4Uiv3Request) (*pb.GlVertexAttribI4Uiv3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlVertexAttribI4uiv3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.GlVertexAttribI4uiv3(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlVertexAttribI4Uiv3Response{}, nil
 }
 
 func (s *GLES30Server) GlVertexAttribI4Uiv2_1(ctx context.Context, req *pb.GlVertexAttribI4Uiv2_1Request) (*pb.GlVertexAttribI4Uiv2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlVertexAttribI4uiv2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlVertexAttribI4uiv2_1(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlVertexAttribI4Uiv2_1Response{}, nil
 }
 
 func (s *GLES30Server) GlVertexAttribIPointer5(ctx context.Context, req *pb.GlVertexAttribIPointer5Request) (*pb.GlVertexAttribIPointer5Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10564,20 +10564,20 @@ func (s *GLES30Server) GlVertexAttribIPointer5(ctx context.Context, req *pb.GlVe
 }
 
 func (s *GLES30Server) GlVertexAttribIPointer5_1(ctx context.Context, req *pb.GlVertexAttribIPointer5_1Request) (*pb.GlVertexAttribIPointer5_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GLES30{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GlVertexAttribIPointer5_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), s.Handles.Get(req.GetArg4(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GlVertexAttribIPointer5_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), s.Handles.Borrow(req.GetArg4(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GlVertexAttribIPointer5_1Response{}, nil
 }
 
 func (s *GLES30Server) GlWaitSync(ctx context.Context, req *pb.GlWaitSyncRequest) (*pb.GlWaitSyncResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}

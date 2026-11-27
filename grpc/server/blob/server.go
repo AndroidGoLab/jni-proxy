@@ -42,7 +42,7 @@ func (s *StoreManagerServer) AcquireLease2(ctx context.Context, req *pb.AcquireL
 	}
 	defer mgr.Close()
 
-	if err := mgr.AcquireLease2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.AcquireLease2(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AcquireLease2Response{}, nil
@@ -55,7 +55,7 @@ func (s *StoreManagerServer) AcquireLease3_1(ctx context.Context, req *pb.Acquir
 	}
 	defer mgr.Close()
 
-	if err := mgr.AcquireLease3_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2()); err != nil {
+	if err := mgr.AcquireLease3_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AcquireLease3_1Response{}, nil
@@ -68,7 +68,7 @@ func (s *StoreManagerServer) AcquireLease2_2(ctx context.Context, req *pb.Acquir
 	}
 	defer mgr.Close()
 
-	if err := mgr.AcquireLease2_2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.AcquireLease2_2(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AcquireLease2_2Response{}, nil
@@ -81,7 +81,7 @@ func (s *StoreManagerServer) AcquireLease3_3(ctx context.Context, req *pb.Acquir
 	}
 	defer mgr.Close()
 
-	if err := mgr.AcquireLease3_3(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2()); err != nil {
+	if err := mgr.AcquireLease3_3(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AcquireLease3_3Response{}, nil
@@ -94,7 +94,7 @@ func (s *StoreManagerServer) CreateSession(ctx context.Context, req *pb.CreateSe
 	}
 	defer mgr.Close()
 
-	result, err := mgr.CreateSession(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.CreateSession(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -145,7 +145,7 @@ func (s *StoreManagerServer) OpenBlob(ctx context.Context, req *pb.OpenBlobReque
 	}
 	defer mgr.Close()
 
-	result, err := mgr.OpenBlob(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.OpenBlob(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -191,7 +191,7 @@ func (s *StoreManagerServer) ReleaseLease(ctx context.Context, req *pb.ReleaseLe
 	}
 	defer mgr.Close()
 
-	if err := mgr.ReleaseLease(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.ReleaseLease(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ReleaseLeaseResponse{}, nil

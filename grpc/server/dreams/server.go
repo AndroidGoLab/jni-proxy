@@ -40,26 +40,26 @@ func (s *DreamServiceServer) NewDreamService(ctx context.Context, req *pb.NewDre
 }
 
 func (s *DreamServiceServer) AddContentView(ctx context.Context, req *pb.AddContentViewRequest) (*pb.AddContentViewResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DreamService{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.AddContentView(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.AddContentView(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddContentViewResponse{}, nil
 }
 
 func (s *DreamServiceServer) DispatchGenericMotionEvent(ctx context.Context, req *pb.DispatchGenericMotionEventRequest) (*pb.DispatchGenericMotionEventResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DreamService{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.DispatchGenericMotionEvent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.DispatchGenericMotionEvent(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -67,13 +67,13 @@ func (s *DreamServiceServer) DispatchGenericMotionEvent(ctx context.Context, req
 }
 
 func (s *DreamServiceServer) DispatchKeyEvent(ctx context.Context, req *pb.DispatchKeyEventRequest) (*pb.DispatchKeyEventResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DreamService{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.DispatchKeyEvent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.DispatchKeyEvent(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -81,13 +81,13 @@ func (s *DreamServiceServer) DispatchKeyEvent(ctx context.Context, req *pb.Dispa
 }
 
 func (s *DreamServiceServer) DispatchKeyShortcutEvent(ctx context.Context, req *pb.DispatchKeyShortcutEventRequest) (*pb.DispatchKeyShortcutEventResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DreamService{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.DispatchKeyShortcutEvent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.DispatchKeyShortcutEvent(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -95,13 +95,13 @@ func (s *DreamServiceServer) DispatchKeyShortcutEvent(ctx context.Context, req *
 }
 
 func (s *DreamServiceServer) DispatchPopulateAccessibilityEvent(ctx context.Context, req *pb.DispatchPopulateAccessibilityEventRequest) (*pb.DispatchPopulateAccessibilityEventResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DreamService{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.DispatchPopulateAccessibilityEvent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.DispatchPopulateAccessibilityEvent(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -109,13 +109,13 @@ func (s *DreamServiceServer) DispatchPopulateAccessibilityEvent(ctx context.Cont
 }
 
 func (s *DreamServiceServer) DispatchTouchEvent(ctx context.Context, req *pb.DispatchTouchEventRequest) (*pb.DispatchTouchEventResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DreamService{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.DispatchTouchEvent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.DispatchTouchEvent(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -123,13 +123,13 @@ func (s *DreamServiceServer) DispatchTouchEvent(ctx context.Context, req *pb.Dis
 }
 
 func (s *DreamServiceServer) DispatchTrackballEvent(ctx context.Context, req *pb.DispatchTrackballEventRequest) (*pb.DispatchTrackballEventResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DreamService{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.DispatchTrackballEvent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.DispatchTrackballEvent(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -137,7 +137,7 @@ func (s *DreamServiceServer) DispatchTrackballEvent(ctx context.Context, req *pb
 }
 
 func (s *DreamServiceServer) Finish(ctx context.Context, req *pb.FinishRequest) (*pb.FinishResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -150,7 +150,7 @@ func (s *DreamServiceServer) Finish(ctx context.Context, req *pb.FinishRequest) 
 }
 
 func (s *DreamServiceServer) GetWindow(ctx context.Context, req *pb.GetWindowRequest) (*pb.GetWindowResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -173,7 +173,7 @@ func (s *DreamServiceServer) GetWindow(ctx context.Context, req *pb.GetWindowReq
 }
 
 func (s *DreamServiceServer) GetWindowManager(ctx context.Context, req *pb.GetWindowManagerRequest) (*pb.GetWindowManagerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -196,7 +196,7 @@ func (s *DreamServiceServer) GetWindowManager(ctx context.Context, req *pb.GetWi
 }
 
 func (s *DreamServiceServer) IsFullscreen(ctx context.Context, req *pb.IsFullscreenRequest) (*pb.IsFullscreenResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -210,7 +210,7 @@ func (s *DreamServiceServer) IsFullscreen(ctx context.Context, req *pb.IsFullscr
 }
 
 func (s *DreamServiceServer) IsInteractive(ctx context.Context, req *pb.IsInteractiveRequest) (*pb.IsInteractiveResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -224,7 +224,7 @@ func (s *DreamServiceServer) IsInteractive(ctx context.Context, req *pb.IsIntera
 }
 
 func (s *DreamServiceServer) IsScreenBright(ctx context.Context, req *pb.IsScreenBrightRequest) (*pb.IsScreenBrightResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -238,33 +238,33 @@ func (s *DreamServiceServer) IsScreenBright(ctx context.Context, req *pb.IsScree
 }
 
 func (s *DreamServiceServer) OnActionModeFinished(ctx context.Context, req *pb.OnActionModeFinishedRequest) (*pb.OnActionModeFinishedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DreamService{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnActionModeFinished(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.OnActionModeFinished(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnActionModeFinishedResponse{}, nil
 }
 
 func (s *DreamServiceServer) OnActionModeStarted(ctx context.Context, req *pb.OnActionModeStartedRequest) (*pb.OnActionModeStartedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DreamService{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnActionModeStarted(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.OnActionModeStarted(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnActionModeStartedResponse{}, nil
 }
 
 func (s *DreamServiceServer) OnAttachedToWindow(ctx context.Context, req *pb.OnAttachedToWindowRequest) (*pb.OnAttachedToWindowResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -277,13 +277,13 @@ func (s *DreamServiceServer) OnAttachedToWindow(ctx context.Context, req *pb.OnA
 }
 
 func (s *DreamServiceServer) OnBind(ctx context.Context, req *pb.OnBindRequest) (*pb.OnBindResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DreamService{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnBind(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.OnBind(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -300,7 +300,7 @@ func (s *DreamServiceServer) OnBind(ctx context.Context, req *pb.OnBindRequest) 
 }
 
 func (s *DreamServiceServer) OnContentChanged(ctx context.Context, req *pb.OnContentChangedRequest) (*pb.OnContentChangedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -313,7 +313,7 @@ func (s *DreamServiceServer) OnContentChanged(ctx context.Context, req *pb.OnCon
 }
 
 func (s *DreamServiceServer) OnCreate(ctx context.Context, req *pb.OnCreateRequest) (*pb.OnCreateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -326,13 +326,13 @@ func (s *DreamServiceServer) OnCreate(ctx context.Context, req *pb.OnCreateReque
 }
 
 func (s *DreamServiceServer) OnCreatePanelMenu(ctx context.Context, req *pb.OnCreatePanelMenuRequest) (*pb.OnCreatePanelMenuResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DreamService{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnCreatePanelMenu(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.OnCreatePanelMenu(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -340,7 +340,7 @@ func (s *DreamServiceServer) OnCreatePanelMenu(ctx context.Context, req *pb.OnCr
 }
 
 func (s *DreamServiceServer) OnCreatePanelView(ctx context.Context, req *pb.OnCreatePanelViewRequest) (*pb.OnCreatePanelViewResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -363,7 +363,7 @@ func (s *DreamServiceServer) OnCreatePanelView(ctx context.Context, req *pb.OnCr
 }
 
 func (s *DreamServiceServer) OnDestroy(ctx context.Context, req *pb.OnDestroyRequest) (*pb.OnDestroyResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -376,7 +376,7 @@ func (s *DreamServiceServer) OnDestroy(ctx context.Context, req *pb.OnDestroyReq
 }
 
 func (s *DreamServiceServer) OnDetachedFromWindow(ctx context.Context, req *pb.OnDetachedFromWindowRequest) (*pb.OnDetachedFromWindowResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -389,7 +389,7 @@ func (s *DreamServiceServer) OnDetachedFromWindow(ctx context.Context, req *pb.O
 }
 
 func (s *DreamServiceServer) OnDreamingStarted(ctx context.Context, req *pb.OnDreamingStartedRequest) (*pb.OnDreamingStartedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -402,7 +402,7 @@ func (s *DreamServiceServer) OnDreamingStarted(ctx context.Context, req *pb.OnDr
 }
 
 func (s *DreamServiceServer) OnDreamingStopped(ctx context.Context, req *pb.OnDreamingStoppedRequest) (*pb.OnDreamingStoppedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -415,13 +415,13 @@ func (s *DreamServiceServer) OnDreamingStopped(ctx context.Context, req *pb.OnDr
 }
 
 func (s *DreamServiceServer) OnMenuItemSelected(ctx context.Context, req *pb.OnMenuItemSelectedRequest) (*pb.OnMenuItemSelectedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DreamService{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnMenuItemSelected(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.OnMenuItemSelected(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -429,13 +429,13 @@ func (s *DreamServiceServer) OnMenuItemSelected(ctx context.Context, req *pb.OnM
 }
 
 func (s *DreamServiceServer) OnMenuOpened(ctx context.Context, req *pb.OnMenuOpenedRequest) (*pb.OnMenuOpenedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DreamService{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnMenuOpened(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.OnMenuOpened(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -443,26 +443,26 @@ func (s *DreamServiceServer) OnMenuOpened(ctx context.Context, req *pb.OnMenuOpe
 }
 
 func (s *DreamServiceServer) OnPanelClosed(ctx context.Context, req *pb.OnPanelClosedRequest) (*pb.OnPanelClosedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DreamService{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnPanelClosed(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.OnPanelClosed(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnPanelClosedResponse{}, nil
 }
 
 func (s *DreamServiceServer) OnPreparePanel(ctx context.Context, req *pb.OnPreparePanelRequest) (*pb.OnPreparePanelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DreamService{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnPreparePanel(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.OnPreparePanel(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -470,7 +470,7 @@ func (s *DreamServiceServer) OnPreparePanel(ctx context.Context, req *pb.OnPrepa
 }
 
 func (s *DreamServiceServer) OnSearchRequested0(ctx context.Context, req *pb.OnSearchRequested0Request) (*pb.OnSearchRequested0Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -484,13 +484,13 @@ func (s *DreamServiceServer) OnSearchRequested0(ctx context.Context, req *pb.OnS
 }
 
 func (s *DreamServiceServer) OnSearchRequested1_1(ctx context.Context, req *pb.OnSearchRequested1_1Request) (*pb.OnSearchRequested1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DreamService{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnSearchRequested1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.OnSearchRequested1_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -498,13 +498,13 @@ func (s *DreamServiceServer) OnSearchRequested1_1(ctx context.Context, req *pb.O
 }
 
 func (s *DreamServiceServer) OnUnbind(ctx context.Context, req *pb.OnUnbindRequest) (*pb.OnUnbindResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DreamService{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnUnbind(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.OnUnbind(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -512,7 +512,7 @@ func (s *DreamServiceServer) OnUnbind(ctx context.Context, req *pb.OnUnbindReque
 }
 
 func (s *DreamServiceServer) OnWakeUp(ctx context.Context, req *pb.OnWakeUpRequest) (*pb.OnWakeUpResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -525,20 +525,20 @@ func (s *DreamServiceServer) OnWakeUp(ctx context.Context, req *pb.OnWakeUpReque
 }
 
 func (s *DreamServiceServer) OnWindowAttributesChanged(ctx context.Context, req *pb.OnWindowAttributesChangedRequest) (*pb.OnWindowAttributesChangedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DreamService{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnWindowAttributesChanged(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.OnWindowAttributesChanged(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnWindowAttributesChangedResponse{}, nil
 }
 
 func (s *DreamServiceServer) OnWindowFocusChanged(ctx context.Context, req *pb.OnWindowFocusChangedRequest) (*pb.OnWindowFocusChangedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -551,13 +551,13 @@ func (s *DreamServiceServer) OnWindowFocusChanged(ctx context.Context, req *pb.O
 }
 
 func (s *DreamServiceServer) OnWindowStartingActionMode1(ctx context.Context, req *pb.OnWindowStartingActionMode1Request) (*pb.OnWindowStartingActionMode1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DreamService{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnWindowStartingActionMode1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.OnWindowStartingActionMode1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -574,13 +574,13 @@ func (s *DreamServiceServer) OnWindowStartingActionMode1(ctx context.Context, re
 }
 
 func (s *DreamServiceServer) OnWindowStartingActionMode2_1(ctx context.Context, req *pb.OnWindowStartingActionMode2_1Request) (*pb.OnWindowStartingActionMode2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DreamService{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnWindowStartingActionMode2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
+	result, err := mgr.OnWindowStartingActionMode2_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -597,33 +597,33 @@ func (s *DreamServiceServer) OnWindowStartingActionMode2_1(ctx context.Context, 
 }
 
 func (s *DreamServiceServer) SetContentView1(ctx context.Context, req *pb.SetContentView1Request) (*pb.SetContentView1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DreamService{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetContentView1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetContentView1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetContentView1Response{}, nil
 }
 
 func (s *DreamServiceServer) SetContentView2_1(ctx context.Context, req *pb.SetContentView2_1Request) (*pb.SetContentView2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DreamService{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetContentView2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetContentView2_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetContentView2_1Response{}, nil
 }
 
 func (s *DreamServiceServer) SetContentView1_2(ctx context.Context, req *pb.SetContentView1_2Request) (*pb.SetContentView1_2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -636,7 +636,7 @@ func (s *DreamServiceServer) SetContentView1_2(ctx context.Context, req *pb.SetC
 }
 
 func (s *DreamServiceServer) SetFullscreen(ctx context.Context, req *pb.SetFullscreenRequest) (*pb.SetFullscreenResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -649,7 +649,7 @@ func (s *DreamServiceServer) SetFullscreen(ctx context.Context, req *pb.SetFulls
 }
 
 func (s *DreamServiceServer) SetInteractive(ctx context.Context, req *pb.SetInteractiveRequest) (*pb.SetInteractiveResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -662,7 +662,7 @@ func (s *DreamServiceServer) SetInteractive(ctx context.Context, req *pb.SetInte
 }
 
 func (s *DreamServiceServer) SetScreenBright(ctx context.Context, req *pb.SetScreenBrightRequest) (*pb.SetScreenBrightResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -675,7 +675,7 @@ func (s *DreamServiceServer) SetScreenBright(ctx context.Context, req *pb.SetScr
 }
 
 func (s *DreamServiceServer) WakeUp(ctx context.Context, req *pb.WakeUpRequest) (*pb.WakeUpResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}

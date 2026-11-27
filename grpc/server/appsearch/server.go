@@ -25,7 +25,7 @@ type CommitBlobResponseServer struct {
 }
 
 func (s *CommitBlobResponseServer) NewCommitBlobResponse(ctx context.Context, req *pb.NewCommitBlobResponseRequest) (*pb.NewCommitBlobResponseResponse, error) {
-	obj, err := jnipkg.NewCommitBlobResponse(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	obj, err := jnipkg.NewCommitBlobResponse(s.Ctx.VM, s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -40,7 +40,7 @@ func (s *CommitBlobResponseServer) NewCommitBlobResponse(ctx context.Context, re
 }
 
 func (s *CommitBlobResponseServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -54,13 +54,13 @@ func (s *CommitBlobResponseServer) DescribeContents(ctx context.Context, req *pb
 }
 
 func (s *CommitBlobResponseServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.CommitBlobResponse{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -74,7 +74,7 @@ type RemoveBlobResponseServer struct {
 }
 
 func (s *RemoveBlobResponseServer) NewRemoveBlobResponse(ctx context.Context, req *pb.NewRemoveBlobResponseRequest) (*pb.NewRemoveBlobResponseResponse, error) {
-	obj, err := jnipkg.NewRemoveBlobResponse(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	obj, err := jnipkg.NewRemoveBlobResponse(s.Ctx.VM, s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -89,7 +89,7 @@ func (s *RemoveBlobResponseServer) NewRemoveBlobResponse(ctx context.Context, re
 }
 
 func (s *RemoveBlobResponseServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -103,13 +103,13 @@ func (s *RemoveBlobResponseServer) DescribeContents(ctx context.Context, req *pb
 }
 
 func (s *RemoveBlobResponseServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.RemoveBlobResponse{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -123,7 +123,7 @@ type PackageIdentifierServer struct {
 }
 
 func (s *PackageIdentifierServer) NewPackageIdentifier(ctx context.Context, req *pb.NewPackageIdentifierRequest) (*pb.NewPackageIdentifierResponse, error) {
-	obj, err := jnipkg.NewPackageIdentifier(s.Ctx.VM, req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
+	obj, err := jnipkg.NewPackageIdentifier(s.Ctx.VM, req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -138,13 +138,13 @@ func (s *PackageIdentifierServer) NewPackageIdentifier(ctx context.Context, req 
 }
 
 func (s *PackageIdentifierServer) Equals(ctx context.Context, req *pb.PackageIdentifierEqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.PackageIdentifier{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Equals(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -152,7 +152,7 @@ func (s *PackageIdentifierServer) Equals(ctx context.Context, req *pb.PackageIde
 }
 
 func (s *PackageIdentifierServer) GetPackageName(ctx context.Context, req *pb.PackageIdentifierGetPackageNameRequest) (*pb.GetPackageNameResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -166,7 +166,7 @@ func (s *PackageIdentifierServer) GetPackageName(ctx context.Context, req *pb.Pa
 }
 
 func (s *PackageIdentifierServer) GetSha256Certificate(ctx context.Context, req *pb.GetSha256CertificateRequest) (*pb.GetSha256CertificateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -189,7 +189,7 @@ func (s *PackageIdentifierServer) GetSha256Certificate(ctx context.Context, req 
 }
 
 func (s *PackageIdentifierServer) HashCode(ctx context.Context, req *pb.PackageIdentifierHashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -210,7 +210,7 @@ type EmbeddingVectorServer struct {
 }
 
 func (s *EmbeddingVectorServer) NewEmbeddingVector(ctx context.Context, req *pb.NewEmbeddingVectorRequest) (*pb.NewEmbeddingVectorResponse, error) {
-	obj, err := jnipkg.NewEmbeddingVector(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
+	obj, err := jnipkg.NewEmbeddingVector(s.Ctx.VM, s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -225,7 +225,7 @@ func (s *EmbeddingVectorServer) NewEmbeddingVector(ctx context.Context, req *pb.
 }
 
 func (s *EmbeddingVectorServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -239,13 +239,13 @@ func (s *EmbeddingVectorServer) DescribeContents(ctx context.Context, req *pb.De
 }
 
 func (s *EmbeddingVectorServer) Equals(ctx context.Context, req *pb.EmbeddingVectorEqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.EmbeddingVector{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Equals(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -253,7 +253,7 @@ func (s *EmbeddingVectorServer) Equals(ctx context.Context, req *pb.EmbeddingVec
 }
 
 func (s *EmbeddingVectorServer) GetModelSignature(ctx context.Context, req *pb.GetModelSignatureRequest) (*pb.GetModelSignatureResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -267,7 +267,7 @@ func (s *EmbeddingVectorServer) GetModelSignature(ctx context.Context, req *pb.G
 }
 
 func (s *EmbeddingVectorServer) GetValues(ctx context.Context, req *pb.GetValuesRequest) (*pb.GetValuesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -290,7 +290,7 @@ func (s *EmbeddingVectorServer) GetValues(ctx context.Context, req *pb.GetValues
 }
 
 func (s *EmbeddingVectorServer) HashCode(ctx context.Context, req *pb.EmbeddingVectorHashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -304,13 +304,13 @@ func (s *EmbeddingVectorServer) HashCode(ctx context.Context, req *pb.EmbeddingV
 }
 
 func (s *EmbeddingVectorServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.EmbeddingVector{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -324,7 +324,7 @@ type OpenBlobForWriteResponseServer struct {
 }
 
 func (s *OpenBlobForWriteResponseServer) NewOpenBlobForWriteResponse(ctx context.Context, req *pb.NewOpenBlobForWriteResponseRequest) (*pb.NewOpenBlobForWriteResponseResponse, error) {
-	obj, err := jnipkg.NewOpenBlobForWriteResponse(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	obj, err := jnipkg.NewOpenBlobForWriteResponse(s.Ctx.VM, s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -339,7 +339,7 @@ func (s *OpenBlobForWriteResponseServer) NewOpenBlobForWriteResponse(ctx context
 }
 
 func (s *OpenBlobForWriteResponseServer) Close(ctx context.Context, req *pb.OpenBlobForWriteResponseCloseRequest) (*pb.CloseResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -352,7 +352,7 @@ func (s *OpenBlobForWriteResponseServer) Close(ctx context.Context, req *pb.Open
 }
 
 func (s *OpenBlobForWriteResponseServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -366,13 +366,13 @@ func (s *OpenBlobForWriteResponseServer) DescribeContents(ctx context.Context, r
 }
 
 func (s *OpenBlobForWriteResponseServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.OpenBlobForWriteResponse{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -386,7 +386,7 @@ type OpenBlobForReadResponseServer struct {
 }
 
 func (s *OpenBlobForReadResponseServer) NewOpenBlobForReadResponse(ctx context.Context, req *pb.NewOpenBlobForReadResponseRequest) (*pb.NewOpenBlobForReadResponseResponse, error) {
-	obj, err := jnipkg.NewOpenBlobForReadResponse(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	obj, err := jnipkg.NewOpenBlobForReadResponse(s.Ctx.VM, s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -401,7 +401,7 @@ func (s *OpenBlobForReadResponseServer) NewOpenBlobForReadResponse(ctx context.C
 }
 
 func (s *OpenBlobForReadResponseServer) Close(ctx context.Context, req *pb.OpenBlobForReadResponseCloseRequest) (*pb.CloseResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -414,7 +414,7 @@ func (s *OpenBlobForReadResponseServer) Close(ctx context.Context, req *pb.OpenB
 }
 
 func (s *OpenBlobForReadResponseServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -428,13 +428,13 @@ func (s *OpenBlobForReadResponseServer) DescribeContents(ctx context.Context, re
 }
 
 func (s *OpenBlobForReadResponseServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.OpenBlobForReadResponse{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -463,13 +463,13 @@ func (s *PropertyPathServer) NewPropertyPath(ctx context.Context, req *pb.NewPro
 }
 
 func (s *PropertyPathServer) Equals(ctx context.Context, req *pb.PropertyPathEqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.PropertyPath{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Equals(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -477,7 +477,7 @@ func (s *PropertyPathServer) Equals(ctx context.Context, req *pb.PropertyPathEqu
 }
 
 func (s *PropertyPathServer) Get(ctx context.Context, req *pb.GetRequest) (*pb.GetResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -500,7 +500,7 @@ func (s *PropertyPathServer) Get(ctx context.Context, req *pb.GetRequest) (*pb.G
 }
 
 func (s *PropertyPathServer) HashCode(ctx context.Context, req *pb.PropertyPathHashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -514,7 +514,7 @@ func (s *PropertyPathServer) HashCode(ctx context.Context, req *pb.PropertyPathH
 }
 
 func (s *PropertyPathServer) Iterator(ctx context.Context, req *pb.IteratorRequest) (*pb.IteratorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -537,7 +537,7 @@ func (s *PropertyPathServer) Iterator(ctx context.Context, req *pb.IteratorReque
 }
 
 func (s *PropertyPathServer) Size(ctx context.Context, req *pb.SizeRequest) (*pb.SizeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -551,7 +551,7 @@ func (s *PropertyPathServer) Size(ctx context.Context, req *pb.SizeRequest) (*pb
 }
 
 func (s *PropertyPathServer) ToString(ctx context.Context, req *pb.PropertyPathToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}

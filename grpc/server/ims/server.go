@@ -40,7 +40,7 @@ func (s *ReasonInfoServer) NewReasonInfo(ctx context.Context, req *pb.NewReasonI
 }
 
 func (s *ReasonInfoServer) DescribeContents(ctx context.Context, req *pb.ReasonInfoDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -54,7 +54,7 @@ func (s *ReasonInfoServer) DescribeContents(ctx context.Context, req *pb.ReasonI
 }
 
 func (s *ReasonInfoServer) GetCode(ctx context.Context, req *pb.ReasonInfoGetCodeRequest) (*pb.GetCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -68,7 +68,7 @@ func (s *ReasonInfoServer) GetCode(ctx context.Context, req *pb.ReasonInfoGetCod
 }
 
 func (s *ReasonInfoServer) GetExtraCode(ctx context.Context, req *pb.GetExtraCodeRequest) (*pb.GetExtraCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -82,7 +82,7 @@ func (s *ReasonInfoServer) GetExtraCode(ctx context.Context, req *pb.GetExtraCod
 }
 
 func (s *ReasonInfoServer) GetExtraMessage(ctx context.Context, req *pb.GetExtraMessageRequest) (*pb.GetExtraMessageResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -96,7 +96,7 @@ func (s *ReasonInfoServer) GetExtraMessage(ctx context.Context, req *pb.GetExtra
 }
 
 func (s *ReasonInfoServer) ToString(ctx context.Context, req *pb.ReasonInfoToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -110,13 +110,13 @@ func (s *ReasonInfoServer) ToString(ctx context.Context, req *pb.ReasonInfoToStr
 }
 
 func (s *ReasonInfoServer) WriteToParcel(ctx context.Context, req *pb.ReasonInfoWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ReasonInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil

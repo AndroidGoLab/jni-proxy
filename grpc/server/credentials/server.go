@@ -27,7 +27,7 @@ func (s *CredentialManagerServer) IsEnabledCredentialProviderService(ctx context
 	}
 	defer mgr.Close()
 
-	result, err := mgr.IsEnabledCredentialProviderService(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.IsEnabledCredentialProviderService(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -41,7 +41,7 @@ func (s *CredentialManagerServer) RegisterCredentialDescription(ctx context.Cont
 	}
 	defer mgr.Close()
 
-	if err := mgr.RegisterCredentialDescription(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RegisterCredentialDescription(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterCredentialDescriptionResponse{}, nil
@@ -54,7 +54,7 @@ func (s *CredentialManagerServer) UnregisterCredentialDescription(ctx context.Co
 	}
 	defer mgr.Close()
 
-	if err := mgr.UnregisterCredentialDescription(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.UnregisterCredentialDescription(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterCredentialDescriptionResponse{}, nil

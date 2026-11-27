@@ -40,20 +40,20 @@ func (s *ToastServer) NewToast(ctx context.Context, req *pb.NewToastRequest) (*p
 }
 
 func (s *ToastServer) AddCallback(ctx context.Context, req *pb.AddCallbackRequest) (*pb.AddCallbackResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Toast{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.AddCallback(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.AddCallback(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddCallbackResponse{}, nil
 }
 
 func (s *ToastServer) Cancel(ctx context.Context, req *pb.CancelRequest) (*pb.CancelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -66,7 +66,7 @@ func (s *ToastServer) Cancel(ctx context.Context, req *pb.CancelRequest) (*pb.Ca
 }
 
 func (s *ToastServer) GetDuration(ctx context.Context, req *pb.GetDurationRequest) (*pb.GetDurationResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -80,7 +80,7 @@ func (s *ToastServer) GetDuration(ctx context.Context, req *pb.GetDurationReques
 }
 
 func (s *ToastServer) GetGravity(ctx context.Context, req *pb.GetGravityRequest) (*pb.GetGravityResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -94,7 +94,7 @@ func (s *ToastServer) GetGravity(ctx context.Context, req *pb.GetGravityRequest)
 }
 
 func (s *ToastServer) GetHorizontalMargin(ctx context.Context, req *pb.GetHorizontalMarginRequest) (*pb.GetHorizontalMarginResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -108,7 +108,7 @@ func (s *ToastServer) GetHorizontalMargin(ctx context.Context, req *pb.GetHorizo
 }
 
 func (s *ToastServer) GetVerticalMargin(ctx context.Context, req *pb.GetVerticalMarginRequest) (*pb.GetVerticalMarginResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -122,7 +122,7 @@ func (s *ToastServer) GetVerticalMargin(ctx context.Context, req *pb.GetVertical
 }
 
 func (s *ToastServer) GetView(ctx context.Context, req *pb.GetViewRequest) (*pb.GetViewResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -145,7 +145,7 @@ func (s *ToastServer) GetView(ctx context.Context, req *pb.GetViewRequest) (*pb.
 }
 
 func (s *ToastServer) GetXOffset(ctx context.Context, req *pb.GetXOffsetRequest) (*pb.GetXOffsetResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -159,7 +159,7 @@ func (s *ToastServer) GetXOffset(ctx context.Context, req *pb.GetXOffsetRequest)
 }
 
 func (s *ToastServer) GetYOffset(ctx context.Context, req *pb.GetYOffsetRequest) (*pb.GetYOffsetResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -173,20 +173,20 @@ func (s *ToastServer) GetYOffset(ctx context.Context, req *pb.GetYOffsetRequest)
 }
 
 func (s *ToastServer) RemoveCallback(ctx context.Context, req *pb.RemoveCallbackRequest) (*pb.RemoveCallbackResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Toast{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.RemoveCallback(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RemoveCallback(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveCallbackResponse{}, nil
 }
 
 func (s *ToastServer) SetDuration(ctx context.Context, req *pb.SetDurationRequest) (*pb.SetDurationResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -199,7 +199,7 @@ func (s *ToastServer) SetDuration(ctx context.Context, req *pb.SetDurationReques
 }
 
 func (s *ToastServer) SetGravity(ctx context.Context, req *pb.SetGravityRequest) (*pb.SetGravityResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -212,7 +212,7 @@ func (s *ToastServer) SetGravity(ctx context.Context, req *pb.SetGravityRequest)
 }
 
 func (s *ToastServer) SetMargin(ctx context.Context, req *pb.SetMarginRequest) (*pb.SetMarginResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -225,7 +225,7 @@ func (s *ToastServer) SetMargin(ctx context.Context, req *pb.SetMarginRequest) (
 }
 
 func (s *ToastServer) SetText1(ctx context.Context, req *pb.SetText1Request) (*pb.SetText1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -238,7 +238,7 @@ func (s *ToastServer) SetText1(ctx context.Context, req *pb.SetText1Request) (*p
 }
 
 func (s *ToastServer) SetText1_1(ctx context.Context, req *pb.SetText1_1Request) (*pb.SetText1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -251,20 +251,20 @@ func (s *ToastServer) SetText1_1(ctx context.Context, req *pb.SetText1_1Request)
 }
 
 func (s *ToastServer) SetView(ctx context.Context, req *pb.SetViewRequest) (*pb.SetViewResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Toast{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetView(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetView(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetViewResponse{}, nil
 }
 
 func (s *ToastServer) Show(ctx context.Context, req *pb.ShowRequest) (*pb.ShowResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -277,7 +277,7 @@ func (s *ToastServer) Show(ctx context.Context, req *pb.ShowRequest) (*pb.ShowRe
 }
 
 func (s *ToastServer) MakeText3(ctx context.Context, req *pb.MakeText3Request) (*pb.MakeText3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -300,7 +300,7 @@ func (s *ToastServer) MakeText3(ctx context.Context, req *pb.MakeText3Request) (
 }
 
 func (s *ToastServer) MakeText3_1(ctx context.Context, req *pb.MakeText3_1Request) (*pb.MakeText3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}

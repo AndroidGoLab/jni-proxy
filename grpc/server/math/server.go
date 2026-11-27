@@ -25,7 +25,7 @@ type BigDecimalServer struct {
 }
 
 func (s *BigDecimalServer) NewBigDecimal(ctx context.Context, req *pb.NewBigDecimalRequest) (*pb.NewBigDecimalResponse, error) {
-	obj, err := jnipkg.NewBigDecimal(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	obj, err := jnipkg.NewBigDecimal(s.Ctx.VM, s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -40,7 +40,7 @@ func (s *BigDecimalServer) NewBigDecimal(ctx context.Context, req *pb.NewBigDeci
 }
 
 func (s *BigDecimalServer) Abs0(ctx context.Context, req *pb.Abs0Request) (*pb.Abs0Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -63,13 +63,13 @@ func (s *BigDecimalServer) Abs0(ctx context.Context, req *pb.Abs0Request) (*pb.A
 }
 
 func (s *BigDecimalServer) Abs1_1(ctx context.Context, req *pb.Abs1_1Request) (*pb.Abs1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.BigDecimal{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Abs1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Abs1_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -86,13 +86,13 @@ func (s *BigDecimalServer) Abs1_1(ctx context.Context, req *pb.Abs1_1Request) (*
 }
 
 func (s *BigDecimalServer) Add1(ctx context.Context, req *pb.Add1Request) (*pb.Add1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.BigDecimal{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Add1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Add1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -109,13 +109,13 @@ func (s *BigDecimalServer) Add1(ctx context.Context, req *pb.Add1Request) (*pb.A
 }
 
 func (s *BigDecimalServer) Add2_1(ctx context.Context, req *pb.Add2_1Request) (*pb.Add2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.BigDecimal{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Add2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Add2_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -132,7 +132,7 @@ func (s *BigDecimalServer) Add2_1(ctx context.Context, req *pb.Add2_1Request) (*
 }
 
 func (s *BigDecimalServer) ByteValueExact(ctx context.Context, req *pb.ByteValueExactRequest) (*pb.ByteValueExactResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -146,13 +146,13 @@ func (s *BigDecimalServer) ByteValueExact(ctx context.Context, req *pb.ByteValue
 }
 
 func (s *BigDecimalServer) CompareTo1(ctx context.Context, req *pb.CompareTo1Request) (*pb.CompareTo1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.BigDecimal{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.CompareTo1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.CompareTo1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -160,13 +160,13 @@ func (s *BigDecimalServer) CompareTo1(ctx context.Context, req *pb.CompareTo1Req
 }
 
 func (s *BigDecimalServer) CompareTo2_1(ctx context.Context, req *pb.CompareTo2_1Request) (*pb.CompareTo2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.BigDecimal{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.CompareTo2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.CompareTo2_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -174,13 +174,13 @@ func (s *BigDecimalServer) CompareTo2_1(ctx context.Context, req *pb.CompareTo2_
 }
 
 func (s *BigDecimalServer) Divide1(ctx context.Context, req *pb.Divide1Request) (*pb.Divide1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.BigDecimal{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Divide1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Divide1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -197,13 +197,13 @@ func (s *BigDecimalServer) Divide1(ctx context.Context, req *pb.Divide1Request) 
 }
 
 func (s *BigDecimalServer) Divide2_1(ctx context.Context, req *pb.Divide2_1Request) (*pb.Divide2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.BigDecimal{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Divide2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Divide2_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -220,13 +220,13 @@ func (s *BigDecimalServer) Divide2_1(ctx context.Context, req *pb.Divide2_1Reque
 }
 
 func (s *BigDecimalServer) Divide2_2(ctx context.Context, req *pb.Divide2_2Request) (*pb.Divide2_2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.BigDecimal{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Divide2_2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
+	result, err := mgr.Divide2_2(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -243,13 +243,13 @@ func (s *BigDecimalServer) Divide2_2(ctx context.Context, req *pb.Divide2_2Reque
 }
 
 func (s *BigDecimalServer) Divide3_3(ctx context.Context, req *pb.Divide3_3Request) (*pb.Divide3_3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.BigDecimal{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Divide3_3(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2())
+	result, err := mgr.Divide3_3(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -266,13 +266,13 @@ func (s *BigDecimalServer) Divide3_3(ctx context.Context, req *pb.Divide3_3Reque
 }
 
 func (s *BigDecimalServer) DivideInteger1(ctx context.Context, req *pb.DivideInteger1Request) (*pb.DivideInteger1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.BigDecimal{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.DivideInteger1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.DivideInteger1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -289,13 +289,13 @@ func (s *BigDecimalServer) DivideInteger1(ctx context.Context, req *pb.DivideInt
 }
 
 func (s *BigDecimalServer) DivideInteger2_1(ctx context.Context, req *pb.DivideInteger2_1Request) (*pb.DivideInteger2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.BigDecimal{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.DivideInteger2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.DivideInteger2_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -312,7 +312,7 @@ func (s *BigDecimalServer) DivideInteger2_1(ctx context.Context, req *pb.DivideI
 }
 
 func (s *BigDecimalServer) DoubleValue(ctx context.Context, req *pb.DoubleValueRequest) (*pb.DoubleValueResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -326,13 +326,13 @@ func (s *BigDecimalServer) DoubleValue(ctx context.Context, req *pb.DoubleValueR
 }
 
 func (s *BigDecimalServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.BigDecimal{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Equals(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -340,7 +340,7 @@ func (s *BigDecimalServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*
 }
 
 func (s *BigDecimalServer) FloatValue(ctx context.Context, req *pb.FloatValueRequest) (*pb.FloatValueResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -354,7 +354,7 @@ func (s *BigDecimalServer) FloatValue(ctx context.Context, req *pb.FloatValueReq
 }
 
 func (s *BigDecimalServer) Format2(ctx context.Context, req *pb.Format2Request) (*pb.Format2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -368,7 +368,7 @@ func (s *BigDecimalServer) Format2(ctx context.Context, req *pb.Format2Request) 
 }
 
 func (s *BigDecimalServer) Format6_1(ctx context.Context, req *pb.Format6_1Request) (*pb.Format6_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -382,7 +382,7 @@ func (s *BigDecimalServer) Format6_1(ctx context.Context, req *pb.Format6_1Reque
 }
 
 func (s *BigDecimalServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -396,7 +396,7 @@ func (s *BigDecimalServer) HashCode(ctx context.Context, req *pb.HashCodeRequest
 }
 
 func (s *BigDecimalServer) IntValue(ctx context.Context, req *pb.IntValueRequest) (*pb.IntValueResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -410,7 +410,7 @@ func (s *BigDecimalServer) IntValue(ctx context.Context, req *pb.IntValueRequest
 }
 
 func (s *BigDecimalServer) IntValueExact(ctx context.Context, req *pb.IntValueExactRequest) (*pb.IntValueExactResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -424,7 +424,7 @@ func (s *BigDecimalServer) IntValueExact(ctx context.Context, req *pb.IntValueEx
 }
 
 func (s *BigDecimalServer) LongValue(ctx context.Context, req *pb.LongValueRequest) (*pb.LongValueResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -438,7 +438,7 @@ func (s *BigDecimalServer) LongValue(ctx context.Context, req *pb.LongValueReque
 }
 
 func (s *BigDecimalServer) LongValueExact(ctx context.Context, req *pb.LongValueExactRequest) (*pb.LongValueExactResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -452,13 +452,13 @@ func (s *BigDecimalServer) LongValueExact(ctx context.Context, req *pb.LongValue
 }
 
 func (s *BigDecimalServer) Max1(ctx context.Context, req *pb.Max1Request) (*pb.Max1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.BigDecimal{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Max1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Max1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -475,13 +475,13 @@ func (s *BigDecimalServer) Max1(ctx context.Context, req *pb.Max1Request) (*pb.M
 }
 
 func (s *BigDecimalServer) Max2_1(ctx context.Context, req *pb.Max2_1Request) (*pb.Max2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.BigDecimal{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Max2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Max2_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -498,13 +498,13 @@ func (s *BigDecimalServer) Max2_1(ctx context.Context, req *pb.Max2_1Request) (*
 }
 
 func (s *BigDecimalServer) Min1(ctx context.Context, req *pb.Min1Request) (*pb.Min1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.BigDecimal{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Min1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Min1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -521,13 +521,13 @@ func (s *BigDecimalServer) Min1(ctx context.Context, req *pb.Min1Request) (*pb.M
 }
 
 func (s *BigDecimalServer) Min2_1(ctx context.Context, req *pb.Min2_1Request) (*pb.Min2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.BigDecimal{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Min2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Min2_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -544,7 +544,7 @@ func (s *BigDecimalServer) Min2_1(ctx context.Context, req *pb.Min2_1Request) (*
 }
 
 func (s *BigDecimalServer) MovePointLeft(ctx context.Context, req *pb.MovePointLeftRequest) (*pb.MovePointLeftResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -567,7 +567,7 @@ func (s *BigDecimalServer) MovePointLeft(ctx context.Context, req *pb.MovePointL
 }
 
 func (s *BigDecimalServer) MovePointRight(ctx context.Context, req *pb.MovePointRightRequest) (*pb.MovePointRightResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -590,13 +590,13 @@ func (s *BigDecimalServer) MovePointRight(ctx context.Context, req *pb.MovePoint
 }
 
 func (s *BigDecimalServer) Multiply1(ctx context.Context, req *pb.Multiply1Request) (*pb.Multiply1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.BigDecimal{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Multiply1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Multiply1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -613,13 +613,13 @@ func (s *BigDecimalServer) Multiply1(ctx context.Context, req *pb.Multiply1Reque
 }
 
 func (s *BigDecimalServer) Multiply2_1(ctx context.Context, req *pb.Multiply2_1Request) (*pb.Multiply2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.BigDecimal{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Multiply2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Multiply2_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -636,7 +636,7 @@ func (s *BigDecimalServer) Multiply2_1(ctx context.Context, req *pb.Multiply2_1R
 }
 
 func (s *BigDecimalServer) Negate0(ctx context.Context, req *pb.Negate0Request) (*pb.Negate0Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -659,13 +659,13 @@ func (s *BigDecimalServer) Negate0(ctx context.Context, req *pb.Negate0Request) 
 }
 
 func (s *BigDecimalServer) Negate1_1(ctx context.Context, req *pb.Negate1_1Request) (*pb.Negate1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.BigDecimal{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Negate1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Negate1_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -682,7 +682,7 @@ func (s *BigDecimalServer) Negate1_1(ctx context.Context, req *pb.Negate1_1Reque
 }
 
 func (s *BigDecimalServer) Plus0(ctx context.Context, req *pb.Plus0Request) (*pb.Plus0Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -705,13 +705,13 @@ func (s *BigDecimalServer) Plus0(ctx context.Context, req *pb.Plus0Request) (*pb
 }
 
 func (s *BigDecimalServer) Plus1_1(ctx context.Context, req *pb.Plus1_1Request) (*pb.Plus1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.BigDecimal{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Plus1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Plus1_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -728,13 +728,13 @@ func (s *BigDecimalServer) Plus1_1(ctx context.Context, req *pb.Plus1_1Request) 
 }
 
 func (s *BigDecimalServer) Pow1(ctx context.Context, req *pb.Pow1Request) (*pb.Pow1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.BigDecimal{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Pow1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Pow1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -751,13 +751,13 @@ func (s *BigDecimalServer) Pow1(ctx context.Context, req *pb.Pow1Request) (*pb.P
 }
 
 func (s *BigDecimalServer) Pow2_1(ctx context.Context, req *pb.Pow2_1Request) (*pb.Pow2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.BigDecimal{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Pow2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Pow2_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -774,13 +774,13 @@ func (s *BigDecimalServer) Pow2_1(ctx context.Context, req *pb.Pow2_1Request) (*
 }
 
 func (s *BigDecimalServer) Remainder1(ctx context.Context, req *pb.Remainder1Request) (*pb.Remainder1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.BigDecimal{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Remainder1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Remainder1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -797,13 +797,13 @@ func (s *BigDecimalServer) Remainder1(ctx context.Context, req *pb.Remainder1Req
 }
 
 func (s *BigDecimalServer) Remainder2_1(ctx context.Context, req *pb.Remainder2_1Request) (*pb.Remainder2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.BigDecimal{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Remainder2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Remainder2_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -820,7 +820,7 @@ func (s *BigDecimalServer) Remainder2_1(ctx context.Context, req *pb.Remainder2_
 }
 
 func (s *BigDecimalServer) Scale(ctx context.Context, req *pb.ScaleRequest) (*pb.ScaleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -834,7 +834,7 @@ func (s *BigDecimalServer) Scale(ctx context.Context, req *pb.ScaleRequest) (*pb
 }
 
 func (s *BigDecimalServer) SetScale1(ctx context.Context, req *pb.SetScale1Request) (*pb.SetScale1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -857,7 +857,7 @@ func (s *BigDecimalServer) SetScale1(ctx context.Context, req *pb.SetScale1Reque
 }
 
 func (s *BigDecimalServer) SetScale2_1(ctx context.Context, req *pb.SetScale2_1Request) (*pb.SetScale2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -880,7 +880,7 @@ func (s *BigDecimalServer) SetScale2_1(ctx context.Context, req *pb.SetScale2_1R
 }
 
 func (s *BigDecimalServer) ShortValueExact(ctx context.Context, req *pb.ShortValueExactRequest) (*pb.ShortValueExactResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -894,7 +894,7 @@ func (s *BigDecimalServer) ShortValueExact(ctx context.Context, req *pb.ShortVal
 }
 
 func (s *BigDecimalServer) Signum(ctx context.Context, req *pb.SignumRequest) (*pb.SignumResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -908,13 +908,13 @@ func (s *BigDecimalServer) Signum(ctx context.Context, req *pb.SignumRequest) (*
 }
 
 func (s *BigDecimalServer) Subtract1(ctx context.Context, req *pb.Subtract1Request) (*pb.Subtract1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.BigDecimal{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Subtract1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Subtract1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -931,13 +931,13 @@ func (s *BigDecimalServer) Subtract1(ctx context.Context, req *pb.Subtract1Reque
 }
 
 func (s *BigDecimalServer) Subtract2_1(ctx context.Context, req *pb.Subtract2_1Request) (*pb.Subtract2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.BigDecimal{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Subtract2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Subtract2_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -954,7 +954,7 @@ func (s *BigDecimalServer) Subtract2_1(ctx context.Context, req *pb.Subtract2_1R
 }
 
 func (s *BigDecimalServer) ToBigDecimal(ctx context.Context, req *pb.ToBigDecimalRequest) (*pb.ToBigDecimalResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -977,7 +977,7 @@ func (s *BigDecimalServer) ToBigDecimal(ctx context.Context, req *pb.ToBigDecima
 }
 
 func (s *BigDecimalServer) ToBigInteger(ctx context.Context, req *pb.ToBigIntegerRequest) (*pb.ToBigIntegerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1000,7 +1000,7 @@ func (s *BigDecimalServer) ToBigInteger(ctx context.Context, req *pb.ToBigIntege
 }
 
 func (s *BigDecimalServer) ToBigIntegerExact(ctx context.Context, req *pb.ToBigIntegerExactRequest) (*pb.ToBigIntegerExactResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1023,7 +1023,7 @@ func (s *BigDecimalServer) ToBigIntegerExact(ctx context.Context, req *pb.ToBigI
 }
 
 func (s *BigDecimalServer) ToCharArray(ctx context.Context, req *pb.ToCharArrayRequest) (*pb.ToCharArrayResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1046,7 +1046,7 @@ func (s *BigDecimalServer) ToCharArray(ctx context.Context, req *pb.ToCharArrayR
 }
 
 func (s *BigDecimalServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1060,7 +1060,7 @@ func (s *BigDecimalServer) ToString(ctx context.Context, req *pb.ToStringRequest
 }
 
 func (s *BigDecimalServer) UnscaledValue(ctx context.Context, req *pb.UnscaledValueRequest) (*pb.UnscaledValueResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1083,13 +1083,13 @@ func (s *BigDecimalServer) UnscaledValue(ctx context.Context, req *pb.UnscaledVa
 }
 
 func (s *BigDecimalServer) CompareTo1_2(ctx context.Context, req *pb.CompareTo1_2Request) (*pb.CompareTo1_2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.BigDecimal{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.CompareTo1_2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.CompareTo1_2(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1097,7 +1097,7 @@ func (s *BigDecimalServer) CompareTo1_2(ctx context.Context, req *pb.CompareTo1_
 }
 
 func (s *BigDecimalServer) ValueOf1(ctx context.Context, req *pb.ValueOf1Request) (*pb.ValueOf1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1120,7 +1120,7 @@ func (s *BigDecimalServer) ValueOf1(ctx context.Context, req *pb.ValueOf1Request
 }
 
 func (s *BigDecimalServer) ValueOf1_1(ctx context.Context, req *pb.ValueOf1_1Request) (*pb.ValueOf1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1143,7 +1143,7 @@ func (s *BigDecimalServer) ValueOf1_1(ctx context.Context, req *pb.ValueOf1_1Req
 }
 
 func (s *BigDecimalServer) ValueOf2_2(ctx context.Context, req *pb.ValueOf2_2Request) (*pb.ValueOf2_2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1188,7 +1188,7 @@ func (s *ContextServer) NewContext(ctx context.Context, req *pb.NewContextReques
 }
 
 func (s *ContextServer) GetDigits(ctx context.Context, req *pb.GetDigitsRequest) (*pb.GetDigitsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1202,7 +1202,7 @@ func (s *ContextServer) GetDigits(ctx context.Context, req *pb.GetDigitsRequest)
 }
 
 func (s *ContextServer) GetForm(ctx context.Context, req *pb.GetFormRequest) (*pb.GetFormResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1216,7 +1216,7 @@ func (s *ContextServer) GetForm(ctx context.Context, req *pb.GetFormRequest) (*p
 }
 
 func (s *ContextServer) GetLostDigits(ctx context.Context, req *pb.GetLostDigitsRequest) (*pb.GetLostDigitsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1230,7 +1230,7 @@ func (s *ContextServer) GetLostDigits(ctx context.Context, req *pb.GetLostDigits
 }
 
 func (s *ContextServer) GetRoundingMode(ctx context.Context, req *pb.GetRoundingModeRequest) (*pb.GetRoundingModeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1244,7 +1244,7 @@ func (s *ContextServer) GetRoundingMode(ctx context.Context, req *pb.GetRounding
 }
 
 func (s *ContextServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}

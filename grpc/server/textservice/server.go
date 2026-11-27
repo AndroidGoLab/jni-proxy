@@ -25,7 +25,7 @@ type TextInfoServer struct {
 }
 
 func (s *TextInfoServer) NewTextInfo(ctx context.Context, req *pb.NewTextInfoRequest) (*pb.NewTextInfoResponse, error) {
-	obj, err := jnipkg.NewTextInfo(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	obj, err := jnipkg.NewTextInfo(s.Ctx.VM, s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -40,7 +40,7 @@ func (s *TextInfoServer) NewTextInfo(ctx context.Context, req *pb.NewTextInfoReq
 }
 
 func (s *TextInfoServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -54,7 +54,7 @@ func (s *TextInfoServer) DescribeContents(ctx context.Context, req *pb.DescribeC
 }
 
 func (s *TextInfoServer) GetCharSequence(ctx context.Context, req *pb.GetCharSequenceRequest) (*pb.GetCharSequenceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -77,7 +77,7 @@ func (s *TextInfoServer) GetCharSequence(ctx context.Context, req *pb.GetCharSeq
 }
 
 func (s *TextInfoServer) GetCookie(ctx context.Context, req *pb.GetCookieRequest) (*pb.GetCookieResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -91,7 +91,7 @@ func (s *TextInfoServer) GetCookie(ctx context.Context, req *pb.GetCookieRequest
 }
 
 func (s *TextInfoServer) GetSequence(ctx context.Context, req *pb.GetSequenceRequest) (*pb.GetSequenceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -105,7 +105,7 @@ func (s *TextInfoServer) GetSequence(ctx context.Context, req *pb.GetSequenceReq
 }
 
 func (s *TextInfoServer) GetText(ctx context.Context, req *pb.GetTextRequest) (*pb.GetTextResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -119,13 +119,13 @@ func (s *TextInfoServer) GetText(ctx context.Context, req *pb.GetTextRequest) (*
 }
 
 func (s *TextInfoServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.TextInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -154,7 +154,7 @@ func (s *SpellCheckerSubtypeServer) NewSpellCheckerSubtype(ctx context.Context, 
 }
 
 func (s *SpellCheckerSubtypeServer) ContainsExtraValueKey(ctx context.Context, req *pb.ContainsExtraValueKeyRequest) (*pb.ContainsExtraValueKeyResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -168,7 +168,7 @@ func (s *SpellCheckerSubtypeServer) ContainsExtraValueKey(ctx context.Context, r
 }
 
 func (s *SpellCheckerSubtypeServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -182,13 +182,13 @@ func (s *SpellCheckerSubtypeServer) DescribeContents(ctx context.Context, req *p
 }
 
 func (s *SpellCheckerSubtypeServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SpellCheckerSubtype{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Equals(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -196,13 +196,13 @@ func (s *SpellCheckerSubtypeServer) Equals(ctx context.Context, req *pb.EqualsRe
 }
 
 func (s *SpellCheckerSubtypeServer) GetDisplayName(ctx context.Context, req *pb.GetDisplayNameRequest) (*pb.GetDisplayNameResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SpellCheckerSubtype{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GetDisplayName(s.Ctx.Obj, req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.GetDisplayName(s.Ctx.Obj, req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -219,7 +219,7 @@ func (s *SpellCheckerSubtypeServer) GetDisplayName(ctx context.Context, req *pb.
 }
 
 func (s *SpellCheckerSubtypeServer) GetExtraValue(ctx context.Context, req *pb.GetExtraValueRequest) (*pb.GetExtraValueResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -233,7 +233,7 @@ func (s *SpellCheckerSubtypeServer) GetExtraValue(ctx context.Context, req *pb.G
 }
 
 func (s *SpellCheckerSubtypeServer) GetExtraValueOf(ctx context.Context, req *pb.GetExtraValueOfRequest) (*pb.GetExtraValueOfResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -247,7 +247,7 @@ func (s *SpellCheckerSubtypeServer) GetExtraValueOf(ctx context.Context, req *pb
 }
 
 func (s *SpellCheckerSubtypeServer) GetLanguageTag(ctx context.Context, req *pb.GetLanguageTagRequest) (*pb.GetLanguageTagResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -261,7 +261,7 @@ func (s *SpellCheckerSubtypeServer) GetLanguageTag(ctx context.Context, req *pb.
 }
 
 func (s *SpellCheckerSubtypeServer) GetLocale(ctx context.Context, req *pb.SpellCheckerSubtypeGetLocaleRequest) (*pb.GetLocaleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -275,7 +275,7 @@ func (s *SpellCheckerSubtypeServer) GetLocale(ctx context.Context, req *pb.Spell
 }
 
 func (s *SpellCheckerSubtypeServer) GetNameResId(ctx context.Context, req *pb.GetNameResIdRequest) (*pb.GetNameResIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -289,7 +289,7 @@ func (s *SpellCheckerSubtypeServer) GetNameResId(ctx context.Context, req *pb.Ge
 }
 
 func (s *SpellCheckerSubtypeServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -303,13 +303,13 @@ func (s *SpellCheckerSubtypeServer) HashCode(ctx context.Context, req *pb.HashCo
 }
 
 func (s *SpellCheckerSubtypeServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SpellCheckerSubtype{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -323,7 +323,7 @@ type SentenceSuggestionsInfoServer struct {
 }
 
 func (s *SentenceSuggestionsInfoServer) NewSentenceSuggestionsInfo(ctx context.Context, req *pb.NewSentenceSuggestionsInfoRequest) (*pb.NewSentenceSuggestionsInfoResponse, error) {
-	obj, err := jnipkg.NewSentenceSuggestionsInfo(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	obj, err := jnipkg.NewSentenceSuggestionsInfo(s.Ctx.VM, s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -338,7 +338,7 @@ func (s *SentenceSuggestionsInfoServer) NewSentenceSuggestionsInfo(ctx context.C
 }
 
 func (s *SentenceSuggestionsInfoServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -352,7 +352,7 @@ func (s *SentenceSuggestionsInfoServer) DescribeContents(ctx context.Context, re
 }
 
 func (s *SentenceSuggestionsInfoServer) GetLengthAt(ctx context.Context, req *pb.GetLengthAtRequest) (*pb.GetLengthAtResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -366,7 +366,7 @@ func (s *SentenceSuggestionsInfoServer) GetLengthAt(ctx context.Context, req *pb
 }
 
 func (s *SentenceSuggestionsInfoServer) GetOffsetAt(ctx context.Context, req *pb.GetOffsetAtRequest) (*pb.GetOffsetAtResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -380,7 +380,7 @@ func (s *SentenceSuggestionsInfoServer) GetOffsetAt(ctx context.Context, req *pb
 }
 
 func (s *SentenceSuggestionsInfoServer) GetSuggestionsCount(ctx context.Context, req *pb.GetSuggestionsCountRequest) (*pb.GetSuggestionsCountResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -394,7 +394,7 @@ func (s *SentenceSuggestionsInfoServer) GetSuggestionsCount(ctx context.Context,
 }
 
 func (s *SentenceSuggestionsInfoServer) GetSuggestionsInfoAt(ctx context.Context, req *pb.GetSuggestionsInfoAtRequest) (*pb.GetSuggestionsInfoAtResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -417,13 +417,13 @@ func (s *SentenceSuggestionsInfoServer) GetSuggestionsInfoAt(ctx context.Context
 }
 
 func (s *SentenceSuggestionsInfoServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SentenceSuggestionsInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -503,7 +503,7 @@ func (s *TextServicesManagerServer) NewSpellCheckerSession4(ctx context.Context,
 	}
 	defer mgr.Close()
 
-	result, err := mgr.NewSpellCheckerSession4(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3())
+	result, err := mgr.NewSpellCheckerSession4(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -526,7 +526,7 @@ func (s *TextServicesManagerServer) NewSpellCheckerSession3_1(ctx context.Contex
 	}
 	defer mgr.Close()
 
-	result, err := mgr.NewSpellCheckerSession3_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.NewSpellCheckerSession3_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -550,7 +550,7 @@ type SuggestionsInfoServer struct {
 }
 
 func (s *SuggestionsInfoServer) NewSuggestionsInfo(ctx context.Context, req *pb.NewSuggestionsInfoRequest) (*pb.NewSuggestionsInfoResponse, error) {
-	obj, err := jnipkg.NewSuggestionsInfo(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	obj, err := jnipkg.NewSuggestionsInfo(s.Ctx.VM, s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -565,7 +565,7 @@ func (s *SuggestionsInfoServer) NewSuggestionsInfo(ctx context.Context, req *pb.
 }
 
 func (s *SuggestionsInfoServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -579,7 +579,7 @@ func (s *SuggestionsInfoServer) DescribeContents(ctx context.Context, req *pb.De
 }
 
 func (s *SuggestionsInfoServer) GetCookie(ctx context.Context, req *pb.GetCookieRequest) (*pb.GetCookieResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -593,7 +593,7 @@ func (s *SuggestionsInfoServer) GetCookie(ctx context.Context, req *pb.GetCookie
 }
 
 func (s *SuggestionsInfoServer) GetSequence(ctx context.Context, req *pb.GetSequenceRequest) (*pb.GetSequenceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -607,7 +607,7 @@ func (s *SuggestionsInfoServer) GetSequence(ctx context.Context, req *pb.GetSequ
 }
 
 func (s *SuggestionsInfoServer) GetSuggestionAt(ctx context.Context, req *pb.GetSuggestionAtRequest) (*pb.GetSuggestionAtResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -621,7 +621,7 @@ func (s *SuggestionsInfoServer) GetSuggestionAt(ctx context.Context, req *pb.Get
 }
 
 func (s *SuggestionsInfoServer) GetSuggestionsAttributes(ctx context.Context, req *pb.GetSuggestionsAttributesRequest) (*pb.GetSuggestionsAttributesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -635,7 +635,7 @@ func (s *SuggestionsInfoServer) GetSuggestionsAttributes(ctx context.Context, re
 }
 
 func (s *SuggestionsInfoServer) GetSuggestionsCount(ctx context.Context, req *pb.GetSuggestionsCountRequest) (*pb.GetSuggestionsCountResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -649,7 +649,7 @@ func (s *SuggestionsInfoServer) GetSuggestionsCount(ctx context.Context, req *pb
 }
 
 func (s *SuggestionsInfoServer) SetCookieAndSequence(ctx context.Context, req *pb.SetCookieAndSequenceRequest) (*pb.SetCookieAndSequenceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -662,13 +662,13 @@ func (s *SuggestionsInfoServer) SetCookieAndSequence(ctx context.Context, req *p
 }
 
 func (s *SuggestionsInfoServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SuggestionsInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil

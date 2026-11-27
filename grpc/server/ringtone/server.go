@@ -40,7 +40,7 @@ func (s *ManagerServer) NewManager(ctx context.Context, req *pb.NewManagerReques
 }
 
 func (s *ManagerServer) GetCursor(ctx context.Context, req *pb.GetCursorRequest) (*pb.GetCursorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -63,7 +63,7 @@ func (s *ManagerServer) GetCursor(ctx context.Context, req *pb.GetCursorRequest)
 }
 
 func (s *ManagerServer) GetIncludeDrm(ctx context.Context, req *pb.GetIncludeDrmRequest) (*pb.GetIncludeDrmResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -77,7 +77,7 @@ func (s *ManagerServer) GetIncludeDrm(ctx context.Context, req *pb.GetIncludeDrm
 }
 
 func (s *ManagerServer) GetRingtone1_1(ctx context.Context, req *pb.GetRingtone1_1Request) (*pb.GetRingtone1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -100,13 +100,13 @@ func (s *ManagerServer) GetRingtone1_1(ctx context.Context, req *pb.GetRingtone1
 }
 
 func (s *ManagerServer) GetRingtonePosition(ctx context.Context, req *pb.GetRingtonePositionRequest) (*pb.GetRingtonePositionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Manager{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GetRingtonePosition(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.GetRingtonePosition(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -114,7 +114,7 @@ func (s *ManagerServer) GetRingtonePosition(ctx context.Context, req *pb.GetRing
 }
 
 func (s *ManagerServer) GetRingtoneUri(ctx context.Context, req *pb.GetRingtoneUriRequest) (*pb.GetRingtoneUriResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -137,7 +137,7 @@ func (s *ManagerServer) GetRingtoneUri(ctx context.Context, req *pb.GetRingtoneU
 }
 
 func (s *ManagerServer) GetStopPreviousRingtone(ctx context.Context, req *pb.GetStopPreviousRingtoneRequest) (*pb.GetStopPreviousRingtoneResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -151,7 +151,7 @@ func (s *ManagerServer) GetStopPreviousRingtone(ctx context.Context, req *pb.Get
 }
 
 func (s *ManagerServer) HasHapticChannels1_2(ctx context.Context, req *pb.HasHapticChannels1_2Request) (*pb.HasHapticChannels1_2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -165,7 +165,7 @@ func (s *ManagerServer) HasHapticChannels1_2(ctx context.Context, req *pb.HasHap
 }
 
 func (s *ManagerServer) InferStreamType(ctx context.Context, req *pb.InferStreamTypeRequest) (*pb.InferStreamTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -179,7 +179,7 @@ func (s *ManagerServer) InferStreamType(ctx context.Context, req *pb.InferStream
 }
 
 func (s *ManagerServer) SetIncludeDrm(ctx context.Context, req *pb.SetIncludeDrmRequest) (*pb.SetIncludeDrmResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -192,7 +192,7 @@ func (s *ManagerServer) SetIncludeDrm(ctx context.Context, req *pb.SetIncludeDrm
 }
 
 func (s *ManagerServer) SetStopPreviousRingtone(ctx context.Context, req *pb.SetStopPreviousRingtoneRequest) (*pb.SetStopPreviousRingtoneResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -205,7 +205,7 @@ func (s *ManagerServer) SetStopPreviousRingtone(ctx context.Context, req *pb.Set
 }
 
 func (s *ManagerServer) SetType(ctx context.Context, req *pb.SetTypeRequest) (*pb.SetTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -218,7 +218,7 @@ func (s *ManagerServer) SetType(ctx context.Context, req *pb.SetTypeRequest) (*p
 }
 
 func (s *ManagerServer) StopPreviousRingtone(ctx context.Context, req *pb.StopPreviousRingtoneRequest) (*pb.StopPreviousRingtoneResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -231,7 +231,7 @@ func (s *ManagerServer) StopPreviousRingtone(ctx context.Context, req *pb.StopPr
 }
 
 func (s *ManagerServer) GetActualDefaultRingtoneUri(ctx context.Context, req *pb.GetActualDefaultRingtoneUriRequest) (*pb.GetActualDefaultRingtoneUriResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -254,13 +254,13 @@ func (s *ManagerServer) GetActualDefaultRingtoneUri(ctx context.Context, req *pb
 }
 
 func (s *ManagerServer) GetDefaultType(ctx context.Context, req *pb.GetDefaultTypeRequest) (*pb.GetDefaultTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Manager{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GetDefaultType(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.GetDefaultType(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -268,7 +268,7 @@ func (s *ManagerServer) GetDefaultType(ctx context.Context, req *pb.GetDefaultTy
 }
 
 func (s *ManagerServer) GetDefaultUri(ctx context.Context, req *pb.GetDefaultUriRequest) (*pb.GetDefaultUriResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -291,13 +291,13 @@ func (s *ManagerServer) GetDefaultUri(ctx context.Context, req *pb.GetDefaultUri
 }
 
 func (s *ManagerServer) GetRingtone2(ctx context.Context, req *pb.GetRingtone2Request) (*pb.GetRingtone2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Manager{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GetRingtone2(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.GetRingtone2(s.Ctx.Obj, s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -314,7 +314,7 @@ func (s *ManagerServer) GetRingtone2(ctx context.Context, req *pb.GetRingtone2Re
 }
 
 func (s *ManagerServer) GetValidRingtoneUri(ctx context.Context, req *pb.GetValidRingtoneUriRequest) (*pb.GetValidRingtoneUriResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -337,13 +337,13 @@ func (s *ManagerServer) GetValidRingtoneUri(ctx context.Context, req *pb.GetVali
 }
 
 func (s *ManagerServer) HasHapticChannels2(ctx context.Context, req *pb.HasHapticChannels2Request) (*pb.HasHapticChannels2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Manager{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.HasHapticChannels2(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.HasHapticChannels2(s.Ctx.Obj, s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -351,13 +351,13 @@ func (s *ManagerServer) HasHapticChannels2(ctx context.Context, req *pb.HasHapti
 }
 
 func (s *ManagerServer) HasHapticChannels1_1(ctx context.Context, req *pb.HasHapticChannels1_1Request) (*pb.HasHapticChannels1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Manager{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.HasHapticChannels1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.HasHapticChannels1_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -365,13 +365,13 @@ func (s *ManagerServer) HasHapticChannels1_1(ctx context.Context, req *pb.HasHap
 }
 
 func (s *ManagerServer) IsDefault(ctx context.Context, req *pb.IsDefaultRequest) (*pb.IsDefaultResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Manager{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.IsDefault(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.IsDefault(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -379,13 +379,13 @@ func (s *ManagerServer) IsDefault(ctx context.Context, req *pb.IsDefaultRequest)
 }
 
 func (s *ManagerServer) OpenDefaultRingtoneUri(ctx context.Context, req *pb.OpenDefaultRingtoneUriRequest) (*pb.OpenDefaultRingtoneUriResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Manager{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OpenDefaultRingtoneUri(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.OpenDefaultRingtoneUri(s.Ctx.Obj, s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -402,13 +402,13 @@ func (s *ManagerServer) OpenDefaultRingtoneUri(ctx context.Context, req *pb.Open
 }
 
 func (s *ManagerServer) SetActualDefaultRingtoneUri(ctx context.Context, req *pb.SetActualDefaultRingtoneUriRequest) (*pb.SetActualDefaultRingtoneUriResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Manager{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetActualDefaultRingtoneUri(s.Ctx.Obj, req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetActualDefaultRingtoneUri(s.Ctx.Obj, req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetActualDefaultRingtoneUriResponse{}, nil

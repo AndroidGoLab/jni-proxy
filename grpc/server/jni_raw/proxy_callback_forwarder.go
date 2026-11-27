@@ -20,12 +20,29 @@ type proxyCallbackSender interface {
 	Send(*pb.ProxyServerMessage) error
 }
 
+// proxyCallbackHandleStore stores callback arguments and resolves callback
+// results for one Proxy stream.
+//
+// Example: scopedHandleStore for the stream's scope.
 type proxyCallbackHandleStore interface {
+	// Put stores a callback argument and returns its handle.
+	//
+	// Example: argHandles[i] = f.handles.Put(env, arg).
 	Put(
 		env *jni.Env,
 		obj *jni.Object,
 	) int64
-	Get(handle int64) *jni.Object
+	// BorrowLocal returns a local reference to a client's result handle,
+	// borrowed only for the call, or nil if the handle is not live.
+	//
+	// Example: the object a response-requiring callback returns to Java.
+	BorrowLocal(
+		env *jni.Env,
+		handle int64,
+	) *jni.Object
+	// Release releases an argument handle the client never received.
+	//
+	// Example: f.handles.Release(env, h) after a failed send.
 	Release(
 		env *jni.Env,
 		handle int64,
@@ -94,7 +111,7 @@ func (f *proxyCallbackForwarder) sendCallback(
 	}
 
 	defer f.unregisterPending(callbackID)
-	return callbackResultFromResponse(f.handles, ch)
+	return callbackResultFromResponse(env, f.handles, ch)
 }
 
 func (f *proxyCallbackForwarder) argHandles(
@@ -172,7 +189,13 @@ func (f *proxyCallbackForwarder) pendingLen() int {
 	return len(f.pending)
 }
 
+// callbackResultFromResponse waits for the client's response and converts
+// its result handle into a local reference for the JVM, so the client may
+// release the handle right after responding.
+//
+// Example: a callback returning a client-created object.
 func callbackResultFromResponse(
+	env *jni.Env,
 	handles proxyCallbackHandleStore,
 	ch <-chan *pb.CallbackResponse,
 ) (*jni.Object, error) {
@@ -192,7 +215,7 @@ func callbackResultFromResponse(
 	if handles == nil {
 		return nil, fmt.Errorf("handle store unavailable for result handle %d", resultHandle)
 	}
-	return handles.Get(resultHandle), nil
+	return handles.BorrowLocal(env, resultHandle), nil
 }
 
 func isClosedProxyStreamError(err error) bool {

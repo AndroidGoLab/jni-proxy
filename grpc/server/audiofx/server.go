@@ -40,7 +40,7 @@ func (s *PresetReverbServer) NewPresetReverb(ctx context.Context, req *pb.NewPre
 }
 
 func (s *PresetReverbServer) GetPreset(ctx context.Context, req *pb.GetPresetRequest) (*pb.GetPresetResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -54,7 +54,7 @@ func (s *PresetReverbServer) GetPreset(ctx context.Context, req *pb.GetPresetReq
 }
 
 func (s *PresetReverbServer) GetProperties(ctx context.Context, req *pb.GetPropertiesRequest) (*pb.GetPropertiesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -77,20 +77,20 @@ func (s *PresetReverbServer) GetProperties(ctx context.Context, req *pb.GetPrope
 }
 
 func (s *PresetReverbServer) SetParameterListener(ctx context.Context, req *pb.SetParameterListenerRequest) (*pb.SetParameterListenerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.PresetReverb{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetParameterListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetParameterListener(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetParameterListenerResponse{}, nil
 }
 
 func (s *PresetReverbServer) SetPreset(ctx context.Context, req *pb.SetPresetRequest) (*pb.SetPresetResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -103,13 +103,13 @@ func (s *PresetReverbServer) SetPreset(ctx context.Context, req *pb.SetPresetReq
 }
 
 func (s *PresetReverbServer) SetProperties(ctx context.Context, req *pb.SetPropertiesRequest) (*pb.SetPropertiesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.PresetReverb{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetProperties(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetProperties(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPropertiesResponse{}, nil
@@ -138,7 +138,7 @@ func (s *EnvironmentalReverbServer) NewEnvironmentalReverb(ctx context.Context, 
 }
 
 func (s *EnvironmentalReverbServer) GetDecayHFRatio(ctx context.Context, req *pb.GetDecayHFRatioRequest) (*pb.GetDecayHFRatioResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -152,7 +152,7 @@ func (s *EnvironmentalReverbServer) GetDecayHFRatio(ctx context.Context, req *pb
 }
 
 func (s *EnvironmentalReverbServer) GetDecayTime(ctx context.Context, req *pb.GetDecayTimeRequest) (*pb.GetDecayTimeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -166,7 +166,7 @@ func (s *EnvironmentalReverbServer) GetDecayTime(ctx context.Context, req *pb.Ge
 }
 
 func (s *EnvironmentalReverbServer) GetDensity(ctx context.Context, req *pb.GetDensityRequest) (*pb.GetDensityResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -180,7 +180,7 @@ func (s *EnvironmentalReverbServer) GetDensity(ctx context.Context, req *pb.GetD
 }
 
 func (s *EnvironmentalReverbServer) GetDiffusion(ctx context.Context, req *pb.GetDiffusionRequest) (*pb.GetDiffusionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -194,7 +194,7 @@ func (s *EnvironmentalReverbServer) GetDiffusion(ctx context.Context, req *pb.Ge
 }
 
 func (s *EnvironmentalReverbServer) GetProperties(ctx context.Context, req *pb.GetPropertiesRequest) (*pb.GetPropertiesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -217,7 +217,7 @@ func (s *EnvironmentalReverbServer) GetProperties(ctx context.Context, req *pb.G
 }
 
 func (s *EnvironmentalReverbServer) GetReflectionsDelay(ctx context.Context, req *pb.GetReflectionsDelayRequest) (*pb.GetReflectionsDelayResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -231,7 +231,7 @@ func (s *EnvironmentalReverbServer) GetReflectionsDelay(ctx context.Context, req
 }
 
 func (s *EnvironmentalReverbServer) GetReflectionsLevel(ctx context.Context, req *pb.GetReflectionsLevelRequest) (*pb.GetReflectionsLevelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -245,7 +245,7 @@ func (s *EnvironmentalReverbServer) GetReflectionsLevel(ctx context.Context, req
 }
 
 func (s *EnvironmentalReverbServer) GetReverbDelay(ctx context.Context, req *pb.GetReverbDelayRequest) (*pb.GetReverbDelayResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -259,7 +259,7 @@ func (s *EnvironmentalReverbServer) GetReverbDelay(ctx context.Context, req *pb.
 }
 
 func (s *EnvironmentalReverbServer) GetReverbLevel(ctx context.Context, req *pb.GetReverbLevelRequest) (*pb.GetReverbLevelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -273,7 +273,7 @@ func (s *EnvironmentalReverbServer) GetReverbLevel(ctx context.Context, req *pb.
 }
 
 func (s *EnvironmentalReverbServer) GetRoomHFLevel(ctx context.Context, req *pb.GetRoomHFLevelRequest) (*pb.GetRoomHFLevelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -287,7 +287,7 @@ func (s *EnvironmentalReverbServer) GetRoomHFLevel(ctx context.Context, req *pb.
 }
 
 func (s *EnvironmentalReverbServer) GetRoomLevel(ctx context.Context, req *pb.GetRoomLevelRequest) (*pb.GetRoomLevelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -301,7 +301,7 @@ func (s *EnvironmentalReverbServer) GetRoomLevel(ctx context.Context, req *pb.Ge
 }
 
 func (s *EnvironmentalReverbServer) SetDecayHFRatio(ctx context.Context, req *pb.SetDecayHFRatioRequest) (*pb.SetDecayHFRatioResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -314,7 +314,7 @@ func (s *EnvironmentalReverbServer) SetDecayHFRatio(ctx context.Context, req *pb
 }
 
 func (s *EnvironmentalReverbServer) SetDecayTime(ctx context.Context, req *pb.SetDecayTimeRequest) (*pb.SetDecayTimeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -327,7 +327,7 @@ func (s *EnvironmentalReverbServer) SetDecayTime(ctx context.Context, req *pb.Se
 }
 
 func (s *EnvironmentalReverbServer) SetDensity(ctx context.Context, req *pb.SetDensityRequest) (*pb.SetDensityResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -340,7 +340,7 @@ func (s *EnvironmentalReverbServer) SetDensity(ctx context.Context, req *pb.SetD
 }
 
 func (s *EnvironmentalReverbServer) SetDiffusion(ctx context.Context, req *pb.SetDiffusionRequest) (*pb.SetDiffusionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -353,33 +353,33 @@ func (s *EnvironmentalReverbServer) SetDiffusion(ctx context.Context, req *pb.Se
 }
 
 func (s *EnvironmentalReverbServer) SetParameterListener(ctx context.Context, req *pb.SetParameterListenerRequest) (*pb.SetParameterListenerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.EnvironmentalReverb{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetParameterListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetParameterListener(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetParameterListenerResponse{}, nil
 }
 
 func (s *EnvironmentalReverbServer) SetProperties(ctx context.Context, req *pb.SetPropertiesRequest) (*pb.SetPropertiesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.EnvironmentalReverb{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetProperties(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetProperties(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPropertiesResponse{}, nil
 }
 
 func (s *EnvironmentalReverbServer) SetReflectionsDelay(ctx context.Context, req *pb.SetReflectionsDelayRequest) (*pb.SetReflectionsDelayResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -392,7 +392,7 @@ func (s *EnvironmentalReverbServer) SetReflectionsDelay(ctx context.Context, req
 }
 
 func (s *EnvironmentalReverbServer) SetReflectionsLevel(ctx context.Context, req *pb.SetReflectionsLevelRequest) (*pb.SetReflectionsLevelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -405,7 +405,7 @@ func (s *EnvironmentalReverbServer) SetReflectionsLevel(ctx context.Context, req
 }
 
 func (s *EnvironmentalReverbServer) SetReverbDelay(ctx context.Context, req *pb.SetReverbDelayRequest) (*pb.SetReverbDelayResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -418,7 +418,7 @@ func (s *EnvironmentalReverbServer) SetReverbDelay(ctx context.Context, req *pb.
 }
 
 func (s *EnvironmentalReverbServer) SetReverbLevel(ctx context.Context, req *pb.SetReverbLevelRequest) (*pb.SetReverbLevelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -431,7 +431,7 @@ func (s *EnvironmentalReverbServer) SetReverbLevel(ctx context.Context, req *pb.
 }
 
 func (s *EnvironmentalReverbServer) SetRoomHFLevel(ctx context.Context, req *pb.SetRoomHFLevelRequest) (*pb.SetRoomHFLevelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -444,7 +444,7 @@ func (s *EnvironmentalReverbServer) SetRoomHFLevel(ctx context.Context, req *pb.
 }
 
 func (s *EnvironmentalReverbServer) SetRoomLevel(ctx context.Context, req *pb.SetRoomLevelRequest) (*pb.SetRoomLevelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -479,7 +479,7 @@ func (s *DynamicsProcessingServer) NewDynamicsProcessing(ctx context.Context, re
 }
 
 func (s *DynamicsProcessingServer) GetChannelByChannelIndex(ctx context.Context, req *pb.GetChannelByChannelIndexRequest) (*pb.GetChannelByChannelIndexResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -502,7 +502,7 @@ func (s *DynamicsProcessingServer) GetChannelByChannelIndex(ctx context.Context,
 }
 
 func (s *DynamicsProcessingServer) GetChannelCount(ctx context.Context, req *pb.GetChannelCountRequest) (*pb.GetChannelCountResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -516,7 +516,7 @@ func (s *DynamicsProcessingServer) GetChannelCount(ctx context.Context, req *pb.
 }
 
 func (s *DynamicsProcessingServer) GetConfig(ctx context.Context, req *pb.GetConfigRequest) (*pb.GetConfigResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -539,7 +539,7 @@ func (s *DynamicsProcessingServer) GetConfig(ctx context.Context, req *pb.GetCon
 }
 
 func (s *DynamicsProcessingServer) GetInputGainByChannelIndex(ctx context.Context, req *pb.GetInputGainByChannelIndexRequest) (*pb.GetInputGainByChannelIndexResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -553,7 +553,7 @@ func (s *DynamicsProcessingServer) GetInputGainByChannelIndex(ctx context.Contex
 }
 
 func (s *DynamicsProcessingServer) GetLimiterByChannelIndex(ctx context.Context, req *pb.GetLimiterByChannelIndexRequest) (*pb.GetLimiterByChannelIndexResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -576,7 +576,7 @@ func (s *DynamicsProcessingServer) GetLimiterByChannelIndex(ctx context.Context,
 }
 
 func (s *DynamicsProcessingServer) GetMbcBandByChannelIndex(ctx context.Context, req *pb.GetMbcBandByChannelIndexRequest) (*pb.GetMbcBandByChannelIndexResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -599,7 +599,7 @@ func (s *DynamicsProcessingServer) GetMbcBandByChannelIndex(ctx context.Context,
 }
 
 func (s *DynamicsProcessingServer) GetMbcByChannelIndex(ctx context.Context, req *pb.GetMbcByChannelIndexRequest) (*pb.GetMbcByChannelIndexResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -622,7 +622,7 @@ func (s *DynamicsProcessingServer) GetMbcByChannelIndex(ctx context.Context, req
 }
 
 func (s *DynamicsProcessingServer) GetPostEqBandByChannelIndex(ctx context.Context, req *pb.GetPostEqBandByChannelIndexRequest) (*pb.GetPostEqBandByChannelIndexResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -645,7 +645,7 @@ func (s *DynamicsProcessingServer) GetPostEqBandByChannelIndex(ctx context.Conte
 }
 
 func (s *DynamicsProcessingServer) GetPostEqByChannelIndex(ctx context.Context, req *pb.GetPostEqByChannelIndexRequest) (*pb.GetPostEqByChannelIndexResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -668,7 +668,7 @@ func (s *DynamicsProcessingServer) GetPostEqByChannelIndex(ctx context.Context, 
 }
 
 func (s *DynamicsProcessingServer) GetPreEqBandByChannelIndex(ctx context.Context, req *pb.GetPreEqBandByChannelIndexRequest) (*pb.GetPreEqBandByChannelIndexResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -691,7 +691,7 @@ func (s *DynamicsProcessingServer) GetPreEqBandByChannelIndex(ctx context.Contex
 }
 
 func (s *DynamicsProcessingServer) GetPreEqByChannelIndex(ctx context.Context, req *pb.GetPreEqByChannelIndexRequest) (*pb.GetPreEqByChannelIndexResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -714,33 +714,33 @@ func (s *DynamicsProcessingServer) GetPreEqByChannelIndex(ctx context.Context, r
 }
 
 func (s *DynamicsProcessingServer) SetAllChannelsTo(ctx context.Context, req *pb.SetAllChannelsToRequest) (*pb.SetAllChannelsToResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DynamicsProcessing{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetAllChannelsTo(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetAllChannelsTo(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetAllChannelsToResponse{}, nil
 }
 
 func (s *DynamicsProcessingServer) SetChannelTo(ctx context.Context, req *pb.SetChannelToRequest) (*pb.SetChannelToResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DynamicsProcessing{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetChannelTo(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetChannelTo(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetChannelToResponse{}, nil
 }
 
 func (s *DynamicsProcessingServer) SetInputGainAllChannelsTo(ctx context.Context, req *pb.SetInputGainAllChannelsToRequest) (*pb.SetInputGainAllChannelsToResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -753,7 +753,7 @@ func (s *DynamicsProcessingServer) SetInputGainAllChannelsTo(ctx context.Context
 }
 
 func (s *DynamicsProcessingServer) SetInputGainbyChannel(ctx context.Context, req *pb.SetInputGainbyChannelRequest) (*pb.SetInputGainbyChannelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -766,182 +766,182 @@ func (s *DynamicsProcessingServer) SetInputGainbyChannel(ctx context.Context, re
 }
 
 func (s *DynamicsProcessingServer) SetLimiterAllChannelsTo(ctx context.Context, req *pb.SetLimiterAllChannelsToRequest) (*pb.SetLimiterAllChannelsToResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DynamicsProcessing{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetLimiterAllChannelsTo(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetLimiterAllChannelsTo(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetLimiterAllChannelsToResponse{}, nil
 }
 
 func (s *DynamicsProcessingServer) SetLimiterByChannelIndex(ctx context.Context, req *pb.SetLimiterByChannelIndexRequest) (*pb.SetLimiterByChannelIndexResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DynamicsProcessing{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetLimiterByChannelIndex(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetLimiterByChannelIndex(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetLimiterByChannelIndexResponse{}, nil
 }
 
 func (s *DynamicsProcessingServer) SetMbcAllChannelsTo(ctx context.Context, req *pb.SetMbcAllChannelsToRequest) (*pb.SetMbcAllChannelsToResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DynamicsProcessing{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetMbcAllChannelsTo(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetMbcAllChannelsTo(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetMbcAllChannelsToResponse{}, nil
 }
 
 func (s *DynamicsProcessingServer) SetMbcBandAllChannelsTo(ctx context.Context, req *pb.SetMbcBandAllChannelsToRequest) (*pb.SetMbcBandAllChannelsToResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DynamicsProcessing{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetMbcBandAllChannelsTo(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetMbcBandAllChannelsTo(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetMbcBandAllChannelsToResponse{}, nil
 }
 
 func (s *DynamicsProcessingServer) SetMbcBandByChannelIndex(ctx context.Context, req *pb.SetMbcBandByChannelIndexRequest) (*pb.SetMbcBandByChannelIndexResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DynamicsProcessing{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetMbcBandByChannelIndex(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetMbcBandByChannelIndex(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetMbcBandByChannelIndexResponse{}, nil
 }
 
 func (s *DynamicsProcessingServer) SetMbcByChannelIndex(ctx context.Context, req *pb.SetMbcByChannelIndexRequest) (*pb.SetMbcByChannelIndexResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DynamicsProcessing{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetMbcByChannelIndex(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetMbcByChannelIndex(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetMbcByChannelIndexResponse{}, nil
 }
 
 func (s *DynamicsProcessingServer) SetPostEqAllChannelsTo(ctx context.Context, req *pb.SetPostEqAllChannelsToRequest) (*pb.SetPostEqAllChannelsToResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DynamicsProcessing{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetPostEqAllChannelsTo(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetPostEqAllChannelsTo(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPostEqAllChannelsToResponse{}, nil
 }
 
 func (s *DynamicsProcessingServer) SetPostEqBandAllChannelsTo(ctx context.Context, req *pb.SetPostEqBandAllChannelsToRequest) (*pb.SetPostEqBandAllChannelsToResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DynamicsProcessing{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetPostEqBandAllChannelsTo(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetPostEqBandAllChannelsTo(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPostEqBandAllChannelsToResponse{}, nil
 }
 
 func (s *DynamicsProcessingServer) SetPostEqBandByChannelIndex(ctx context.Context, req *pb.SetPostEqBandByChannelIndexRequest) (*pb.SetPostEqBandByChannelIndexResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DynamicsProcessing{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetPostEqBandByChannelIndex(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetPostEqBandByChannelIndex(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPostEqBandByChannelIndexResponse{}, nil
 }
 
 func (s *DynamicsProcessingServer) SetPostEqByChannelIndex(ctx context.Context, req *pb.SetPostEqByChannelIndexRequest) (*pb.SetPostEqByChannelIndexResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DynamicsProcessing{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetPostEqByChannelIndex(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetPostEqByChannelIndex(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPostEqByChannelIndexResponse{}, nil
 }
 
 func (s *DynamicsProcessingServer) SetPreEqAllChannelsTo(ctx context.Context, req *pb.SetPreEqAllChannelsToRequest) (*pb.SetPreEqAllChannelsToResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DynamicsProcessing{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetPreEqAllChannelsTo(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetPreEqAllChannelsTo(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPreEqAllChannelsToResponse{}, nil
 }
 
 func (s *DynamicsProcessingServer) SetPreEqBandAllChannelsTo(ctx context.Context, req *pb.SetPreEqBandAllChannelsToRequest) (*pb.SetPreEqBandAllChannelsToResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DynamicsProcessing{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetPreEqBandAllChannelsTo(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetPreEqBandAllChannelsTo(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPreEqBandAllChannelsToResponse{}, nil
 }
 
 func (s *DynamicsProcessingServer) SetPreEqBandByChannelIndex(ctx context.Context, req *pb.SetPreEqBandByChannelIndexRequest) (*pb.SetPreEqBandByChannelIndexResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DynamicsProcessing{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetPreEqBandByChannelIndex(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetPreEqBandByChannelIndex(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPreEqBandByChannelIndexResponse{}, nil
 }
 
 func (s *DynamicsProcessingServer) SetPreEqByChannelIndex(ctx context.Context, req *pb.SetPreEqByChannelIndexRequest) (*pb.SetPreEqByChannelIndexResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DynamicsProcessing{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetPreEqByChannelIndex(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetPreEqByChannelIndex(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPreEqByChannelIndexResponse{}, nil
@@ -970,7 +970,7 @@ func (s *BassBoostServer) NewBassBoost(ctx context.Context, req *pb.NewBassBoost
 }
 
 func (s *BassBoostServer) GetProperties(ctx context.Context, req *pb.GetPropertiesRequest) (*pb.GetPropertiesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -993,7 +993,7 @@ func (s *BassBoostServer) GetProperties(ctx context.Context, req *pb.GetProperti
 }
 
 func (s *BassBoostServer) GetRoundedStrength(ctx context.Context, req *pb.GetRoundedStrengthRequest) (*pb.GetRoundedStrengthResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1007,7 +1007,7 @@ func (s *BassBoostServer) GetRoundedStrength(ctx context.Context, req *pb.GetRou
 }
 
 func (s *BassBoostServer) GetStrengthSupported(ctx context.Context, req *pb.GetStrengthSupportedRequest) (*pb.GetStrengthSupportedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1021,33 +1021,33 @@ func (s *BassBoostServer) GetStrengthSupported(ctx context.Context, req *pb.GetS
 }
 
 func (s *BassBoostServer) SetParameterListener(ctx context.Context, req *pb.SetParameterListenerRequest) (*pb.SetParameterListenerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.BassBoost{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetParameterListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetParameterListener(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetParameterListenerResponse{}, nil
 }
 
 func (s *BassBoostServer) SetProperties(ctx context.Context, req *pb.SetPropertiesRequest) (*pb.SetPropertiesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.BassBoost{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetProperties(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetProperties(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPropertiesResponse{}, nil
 }
 
 func (s *BassBoostServer) SetStrength(ctx context.Context, req *pb.SetStrengthRequest) (*pb.SetStrengthResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1082,7 +1082,7 @@ func (s *LoudnessEnhancerServer) NewLoudnessEnhancer(ctx context.Context, req *p
 }
 
 func (s *LoudnessEnhancerServer) GetTargetGain(ctx context.Context, req *pb.GetTargetGainRequest) (*pb.GetTargetGainResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1096,7 +1096,7 @@ func (s *LoudnessEnhancerServer) GetTargetGain(ctx context.Context, req *pb.GetT
 }
 
 func (s *LoudnessEnhancerServer) SetTargetGain(ctx context.Context, req *pb.SetTargetGainRequest) (*pb.SetTargetGainResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1131,7 +1131,7 @@ func (s *EqualizerServer) NewEqualizer(ctx context.Context, req *pb.NewEqualizer
 }
 
 func (s *EqualizerServer) GetBand(ctx context.Context, req *pb.EqualizerGetBandRequest) (*pb.EqualizerGetBandResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1145,7 +1145,7 @@ func (s *EqualizerServer) GetBand(ctx context.Context, req *pb.EqualizerGetBandR
 }
 
 func (s *EqualizerServer) GetBandFreqRange(ctx context.Context, req *pb.GetBandFreqRangeRequest) (*pb.GetBandFreqRangeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1168,7 +1168,7 @@ func (s *EqualizerServer) GetBandFreqRange(ctx context.Context, req *pb.GetBandF
 }
 
 func (s *EqualizerServer) GetBandLevel(ctx context.Context, req *pb.GetBandLevelRequest) (*pb.GetBandLevelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1182,7 +1182,7 @@ func (s *EqualizerServer) GetBandLevel(ctx context.Context, req *pb.GetBandLevel
 }
 
 func (s *EqualizerServer) GetBandLevelRange(ctx context.Context, req *pb.GetBandLevelRangeRequest) (*pb.GetBandLevelRangeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1205,7 +1205,7 @@ func (s *EqualizerServer) GetBandLevelRange(ctx context.Context, req *pb.GetBand
 }
 
 func (s *EqualizerServer) GetCenterFreq(ctx context.Context, req *pb.GetCenterFreqRequest) (*pb.GetCenterFreqResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1219,7 +1219,7 @@ func (s *EqualizerServer) GetCenterFreq(ctx context.Context, req *pb.GetCenterFr
 }
 
 func (s *EqualizerServer) GetCurrentPreset(ctx context.Context, req *pb.GetCurrentPresetRequest) (*pb.GetCurrentPresetResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1233,7 +1233,7 @@ func (s *EqualizerServer) GetCurrentPreset(ctx context.Context, req *pb.GetCurre
 }
 
 func (s *EqualizerServer) GetNumberOfBands(ctx context.Context, req *pb.GetNumberOfBandsRequest) (*pb.GetNumberOfBandsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1247,7 +1247,7 @@ func (s *EqualizerServer) GetNumberOfBands(ctx context.Context, req *pb.GetNumbe
 }
 
 func (s *EqualizerServer) GetNumberOfPresets(ctx context.Context, req *pb.GetNumberOfPresetsRequest) (*pb.GetNumberOfPresetsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1261,7 +1261,7 @@ func (s *EqualizerServer) GetNumberOfPresets(ctx context.Context, req *pb.GetNum
 }
 
 func (s *EqualizerServer) GetPresetName(ctx context.Context, req *pb.GetPresetNameRequest) (*pb.GetPresetNameResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1275,7 +1275,7 @@ func (s *EqualizerServer) GetPresetName(ctx context.Context, req *pb.GetPresetNa
 }
 
 func (s *EqualizerServer) GetProperties(ctx context.Context, req *pb.GetPropertiesRequest) (*pb.GetPropertiesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1298,7 +1298,7 @@ func (s *EqualizerServer) GetProperties(ctx context.Context, req *pb.GetProperti
 }
 
 func (s *EqualizerServer) SetBandLevel(ctx context.Context, req *pb.SetBandLevelRequest) (*pb.SetBandLevelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1311,33 +1311,33 @@ func (s *EqualizerServer) SetBandLevel(ctx context.Context, req *pb.SetBandLevel
 }
 
 func (s *EqualizerServer) SetParameterListener(ctx context.Context, req *pb.SetParameterListenerRequest) (*pb.SetParameterListenerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Equalizer{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetParameterListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetParameterListener(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetParameterListenerResponse{}, nil
 }
 
 func (s *EqualizerServer) SetProperties(ctx context.Context, req *pb.SetPropertiesRequest) (*pb.SetPropertiesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Equalizer{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetProperties(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetProperties(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPropertiesResponse{}, nil
 }
 
 func (s *EqualizerServer) UsePreset(ctx context.Context, req *pb.UsePresetRequest) (*pb.UsePresetResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1372,7 +1372,7 @@ func (s *VisualizerServer) NewVisualizer(ctx context.Context, req *pb.NewVisuali
 }
 
 func (s *VisualizerServer) GetCaptureSize(ctx context.Context, req *pb.GetCaptureSizeRequest) (*pb.GetCaptureSizeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1386,7 +1386,7 @@ func (s *VisualizerServer) GetCaptureSize(ctx context.Context, req *pb.GetCaptur
 }
 
 func (s *VisualizerServer) GetEnabled(ctx context.Context, req *pb.VisualizerGetEnabledRequest) (*pb.GetEnabledResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1400,13 +1400,13 @@ func (s *VisualizerServer) GetEnabled(ctx context.Context, req *pb.VisualizerGet
 }
 
 func (s *VisualizerServer) GetFft(ctx context.Context, req *pb.GetFftRequest) (*pb.GetFftResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Visualizer{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GetFft(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.GetFft(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1414,7 +1414,7 @@ func (s *VisualizerServer) GetFft(ctx context.Context, req *pb.GetFftRequest) (*
 }
 
 func (s *VisualizerServer) GetMeasurementMode(ctx context.Context, req *pb.GetMeasurementModeRequest) (*pb.GetMeasurementModeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1428,13 +1428,13 @@ func (s *VisualizerServer) GetMeasurementMode(ctx context.Context, req *pb.GetMe
 }
 
 func (s *VisualizerServer) GetMeasurementPeakRms(ctx context.Context, req *pb.GetMeasurementPeakRmsRequest) (*pb.GetMeasurementPeakRmsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Visualizer{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GetMeasurementPeakRms(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.GetMeasurementPeakRms(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1442,7 +1442,7 @@ func (s *VisualizerServer) GetMeasurementPeakRms(ctx context.Context, req *pb.Ge
 }
 
 func (s *VisualizerServer) GetSamplingRate(ctx context.Context, req *pb.GetSamplingRateRequest) (*pb.GetSamplingRateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1456,7 +1456,7 @@ func (s *VisualizerServer) GetSamplingRate(ctx context.Context, req *pb.GetSampl
 }
 
 func (s *VisualizerServer) GetScalingMode(ctx context.Context, req *pb.GetScalingModeRequest) (*pb.GetScalingModeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1470,13 +1470,13 @@ func (s *VisualizerServer) GetScalingMode(ctx context.Context, req *pb.GetScalin
 }
 
 func (s *VisualizerServer) GetWaveForm(ctx context.Context, req *pb.GetWaveFormRequest) (*pb.GetWaveFormResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Visualizer{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GetWaveForm(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.GetWaveForm(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1484,7 +1484,7 @@ func (s *VisualizerServer) GetWaveForm(ctx context.Context, req *pb.GetWaveFormR
 }
 
 func (s *VisualizerServer) Release(ctx context.Context, req *pb.VisualizerReleaseRequest) (*pb.ReleaseResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1497,7 +1497,7 @@ func (s *VisualizerServer) Release(ctx context.Context, req *pb.VisualizerReleas
 }
 
 func (s *VisualizerServer) SetCaptureSize(ctx context.Context, req *pb.SetCaptureSizeRequest) (*pb.SetCaptureSizeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1511,13 +1511,13 @@ func (s *VisualizerServer) SetCaptureSize(ctx context.Context, req *pb.SetCaptur
 }
 
 func (s *VisualizerServer) SetDataCaptureListener(ctx context.Context, req *pb.SetDataCaptureListenerRequest) (*pb.SetDataCaptureListenerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Visualizer{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.SetDataCaptureListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3())
+	result, err := mgr.SetDataCaptureListener(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1525,7 +1525,7 @@ func (s *VisualizerServer) SetDataCaptureListener(ctx context.Context, req *pb.S
 }
 
 func (s *VisualizerServer) SetEnabled(ctx context.Context, req *pb.VisualizerSetEnabledRequest) (*pb.VisualizerSetEnabledResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1539,7 +1539,7 @@ func (s *VisualizerServer) SetEnabled(ctx context.Context, req *pb.VisualizerSet
 }
 
 func (s *VisualizerServer) SetMeasurementMode(ctx context.Context, req *pb.SetMeasurementModeRequest) (*pb.SetMeasurementModeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1553,7 +1553,7 @@ func (s *VisualizerServer) SetMeasurementMode(ctx context.Context, req *pb.SetMe
 }
 
 func (s *VisualizerServer) SetScalingMode(ctx context.Context, req *pb.SetScalingModeRequest) (*pb.SetScalingModeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1567,7 +1567,7 @@ func (s *VisualizerServer) SetScalingMode(ctx context.Context, req *pb.SetScalin
 }
 
 func (s *VisualizerServer) GetCaptureSizeRange(ctx context.Context, req *pb.GetCaptureSizeRangeRequest) (*pb.GetCaptureSizeRangeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1590,7 +1590,7 @@ func (s *VisualizerServer) GetCaptureSizeRange(ctx context.Context, req *pb.GetC
 }
 
 func (s *VisualizerServer) GetMaxCaptureRate(ctx context.Context, req *pb.GetMaxCaptureRateRequest) (*pb.GetMaxCaptureRateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1626,7 +1626,7 @@ func (s *VirtualizerServer) NewVirtualizer(ctx context.Context, req *pb.NewVirtu
 }
 
 func (s *VirtualizerServer) CanVirtualize(ctx context.Context, req *pb.CanVirtualizeRequest) (*pb.CanVirtualizeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1640,7 +1640,7 @@ func (s *VirtualizerServer) CanVirtualize(ctx context.Context, req *pb.CanVirtua
 }
 
 func (s *VirtualizerServer) ForceVirtualizationMode(ctx context.Context, req *pb.ForceVirtualizationModeRequest) (*pb.ForceVirtualizationModeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1654,7 +1654,7 @@ func (s *VirtualizerServer) ForceVirtualizationMode(ctx context.Context, req *pb
 }
 
 func (s *VirtualizerServer) GetProperties(ctx context.Context, req *pb.GetPropertiesRequest) (*pb.GetPropertiesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1677,7 +1677,7 @@ func (s *VirtualizerServer) GetProperties(ctx context.Context, req *pb.GetProper
 }
 
 func (s *VirtualizerServer) GetRoundedStrength(ctx context.Context, req *pb.GetRoundedStrengthRequest) (*pb.GetRoundedStrengthResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1691,13 +1691,13 @@ func (s *VirtualizerServer) GetRoundedStrength(ctx context.Context, req *pb.GetR
 }
 
 func (s *VirtualizerServer) GetSpeakerAngles(ctx context.Context, req *pb.GetSpeakerAnglesRequest) (*pb.GetSpeakerAnglesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Virtualizer{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GetSpeakerAngles(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.GetSpeakerAngles(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1705,7 +1705,7 @@ func (s *VirtualizerServer) GetSpeakerAngles(ctx context.Context, req *pb.GetSpe
 }
 
 func (s *VirtualizerServer) GetStrengthSupported(ctx context.Context, req *pb.GetStrengthSupportedRequest) (*pb.GetStrengthSupportedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1719,7 +1719,7 @@ func (s *VirtualizerServer) GetStrengthSupported(ctx context.Context, req *pb.Ge
 }
 
 func (s *VirtualizerServer) GetVirtualizationMode(ctx context.Context, req *pb.GetVirtualizationModeRequest) (*pb.GetVirtualizationModeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1733,33 +1733,33 @@ func (s *VirtualizerServer) GetVirtualizationMode(ctx context.Context, req *pb.G
 }
 
 func (s *VirtualizerServer) SetParameterListener(ctx context.Context, req *pb.SetParameterListenerRequest) (*pb.SetParameterListenerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Virtualizer{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetParameterListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetParameterListener(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetParameterListenerResponse{}, nil
 }
 
 func (s *VirtualizerServer) SetProperties(ctx context.Context, req *pb.SetPropertiesRequest) (*pb.SetPropertiesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Virtualizer{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetProperties(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetProperties(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPropertiesResponse{}, nil
 }
 
 func (s *VirtualizerServer) SetStrength(ctx context.Context, req *pb.SetStrengthRequest) (*pb.SetStrengthResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}

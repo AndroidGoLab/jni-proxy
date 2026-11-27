@@ -25,6 +25,7 @@ type recordingCallbackHandleStore struct {
 	nextHandles []int64
 	putHandles  []int64
 	released    []int64
+	borrowed    []int64
 	objects     map[int64]*jni.Object
 }
 
@@ -45,7 +46,15 @@ func (s *recordingCallbackHandleStore) Put(
 	return handle
 }
 
-func (s *recordingCallbackHandleStore) Get(handle int64) *jni.Object {
+func (s *recordingCallbackHandleStore) Borrow(handle int64) *jni.Object {
+	obj := s.objects[handle]
+	if obj != nil {
+		s.borrowed = append(s.borrowed, handle)
+	}
+	return obj
+}
+
+func (s *recordingCallbackHandleStore) BorrowLocal(_ *jni.Env, handle int64) *jni.Object {
 	return s.objects[handle]
 }
 
@@ -184,7 +193,7 @@ func TestProxyCallbackForwarderResponseRequiredSurfacesClosedResponse(t *testing
 	ch := make(chan *pb.CallbackResponse)
 	close(ch)
 
-	result, err := callbackResultFromResponse(nil, ch)
+	result, err := callbackResultFromResponse(nil, nil, ch)
 
 	require.Error(t, err)
 	assert.Contains(t, err.Error(), "stream closed while waiting for callback response")

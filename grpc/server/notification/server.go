@@ -29,7 +29,7 @@ func (s *ManagerServer) AddAutomaticZenRule(ctx context.Context, req *pb.AddAuto
 	}
 	defer mgr.Close()
 
-	result, err := mgr.AddAutomaticZenRule(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.AddAutomaticZenRule(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -207,7 +207,7 @@ func (s *ManagerServer) CreateNotificationChannel(ctx context.Context, req *pb.C
 	}
 	defer mgr.Close()
 
-	if err := mgr.CreateNotificationChannel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.CreateNotificationChannel(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CreateNotificationChannelResponse{}, nil
@@ -220,7 +220,7 @@ func (s *ManagerServer) CreateNotificationChannelGroup(ctx context.Context, req 
 	}
 	defer mgr.Close()
 
-	if err := mgr.CreateNotificationChannelGroup(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.CreateNotificationChannelGroup(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CreateNotificationChannelGroupResponse{}, nil
@@ -536,7 +536,7 @@ func (s *ManagerServer) IsNotificationListenerAccessGranted(ctx context.Context,
 	}
 	defer mgr.Close()
 
-	result, err := mgr.IsNotificationListenerAccessGranted(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.IsNotificationListenerAccessGranted(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -564,7 +564,7 @@ func (s *ManagerServer) MatchesCallFilter(ctx context.Context, req *pb.MatchesCa
 	}
 	defer mgr.Close()
 
-	result, err := mgr.MatchesCallFilter(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.MatchesCallFilter(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -578,7 +578,7 @@ func (s *ManagerServer) Notify2(ctx context.Context, req *pb.Notify2Request) (*p
 	}
 	defer mgr.Close()
 
-	if err := mgr.Notify2(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.Notify2(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Notify2Response{}, nil
@@ -591,7 +591,7 @@ func (s *ManagerServer) Notify3_1(ctx context.Context, req *pb.Notify3_1Request)
 	}
 	defer mgr.Close()
 
-	if err := mgr.Notify3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.Notify3_1(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Notify3_1Response{}, nil
@@ -604,7 +604,7 @@ func (s *ManagerServer) NotifyAsPackage(ctx context.Context, req *pb.NotifyAsPac
 	}
 	defer mgr.Close()
 
-	if err := mgr.NotifyAsPackage(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.NotifyAsPackage(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.NotifyAsPackageResponse{}, nil
@@ -631,7 +631,7 @@ func (s *ManagerServer) SetAutomaticZenRuleState(ctx context.Context, req *pb.Se
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetAutomaticZenRuleState(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetAutomaticZenRuleState(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetAutomaticZenRuleStateResponse{}, nil
@@ -670,7 +670,7 @@ func (s *ManagerServer) SetNotificationPolicy(ctx context.Context, req *pb.SetNo
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetNotificationPolicy(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetNotificationPolicy(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetNotificationPolicyResponse{}, nil
@@ -697,7 +697,7 @@ func (s *ManagerServer) UpdateAutomaticZenRule(ctx context.Context, req *pb.Upda
 	}
 	defer mgr.Close()
 
-	result, err := mgr.UpdateAutomaticZenRule(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.UpdateAutomaticZenRule(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}

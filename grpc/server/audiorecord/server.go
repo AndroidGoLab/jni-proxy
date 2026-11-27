@@ -40,7 +40,7 @@ func (s *AudioRecordServer) NewAudioRecord(ctx context.Context, req *pb.NewAudio
 }
 
 func (s *AudioRecordServer) GetActiveMicrophones(ctx context.Context, req *pb.GetActiveMicrophonesRequest) (*pb.GetActiveMicrophonesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -63,7 +63,7 @@ func (s *AudioRecordServer) GetActiveMicrophones(ctx context.Context, req *pb.Ge
 }
 
 func (s *AudioRecordServer) GetActiveRecordingConfiguration(ctx context.Context, req *pb.GetActiveRecordingConfigurationRequest) (*pb.GetActiveRecordingConfigurationResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -86,7 +86,7 @@ func (s *AudioRecordServer) GetActiveRecordingConfiguration(ctx context.Context,
 }
 
 func (s *AudioRecordServer) GetAudioFormat(ctx context.Context, req *pb.GetAudioFormatRequest) (*pb.GetAudioFormatResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -100,7 +100,7 @@ func (s *AudioRecordServer) GetAudioFormat(ctx context.Context, req *pb.GetAudio
 }
 
 func (s *AudioRecordServer) GetAudioSessionId(ctx context.Context, req *pb.GetAudioSessionIdRequest) (*pb.GetAudioSessionIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -114,7 +114,7 @@ func (s *AudioRecordServer) GetAudioSessionId(ctx context.Context, req *pb.GetAu
 }
 
 func (s *AudioRecordServer) GetAudioSource(ctx context.Context, req *pb.GetAudioSourceRequest) (*pb.GetAudioSourceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -128,7 +128,7 @@ func (s *AudioRecordServer) GetAudioSource(ctx context.Context, req *pb.GetAudio
 }
 
 func (s *AudioRecordServer) GetBufferSizeInFrames(ctx context.Context, req *pb.GetBufferSizeInFramesRequest) (*pb.GetBufferSizeInFramesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -142,7 +142,7 @@ func (s *AudioRecordServer) GetBufferSizeInFrames(ctx context.Context, req *pb.G
 }
 
 func (s *AudioRecordServer) GetChannelConfiguration(ctx context.Context, req *pb.GetChannelConfigurationRequest) (*pb.GetChannelConfigurationResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -156,7 +156,7 @@ func (s *AudioRecordServer) GetChannelConfiguration(ctx context.Context, req *pb
 }
 
 func (s *AudioRecordServer) GetChannelCount(ctx context.Context, req *pb.GetChannelCountRequest) (*pb.GetChannelCountResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -170,7 +170,7 @@ func (s *AudioRecordServer) GetChannelCount(ctx context.Context, req *pb.GetChan
 }
 
 func (s *AudioRecordServer) GetFormat(ctx context.Context, req *pb.GetFormatRequest) (*pb.GetFormatResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -193,7 +193,7 @@ func (s *AudioRecordServer) GetFormat(ctx context.Context, req *pb.GetFormatRequ
 }
 
 func (s *AudioRecordServer) GetLogSessionId(ctx context.Context, req *pb.GetLogSessionIdRequest) (*pb.GetLogSessionIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -216,7 +216,7 @@ func (s *AudioRecordServer) GetLogSessionId(ctx context.Context, req *pb.GetLogS
 }
 
 func (s *AudioRecordServer) GetMetrics(ctx context.Context, req *pb.GetMetricsRequest) (*pb.GetMetricsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -239,7 +239,7 @@ func (s *AudioRecordServer) GetMetrics(ctx context.Context, req *pb.GetMetricsRe
 }
 
 func (s *AudioRecordServer) GetNotificationMarkerPosition(ctx context.Context, req *pb.GetNotificationMarkerPositionRequest) (*pb.GetNotificationMarkerPositionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -253,7 +253,7 @@ func (s *AudioRecordServer) GetNotificationMarkerPosition(ctx context.Context, r
 }
 
 func (s *AudioRecordServer) GetPositionNotificationPeriod(ctx context.Context, req *pb.GetPositionNotificationPeriodRequest) (*pb.GetPositionNotificationPeriodResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -267,7 +267,7 @@ func (s *AudioRecordServer) GetPositionNotificationPeriod(ctx context.Context, r
 }
 
 func (s *AudioRecordServer) GetPreferredDevice(ctx context.Context, req *pb.GetPreferredDeviceRequest) (*pb.GetPreferredDeviceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -290,7 +290,7 @@ func (s *AudioRecordServer) GetPreferredDevice(ctx context.Context, req *pb.GetP
 }
 
 func (s *AudioRecordServer) GetRecordingState(ctx context.Context, req *pb.GetRecordingStateRequest) (*pb.GetRecordingStateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -304,7 +304,7 @@ func (s *AudioRecordServer) GetRecordingState(ctx context.Context, req *pb.GetRe
 }
 
 func (s *AudioRecordServer) GetRoutedDevice(ctx context.Context, req *pb.GetRoutedDeviceRequest) (*pb.GetRoutedDeviceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -327,7 +327,7 @@ func (s *AudioRecordServer) GetRoutedDevice(ctx context.Context, req *pb.GetRout
 }
 
 func (s *AudioRecordServer) GetRoutedDevices(ctx context.Context, req *pb.GetRoutedDevicesRequest) (*pb.GetRoutedDevicesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -350,7 +350,7 @@ func (s *AudioRecordServer) GetRoutedDevices(ctx context.Context, req *pb.GetRou
 }
 
 func (s *AudioRecordServer) GetSampleRate(ctx context.Context, req *pb.GetSampleRateRequest) (*pb.GetSampleRateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -364,7 +364,7 @@ func (s *AudioRecordServer) GetSampleRate(ctx context.Context, req *pb.GetSample
 }
 
 func (s *AudioRecordServer) GetState(ctx context.Context, req *pb.GetStateRequest) (*pb.GetStateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -378,13 +378,13 @@ func (s *AudioRecordServer) GetState(ctx context.Context, req *pb.GetStateReques
 }
 
 func (s *AudioRecordServer) GetTimestamp(ctx context.Context, req *pb.GetTimestampRequest) (*pb.GetTimestampResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AudioRecord{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GetTimestamp(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
+	result, err := mgr.GetTimestamp(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -392,7 +392,7 @@ func (s *AudioRecordServer) GetTimestamp(ctx context.Context, req *pb.GetTimesta
 }
 
 func (s *AudioRecordServer) IsPrivacySensitive(ctx context.Context, req *pb.IsPrivacySensitiveRequest) (*pb.IsPrivacySensitiveResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -406,13 +406,13 @@ func (s *AudioRecordServer) IsPrivacySensitive(ctx context.Context, req *pb.IsPr
 }
 
 func (s *AudioRecordServer) Read3(ctx context.Context, req *pb.Read3Request) (*pb.Read3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AudioRecord{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Read3(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2())
+	result, err := mgr.Read3(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -420,13 +420,13 @@ func (s *AudioRecordServer) Read3(ctx context.Context, req *pb.Read3Request) (*p
 }
 
 func (s *AudioRecordServer) Read4_1(ctx context.Context, req *pb.Read4_1Request) (*pb.Read4_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AudioRecord{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Read4_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3())
+	result, err := mgr.Read4_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -434,13 +434,13 @@ func (s *AudioRecordServer) Read4_1(ctx context.Context, req *pb.Read4_1Request)
 }
 
 func (s *AudioRecordServer) Read4_2(ctx context.Context, req *pb.Read4_2Request) (*pb.Read4_2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AudioRecord{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Read4_2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3())
+	result, err := mgr.Read4_2(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -448,13 +448,13 @@ func (s *AudioRecordServer) Read4_2(ctx context.Context, req *pb.Read4_2Request)
 }
 
 func (s *AudioRecordServer) Read3_3(ctx context.Context, req *pb.Read3_3Request) (*pb.Read3_3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AudioRecord{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Read3_3(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2())
+	result, err := mgr.Read3_3(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -462,13 +462,13 @@ func (s *AudioRecordServer) Read3_3(ctx context.Context, req *pb.Read3_3Request)
 }
 
 func (s *AudioRecordServer) Read4_4(ctx context.Context, req *pb.Read4_4Request) (*pb.Read4_4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AudioRecord{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Read4_4(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3())
+	result, err := mgr.Read4_4(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -476,20 +476,20 @@ func (s *AudioRecordServer) Read4_4(ctx context.Context, req *pb.Read4_4Request)
 }
 
 func (s *AudioRecordServer) RegisterAudioRecordingCallback(ctx context.Context, req *pb.RegisterAudioRecordingCallbackRequest) (*pb.RegisterAudioRecordingCallbackResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AudioRecord{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.RegisterAudioRecordingCallback(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RegisterAudioRecordingCallback(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterAudioRecordingCallbackResponse{}, nil
 }
 
 func (s *AudioRecordServer) Release(ctx context.Context, req *pb.ReleaseRequest) (*pb.ReleaseResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -502,46 +502,46 @@ func (s *AudioRecordServer) Release(ctx context.Context, req *pb.ReleaseRequest)
 }
 
 func (s *AudioRecordServer) RemoveOnRoutingChangedListener1(ctx context.Context, req *pb.RemoveOnRoutingChangedListener1Request) (*pb.RemoveOnRoutingChangedListener1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AudioRecord{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.RemoveOnRoutingChangedListener1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RemoveOnRoutingChangedListener1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveOnRoutingChangedListener1Response{}, nil
 }
 
 func (s *AudioRecordServer) RemoveOnRoutingChangedListener1_1(ctx context.Context, req *pb.RemoveOnRoutingChangedListener1_1Request) (*pb.RemoveOnRoutingChangedListener1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AudioRecord{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.RemoveOnRoutingChangedListener1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RemoveOnRoutingChangedListener1_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveOnRoutingChangedListener1_1Response{}, nil
 }
 
 func (s *AudioRecordServer) SetLogSessionId(ctx context.Context, req *pb.SetLogSessionIdRequest) (*pb.SetLogSessionIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AudioRecord{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetLogSessionId(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetLogSessionId(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetLogSessionIdResponse{}, nil
 }
 
 func (s *AudioRecordServer) SetNotificationMarkerPosition(ctx context.Context, req *pb.SetNotificationMarkerPositionRequest) (*pb.SetNotificationMarkerPositionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -555,7 +555,7 @@ func (s *AudioRecordServer) SetNotificationMarkerPosition(ctx context.Context, r
 }
 
 func (s *AudioRecordServer) SetPositionNotificationPeriod(ctx context.Context, req *pb.SetPositionNotificationPeriodRequest) (*pb.SetPositionNotificationPeriodResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -569,13 +569,13 @@ func (s *AudioRecordServer) SetPositionNotificationPeriod(ctx context.Context, r
 }
 
 func (s *AudioRecordServer) SetPreferredDevice(ctx context.Context, req *pb.SetPreferredDeviceRequest) (*pb.SetPreferredDeviceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AudioRecord{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.SetPreferredDevice(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.SetPreferredDevice(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -583,7 +583,7 @@ func (s *AudioRecordServer) SetPreferredDevice(ctx context.Context, req *pb.SetP
 }
 
 func (s *AudioRecordServer) SetPreferredMicrophoneDirection(ctx context.Context, req *pb.SetPreferredMicrophoneDirectionRequest) (*pb.SetPreferredMicrophoneDirectionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -597,7 +597,7 @@ func (s *AudioRecordServer) SetPreferredMicrophoneDirection(ctx context.Context,
 }
 
 func (s *AudioRecordServer) SetPreferredMicrophoneFieldDimension(ctx context.Context, req *pb.SetPreferredMicrophoneFieldDimensionRequest) (*pb.SetPreferredMicrophoneFieldDimensionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -611,20 +611,20 @@ func (s *AudioRecordServer) SetPreferredMicrophoneFieldDimension(ctx context.Con
 }
 
 func (s *AudioRecordServer) SetRecordPositionUpdateListener(ctx context.Context, req *pb.SetRecordPositionUpdateListenerRequest) (*pb.SetRecordPositionUpdateListenerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AudioRecord{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetRecordPositionUpdateListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetRecordPositionUpdateListener(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetRecordPositionUpdateListenerResponse{}, nil
 }
 
 func (s *AudioRecordServer) StartRecording0(ctx context.Context, req *pb.StartRecording0Request) (*pb.StartRecording0Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -637,20 +637,20 @@ func (s *AudioRecordServer) StartRecording0(ctx context.Context, req *pb.StartRe
 }
 
 func (s *AudioRecordServer) StartRecording1_1(ctx context.Context, req *pb.StartRecording1_1Request) (*pb.StartRecording1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AudioRecord{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.StartRecording1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.StartRecording1_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartRecording1_1Response{}, nil
 }
 
 func (s *AudioRecordServer) Stop(ctx context.Context, req *pb.StopRequest) (*pb.StopResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -663,20 +663,20 @@ func (s *AudioRecordServer) Stop(ctx context.Context, req *pb.StopRequest) (*pb.
 }
 
 func (s *AudioRecordServer) UnregisterAudioRecordingCallback(ctx context.Context, req *pb.UnregisterAudioRecordingCallbackRequest) (*pb.UnregisterAudioRecordingCallbackResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AudioRecord{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.UnregisterAudioRecordingCallback(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.UnregisterAudioRecordingCallback(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterAudioRecordingCallbackResponse{}, nil
 }
 
 func (s *AudioRecordServer) GetMinBufferSize(ctx context.Context, req *pb.GetMinBufferSizeRequest) (*pb.GetMinBufferSizeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}

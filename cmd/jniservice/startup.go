@@ -58,7 +58,7 @@ func (androidADBDiscovery) Update(
 	return globalVM.Do(
 		// Local JNI references are confined to this attached native thread.
 		func(env *jni.Env) error {
-			loader := globalHandles.Get(globalJNIServer.AppClassLoader, globalHandles.ServiceScope())
+			loader := globalHandles.Borrow(globalJNIServer.AppClassLoader, globalHandles.ServiceScope())
 			if loader == nil {
 				return fmt.Errorf("APK ClassLoader handle unavailable")
 			}

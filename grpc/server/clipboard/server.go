@@ -31,7 +31,7 @@ func (s *ManagerServer) AddPrimaryClipChangedListener(ctx context.Context, req *
 	}
 	defer mgr.Close()
 
-	if err := mgr.AddPrimaryClipChangedListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.AddPrimaryClipChangedListener(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddPrimaryClipChangedListenerResponse{}, nil
@@ -154,7 +154,7 @@ func (s *ManagerServer) RemovePrimaryClipChangedListener(ctx context.Context, re
 	}
 	defer mgr.Close()
 
-	if err := mgr.RemovePrimaryClipChangedListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RemovePrimaryClipChangedListener(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemovePrimaryClipChangedListenerResponse{}, nil
@@ -167,7 +167,7 @@ func (s *ManagerServer) SetPrimaryClip(ctx context.Context, req *pb.SetPrimaryCl
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetPrimaryClip(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetPrimaryClip(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPrimaryClipResponse{}, nil
@@ -194,7 +194,7 @@ type ClipDataServer struct {
 }
 
 func (s *ClipDataServer) NewClipData(ctx context.Context, req *pb.NewClipDataRequest) (*pb.NewClipDataResponse, error) {
-	obj, err := jnipkg.NewClipData(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	obj, err := jnipkg.NewClipData(s.Ctx.VM, s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -209,33 +209,33 @@ func (s *ClipDataServer) NewClipData(ctx context.Context, req *pb.NewClipDataReq
 }
 
 func (s *ClipDataServer) AddItem1(ctx context.Context, req *pb.AddItem1Request) (*pb.AddItem1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ClipData{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.AddItem1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.AddItem1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddItem1Response{}, nil
 }
 
 func (s *ClipDataServer) AddItem2_1(ctx context.Context, req *pb.AddItem2_1Request) (*pb.AddItem2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ClipData{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.AddItem2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.AddItem2_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddItem2_1Response{}, nil
 }
 
 func (s *ClipDataServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -249,7 +249,7 @@ func (s *ClipDataServer) DescribeContents(ctx context.Context, req *pb.DescribeC
 }
 
 func (s *ClipDataServer) GetDescription(ctx context.Context, req *pb.GetDescriptionRequest) (*pb.GetDescriptionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -272,7 +272,7 @@ func (s *ClipDataServer) GetDescription(ctx context.Context, req *pb.GetDescript
 }
 
 func (s *ClipDataServer) GetItemAt(ctx context.Context, req *pb.GetItemAtRequest) (*pb.GetItemAtResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -295,7 +295,7 @@ func (s *ClipDataServer) GetItemAt(ctx context.Context, req *pb.GetItemAtRequest
 }
 
 func (s *ClipDataServer) GetItemCount(ctx context.Context, req *pb.GetItemCountRequest) (*pb.GetItemCountResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -309,7 +309,7 @@ func (s *ClipDataServer) GetItemCount(ctx context.Context, req *pb.GetItemCountR
 }
 
 func (s *ClipDataServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -323,20 +323,20 @@ func (s *ClipDataServer) ToString(ctx context.Context, req *pb.ToStringRequest) 
 }
 
 func (s *ClipDataServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ClipData{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
 
 func (s *ClipDataServer) NewHtmlText(ctx context.Context, req *pb.NewHtmlTextRequest) (*pb.NewHtmlTextResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -359,13 +359,13 @@ func (s *ClipDataServer) NewHtmlText(ctx context.Context, req *pb.NewHtmlTextReq
 }
 
 func (s *ClipDataServer) NewIntent(ctx context.Context, req *pb.NewIntentRequest) (*pb.NewIntentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ClipData{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.NewIntent(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.NewIntent(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -382,7 +382,7 @@ func (s *ClipDataServer) NewIntent(ctx context.Context, req *pb.NewIntentRequest
 }
 
 func (s *ClipDataServer) NewPlainText(ctx context.Context, req *pb.NewPlainTextRequest) (*pb.NewPlainTextResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -405,13 +405,13 @@ func (s *ClipDataServer) NewPlainText(ctx context.Context, req *pb.NewPlainTextR
 }
 
 func (s *ClipDataServer) NewRawUri(ctx context.Context, req *pb.NewRawUriRequest) (*pb.NewRawUriResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ClipData{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.NewRawUri(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.NewRawUri(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -428,13 +428,13 @@ func (s *ClipDataServer) NewRawUri(ctx context.Context, req *pb.NewRawUriRequest
 }
 
 func (s *ClipDataServer) NewUri(ctx context.Context, req *pb.NewUriRequest) (*pb.NewUriResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ClipData{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.NewUri(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.NewUri(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}

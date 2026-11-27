@@ -40,7 +40,7 @@ func (s *RequestSurfacePackageExceptionServer) NewRequestSurfacePackageException
 }
 
 func (s *RequestSurfacePackageExceptionServer) GetExtraErrorInformation(ctx context.Context, req *pb.GetExtraErrorInformationRequest) (*pb.GetExtraErrorInformationResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -63,7 +63,7 @@ func (s *RequestSurfacePackageExceptionServer) GetExtraErrorInformation(ctx cont
 }
 
 func (s *RequestSurfacePackageExceptionServer) GetRequestSurfacePackageErrorCode(ctx context.Context, req *pb.GetRequestSurfacePackageErrorCodeRequest) (*pb.GetRequestSurfacePackageErrorCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -84,7 +84,7 @@ type SandboxedSdkServer struct {
 }
 
 func (s *SandboxedSdkServer) NewSandboxedSdk(ctx context.Context, req *pb.NewSandboxedSdkRequest) (*pb.NewSandboxedSdkResponse, error) {
-	obj, err := jnipkg.NewSandboxedSdk(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	obj, err := jnipkg.NewSandboxedSdk(s.Ctx.VM, s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -99,7 +99,7 @@ func (s *SandboxedSdkServer) NewSandboxedSdk(ctx context.Context, req *pb.NewSan
 }
 
 func (s *SandboxedSdkServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -113,7 +113,7 @@ func (s *SandboxedSdkServer) DescribeContents(ctx context.Context, req *pb.Descr
 }
 
 func (s *SandboxedSdkServer) GetInterface(ctx context.Context, req *pb.GetInterfaceRequest) (*pb.GetInterfaceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -136,7 +136,7 @@ func (s *SandboxedSdkServer) GetInterface(ctx context.Context, req *pb.GetInterf
 }
 
 func (s *SandboxedSdkServer) GetSharedLibraryInfo(ctx context.Context, req *pb.GetSharedLibraryInfoRequest) (*pb.GetSharedLibraryInfoResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -159,13 +159,13 @@ func (s *SandboxedSdkServer) GetSharedLibraryInfo(ctx context.Context, req *pb.G
 }
 
 func (s *SandboxedSdkServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SandboxedSdk{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -179,7 +179,7 @@ type AppOwnedSdkSandboxInterfaceServer struct {
 }
 
 func (s *AppOwnedSdkSandboxInterfaceServer) NewAppOwnedSdkSandboxInterface(ctx context.Context, req *pb.NewAppOwnedSdkSandboxInterfaceRequest) (*pb.NewAppOwnedSdkSandboxInterfaceResponse, error) {
-	obj, err := jnipkg.NewAppOwnedSdkSandboxInterface(s.Ctx.VM, req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
+	obj, err := jnipkg.NewAppOwnedSdkSandboxInterface(s.Ctx.VM, req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -194,7 +194,7 @@ func (s *AppOwnedSdkSandboxInterfaceServer) NewAppOwnedSdkSandboxInterface(ctx c
 }
 
 func (s *AppOwnedSdkSandboxInterfaceServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -208,7 +208,7 @@ func (s *AppOwnedSdkSandboxInterfaceServer) DescribeContents(ctx context.Context
 }
 
 func (s *AppOwnedSdkSandboxInterfaceServer) GetInterface(ctx context.Context, req *pb.GetInterfaceRequest) (*pb.GetInterfaceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -231,7 +231,7 @@ func (s *AppOwnedSdkSandboxInterfaceServer) GetInterface(ctx context.Context, re
 }
 
 func (s *AppOwnedSdkSandboxInterfaceServer) GetName(ctx context.Context, req *pb.GetNameRequest) (*pb.GetNameResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -245,7 +245,7 @@ func (s *AppOwnedSdkSandboxInterfaceServer) GetName(ctx context.Context, req *pb
 }
 
 func (s *AppOwnedSdkSandboxInterfaceServer) GetVersion(ctx context.Context, req *pb.GetVersionRequest) (*pb.GetVersionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -259,13 +259,13 @@ func (s *AppOwnedSdkSandboxInterfaceServer) GetVersion(ctx context.Context, req 
 }
 
 func (s *AppOwnedSdkSandboxInterfaceServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AppOwnedSdkSandboxInterface{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -279,7 +279,7 @@ type LoadSdkExceptionServer struct {
 }
 
 func (s *LoadSdkExceptionServer) NewLoadSdkException(ctx context.Context, req *pb.NewLoadSdkExceptionRequest) (*pb.NewLoadSdkExceptionResponse, error) {
-	obj, err := jnipkg.NewLoadSdkException(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
+	obj, err := jnipkg.NewLoadSdkException(s.Ctx.VM, s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -294,7 +294,7 @@ func (s *LoadSdkExceptionServer) NewLoadSdkException(ctx context.Context, req *p
 }
 
 func (s *LoadSdkExceptionServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -308,7 +308,7 @@ func (s *LoadSdkExceptionServer) DescribeContents(ctx context.Context, req *pb.D
 }
 
 func (s *LoadSdkExceptionServer) GetExtraInformation(ctx context.Context, req *pb.GetExtraInformationRequest) (*pb.GetExtraInformationResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -331,7 +331,7 @@ func (s *LoadSdkExceptionServer) GetExtraInformation(ctx context.Context, req *p
 }
 
 func (s *LoadSdkExceptionServer) GetLoadSdkErrorCode(ctx context.Context, req *pb.GetLoadSdkErrorCodeRequest) (*pb.GetLoadSdkErrorCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -345,13 +345,13 @@ func (s *LoadSdkExceptionServer) GetLoadSdkErrorCode(ctx context.Context, req *p
 }
 
 func (s *LoadSdkExceptionServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.LoadSdkException{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil

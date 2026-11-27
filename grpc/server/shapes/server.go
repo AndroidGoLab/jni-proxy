@@ -25,7 +25,7 @@ type RoundRectShapeServer struct {
 }
 
 func (s *RoundRectShapeServer) NewRoundRectShape(ctx context.Context, req *pb.NewRoundRectShapeRequest) (*pb.NewRoundRectShapeResponse, error) {
-	obj, err := jnipkg.NewRoundRectShape(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
+	obj, err := jnipkg.NewRoundRectShape(s.Ctx.VM, s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -40,7 +40,7 @@ func (s *RoundRectShapeServer) NewRoundRectShape(ctx context.Context, req *pb.Ne
 }
 
 func (s *RoundRectShapeServer) Clone0(ctx context.Context, req *pb.RoundRectShapeClone0Request) (*pb.Clone0Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -63,26 +63,26 @@ func (s *RoundRectShapeServer) Clone0(ctx context.Context, req *pb.RoundRectShap
 }
 
 func (s *RoundRectShapeServer) Draw(ctx context.Context, req *pb.RoundRectShapeDrawRequest) (*pb.DrawResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.RoundRectShape{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.Draw(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.Draw(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DrawResponse{}, nil
 }
 
 func (s *RoundRectShapeServer) Equals(ctx context.Context, req *pb.RoundRectShapeEqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.RoundRectShape{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Equals(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -90,20 +90,20 @@ func (s *RoundRectShapeServer) Equals(ctx context.Context, req *pb.RoundRectShap
 }
 
 func (s *RoundRectShapeServer) GetOutline(ctx context.Context, req *pb.RoundRectShapeGetOutlineRequest) (*pb.GetOutlineResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.RoundRectShape{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GetOutline(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GetOutline(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetOutlineResponse{}, nil
 }
 
 func (s *RoundRectShapeServer) HashCode(ctx context.Context, req *pb.RoundRectShapeHashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -117,7 +117,7 @@ func (s *RoundRectShapeServer) HashCode(ctx context.Context, req *pb.RoundRectSh
 }
 
 func (s *RoundRectShapeServer) Clone0_1(ctx context.Context, req *pb.RoundRectShapeClone0_1Request) (*pb.Clone0_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -140,7 +140,7 @@ func (s *RoundRectShapeServer) Clone0_1(ctx context.Context, req *pb.RoundRectSh
 }
 
 func (s *RoundRectShapeServer) Clone0_2(ctx context.Context, req *pb.Clone0_2Request) (*pb.Clone0_2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -163,7 +163,7 @@ func (s *RoundRectShapeServer) Clone0_2(ctx context.Context, req *pb.Clone0_2Req
 }
 
 func (s *RoundRectShapeServer) Clone0_3(ctx context.Context, req *pb.Clone0_3Request) (*pb.Clone0_3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -208,7 +208,7 @@ func (s *RectShapeServer) NewRectShape(ctx context.Context, req *pb.NewRectShape
 }
 
 func (s *RectShapeServer) Clone0(ctx context.Context, req *pb.RectShapeClone0Request) (*pb.Clone0Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -231,26 +231,26 @@ func (s *RectShapeServer) Clone0(ctx context.Context, req *pb.RectShapeClone0Req
 }
 
 func (s *RectShapeServer) Draw(ctx context.Context, req *pb.RectShapeDrawRequest) (*pb.DrawResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.RectShape{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.Draw(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.Draw(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DrawResponse{}, nil
 }
 
 func (s *RectShapeServer) Equals(ctx context.Context, req *pb.RectShapeEqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.RectShape{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Equals(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -258,20 +258,20 @@ func (s *RectShapeServer) Equals(ctx context.Context, req *pb.RectShapeEqualsReq
 }
 
 func (s *RectShapeServer) GetOutline(ctx context.Context, req *pb.RectShapeGetOutlineRequest) (*pb.GetOutlineResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.RectShape{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GetOutline(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GetOutline(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetOutlineResponse{}, nil
 }
 
 func (s *RectShapeServer) HashCode(ctx context.Context, req *pb.RectShapeHashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -285,7 +285,7 @@ func (s *RectShapeServer) HashCode(ctx context.Context, req *pb.RectShapeHashCod
 }
 
 func (s *RectShapeServer) Clone0_1(ctx context.Context, req *pb.RectShapeClone0_1Request) (*pb.Clone0_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -308,7 +308,7 @@ func (s *RectShapeServer) Clone0_1(ctx context.Context, req *pb.RectShapeClone0_
 }
 
 func (s *RectShapeServer) Clone0_2(ctx context.Context, req *pb.Clone0_2Request) (*pb.Clone0_2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -353,7 +353,7 @@ func (s *ArcShapeServer) NewArcShape(ctx context.Context, req *pb.NewArcShapeReq
 }
 
 func (s *ArcShapeServer) Clone0(ctx context.Context, req *pb.ArcShapeClone0Request) (*pb.Clone0Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -376,26 +376,26 @@ func (s *ArcShapeServer) Clone0(ctx context.Context, req *pb.ArcShapeClone0Reque
 }
 
 func (s *ArcShapeServer) Draw(ctx context.Context, req *pb.ArcShapeDrawRequest) (*pb.DrawResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ArcShape{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.Draw(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.Draw(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DrawResponse{}, nil
 }
 
 func (s *ArcShapeServer) Equals(ctx context.Context, req *pb.ArcShapeEqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ArcShape{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Equals(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -403,20 +403,20 @@ func (s *ArcShapeServer) Equals(ctx context.Context, req *pb.ArcShapeEqualsReque
 }
 
 func (s *ArcShapeServer) GetOutline(ctx context.Context, req *pb.ArcShapeGetOutlineRequest) (*pb.GetOutlineResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ArcShape{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GetOutline(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GetOutline(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetOutlineResponse{}, nil
 }
 
 func (s *ArcShapeServer) GetStartAngle(ctx context.Context, req *pb.GetStartAngleRequest) (*pb.GetStartAngleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -430,7 +430,7 @@ func (s *ArcShapeServer) GetStartAngle(ctx context.Context, req *pb.GetStartAngl
 }
 
 func (s *ArcShapeServer) GetSweepAngle(ctx context.Context, req *pb.GetSweepAngleRequest) (*pb.GetSweepAngleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -444,7 +444,7 @@ func (s *ArcShapeServer) GetSweepAngle(ctx context.Context, req *pb.GetSweepAngl
 }
 
 func (s *ArcShapeServer) HashCode(ctx context.Context, req *pb.ArcShapeHashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -458,7 +458,7 @@ func (s *ArcShapeServer) HashCode(ctx context.Context, req *pb.ArcShapeHashCodeR
 }
 
 func (s *ArcShapeServer) Clone0_1(ctx context.Context, req *pb.ArcShapeClone0_1Request) (*pb.Clone0_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -481,7 +481,7 @@ func (s *ArcShapeServer) Clone0_1(ctx context.Context, req *pb.ArcShapeClone0_1R
 }
 
 func (s *ArcShapeServer) Clone0_2(ctx context.Context, req *pb.Clone0_2Request) (*pb.Clone0_2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -504,7 +504,7 @@ func (s *ArcShapeServer) Clone0_2(ctx context.Context, req *pb.Clone0_2Request) 
 }
 
 func (s *ArcShapeServer) Clone0_3(ctx context.Context, req *pb.Clone0_3Request) (*pb.Clone0_3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -549,7 +549,7 @@ func (s *OvalShapeServer) NewOvalShape(ctx context.Context, req *pb.NewOvalShape
 }
 
 func (s *OvalShapeServer) Clone0(ctx context.Context, req *pb.OvalShapeClone0Request) (*pb.Clone0Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -572,33 +572,33 @@ func (s *OvalShapeServer) Clone0(ctx context.Context, req *pb.OvalShapeClone0Req
 }
 
 func (s *OvalShapeServer) Draw(ctx context.Context, req *pb.OvalShapeDrawRequest) (*pb.DrawResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.OvalShape{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.Draw(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.Draw(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DrawResponse{}, nil
 }
 
 func (s *OvalShapeServer) GetOutline(ctx context.Context, req *pb.OvalShapeGetOutlineRequest) (*pb.GetOutlineResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.OvalShape{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.GetOutline(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.GetOutline(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetOutlineResponse{}, nil
 }
 
 func (s *OvalShapeServer) Clone0_1(ctx context.Context, req *pb.OvalShapeClone0_1Request) (*pb.Clone0_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -621,7 +621,7 @@ func (s *OvalShapeServer) Clone0_1(ctx context.Context, req *pb.OvalShapeClone0_
 }
 
 func (s *OvalShapeServer) Clone0_2(ctx context.Context, req *pb.Clone0_2Request) (*pb.Clone0_2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -644,7 +644,7 @@ func (s *OvalShapeServer) Clone0_2(ctx context.Context, req *pb.Clone0_2Request)
 }
 
 func (s *OvalShapeServer) Clone0_3(ctx context.Context, req *pb.Clone0_3Request) (*pb.Clone0_3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -674,7 +674,7 @@ type PathShapeServer struct {
 }
 
 func (s *PathShapeServer) NewPathShape(ctx context.Context, req *pb.NewPathShapeRequest) (*pb.NewPathShapeResponse, error) {
-	obj, err := jnipkg.NewPathShape(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2())
+	obj, err := jnipkg.NewPathShape(s.Ctx.VM, s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2())
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -689,7 +689,7 @@ func (s *PathShapeServer) NewPathShape(ctx context.Context, req *pb.NewPathShape
 }
 
 func (s *PathShapeServer) Clone0(ctx context.Context, req *pb.PathShapeClone0Request) (*pb.Clone0Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -712,26 +712,26 @@ func (s *PathShapeServer) Clone0(ctx context.Context, req *pb.PathShapeClone0Req
 }
 
 func (s *PathShapeServer) Draw(ctx context.Context, req *pb.PathShapeDrawRequest) (*pb.DrawResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.PathShape{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.Draw(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.Draw(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DrawResponse{}, nil
 }
 
 func (s *PathShapeServer) Equals(ctx context.Context, req *pb.PathShapeEqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.PathShape{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Equals(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -739,7 +739,7 @@ func (s *PathShapeServer) Equals(ctx context.Context, req *pb.PathShapeEqualsReq
 }
 
 func (s *PathShapeServer) HashCode(ctx context.Context, req *pb.PathShapeHashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -753,7 +753,7 @@ func (s *PathShapeServer) HashCode(ctx context.Context, req *pb.PathShapeHashCod
 }
 
 func (s *PathShapeServer) Clone0_1(ctx context.Context, req *pb.PathShapeClone0_1Request) (*pb.Clone0_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -776,7 +776,7 @@ func (s *PathShapeServer) Clone0_1(ctx context.Context, req *pb.PathShapeClone0_
 }
 
 func (s *PathShapeServer) Clone0_2(ctx context.Context, req *pb.Clone0_2Request) (*pb.Clone0_2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}

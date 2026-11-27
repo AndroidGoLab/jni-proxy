@@ -59,7 +59,7 @@ func (s *{{export $svc.GoType}}Server) {{$m.GoName}}(ctx context.Context, req *p
 	}
 	return &pb.{{$m.ResponseType}}{Result: handle}, nil
 {{- else if and (not $m.IsConstructor) (eq $svc.InstantiationKind "constructor")}}
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}

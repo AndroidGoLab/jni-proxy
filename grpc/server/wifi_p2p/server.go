@@ -40,7 +40,7 @@ func (s *WifiP2pConfigServer) NewWifiP2pConfig(ctx context.Context, req *pb.NewW
 }
 
 func (s *WifiP2pConfigServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -54,7 +54,7 @@ func (s *WifiP2pConfigServer) DescribeContents(ctx context.Context, req *pb.Desc
 }
 
 func (s *WifiP2pConfigServer) GetGroupClientIpProvisioningMode(ctx context.Context, req *pb.GetGroupClientIpProvisioningModeRequest) (*pb.GetGroupClientIpProvisioningModeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -68,7 +68,7 @@ func (s *WifiP2pConfigServer) GetGroupClientIpProvisioningMode(ctx context.Conte
 }
 
 func (s *WifiP2pConfigServer) GetGroupOwnerBand(ctx context.Context, req *pb.GetGroupOwnerBandRequest) (*pb.GetGroupOwnerBandResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -82,7 +82,7 @@ func (s *WifiP2pConfigServer) GetGroupOwnerBand(ctx context.Context, req *pb.Get
 }
 
 func (s *WifiP2pConfigServer) GetGroupOwnerVersion(ctx context.Context, req *pb.GetGroupOwnerVersionRequest) (*pb.GetGroupOwnerVersionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -96,7 +96,7 @@ func (s *WifiP2pConfigServer) GetGroupOwnerVersion(ctx context.Context, req *pb.
 }
 
 func (s *WifiP2pConfigServer) GetNetworkId(ctx context.Context, req *pb.GetNetworkIdRequest) (*pb.GetNetworkIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -110,7 +110,7 @@ func (s *WifiP2pConfigServer) GetNetworkId(ctx context.Context, req *pb.GetNetwo
 }
 
 func (s *WifiP2pConfigServer) GetNetworkName(ctx context.Context, req *pb.GetNetworkNameRequest) (*pb.GetNetworkNameResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -124,7 +124,7 @@ func (s *WifiP2pConfigServer) GetNetworkName(ctx context.Context, req *pb.GetNet
 }
 
 func (s *WifiP2pConfigServer) GetPairingBootstrappingConfig(ctx context.Context, req *pb.GetPairingBootstrappingConfigRequest) (*pb.GetPairingBootstrappingConfigResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -147,7 +147,7 @@ func (s *WifiP2pConfigServer) GetPairingBootstrappingConfig(ctx context.Context,
 }
 
 func (s *WifiP2pConfigServer) GetPassphrase(ctx context.Context, req *pb.GetPassphraseRequest) (*pb.GetPassphraseResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -161,7 +161,7 @@ func (s *WifiP2pConfigServer) GetPassphrase(ctx context.Context, req *pb.GetPass
 }
 
 func (s *WifiP2pConfigServer) GetPccModeConnectionType(ctx context.Context, req *pb.GetPccModeConnectionTypeRequest) (*pb.GetPccModeConnectionTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -175,7 +175,7 @@ func (s *WifiP2pConfigServer) GetPccModeConnectionType(ctx context.Context, req 
 }
 
 func (s *WifiP2pConfigServer) IsAuthorizeConnectionFromPeerEnabled(ctx context.Context, req *pb.IsAuthorizeConnectionFromPeerEnabledRequest) (*pb.IsAuthorizeConnectionFromPeerEnabledResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -189,7 +189,7 @@ func (s *WifiP2pConfigServer) IsAuthorizeConnectionFromPeerEnabled(ctx context.C
 }
 
 func (s *WifiP2pConfigServer) SetGroupOwnerVersion(ctx context.Context, req *pb.SetGroupOwnerVersionRequest) (*pb.SetGroupOwnerVersionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -202,7 +202,7 @@ func (s *WifiP2pConfigServer) SetGroupOwnerVersion(ctx context.Context, req *pb.
 }
 
 func (s *WifiP2pConfigServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -216,13 +216,13 @@ func (s *WifiP2pConfigServer) ToString(ctx context.Context, req *pb.ToStringRequ
 }
 
 func (s *WifiP2pConfigServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.WifiP2pConfig{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -251,7 +251,7 @@ func (s *WifiP2pPairingBootstrappingConfigServer) NewWifiP2pPairingBootstrapping
 }
 
 func (s *WifiP2pPairingBootstrappingConfigServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -265,7 +265,7 @@ func (s *WifiP2pPairingBootstrappingConfigServer) DescribeContents(ctx context.C
 }
 
 func (s *WifiP2pPairingBootstrappingConfigServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -279,13 +279,13 @@ func (s *WifiP2pPairingBootstrappingConfigServer) ToString(ctx context.Context, 
 }
 
 func (s *WifiP2pPairingBootstrappingConfigServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.WifiP2pPairingBootstrappingConfig{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -314,7 +314,7 @@ func (s *WifiP2pDeviceListServer) NewWifiP2pDeviceList(ctx context.Context, req 
 }
 
 func (s *WifiP2pDeviceListServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -328,7 +328,7 @@ func (s *WifiP2pDeviceListServer) DescribeContents(ctx context.Context, req *pb.
 }
 
 func (s *WifiP2pDeviceListServer) Get(ctx context.Context, req *pb.GetRequest) (*pb.GetResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -351,7 +351,7 @@ func (s *WifiP2pDeviceListServer) Get(ctx context.Context, req *pb.GetRequest) (
 }
 
 func (s *WifiP2pDeviceListServer) GetDeviceList(ctx context.Context, req *pb.GetDeviceListRequest) (*pb.GetDeviceListResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -374,7 +374,7 @@ func (s *WifiP2pDeviceListServer) GetDeviceList(ctx context.Context, req *pb.Get
 }
 
 func (s *WifiP2pDeviceListServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -388,13 +388,13 @@ func (s *WifiP2pDeviceListServer) ToString(ctx context.Context, req *pb.ToString
 }
 
 func (s *WifiP2pDeviceListServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.WifiP2pDeviceList{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -423,7 +423,7 @@ func (s *WifiP2pDeviceServer) NewWifiP2pDevice(ctx context.Context, req *pb.NewW
 }
 
 func (s *WifiP2pDeviceServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -437,13 +437,13 @@ func (s *WifiP2pDeviceServer) DescribeContents(ctx context.Context, req *pb.Desc
 }
 
 func (s *WifiP2pDeviceServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.WifiP2pDevice{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Equals(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -451,7 +451,7 @@ func (s *WifiP2pDeviceServer) Equals(ctx context.Context, req *pb.EqualsRequest)
 }
 
 func (s *WifiP2pDeviceServer) GetIpAddress(ctx context.Context, req *pb.GetIpAddressRequest) (*pb.GetIpAddressResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -474,7 +474,7 @@ func (s *WifiP2pDeviceServer) GetIpAddress(ctx context.Context, req *pb.GetIpAdd
 }
 
 func (s *WifiP2pDeviceServer) GetVendorElements(ctx context.Context, req *pb.GetVendorElementsRequest) (*pb.GetVendorElementsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -497,7 +497,7 @@ func (s *WifiP2pDeviceServer) GetVendorElements(ctx context.Context, req *pb.Get
 }
 
 func (s *WifiP2pDeviceServer) GetWfdInfo(ctx context.Context, req *pb.GetWfdInfoRequest) (*pb.GetWfdInfoResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -520,7 +520,7 @@ func (s *WifiP2pDeviceServer) GetWfdInfo(ctx context.Context, req *pb.GetWfdInfo
 }
 
 func (s *WifiP2pDeviceServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -534,7 +534,7 @@ func (s *WifiP2pDeviceServer) HashCode(ctx context.Context, req *pb.HashCodeRequ
 }
 
 func (s *WifiP2pDeviceServer) IsGroupOwner(ctx context.Context, req *pb.IsGroupOwnerRequest) (*pb.IsGroupOwnerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -548,7 +548,7 @@ func (s *WifiP2pDeviceServer) IsGroupOwner(ctx context.Context, req *pb.IsGroupO
 }
 
 func (s *WifiP2pDeviceServer) IsOpportunisticBootstrappingMethodSupported(ctx context.Context, req *pb.IsOpportunisticBootstrappingMethodSupportedRequest) (*pb.IsOpportunisticBootstrappingMethodSupportedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -562,7 +562,7 @@ func (s *WifiP2pDeviceServer) IsOpportunisticBootstrappingMethodSupported(ctx co
 }
 
 func (s *WifiP2pDeviceServer) IsPassphraseDisplayBootstrappingMethodSupported(ctx context.Context, req *pb.IsPassphraseDisplayBootstrappingMethodSupportedRequest) (*pb.IsPassphraseDisplayBootstrappingMethodSupportedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -576,7 +576,7 @@ func (s *WifiP2pDeviceServer) IsPassphraseDisplayBootstrappingMethodSupported(ct
 }
 
 func (s *WifiP2pDeviceServer) IsPassphraseKeypadBootstrappingMethodSupported(ctx context.Context, req *pb.IsPassphraseKeypadBootstrappingMethodSupportedRequest) (*pb.IsPassphraseKeypadBootstrappingMethodSupportedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -590,7 +590,7 @@ func (s *WifiP2pDeviceServer) IsPassphraseKeypadBootstrappingMethodSupported(ctx
 }
 
 func (s *WifiP2pDeviceServer) IsPinCodeDisplayBootstrappingMethodSupported(ctx context.Context, req *pb.IsPinCodeDisplayBootstrappingMethodSupportedRequest) (*pb.IsPinCodeDisplayBootstrappingMethodSupportedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -604,7 +604,7 @@ func (s *WifiP2pDeviceServer) IsPinCodeDisplayBootstrappingMethodSupported(ctx c
 }
 
 func (s *WifiP2pDeviceServer) IsPinCodeKeypadBootstrappingMethodSupported(ctx context.Context, req *pb.IsPinCodeKeypadBootstrappingMethodSupportedRequest) (*pb.IsPinCodeKeypadBootstrappingMethodSupportedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -618,7 +618,7 @@ func (s *WifiP2pDeviceServer) IsPinCodeKeypadBootstrappingMethodSupported(ctx co
 }
 
 func (s *WifiP2pDeviceServer) IsServiceDiscoveryCapable(ctx context.Context, req *pb.IsServiceDiscoveryCapableRequest) (*pb.IsServiceDiscoveryCapableResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -632,7 +632,7 @@ func (s *WifiP2pDeviceServer) IsServiceDiscoveryCapable(ctx context.Context, req
 }
 
 func (s *WifiP2pDeviceServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -646,20 +646,20 @@ func (s *WifiP2pDeviceServer) ToString(ctx context.Context, req *pb.ToStringRequ
 }
 
 func (s *WifiP2pDeviceServer) Update(ctx context.Context, req *pb.UpdateRequest) (*pb.UpdateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.WifiP2pDevice{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.Update(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.Update(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UpdateResponse{}, nil
 }
 
 func (s *WifiP2pDeviceServer) WpsDisplaySupported(ctx context.Context, req *pb.WpsDisplaySupportedRequest) (*pb.WpsDisplaySupportedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -673,7 +673,7 @@ func (s *WifiP2pDeviceServer) WpsDisplaySupported(ctx context.Context, req *pb.W
 }
 
 func (s *WifiP2pDeviceServer) WpsKeypadSupported(ctx context.Context, req *pb.WpsKeypadSupportedRequest) (*pb.WpsKeypadSupportedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -687,7 +687,7 @@ func (s *WifiP2pDeviceServer) WpsKeypadSupported(ctx context.Context, req *pb.Wp
 }
 
 func (s *WifiP2pDeviceServer) WpsPbcSupported(ctx context.Context, req *pb.WpsPbcSupportedRequest) (*pb.WpsPbcSupportedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -701,13 +701,13 @@ func (s *WifiP2pDeviceServer) WpsPbcSupported(ctx context.Context, req *pb.WpsPb
 }
 
 func (s *WifiP2pDeviceServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.WifiP2pDevice{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -736,7 +736,7 @@ func (s *WifiP2pWfdInfoServer) NewWifiP2pWfdInfo(ctx context.Context, req *pb.Ne
 }
 
 func (s *WifiP2pWfdInfoServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -750,7 +750,7 @@ func (s *WifiP2pWfdInfoServer) DescribeContents(ctx context.Context, req *pb.Des
 }
 
 func (s *WifiP2pWfdInfoServer) GetControlPort(ctx context.Context, req *pb.GetControlPortRequest) (*pb.GetControlPortResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -764,7 +764,7 @@ func (s *WifiP2pWfdInfoServer) GetControlPort(ctx context.Context, req *pb.GetCo
 }
 
 func (s *WifiP2pWfdInfoServer) GetDeviceInfo(ctx context.Context, req *pb.GetDeviceInfoRequest) (*pb.GetDeviceInfoResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -778,7 +778,7 @@ func (s *WifiP2pWfdInfoServer) GetDeviceInfo(ctx context.Context, req *pb.GetDev
 }
 
 func (s *WifiP2pWfdInfoServer) GetDeviceType(ctx context.Context, req *pb.GetDeviceTypeRequest) (*pb.GetDeviceTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -792,7 +792,7 @@ func (s *WifiP2pWfdInfoServer) GetDeviceType(ctx context.Context, req *pb.GetDev
 }
 
 func (s *WifiP2pWfdInfoServer) GetMaxThroughput(ctx context.Context, req *pb.GetMaxThroughputRequest) (*pb.GetMaxThroughputResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -806,7 +806,7 @@ func (s *WifiP2pWfdInfoServer) GetMaxThroughput(ctx context.Context, req *pb.Get
 }
 
 func (s *WifiP2pWfdInfoServer) GetR2DeviceInfo(ctx context.Context, req *pb.GetR2DeviceInfoRequest) (*pb.GetR2DeviceInfoResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -820,7 +820,7 @@ func (s *WifiP2pWfdInfoServer) GetR2DeviceInfo(ctx context.Context, req *pb.GetR
 }
 
 func (s *WifiP2pWfdInfoServer) GetR2DeviceType(ctx context.Context, req *pb.GetR2DeviceTypeRequest) (*pb.GetR2DeviceTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -834,7 +834,7 @@ func (s *WifiP2pWfdInfoServer) GetR2DeviceType(ctx context.Context, req *pb.GetR
 }
 
 func (s *WifiP2pWfdInfoServer) IsContentProtectionSupported(ctx context.Context, req *pb.IsContentProtectionSupportedRequest) (*pb.IsContentProtectionSupportedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -848,7 +848,7 @@ func (s *WifiP2pWfdInfoServer) IsContentProtectionSupported(ctx context.Context,
 }
 
 func (s *WifiP2pWfdInfoServer) IsCoupledSinkSupportedAtSink(ctx context.Context, req *pb.IsCoupledSinkSupportedAtSinkRequest) (*pb.IsCoupledSinkSupportedAtSinkResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -862,7 +862,7 @@ func (s *WifiP2pWfdInfoServer) IsCoupledSinkSupportedAtSink(ctx context.Context,
 }
 
 func (s *WifiP2pWfdInfoServer) IsCoupledSinkSupportedAtSource(ctx context.Context, req *pb.IsCoupledSinkSupportedAtSourceRequest) (*pb.IsCoupledSinkSupportedAtSourceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -876,7 +876,7 @@ func (s *WifiP2pWfdInfoServer) IsCoupledSinkSupportedAtSource(ctx context.Contex
 }
 
 func (s *WifiP2pWfdInfoServer) IsEnabled(ctx context.Context, req *pb.IsEnabledRequest) (*pb.IsEnabledResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -890,7 +890,7 @@ func (s *WifiP2pWfdInfoServer) IsEnabled(ctx context.Context, req *pb.IsEnabledR
 }
 
 func (s *WifiP2pWfdInfoServer) IsR2Supported(ctx context.Context, req *pb.IsR2SupportedRequest) (*pb.IsR2SupportedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -904,7 +904,7 @@ func (s *WifiP2pWfdInfoServer) IsR2Supported(ctx context.Context, req *pb.IsR2Su
 }
 
 func (s *WifiP2pWfdInfoServer) IsSessionAvailable(ctx context.Context, req *pb.IsSessionAvailableRequest) (*pb.IsSessionAvailableResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -918,7 +918,7 @@ func (s *WifiP2pWfdInfoServer) IsSessionAvailable(ctx context.Context, req *pb.I
 }
 
 func (s *WifiP2pWfdInfoServer) SetContentProtectionSupported(ctx context.Context, req *pb.SetContentProtectionSupportedRequest) (*pb.SetContentProtectionSupportedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -931,7 +931,7 @@ func (s *WifiP2pWfdInfoServer) SetContentProtectionSupported(ctx context.Context
 }
 
 func (s *WifiP2pWfdInfoServer) SetControlPort(ctx context.Context, req *pb.SetControlPortRequest) (*pb.SetControlPortResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -944,7 +944,7 @@ func (s *WifiP2pWfdInfoServer) SetControlPort(ctx context.Context, req *pb.SetCo
 }
 
 func (s *WifiP2pWfdInfoServer) SetCoupledSinkSupportAtSink(ctx context.Context, req *pb.SetCoupledSinkSupportAtSinkRequest) (*pb.SetCoupledSinkSupportAtSinkResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -957,7 +957,7 @@ func (s *WifiP2pWfdInfoServer) SetCoupledSinkSupportAtSink(ctx context.Context, 
 }
 
 func (s *WifiP2pWfdInfoServer) SetCoupledSinkSupportAtSource(ctx context.Context, req *pb.SetCoupledSinkSupportAtSourceRequest) (*pb.SetCoupledSinkSupportAtSourceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -970,7 +970,7 @@ func (s *WifiP2pWfdInfoServer) SetCoupledSinkSupportAtSource(ctx context.Context
 }
 
 func (s *WifiP2pWfdInfoServer) SetDeviceType(ctx context.Context, req *pb.SetDeviceTypeRequest) (*pb.SetDeviceTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -984,7 +984,7 @@ func (s *WifiP2pWfdInfoServer) SetDeviceType(ctx context.Context, req *pb.SetDev
 }
 
 func (s *WifiP2pWfdInfoServer) SetEnabled(ctx context.Context, req *pb.SetEnabledRequest) (*pb.SetEnabledResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -997,7 +997,7 @@ func (s *WifiP2pWfdInfoServer) SetEnabled(ctx context.Context, req *pb.SetEnable
 }
 
 func (s *WifiP2pWfdInfoServer) SetMaxThroughput(ctx context.Context, req *pb.SetMaxThroughputRequest) (*pb.SetMaxThroughputResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1010,7 +1010,7 @@ func (s *WifiP2pWfdInfoServer) SetMaxThroughput(ctx context.Context, req *pb.Set
 }
 
 func (s *WifiP2pWfdInfoServer) SetR2DeviceType(ctx context.Context, req *pb.SetR2DeviceTypeRequest) (*pb.SetR2DeviceTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1024,7 +1024,7 @@ func (s *WifiP2pWfdInfoServer) SetR2DeviceType(ctx context.Context, req *pb.SetR
 }
 
 func (s *WifiP2pWfdInfoServer) SetSessionAvailable(ctx context.Context, req *pb.SetSessionAvailableRequest) (*pb.SetSessionAvailableResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1037,7 +1037,7 @@ func (s *WifiP2pWfdInfoServer) SetSessionAvailable(ctx context.Context, req *pb.
 }
 
 func (s *WifiP2pWfdInfoServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1051,13 +1051,13 @@ func (s *WifiP2pWfdInfoServer) ToString(ctx context.Context, req *pb.ToStringReq
 }
 
 func (s *WifiP2pWfdInfoServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.WifiP2pWfdInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -1086,7 +1086,7 @@ func (s *WifiP2pInfoServer) NewWifiP2pInfo(ctx context.Context, req *pb.NewWifiP
 }
 
 func (s *WifiP2pInfoServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1100,7 +1100,7 @@ func (s *WifiP2pInfoServer) DescribeContents(ctx context.Context, req *pb.Descri
 }
 
 func (s *WifiP2pInfoServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1114,13 +1114,13 @@ func (s *WifiP2pInfoServer) ToString(ctx context.Context, req *pb.ToStringReques
 }
 
 func (s *WifiP2pInfoServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.WifiP2pInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -1149,7 +1149,7 @@ func (s *WifiP2pGroupServer) NewWifiP2pGroup(ctx context.Context, req *pb.NewWif
 }
 
 func (s *WifiP2pGroupServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1163,7 +1163,7 @@ func (s *WifiP2pGroupServer) DescribeContents(ctx context.Context, req *pb.Descr
 }
 
 func (s *WifiP2pGroupServer) GetClientList(ctx context.Context, req *pb.GetClientListRequest) (*pb.GetClientListResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1186,7 +1186,7 @@ func (s *WifiP2pGroupServer) GetClientList(ctx context.Context, req *pb.GetClien
 }
 
 func (s *WifiP2pGroupServer) GetFrequency(ctx context.Context, req *pb.GetFrequencyRequest) (*pb.GetFrequencyResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1200,7 +1200,7 @@ func (s *WifiP2pGroupServer) GetFrequency(ctx context.Context, req *pb.GetFreque
 }
 
 func (s *WifiP2pGroupServer) GetGroupOwnerBssid(ctx context.Context, req *pb.GetGroupOwnerBssidRequest) (*pb.GetGroupOwnerBssidResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1223,7 +1223,7 @@ func (s *WifiP2pGroupServer) GetGroupOwnerBssid(ctx context.Context, req *pb.Get
 }
 
 func (s *WifiP2pGroupServer) GetInterface(ctx context.Context, req *pb.GetInterfaceRequest) (*pb.GetInterfaceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1237,7 +1237,7 @@ func (s *WifiP2pGroupServer) GetInterface(ctx context.Context, req *pb.GetInterf
 }
 
 func (s *WifiP2pGroupServer) GetNetworkId(ctx context.Context, req *pb.GetNetworkIdRequest) (*pb.GetNetworkIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1251,7 +1251,7 @@ func (s *WifiP2pGroupServer) GetNetworkId(ctx context.Context, req *pb.GetNetwor
 }
 
 func (s *WifiP2pGroupServer) GetNetworkName(ctx context.Context, req *pb.GetNetworkNameRequest) (*pb.GetNetworkNameResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1265,7 +1265,7 @@ func (s *WifiP2pGroupServer) GetNetworkName(ctx context.Context, req *pb.GetNetw
 }
 
 func (s *WifiP2pGroupServer) GetOwner(ctx context.Context, req *pb.GetOwnerRequest) (*pb.GetOwnerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1288,7 +1288,7 @@ func (s *WifiP2pGroupServer) GetOwner(ctx context.Context, req *pb.GetOwnerReque
 }
 
 func (s *WifiP2pGroupServer) GetPassphrase(ctx context.Context, req *pb.GetPassphraseRequest) (*pb.GetPassphraseResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1302,7 +1302,7 @@ func (s *WifiP2pGroupServer) GetPassphrase(ctx context.Context, req *pb.GetPassp
 }
 
 func (s *WifiP2pGroupServer) GetSecurityType(ctx context.Context, req *pb.GetSecurityTypeRequest) (*pb.GetSecurityTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1316,7 +1316,7 @@ func (s *WifiP2pGroupServer) GetSecurityType(ctx context.Context, req *pb.GetSec
 }
 
 func (s *WifiP2pGroupServer) IsGroupOwner(ctx context.Context, req *pb.IsGroupOwnerRequest) (*pb.IsGroupOwnerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1330,7 +1330,7 @@ func (s *WifiP2pGroupServer) IsGroupOwner(ctx context.Context, req *pb.IsGroupOw
 }
 
 func (s *WifiP2pGroupServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1344,13 +1344,13 @@ func (s *WifiP2pGroupServer) ToString(ctx context.Context, req *pb.ToStringReque
 }
 
 func (s *WifiP2pGroupServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.WifiP2pGroup{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -1364,7 +1364,7 @@ type WifiP2pDirInfoServer struct {
 }
 
 func (s *WifiP2pDirInfoServer) NewWifiP2pDirInfo(ctx context.Context, req *pb.NewWifiP2PDirInfoRequest) (*pb.NewWifiP2PDirInfoResponse, error) {
-	obj, err := jnipkg.NewWifiP2pDirInfo(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
+	obj, err := jnipkg.NewWifiP2pDirInfo(s.Ctx.VM, s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -1379,7 +1379,7 @@ func (s *WifiP2pDirInfoServer) NewWifiP2pDirInfo(ctx context.Context, req *pb.Ne
 }
 
 func (s *WifiP2pDirInfoServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1393,7 +1393,7 @@ func (s *WifiP2pDirInfoServer) DescribeContents(ctx context.Context, req *pb.Des
 }
 
 func (s *WifiP2pDirInfoServer) GetDirTag(ctx context.Context, req *pb.GetDirTagRequest) (*pb.GetDirTagResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1416,7 +1416,7 @@ func (s *WifiP2pDirInfoServer) GetDirTag(ctx context.Context, req *pb.GetDirTagR
 }
 
 func (s *WifiP2pDirInfoServer) GetMacAddress(ctx context.Context, req *pb.GetMacAddressRequest) (*pb.GetMacAddressResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1439,7 +1439,7 @@ func (s *WifiP2pDirInfoServer) GetMacAddress(ctx context.Context, req *pb.GetMac
 }
 
 func (s *WifiP2pDirInfoServer) GetNonce(ctx context.Context, req *pb.GetNonceRequest) (*pb.GetNonceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1462,7 +1462,7 @@ func (s *WifiP2pDirInfoServer) GetNonce(ctx context.Context, req *pb.GetNonceReq
 }
 
 func (s *WifiP2pDirInfoServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1476,13 +1476,13 @@ func (s *WifiP2pDirInfoServer) ToString(ctx context.Context, req *pb.ToStringReq
 }
 
 func (s *WifiP2pDirInfoServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.WifiP2pDirInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -1502,7 +1502,7 @@ func (s *WifiP2pManagerServer) AddExternalApprover(ctx context.Context, req *pb.
 	}
 	defer mgr.Close()
 
-	if err := mgr.AddExternalApprover(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.AddExternalApprover(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddExternalApproverResponse{}, nil
@@ -1515,7 +1515,7 @@ func (s *WifiP2pManagerServer) AddLocalService(ctx context.Context, req *pb.AddL
 	}
 	defer mgr.Close()
 
-	if err := mgr.AddLocalService(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.AddLocalService(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddLocalServiceResponse{}, nil
@@ -1528,7 +1528,7 @@ func (s *WifiP2pManagerServer) AddServiceRequest(ctx context.Context, req *pb.Ad
 	}
 	defer mgr.Close()
 
-	if err := mgr.AddServiceRequest(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.AddServiceRequest(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddServiceRequestResponse{}, nil
@@ -1541,7 +1541,7 @@ func (s *WifiP2pManagerServer) CancelConnect(ctx context.Context, req *pb.Cancel
 	}
 	defer mgr.Close()
 
-	if err := mgr.CancelConnect(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.CancelConnect(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CancelConnectResponse{}, nil
@@ -1554,7 +1554,7 @@ func (s *WifiP2pManagerServer) ClearLocalServices(ctx context.Context, req *pb.C
 	}
 	defer mgr.Close()
 
-	if err := mgr.ClearLocalServices(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.ClearLocalServices(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ClearLocalServicesResponse{}, nil
@@ -1567,7 +1567,7 @@ func (s *WifiP2pManagerServer) ClearServiceRequests(ctx context.Context, req *pb
 	}
 	defer mgr.Close()
 
-	if err := mgr.ClearServiceRequests(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.ClearServiceRequests(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ClearServiceRequestsResponse{}, nil
@@ -1580,7 +1580,7 @@ func (s *WifiP2pManagerServer) Connect(ctx context.Context, req *pb.ConnectReque
 	}
 	defer mgr.Close()
 
-	if err := mgr.Connect(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.Connect(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ConnectResponse{}, nil
@@ -1593,7 +1593,7 @@ func (s *WifiP2pManagerServer) CreateGroup3(ctx context.Context, req *pb.CreateG
 	}
 	defer mgr.Close()
 
-	if err := mgr.CreateGroup3(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.CreateGroup3(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CreateGroup3Response{}, nil
@@ -1606,7 +1606,7 @@ func (s *WifiP2pManagerServer) CreateGroup2_1(ctx context.Context, req *pb.Creat
 	}
 	defer mgr.Close()
 
-	if err := mgr.CreateGroup2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.CreateGroup2_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CreateGroup2_1Response{}, nil
@@ -1619,7 +1619,7 @@ func (s *WifiP2pManagerServer) DiscoverPeers(ctx context.Context, req *pb.Discov
 	}
 	defer mgr.Close()
 
-	if err := mgr.DiscoverPeers(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.DiscoverPeers(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DiscoverPeersResponse{}, nil
@@ -1632,7 +1632,7 @@ func (s *WifiP2pManagerServer) DiscoverPeersOnSocialChannels(ctx context.Context
 	}
 	defer mgr.Close()
 
-	if err := mgr.DiscoverPeersOnSocialChannels(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.DiscoverPeersOnSocialChannels(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DiscoverPeersOnSocialChannelsResponse{}, nil
@@ -1645,7 +1645,7 @@ func (s *WifiP2pManagerServer) DiscoverPeersOnSpecificFrequency(ctx context.Cont
 	}
 	defer mgr.Close()
 
-	if err := mgr.DiscoverPeersOnSpecificFrequency(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.DiscoverPeersOnSpecificFrequency(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DiscoverPeersOnSpecificFrequencyResponse{}, nil
@@ -1658,7 +1658,7 @@ func (s *WifiP2pManagerServer) DiscoverServices(ctx context.Context, req *pb.Dis
 	}
 	defer mgr.Close()
 
-	if err := mgr.DiscoverServices(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.DiscoverServices(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DiscoverServicesResponse{}, nil
@@ -1671,7 +1671,7 @@ func (s *WifiP2pManagerServer) DiscoverUsdBasedServices(ctx context.Context, req
 	}
 	defer mgr.Close()
 
-	if err := mgr.DiscoverUsdBasedServices(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.DiscoverUsdBasedServices(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DiscoverUsdBasedServicesResponse{}, nil
@@ -1684,7 +1684,7 @@ func (s *WifiP2pManagerServer) Initialize(ctx context.Context, req *pb.Initializ
 	}
 	defer mgr.Close()
 
-	result, err := mgr.Initialize(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Initialize(s.Ctx.Obj, s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1791,7 +1791,7 @@ func (s *WifiP2pManagerServer) RegisterWifiP2PListener(ctx context.Context, req 
 	}
 	defer mgr.Close()
 
-	if err := mgr.RegisterWifiP2pListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RegisterWifiP2pListener(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterWifiP2PListenerResponse{}, nil
@@ -1804,7 +1804,7 @@ func (s *WifiP2pManagerServer) RemoveClient(ctx context.Context, req *pb.RemoveC
 	}
 	defer mgr.Close()
 
-	if err := mgr.RemoveClient(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RemoveClient(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveClientResponse{}, nil
@@ -1817,7 +1817,7 @@ func (s *WifiP2pManagerServer) RemoveExternalApprover(ctx context.Context, req *
 	}
 	defer mgr.Close()
 
-	if err := mgr.RemoveExternalApprover(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RemoveExternalApprover(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveExternalApproverResponse{}, nil
@@ -1830,7 +1830,7 @@ func (s *WifiP2pManagerServer) RemoveGroup(ctx context.Context, req *pb.RemoveGr
 	}
 	defer mgr.Close()
 
-	if err := mgr.RemoveGroup(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RemoveGroup(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveGroupResponse{}, nil
@@ -1843,7 +1843,7 @@ func (s *WifiP2pManagerServer) RemoveLocalService(ctx context.Context, req *pb.R
 	}
 	defer mgr.Close()
 
-	if err := mgr.RemoveLocalService(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RemoveLocalService(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveLocalServiceResponse{}, nil
@@ -1856,7 +1856,7 @@ func (s *WifiP2pManagerServer) RemoveServiceRequest(ctx context.Context, req *pb
 	}
 	defer mgr.Close()
 
-	if err := mgr.RemoveServiceRequest(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RemoveServiceRequest(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveServiceRequestResponse{}, nil
@@ -1869,7 +1869,7 @@ func (s *WifiP2pManagerServer) RequestConnectionInfo(ctx context.Context, req *p
 	}
 	defer mgr.Close()
 
-	if err := mgr.RequestConnectionInfo(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RequestConnectionInfo(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestConnectionInfoResponse{}, nil
@@ -1882,7 +1882,7 @@ func (s *WifiP2pManagerServer) RequestDeviceInfo(ctx context.Context, req *pb.Re
 	}
 	defer mgr.Close()
 
-	if err := mgr.RequestDeviceInfo(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RequestDeviceInfo(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestDeviceInfoResponse{}, nil
@@ -1895,7 +1895,7 @@ func (s *WifiP2pManagerServer) RequestDiscoveryState(ctx context.Context, req *p
 	}
 	defer mgr.Close()
 
-	if err := mgr.RequestDiscoveryState(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RequestDiscoveryState(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestDiscoveryStateResponse{}, nil
@@ -1908,7 +1908,7 @@ func (s *WifiP2pManagerServer) RequestGroupInfo(ctx context.Context, req *pb.Req
 	}
 	defer mgr.Close()
 
-	if err := mgr.RequestGroupInfo(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RequestGroupInfo(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestGroupInfoResponse{}, nil
@@ -1921,7 +1921,7 @@ func (s *WifiP2pManagerServer) RequestNetworkInfo(ctx context.Context, req *pb.R
 	}
 	defer mgr.Close()
 
-	if err := mgr.RequestNetworkInfo(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RequestNetworkInfo(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestNetworkInfoResponse{}, nil
@@ -1934,7 +1934,7 @@ func (s *WifiP2pManagerServer) RequestP2PState(ctx context.Context, req *pb.Requ
 	}
 	defer mgr.Close()
 
-	if err := mgr.RequestP2pState(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RequestP2pState(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestP2PStateResponse{}, nil
@@ -1947,7 +1947,7 @@ func (s *WifiP2pManagerServer) RequestPeers(ctx context.Context, req *pb.Request
 	}
 	defer mgr.Close()
 
-	if err := mgr.RequestPeers(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RequestPeers(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestPeersResponse{}, nil
@@ -1960,7 +1960,7 @@ func (s *WifiP2pManagerServer) SetConnectionRequestResult4(ctx context.Context, 
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetConnectionRequestResult4(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetConnectionRequestResult4(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetConnectionRequestResult4Response{}, nil
@@ -1973,7 +1973,7 @@ func (s *WifiP2pManagerServer) SetConnectionRequestResult5_1(ctx context.Context
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetConnectionRequestResult5_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), req.GetArg3(), s.Handles.Get(req.GetArg4(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetConnectionRequestResult5_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), req.GetArg3(), s.Handles.Borrow(req.GetArg4(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetConnectionRequestResult5_1Response{}, nil
@@ -1986,7 +1986,7 @@ func (s *WifiP2pManagerServer) SetDnsSdResponseListeners(ctx context.Context, re
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetDnsSdResponseListeners(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetDnsSdResponseListeners(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetDnsSdResponseListenersResponse{}, nil
@@ -1999,7 +1999,7 @@ func (s *WifiP2pManagerServer) SetServiceResponseListener(ctx context.Context, r
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetServiceResponseListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetServiceResponseListener(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetServiceResponseListenerResponse{}, nil
@@ -2012,7 +2012,7 @@ func (s *WifiP2pManagerServer) SetUpnpServiceResponseListener(ctx context.Contex
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetUpnpServiceResponseListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetUpnpServiceResponseListener(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetUpnpServiceResponseListenerResponse{}, nil
@@ -2025,7 +2025,7 @@ func (s *WifiP2pManagerServer) SetWfdInfo(ctx context.Context, req *pb.SetWfdInf
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetWfdInfo(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetWfdInfo(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetWfdInfoResponse{}, nil
@@ -2038,7 +2038,7 @@ func (s *WifiP2pManagerServer) StartListening(ctx context.Context, req *pb.Start
 	}
 	defer mgr.Close()
 
-	if err := mgr.StartListening(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.StartListening(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartListeningResponse{}, nil
@@ -2051,7 +2051,7 @@ func (s *WifiP2pManagerServer) StartPeerDiscovery(ctx context.Context, req *pb.S
 	}
 	defer mgr.Close()
 
-	if err := mgr.StartPeerDiscovery(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.StartPeerDiscovery(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartPeerDiscoveryResponse{}, nil
@@ -2064,7 +2064,7 @@ func (s *WifiP2pManagerServer) StartUsdBasedLocalServiceAdvertisement(ctx contex
 	}
 	defer mgr.Close()
 
-	if err := mgr.StartUsdBasedLocalServiceAdvertisement(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.StartUsdBasedLocalServiceAdvertisement(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartUsdBasedLocalServiceAdvertisementResponse{}, nil
@@ -2077,7 +2077,7 @@ func (s *WifiP2pManagerServer) StopListening(ctx context.Context, req *pb.StopLi
 	}
 	defer mgr.Close()
 
-	if err := mgr.StopListening(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.StopListening(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StopListeningResponse{}, nil
@@ -2090,7 +2090,7 @@ func (s *WifiP2pManagerServer) StopPeerDiscovery(ctx context.Context, req *pb.St
 	}
 	defer mgr.Close()
 
-	if err := mgr.StopPeerDiscovery(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.StopPeerDiscovery(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StopPeerDiscoveryResponse{}, nil
@@ -2103,7 +2103,7 @@ func (s *WifiP2pManagerServer) UnregisterWifiP2PListener(ctx context.Context, re
 	}
 	defer mgr.Close()
 
-	if err := mgr.UnregisterWifiP2pListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.UnregisterWifiP2pListener(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterWifiP2PListenerResponse{}, nil

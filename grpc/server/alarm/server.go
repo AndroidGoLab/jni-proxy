@@ -43,7 +43,7 @@ func (s *ManagerServer) Cancel1(ctx context.Context, req *pb.Cancel1Request) (*p
 	}
 	defer mgr.Close()
 
-	if err := mgr.Cancel1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.Cancel1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Cancel1Response{}, nil
@@ -56,7 +56,7 @@ func (s *ManagerServer) Cancel1_1(ctx context.Context, req *pb.Cancel1_1Request)
 	}
 	defer mgr.Close()
 
-	if err := mgr.Cancel1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.Cancel1_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Cancel1_1Response{}, nil
@@ -105,7 +105,7 @@ func (s *ManagerServer) Set(ctx context.Context, req *pb.SetRequest) (*pb.SetRes
 	}
 	defer mgr.Close()
 
-	if err := mgr.Set(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.Set(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetResponse{}, nil
@@ -118,7 +118,7 @@ func (s *ManagerServer) SetAlarmClock(ctx context.Context, req *pb.SetAlarmClock
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetAlarmClock(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetAlarmClock(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetAlarmClockResponse{}, nil
@@ -131,7 +131,7 @@ func (s *ManagerServer) SetAndAllowWhileIdle(ctx context.Context, req *pb.SetAnd
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetAndAllowWhileIdle(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetAndAllowWhileIdle(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetAndAllowWhileIdleResponse{}, nil
@@ -144,7 +144,7 @@ func (s *ManagerServer) SetExact(ctx context.Context, req *pb.SetExactRequest) (
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetExact(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetExact(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetExactResponse{}, nil
@@ -157,7 +157,7 @@ func (s *ManagerServer) SetExactAndAllowWhileIdle(ctx context.Context, req *pb.S
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetExactAndAllowWhileIdle(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetExactAndAllowWhileIdle(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetExactAndAllowWhileIdleResponse{}, nil
@@ -170,7 +170,7 @@ func (s *ManagerServer) SetInexactRepeating(ctx context.Context, req *pb.SetInex
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetInexactRepeating(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetInexactRepeating(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetInexactRepeatingResponse{}, nil
@@ -183,7 +183,7 @@ func (s *ManagerServer) SetRepeating(ctx context.Context, req *pb.SetRepeatingRe
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetRepeating(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetRepeating(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetRepeatingResponse{}, nil
@@ -222,7 +222,7 @@ func (s *ManagerServer) SetWindow4(ctx context.Context, req *pb.SetWindow4Reques
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetWindow4(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetWindow4(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Borrow(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetWindow4Response{}, nil
@@ -235,7 +235,7 @@ func (s *ManagerServer) SetWindow6_1(ctx context.Context, req *pb.SetWindow6_1Re
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetWindow6_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), s.Handles.Get(req.GetArg4(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg5(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetWindow6_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), s.Handles.Borrow(req.GetArg4(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg5(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetWindow6_1Response{}, nil

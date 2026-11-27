@@ -40,7 +40,7 @@ func (s *SwitchPreferenceServer) NewSwitchPreference(ctx context.Context, req *p
 }
 
 func (s *SwitchPreferenceServer) GetSwitchTextOff(ctx context.Context, req *pb.GetSwitchTextOffRequest) (*pb.GetSwitchTextOffResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -63,7 +63,7 @@ func (s *SwitchPreferenceServer) GetSwitchTextOff(ctx context.Context, req *pb.G
 }
 
 func (s *SwitchPreferenceServer) GetSwitchTextOn(ctx context.Context, req *pb.GetSwitchTextOnRequest) (*pb.GetSwitchTextOnResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -86,7 +86,7 @@ func (s *SwitchPreferenceServer) GetSwitchTextOn(ctx context.Context, req *pb.Ge
 }
 
 func (s *SwitchPreferenceServer) SetSwitchTextOff1(ctx context.Context, req *pb.SetSwitchTextOff1Request) (*pb.SetSwitchTextOff1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -99,7 +99,7 @@ func (s *SwitchPreferenceServer) SetSwitchTextOff1(ctx context.Context, req *pb.
 }
 
 func (s *SwitchPreferenceServer) SetSwitchTextOff1_1(ctx context.Context, req *pb.SetSwitchTextOff1_1Request) (*pb.SetSwitchTextOff1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -112,7 +112,7 @@ func (s *SwitchPreferenceServer) SetSwitchTextOff1_1(ctx context.Context, req *p
 }
 
 func (s *SwitchPreferenceServer) SetSwitchTextOn1(ctx context.Context, req *pb.SetSwitchTextOn1Request) (*pb.SetSwitchTextOn1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -125,7 +125,7 @@ func (s *SwitchPreferenceServer) SetSwitchTextOn1(ctx context.Context, req *pb.S
 }
 
 func (s *SwitchPreferenceServer) SetSwitchTextOn1_1(ctx context.Context, req *pb.SetSwitchTextOn1_1Request) (*pb.SetSwitchTextOn1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -160,13 +160,13 @@ func (s *PreferenceServer) NewPreference(ctx context.Context, req *pb.NewPrefere
 }
 
 func (s *PreferenceServer) CompareTo1(ctx context.Context, req *pb.CompareTo1Request) (*pb.CompareTo1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Preference{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.CompareTo1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.CompareTo1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -174,7 +174,7 @@ func (s *PreferenceServer) CompareTo1(ctx context.Context, req *pb.CompareTo1Req
 }
 
 func (s *PreferenceServer) GetContext(ctx context.Context, req *pb.GetContextRequest) (*pb.GetContextResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -197,7 +197,7 @@ func (s *PreferenceServer) GetContext(ctx context.Context, req *pb.GetContextReq
 }
 
 func (s *PreferenceServer) GetDependency(ctx context.Context, req *pb.GetDependencyRequest) (*pb.GetDependencyResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -211,7 +211,7 @@ func (s *PreferenceServer) GetDependency(ctx context.Context, req *pb.GetDepende
 }
 
 func (s *PreferenceServer) GetEditor(ctx context.Context, req *pb.GetEditorRequest) (*pb.GetEditorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -234,7 +234,7 @@ func (s *PreferenceServer) GetEditor(ctx context.Context, req *pb.GetEditorReque
 }
 
 func (s *PreferenceServer) GetExtras(ctx context.Context, req *pb.GetExtrasRequest) (*pb.GetExtrasResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -257,7 +257,7 @@ func (s *PreferenceServer) GetExtras(ctx context.Context, req *pb.GetExtrasReque
 }
 
 func (s *PreferenceServer) GetFragment(ctx context.Context, req *pb.GetFragmentRequest) (*pb.GetFragmentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -271,7 +271,7 @@ func (s *PreferenceServer) GetFragment(ctx context.Context, req *pb.GetFragmentR
 }
 
 func (s *PreferenceServer) GetIcon(ctx context.Context, req *pb.GetIconRequest) (*pb.GetIconResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -294,7 +294,7 @@ func (s *PreferenceServer) GetIcon(ctx context.Context, req *pb.GetIconRequest) 
 }
 
 func (s *PreferenceServer) GetIntent(ctx context.Context, req *pb.GetIntentRequest) (*pb.GetIntentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -317,7 +317,7 @@ func (s *PreferenceServer) GetIntent(ctx context.Context, req *pb.GetIntentReque
 }
 
 func (s *PreferenceServer) GetKey(ctx context.Context, req *pb.GetKeyRequest) (*pb.GetKeyResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -331,7 +331,7 @@ func (s *PreferenceServer) GetKey(ctx context.Context, req *pb.GetKeyRequest) (*
 }
 
 func (s *PreferenceServer) GetLayoutResource(ctx context.Context, req *pb.GetLayoutResourceRequest) (*pb.GetLayoutResourceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -345,7 +345,7 @@ func (s *PreferenceServer) GetLayoutResource(ctx context.Context, req *pb.GetLay
 }
 
 func (s *PreferenceServer) GetOnPreferenceChangeListener(ctx context.Context, req *pb.GetOnPreferenceChangeListenerRequest) (*pb.GetOnPreferenceChangeListenerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -368,7 +368,7 @@ func (s *PreferenceServer) GetOnPreferenceChangeListener(ctx context.Context, re
 }
 
 func (s *PreferenceServer) GetOnPreferenceClickListener(ctx context.Context, req *pb.GetOnPreferenceClickListenerRequest) (*pb.GetOnPreferenceClickListenerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -391,7 +391,7 @@ func (s *PreferenceServer) GetOnPreferenceClickListener(ctx context.Context, req
 }
 
 func (s *PreferenceServer) GetOrder(ctx context.Context, req *pb.GetOrderRequest) (*pb.GetOrderResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -405,7 +405,7 @@ func (s *PreferenceServer) GetOrder(ctx context.Context, req *pb.GetOrderRequest
 }
 
 func (s *PreferenceServer) GetParent(ctx context.Context, req *pb.GetParentRequest) (*pb.GetParentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -428,7 +428,7 @@ func (s *PreferenceServer) GetParent(ctx context.Context, req *pb.GetParentReque
 }
 
 func (s *PreferenceServer) GetPreferenceDataStore(ctx context.Context, req *pb.GetPreferenceDataStoreRequest) (*pb.GetPreferenceDataStoreResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -451,7 +451,7 @@ func (s *PreferenceServer) GetPreferenceDataStore(ctx context.Context, req *pb.G
 }
 
 func (s *PreferenceServer) GetPreferenceManager(ctx context.Context, req *pb.PreferenceGetPreferenceManagerRequest) (*pb.GetPreferenceManagerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -474,7 +474,7 @@ func (s *PreferenceServer) GetPreferenceManager(ctx context.Context, req *pb.Pre
 }
 
 func (s *PreferenceServer) GetSharedPreferences(ctx context.Context, req *pb.GetSharedPreferencesRequest) (*pb.GetSharedPreferencesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -497,7 +497,7 @@ func (s *PreferenceServer) GetSharedPreferences(ctx context.Context, req *pb.Get
 }
 
 func (s *PreferenceServer) GetShouldDisableView(ctx context.Context, req *pb.GetShouldDisableViewRequest) (*pb.GetShouldDisableViewResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -511,7 +511,7 @@ func (s *PreferenceServer) GetShouldDisableView(ctx context.Context, req *pb.Get
 }
 
 func (s *PreferenceServer) GetSummary(ctx context.Context, req *pb.GetSummaryRequest) (*pb.GetSummaryResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -534,7 +534,7 @@ func (s *PreferenceServer) GetSummary(ctx context.Context, req *pb.GetSummaryReq
 }
 
 func (s *PreferenceServer) GetTitle(ctx context.Context, req *pb.GetTitleRequest) (*pb.GetTitleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -557,7 +557,7 @@ func (s *PreferenceServer) GetTitle(ctx context.Context, req *pb.GetTitleRequest
 }
 
 func (s *PreferenceServer) GetTitleRes(ctx context.Context, req *pb.GetTitleResRequest) (*pb.GetTitleResResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -571,13 +571,13 @@ func (s *PreferenceServer) GetTitleRes(ctx context.Context, req *pb.GetTitleResR
 }
 
 func (s *PreferenceServer) GetView(ctx context.Context, req *pb.GetViewRequest) (*pb.GetViewResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Preference{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GetView(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.GetView(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -594,7 +594,7 @@ func (s *PreferenceServer) GetView(ctx context.Context, req *pb.GetViewRequest) 
 }
 
 func (s *PreferenceServer) GetWidgetLayoutResource(ctx context.Context, req *pb.GetWidgetLayoutResourceRequest) (*pb.GetWidgetLayoutResourceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -608,7 +608,7 @@ func (s *PreferenceServer) GetWidgetLayoutResource(ctx context.Context, req *pb.
 }
 
 func (s *PreferenceServer) HasKey(ctx context.Context, req *pb.HasKeyRequest) (*pb.HasKeyResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -622,7 +622,7 @@ func (s *PreferenceServer) HasKey(ctx context.Context, req *pb.HasKeyRequest) (*
 }
 
 func (s *PreferenceServer) IsEnabled(ctx context.Context, req *pb.IsEnabledRequest) (*pb.IsEnabledResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -636,7 +636,7 @@ func (s *PreferenceServer) IsEnabled(ctx context.Context, req *pb.IsEnabledReque
 }
 
 func (s *PreferenceServer) IsIconSpaceReserved(ctx context.Context, req *pb.IsIconSpaceReservedRequest) (*pb.IsIconSpaceReservedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -650,7 +650,7 @@ func (s *PreferenceServer) IsIconSpaceReserved(ctx context.Context, req *pb.IsIc
 }
 
 func (s *PreferenceServer) IsPersistent(ctx context.Context, req *pb.IsPersistentRequest) (*pb.IsPersistentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -664,7 +664,7 @@ func (s *PreferenceServer) IsPersistent(ctx context.Context, req *pb.IsPersisten
 }
 
 func (s *PreferenceServer) IsRecycleEnabled(ctx context.Context, req *pb.IsRecycleEnabledRequest) (*pb.IsRecycleEnabledResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -678,7 +678,7 @@ func (s *PreferenceServer) IsRecycleEnabled(ctx context.Context, req *pb.IsRecyc
 }
 
 func (s *PreferenceServer) IsSelectable(ctx context.Context, req *pb.IsSelectableRequest) (*pb.IsSelectableResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -692,7 +692,7 @@ func (s *PreferenceServer) IsSelectable(ctx context.Context, req *pb.IsSelectabl
 }
 
 func (s *PreferenceServer) IsSingleLineTitle(ctx context.Context, req *pb.IsSingleLineTitleRequest) (*pb.IsSingleLineTitleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -706,7 +706,7 @@ func (s *PreferenceServer) IsSingleLineTitle(ctx context.Context, req *pb.IsSing
 }
 
 func (s *PreferenceServer) NotifyDependencyChange(ctx context.Context, req *pb.NotifyDependencyChangeRequest) (*pb.NotifyDependencyChangeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -719,33 +719,33 @@ func (s *PreferenceServer) NotifyDependencyChange(ctx context.Context, req *pb.N
 }
 
 func (s *PreferenceServer) OnDependencyChanged(ctx context.Context, req *pb.OnDependencyChangedRequest) (*pb.OnDependencyChangedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Preference{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnDependencyChanged(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.OnDependencyChanged(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnDependencyChangedResponse{}, nil
 }
 
 func (s *PreferenceServer) OnParentChanged(ctx context.Context, req *pb.OnParentChangedRequest) (*pb.OnParentChangedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Preference{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnParentChanged(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.OnParentChanged(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnParentChangedResponse{}, nil
 }
 
 func (s *PreferenceServer) PeekExtras(ctx context.Context, req *pb.PeekExtrasRequest) (*pb.PeekExtrasResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -768,46 +768,46 @@ func (s *PreferenceServer) PeekExtras(ctx context.Context, req *pb.PeekExtrasReq
 }
 
 func (s *PreferenceServer) RestoreHierarchyState(ctx context.Context, req *pb.RestoreHierarchyStateRequest) (*pb.RestoreHierarchyStateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Preference{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.RestoreHierarchyState(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RestoreHierarchyState(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RestoreHierarchyStateResponse{}, nil
 }
 
 func (s *PreferenceServer) SaveHierarchyState(ctx context.Context, req *pb.SaveHierarchyStateRequest) (*pb.SaveHierarchyStateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Preference{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SaveHierarchyState(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SaveHierarchyState(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SaveHierarchyStateResponse{}, nil
 }
 
 func (s *PreferenceServer) SetDefaultValue(ctx context.Context, req *pb.SetDefaultValueRequest) (*pb.SetDefaultValueResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Preference{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetDefaultValue(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetDefaultValue(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetDefaultValueResponse{}, nil
 }
 
 func (s *PreferenceServer) SetDependency(ctx context.Context, req *pb.SetDependencyRequest) (*pb.SetDependencyResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -820,7 +820,7 @@ func (s *PreferenceServer) SetDependency(ctx context.Context, req *pb.SetDepende
 }
 
 func (s *PreferenceServer) SetEnabled(ctx context.Context, req *pb.SetEnabledRequest) (*pb.SetEnabledResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -833,7 +833,7 @@ func (s *PreferenceServer) SetEnabled(ctx context.Context, req *pb.SetEnabledReq
 }
 
 func (s *PreferenceServer) SetFragment(ctx context.Context, req *pb.SetFragmentRequest) (*pb.SetFragmentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -846,20 +846,20 @@ func (s *PreferenceServer) SetFragment(ctx context.Context, req *pb.SetFragmentR
 }
 
 func (s *PreferenceServer) SetIcon1(ctx context.Context, req *pb.SetIcon1Request) (*pb.SetIcon1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Preference{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetIcon1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetIcon1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetIcon1Response{}, nil
 }
 
 func (s *PreferenceServer) SetIcon1_1(ctx context.Context, req *pb.SetIcon1_1Request) (*pb.SetIcon1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -872,7 +872,7 @@ func (s *PreferenceServer) SetIcon1_1(ctx context.Context, req *pb.SetIcon1_1Req
 }
 
 func (s *PreferenceServer) SetIconSpaceReserved(ctx context.Context, req *pb.SetIconSpaceReservedRequest) (*pb.SetIconSpaceReservedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -885,20 +885,20 @@ func (s *PreferenceServer) SetIconSpaceReserved(ctx context.Context, req *pb.Set
 }
 
 func (s *PreferenceServer) SetIntent(ctx context.Context, req *pb.SetIntentRequest) (*pb.SetIntentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Preference{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetIntent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetIntent(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetIntentResponse{}, nil
 }
 
 func (s *PreferenceServer) SetKey(ctx context.Context, req *pb.SetKeyRequest) (*pb.SetKeyResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -911,7 +911,7 @@ func (s *PreferenceServer) SetKey(ctx context.Context, req *pb.SetKeyRequest) (*
 }
 
 func (s *PreferenceServer) SetLayoutResource(ctx context.Context, req *pb.SetLayoutResourceRequest) (*pb.SetLayoutResourceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -924,33 +924,33 @@ func (s *PreferenceServer) SetLayoutResource(ctx context.Context, req *pb.SetLay
 }
 
 func (s *PreferenceServer) SetOnPreferenceChangeListener(ctx context.Context, req *pb.SetOnPreferenceChangeListenerRequest) (*pb.SetOnPreferenceChangeListenerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Preference{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetOnPreferenceChangeListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetOnPreferenceChangeListener(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetOnPreferenceChangeListenerResponse{}, nil
 }
 
 func (s *PreferenceServer) SetOnPreferenceClickListener(ctx context.Context, req *pb.SetOnPreferenceClickListenerRequest) (*pb.SetOnPreferenceClickListenerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Preference{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetOnPreferenceClickListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetOnPreferenceClickListener(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetOnPreferenceClickListenerResponse{}, nil
 }
 
 func (s *PreferenceServer) SetOrder(ctx context.Context, req *pb.SetOrderRequest) (*pb.SetOrderResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -963,7 +963,7 @@ func (s *PreferenceServer) SetOrder(ctx context.Context, req *pb.SetOrderRequest
 }
 
 func (s *PreferenceServer) SetPersistent(ctx context.Context, req *pb.SetPersistentRequest) (*pb.SetPersistentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -976,20 +976,20 @@ func (s *PreferenceServer) SetPersistent(ctx context.Context, req *pb.SetPersist
 }
 
 func (s *PreferenceServer) SetPreferenceDataStore(ctx context.Context, req *pb.SetPreferenceDataStoreRequest) (*pb.SetPreferenceDataStoreResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Preference{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetPreferenceDataStore(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetPreferenceDataStore(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPreferenceDataStoreResponse{}, nil
 }
 
 func (s *PreferenceServer) SetRecycleEnabled(ctx context.Context, req *pb.SetRecycleEnabledRequest) (*pb.SetRecycleEnabledResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1002,7 +1002,7 @@ func (s *PreferenceServer) SetRecycleEnabled(ctx context.Context, req *pb.SetRec
 }
 
 func (s *PreferenceServer) SetSelectable(ctx context.Context, req *pb.SetSelectableRequest) (*pb.SetSelectableResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1015,7 +1015,7 @@ func (s *PreferenceServer) SetSelectable(ctx context.Context, req *pb.SetSelecta
 }
 
 func (s *PreferenceServer) SetShouldDisableView(ctx context.Context, req *pb.SetShouldDisableViewRequest) (*pb.SetShouldDisableViewResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1028,7 +1028,7 @@ func (s *PreferenceServer) SetShouldDisableView(ctx context.Context, req *pb.Set
 }
 
 func (s *PreferenceServer) SetSingleLineTitle(ctx context.Context, req *pb.SetSingleLineTitleRequest) (*pb.SetSingleLineTitleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1041,7 +1041,7 @@ func (s *PreferenceServer) SetSingleLineTitle(ctx context.Context, req *pb.SetSi
 }
 
 func (s *PreferenceServer) SetSummary1(ctx context.Context, req *pb.SetSummary1Request) (*pb.SetSummary1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1054,7 +1054,7 @@ func (s *PreferenceServer) SetSummary1(ctx context.Context, req *pb.SetSummary1R
 }
 
 func (s *PreferenceServer) SetSummary1_1(ctx context.Context, req *pb.SetSummary1_1Request) (*pb.SetSummary1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1067,7 +1067,7 @@ func (s *PreferenceServer) SetSummary1_1(ctx context.Context, req *pb.SetSummary
 }
 
 func (s *PreferenceServer) SetTitle1(ctx context.Context, req *pb.SetTitle1Request) (*pb.SetTitle1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1080,7 +1080,7 @@ func (s *PreferenceServer) SetTitle1(ctx context.Context, req *pb.SetTitle1Reque
 }
 
 func (s *PreferenceServer) SetTitle1_1(ctx context.Context, req *pb.SetTitle1_1Request) (*pb.SetTitle1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1093,7 +1093,7 @@ func (s *PreferenceServer) SetTitle1_1(ctx context.Context, req *pb.SetTitle1_1R
 }
 
 func (s *PreferenceServer) SetWidgetLayoutResource(ctx context.Context, req *pb.SetWidgetLayoutResourceRequest) (*pb.SetWidgetLayoutResourceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1106,7 +1106,7 @@ func (s *PreferenceServer) SetWidgetLayoutResource(ctx context.Context, req *pb.
 }
 
 func (s *PreferenceServer) ShouldCommit(ctx context.Context, req *pb.ShouldCommitRequest) (*pb.ShouldCommitResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1120,7 +1120,7 @@ func (s *PreferenceServer) ShouldCommit(ctx context.Context, req *pb.ShouldCommi
 }
 
 func (s *PreferenceServer) ShouldDisableDependents(ctx context.Context, req *pb.ShouldDisableDependentsRequest) (*pb.ShouldDisableDependentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1134,7 +1134,7 @@ func (s *PreferenceServer) ShouldDisableDependents(ctx context.Context, req *pb.
 }
 
 func (s *PreferenceServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1148,13 +1148,13 @@ func (s *PreferenceServer) ToString(ctx context.Context, req *pb.ToStringRequest
 }
 
 func (s *PreferenceServer) CompareTo1_1(ctx context.Context, req *pb.CompareTo1_1Request) (*pb.CompareTo1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Preference{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.CompareTo1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.CompareTo1_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1184,7 +1184,7 @@ func (s *RingtonePreferenceServer) NewRingtonePreference(ctx context.Context, re
 }
 
 func (s *RingtonePreferenceServer) GetRingtoneType(ctx context.Context, req *pb.GetRingtoneTypeRequest) (*pb.GetRingtoneTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1198,7 +1198,7 @@ func (s *RingtonePreferenceServer) GetRingtoneType(ctx context.Context, req *pb.
 }
 
 func (s *RingtonePreferenceServer) GetShowDefault(ctx context.Context, req *pb.GetShowDefaultRequest) (*pb.GetShowDefaultResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1212,7 +1212,7 @@ func (s *RingtonePreferenceServer) GetShowDefault(ctx context.Context, req *pb.G
 }
 
 func (s *RingtonePreferenceServer) GetShowSilent(ctx context.Context, req *pb.GetShowSilentRequest) (*pb.GetShowSilentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1226,13 +1226,13 @@ func (s *RingtonePreferenceServer) GetShowSilent(ctx context.Context, req *pb.Ge
 }
 
 func (s *RingtonePreferenceServer) OnActivityResult(ctx context.Context, req *pb.RingtonePreferenceOnActivityResultRequest) (*pb.RingtonePreferenceOnActivityResultResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.RingtonePreference{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnActivityResult(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.OnActivityResult(req.GetArg0(), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1240,7 +1240,7 @@ func (s *RingtonePreferenceServer) OnActivityResult(ctx context.Context, req *pb
 }
 
 func (s *RingtonePreferenceServer) SetRingtoneType(ctx context.Context, req *pb.SetRingtoneTypeRequest) (*pb.SetRingtoneTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1253,7 +1253,7 @@ func (s *RingtonePreferenceServer) SetRingtoneType(ctx context.Context, req *pb.
 }
 
 func (s *RingtonePreferenceServer) SetShowDefault(ctx context.Context, req *pb.SetShowDefaultRequest) (*pb.SetShowDefaultResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1266,7 +1266,7 @@ func (s *RingtonePreferenceServer) SetShowDefault(ctx context.Context, req *pb.S
 }
 
 func (s *RingtonePreferenceServer) SetShowSilent(ctx context.Context, req *pb.SetShowSilentRequest) (*pb.SetShowSilentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1301,7 +1301,7 @@ func (s *MultiSelectListPreferenceServer) NewMultiSelectListPreference(ctx conte
 }
 
 func (s *MultiSelectListPreferenceServer) FindIndexOfValue(ctx context.Context, req *pb.FindIndexOfValueRequest) (*pb.FindIndexOfValueResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1315,7 +1315,7 @@ func (s *MultiSelectListPreferenceServer) FindIndexOfValue(ctx context.Context, 
 }
 
 func (s *MultiSelectListPreferenceServer) GetEntries(ctx context.Context, req *pb.GetEntriesRequest) (*pb.GetEntriesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1338,7 +1338,7 @@ func (s *MultiSelectListPreferenceServer) GetEntries(ctx context.Context, req *p
 }
 
 func (s *MultiSelectListPreferenceServer) GetEntryValues(ctx context.Context, req *pb.GetEntryValuesRequest) (*pb.GetEntryValuesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1361,7 +1361,7 @@ func (s *MultiSelectListPreferenceServer) GetEntryValues(ctx context.Context, re
 }
 
 func (s *MultiSelectListPreferenceServer) GetValues(ctx context.Context, req *pb.GetValuesRequest) (*pb.GetValuesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1384,7 +1384,7 @@ func (s *MultiSelectListPreferenceServer) GetValues(ctx context.Context, req *pb
 }
 
 func (s *MultiSelectListPreferenceServer) SetEntries1(ctx context.Context, req *pb.SetEntries1Request) (*pb.SetEntries1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1397,20 +1397,20 @@ func (s *MultiSelectListPreferenceServer) SetEntries1(ctx context.Context, req *
 }
 
 func (s *MultiSelectListPreferenceServer) SetEntries1_1(ctx context.Context, req *pb.SetEntries1_1Request) (*pb.SetEntries1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MultiSelectListPreference{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetEntries1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetEntries1_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetEntries1_1Response{}, nil
 }
 
 func (s *MultiSelectListPreferenceServer) SetEntryValues1(ctx context.Context, req *pb.SetEntryValues1Request) (*pb.SetEntryValues1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1423,13 +1423,13 @@ func (s *MultiSelectListPreferenceServer) SetEntryValues1(ctx context.Context, r
 }
 
 func (s *MultiSelectListPreferenceServer) SetEntryValues1_1(ctx context.Context, req *pb.SetEntryValues1_1Request) (*pb.SetEntryValues1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MultiSelectListPreference{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetEntryValues1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetEntryValues1_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetEntryValues1_1Response{}, nil
@@ -1458,7 +1458,7 @@ func (s *EditTextPreferenceServer) NewEditTextPreference(ctx context.Context, re
 }
 
 func (s *EditTextPreferenceServer) GetEditText(ctx context.Context, req *pb.GetEditTextRequest) (*pb.GetEditTextResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1481,7 +1481,7 @@ func (s *EditTextPreferenceServer) GetEditText(ctx context.Context, req *pb.GetE
 }
 
 func (s *EditTextPreferenceServer) GetText(ctx context.Context, req *pb.GetTextRequest) (*pb.GetTextResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1495,7 +1495,7 @@ func (s *EditTextPreferenceServer) GetText(ctx context.Context, req *pb.GetTextR
 }
 
 func (s *EditTextPreferenceServer) SetText(ctx context.Context, req *pb.SetTextRequest) (*pb.SetTextResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1508,7 +1508,7 @@ func (s *EditTextPreferenceServer) SetText(ctx context.Context, req *pb.SetTextR
 }
 
 func (s *EditTextPreferenceServer) ShouldDisableDependents(ctx context.Context, req *pb.ShouldDisableDependentsRequest) (*pb.ShouldDisableDependentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1544,7 +1544,7 @@ func (s *ListPreferenceServer) NewListPreference(ctx context.Context, req *pb.Ne
 }
 
 func (s *ListPreferenceServer) FindIndexOfValue(ctx context.Context, req *pb.FindIndexOfValueRequest) (*pb.FindIndexOfValueResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1558,7 +1558,7 @@ func (s *ListPreferenceServer) FindIndexOfValue(ctx context.Context, req *pb.Fin
 }
 
 func (s *ListPreferenceServer) GetEntries(ctx context.Context, req *pb.GetEntriesRequest) (*pb.GetEntriesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1581,7 +1581,7 @@ func (s *ListPreferenceServer) GetEntries(ctx context.Context, req *pb.GetEntrie
 }
 
 func (s *ListPreferenceServer) GetEntry(ctx context.Context, req *pb.GetEntryRequest) (*pb.GetEntryResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1604,7 +1604,7 @@ func (s *ListPreferenceServer) GetEntry(ctx context.Context, req *pb.GetEntryReq
 }
 
 func (s *ListPreferenceServer) GetEntryValues(ctx context.Context, req *pb.GetEntryValuesRequest) (*pb.GetEntryValuesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1627,7 +1627,7 @@ func (s *ListPreferenceServer) GetEntryValues(ctx context.Context, req *pb.GetEn
 }
 
 func (s *ListPreferenceServer) GetSummary(ctx context.Context, req *pb.GetSummaryRequest) (*pb.GetSummaryResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1650,7 +1650,7 @@ func (s *ListPreferenceServer) GetSummary(ctx context.Context, req *pb.GetSummar
 }
 
 func (s *ListPreferenceServer) GetValue(ctx context.Context, req *pb.GetValueRequest) (*pb.GetValueResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1664,7 +1664,7 @@ func (s *ListPreferenceServer) GetValue(ctx context.Context, req *pb.GetValueReq
 }
 
 func (s *ListPreferenceServer) SetEntries1(ctx context.Context, req *pb.SetEntries1Request) (*pb.SetEntries1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1677,20 +1677,20 @@ func (s *ListPreferenceServer) SetEntries1(ctx context.Context, req *pb.SetEntri
 }
 
 func (s *ListPreferenceServer) SetEntries1_1(ctx context.Context, req *pb.SetEntries1_1Request) (*pb.SetEntries1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ListPreference{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetEntries1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetEntries1_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetEntries1_1Response{}, nil
 }
 
 func (s *ListPreferenceServer) SetEntryValues1(ctx context.Context, req *pb.SetEntryValues1Request) (*pb.SetEntryValues1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1703,20 +1703,20 @@ func (s *ListPreferenceServer) SetEntryValues1(ctx context.Context, req *pb.SetE
 }
 
 func (s *ListPreferenceServer) SetEntryValues1_1(ctx context.Context, req *pb.SetEntryValues1_1Request) (*pb.SetEntryValues1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ListPreference{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetEntryValues1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.SetEntryValues1_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetEntryValues1_1Response{}, nil
 }
 
 func (s *ListPreferenceServer) SetSummary(ctx context.Context, req *pb.SetSummaryRequest) (*pb.SetSummaryResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1729,7 +1729,7 @@ func (s *ListPreferenceServer) SetSummary(ctx context.Context, req *pb.SetSummar
 }
 
 func (s *ListPreferenceServer) SetValue(ctx context.Context, req *pb.SetValueRequest) (*pb.SetValueResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1742,7 +1742,7 @@ func (s *ListPreferenceServer) SetValue(ctx context.Context, req *pb.SetValueReq
 }
 
 func (s *ListPreferenceServer) SetValueIndex(ctx context.Context, req *pb.SetValueIndexRequest) (*pb.SetValueIndexResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1777,7 +1777,7 @@ func (s *CategoryServer) NewCategory(ctx context.Context, req *pb.NewCategoryReq
 }
 
 func (s *CategoryServer) IsEnabled(ctx context.Context, req *pb.IsEnabledRequest) (*pb.IsEnabledResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1791,7 +1791,7 @@ func (s *CategoryServer) IsEnabled(ctx context.Context, req *pb.IsEnabledRequest
 }
 
 func (s *CategoryServer) ShouldDisableDependents(ctx context.Context, req *pb.ShouldDisableDependentsRequest) (*pb.ShouldDisableDependentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}

@@ -40,7 +40,7 @@ func (s *ServiceServer) NewService(ctx context.Context, req *pb.NewServiceReques
 }
 
 func (s *ServiceServer) IsAlwaysOn(ctx context.Context, req *pb.IsAlwaysOnRequest) (*pb.IsAlwaysOnResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -54,7 +54,7 @@ func (s *ServiceServer) IsAlwaysOn(ctx context.Context, req *pb.IsAlwaysOnReques
 }
 
 func (s *ServiceServer) IsLockdownEnabled(ctx context.Context, req *pb.IsLockdownEnabledRequest) (*pb.IsLockdownEnabledResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -68,13 +68,13 @@ func (s *ServiceServer) IsLockdownEnabled(ctx context.Context, req *pb.IsLockdow
 }
 
 func (s *ServiceServer) OnBind(ctx context.Context, req *pb.OnBindRequest) (*pb.OnBindResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Service{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnBind(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.OnBind(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -91,7 +91,7 @@ func (s *ServiceServer) OnBind(ctx context.Context, req *pb.OnBindRequest) (*pb.
 }
 
 func (s *ServiceServer) OnRevoke(ctx context.Context, req *pb.OnRevokeRequest) (*pb.OnRevokeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -104,7 +104,7 @@ func (s *ServiceServer) OnRevoke(ctx context.Context, req *pb.OnRevokeRequest) (
 }
 
 func (s *ServiceServer) Protect1(ctx context.Context, req *pb.Protect1Request) (*pb.Protect1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -118,13 +118,13 @@ func (s *ServiceServer) Protect1(ctx context.Context, req *pb.Protect1Request) (
 }
 
 func (s *ServiceServer) Protect1_1(ctx context.Context, req *pb.Protect1_1Request) (*pb.Protect1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Service{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Protect1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Protect1_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -132,13 +132,13 @@ func (s *ServiceServer) Protect1_1(ctx context.Context, req *pb.Protect1_1Reques
 }
 
 func (s *ServiceServer) Protect1_2(ctx context.Context, req *pb.Protect1_2Request) (*pb.Protect1_2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Service{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Protect1_2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.Protect1_2(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -146,13 +146,13 @@ func (s *ServiceServer) Protect1_2(ctx context.Context, req *pb.Protect1_2Reques
 }
 
 func (s *ServiceServer) SetUnderlyingNetworks(ctx context.Context, req *pb.SetUnderlyingNetworksRequest) (*pb.SetUnderlyingNetworksResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Service{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.SetUnderlyingNetworks(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.SetUnderlyingNetworks(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -160,7 +160,7 @@ func (s *ServiceServer) SetUnderlyingNetworks(ctx context.Context, req *pb.SetUn
 }
 
 func (s *ServiceServer) Prepare(ctx context.Context, req *pb.PrepareRequest) (*pb.PrepareResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}

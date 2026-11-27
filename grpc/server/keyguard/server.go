@@ -29,7 +29,7 @@ func (s *ManagerServer) AddKeyguardLockedStateListener(ctx context.Context, req 
 	}
 	defer mgr.Close()
 
-	if err := mgr.AddKeyguardLockedStateListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.AddKeyguardLockedStateListener(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddKeyguardLockedStateListenerResponse{}, nil
@@ -65,7 +65,7 @@ func (s *ManagerServer) ExitKeyguardSecurely(ctx context.Context, req *pb.ExitKe
 	}
 	defer mgr.Close()
 
-	if err := mgr.ExitKeyguardSecurely(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.ExitKeyguardSecurely(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ExitKeyguardSecurelyResponse{}, nil
@@ -171,7 +171,7 @@ func (s *ManagerServer) RemoveKeyguardLockedStateListener(ctx context.Context, r
 	}
 	defer mgr.Close()
 
-	if err := mgr.RemoveKeyguardLockedStateListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RemoveKeyguardLockedStateListener(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveKeyguardLockedStateListenerResponse{}, nil
@@ -184,7 +184,7 @@ func (s *ManagerServer) RequestDismissKeyguard(ctx context.Context, req *pb.Requ
 	}
 	defer mgr.Close()
 
-	if err := mgr.RequestDismissKeyguard(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RequestDismissKeyguard(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestDismissKeyguardResponse{}, nil

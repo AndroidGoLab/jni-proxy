@@ -40,7 +40,7 @@ func (s *EnvironmentServer) NewEnvironment(ctx context.Context, req *pb.NewEnvir
 }
 
 func (s *EnvironmentServer) GetDataDirectory(ctx context.Context, req *pb.GetDataDirectoryRequest) (*pb.GetDataDirectoryResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -63,7 +63,7 @@ func (s *EnvironmentServer) GetDataDirectory(ctx context.Context, req *pb.GetDat
 }
 
 func (s *EnvironmentServer) GetDownloadCacheDirectory(ctx context.Context, req *pb.GetDownloadCacheDirectoryRequest) (*pb.GetDownloadCacheDirectoryResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -86,7 +86,7 @@ func (s *EnvironmentServer) GetDownloadCacheDirectory(ctx context.Context, req *
 }
 
 func (s *EnvironmentServer) GetExternalStorageDirectory(ctx context.Context, req *pb.GetExternalStorageDirectoryRequest) (*pb.GetExternalStorageDirectoryResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -109,7 +109,7 @@ func (s *EnvironmentServer) GetExternalStorageDirectory(ctx context.Context, req
 }
 
 func (s *EnvironmentServer) GetExternalStoragePublicDirectory(ctx context.Context, req *pb.GetExternalStoragePublicDirectoryRequest) (*pb.GetExternalStoragePublicDirectoryResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -132,7 +132,7 @@ func (s *EnvironmentServer) GetExternalStoragePublicDirectory(ctx context.Contex
 }
 
 func (s *EnvironmentServer) GetExternalStorageState0(ctx context.Context, req *pb.GetExternalStorageState0Request) (*pb.GetExternalStorageState0Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -146,13 +146,13 @@ func (s *EnvironmentServer) GetExternalStorageState0(ctx context.Context, req *p
 }
 
 func (s *EnvironmentServer) GetExternalStorageState1_1(ctx context.Context, req *pb.GetExternalStorageState1_1Request) (*pb.GetExternalStorageState1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Environment{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GetExternalStorageState1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.GetExternalStorageState1_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -160,7 +160,7 @@ func (s *EnvironmentServer) GetExternalStorageState1_1(ctx context.Context, req 
 }
 
 func (s *EnvironmentServer) GetRootDirectory(ctx context.Context, req *pb.GetRootDirectoryRequest) (*pb.GetRootDirectoryResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -183,7 +183,7 @@ func (s *EnvironmentServer) GetRootDirectory(ctx context.Context, req *pb.GetRoo
 }
 
 func (s *EnvironmentServer) GetStorageDirectory(ctx context.Context, req *pb.GetStorageDirectoryRequest) (*pb.GetStorageDirectoryResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -206,13 +206,13 @@ func (s *EnvironmentServer) GetStorageDirectory(ctx context.Context, req *pb.Get
 }
 
 func (s *EnvironmentServer) GetStorageState(ctx context.Context, req *pb.GetStorageStateRequest) (*pb.GetStorageStateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Environment{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GetStorageState(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.GetStorageState(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -220,7 +220,7 @@ func (s *EnvironmentServer) GetStorageState(ctx context.Context, req *pb.GetStor
 }
 
 func (s *EnvironmentServer) IsExternalStorageEmulated0(ctx context.Context, req *pb.IsExternalStorageEmulated0Request) (*pb.IsExternalStorageEmulated0Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -234,13 +234,13 @@ func (s *EnvironmentServer) IsExternalStorageEmulated0(ctx context.Context, req 
 }
 
 func (s *EnvironmentServer) IsExternalStorageEmulated1_1(ctx context.Context, req *pb.IsExternalStorageEmulated1_1Request) (*pb.IsExternalStorageEmulated1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Environment{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.IsExternalStorageEmulated1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.IsExternalStorageEmulated1_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -248,7 +248,7 @@ func (s *EnvironmentServer) IsExternalStorageEmulated1_1(ctx context.Context, re
 }
 
 func (s *EnvironmentServer) IsExternalStorageLegacy0(ctx context.Context, req *pb.IsExternalStorageLegacy0Request) (*pb.IsExternalStorageLegacy0Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -262,13 +262,13 @@ func (s *EnvironmentServer) IsExternalStorageLegacy0(ctx context.Context, req *p
 }
 
 func (s *EnvironmentServer) IsExternalStorageLegacy1_1(ctx context.Context, req *pb.IsExternalStorageLegacy1_1Request) (*pb.IsExternalStorageLegacy1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Environment{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.IsExternalStorageLegacy1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.IsExternalStorageLegacy1_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -276,7 +276,7 @@ func (s *EnvironmentServer) IsExternalStorageLegacy1_1(ctx context.Context, req 
 }
 
 func (s *EnvironmentServer) IsExternalStorageManager0(ctx context.Context, req *pb.IsExternalStorageManager0Request) (*pb.IsExternalStorageManager0Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -290,13 +290,13 @@ func (s *EnvironmentServer) IsExternalStorageManager0(ctx context.Context, req *
 }
 
 func (s *EnvironmentServer) IsExternalStorageManager1_1(ctx context.Context, req *pb.IsExternalStorageManager1_1Request) (*pb.IsExternalStorageManager1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Environment{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.IsExternalStorageManager1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.IsExternalStorageManager1_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -304,7 +304,7 @@ func (s *EnvironmentServer) IsExternalStorageManager1_1(ctx context.Context, req
 }
 
 func (s *EnvironmentServer) IsExternalStorageRemovable0(ctx context.Context, req *pb.IsExternalStorageRemovable0Request) (*pb.IsExternalStorageRemovable0Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -318,13 +318,13 @@ func (s *EnvironmentServer) IsExternalStorageRemovable0(ctx context.Context, req
 }
 
 func (s *EnvironmentServer) IsExternalStorageRemovable1_1(ctx context.Context, req *pb.IsExternalStorageRemovable1_1Request) (*pb.IsExternalStorageRemovable1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Environment{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.IsExternalStorageRemovable1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.IsExternalStorageRemovable1_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}

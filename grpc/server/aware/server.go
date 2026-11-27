@@ -188,26 +188,26 @@ func (s *IdentityChangedListenerServer) NewIdentityChangedListener(ctx context.C
 }
 
 func (s *IdentityChangedListenerServer) OnClusterIdChanged(ctx context.Context, req *pb.OnClusterIdChangedRequest) (*pb.OnClusterIdChangedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.IdentityChangedListener{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnClusterIdChanged(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.OnClusterIdChanged(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnClusterIdChangedResponse{}, nil
 }
 
 func (s *IdentityChangedListenerServer) OnIdentityChanged(ctx context.Context, req *pb.OnIdentityChangedRequest) (*pb.OnIdentityChangedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.IdentityChangedListener{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnIdentityChanged(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.OnIdentityChanged(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnIdentityChangedResponse{}, nil
@@ -221,7 +221,7 @@ type ParcelablePeerHandleServer struct {
 }
 
 func (s *ParcelablePeerHandleServer) NewParcelablePeerHandle(ctx context.Context, req *pb.NewParcelablePeerHandleRequest) (*pb.NewParcelablePeerHandleResponse, error) {
-	obj, err := jnipkg.NewParcelablePeerHandle(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	obj, err := jnipkg.NewParcelablePeerHandle(s.Ctx.VM, s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -236,7 +236,7 @@ func (s *ParcelablePeerHandleServer) NewParcelablePeerHandle(ctx context.Context
 }
 
 func (s *ParcelablePeerHandleServer) DescribeContents(ctx context.Context, req *pb.ParcelablePeerHandleDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -250,13 +250,13 @@ func (s *ParcelablePeerHandleServer) DescribeContents(ctx context.Context, req *
 }
 
 func (s *ParcelablePeerHandleServer) WriteToParcel(ctx context.Context, req *pb.ParcelablePeerHandleWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ParcelablePeerHandle{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -285,7 +285,7 @@ func (s *ResourcesServer) NewResources(ctx context.Context, req *pb.NewResources
 }
 
 func (s *ResourcesServer) DescribeContents(ctx context.Context, req *pb.ResourcesDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -299,7 +299,7 @@ func (s *ResourcesServer) DescribeContents(ctx context.Context, req *pb.Resource
 }
 
 func (s *ResourcesServer) GetAvailableDataPathsCount(ctx context.Context, req *pb.GetAvailableDataPathsCountRequest) (*pb.GetAvailableDataPathsCountResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -313,7 +313,7 @@ func (s *ResourcesServer) GetAvailableDataPathsCount(ctx context.Context, req *p
 }
 
 func (s *ResourcesServer) GetAvailablePublishSessionsCount(ctx context.Context, req *pb.GetAvailablePublishSessionsCountRequest) (*pb.GetAvailablePublishSessionsCountResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -327,7 +327,7 @@ func (s *ResourcesServer) GetAvailablePublishSessionsCount(ctx context.Context, 
 }
 
 func (s *ResourcesServer) GetAvailableSubscribeSessionsCount(ctx context.Context, req *pb.GetAvailableSubscribeSessionsCountRequest) (*pb.GetAvailableSubscribeSessionsCountResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -341,13 +341,13 @@ func (s *ResourcesServer) GetAvailableSubscribeSessionsCount(ctx context.Context
 }
 
 func (s *ResourcesServer) WriteToParcel(ctx context.Context, req *pb.ResourcesWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Resources{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -376,46 +376,46 @@ func (s *DiscoverySessionCallbackServer) NewDiscoverySessionCallback(ctx context
 }
 
 func (s *DiscoverySessionCallbackServer) OnBootstrappingFailed(ctx context.Context, req *pb.OnBootstrappingFailedRequest) (*pb.OnBootstrappingFailedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DiscoverySessionCallback{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnBootstrappingFailed(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.OnBootstrappingFailed(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnBootstrappingFailedResponse{}, nil
 }
 
 func (s *DiscoverySessionCallbackServer) OnBootstrappingSucceeded(ctx context.Context, req *pb.OnBootstrappingSucceededRequest) (*pb.OnBootstrappingSucceededResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DiscoverySessionCallback{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnBootstrappingSucceeded(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.OnBootstrappingSucceeded(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnBootstrappingSucceededResponse{}, nil
 }
 
 func (s *DiscoverySessionCallbackServer) OnMessageReceived(ctx context.Context, req *pb.OnMessageReceivedRequest) (*pb.OnMessageReceivedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DiscoverySessionCallback{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnMessageReceived(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.OnMessageReceived(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnMessageReceivedResponse{}, nil
 }
 
 func (s *DiscoverySessionCallbackServer) OnMessageSendFailed(ctx context.Context, req *pb.OnMessageSendFailedRequest) (*pb.OnMessageSendFailedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -428,7 +428,7 @@ func (s *DiscoverySessionCallbackServer) OnMessageSendFailed(ctx context.Context
 }
 
 func (s *DiscoverySessionCallbackServer) OnMessageSendSucceeded(ctx context.Context, req *pb.OnMessageSendSucceededRequest) (*pb.OnMessageSendSucceededResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -441,124 +441,124 @@ func (s *DiscoverySessionCallbackServer) OnMessageSendSucceeded(ctx context.Cont
 }
 
 func (s *DiscoverySessionCallbackServer) OnPairingSetupFailed(ctx context.Context, req *pb.OnPairingSetupFailedRequest) (*pb.OnPairingSetupFailedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DiscoverySessionCallback{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnPairingSetupFailed(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.OnPairingSetupFailed(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnPairingSetupFailedResponse{}, nil
 }
 
 func (s *DiscoverySessionCallbackServer) OnPairingSetupRequestReceived(ctx context.Context, req *pb.OnPairingSetupRequestReceivedRequest) (*pb.OnPairingSetupRequestReceivedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DiscoverySessionCallback{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnPairingSetupRequestReceived(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.OnPairingSetupRequestReceived(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnPairingSetupRequestReceivedResponse{}, nil
 }
 
 func (s *DiscoverySessionCallbackServer) OnPairingSetupSucceeded(ctx context.Context, req *pb.OnPairingSetupSucceededRequest) (*pb.OnPairingSetupSucceededResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DiscoverySessionCallback{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnPairingSetupSucceeded(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.OnPairingSetupSucceeded(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnPairingSetupSucceededResponse{}, nil
 }
 
 func (s *DiscoverySessionCallbackServer) OnPairingVerificationFailed(ctx context.Context, req *pb.OnPairingVerificationFailedRequest) (*pb.OnPairingVerificationFailedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DiscoverySessionCallback{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnPairingVerificationFailed(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.OnPairingVerificationFailed(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnPairingVerificationFailedResponse{}, nil
 }
 
 func (s *DiscoverySessionCallbackServer) OnPairingVerificationSucceed(ctx context.Context, req *pb.OnPairingVerificationSucceedRequest) (*pb.OnPairingVerificationSucceedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DiscoverySessionCallback{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnPairingVerificationSucceed(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.OnPairingVerificationSucceed(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnPairingVerificationSucceedResponse{}, nil
 }
 
 func (s *DiscoverySessionCallbackServer) OnPublishStarted(ctx context.Context, req *pb.OnPublishStartedRequest) (*pb.OnPublishStartedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DiscoverySessionCallback{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnPublishStarted(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.OnPublishStarted(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnPublishStartedResponse{}, nil
 }
 
 func (s *DiscoverySessionCallbackServer) OnServiceDiscovered(ctx context.Context, req *pb.OnServiceDiscoveredRequest) (*pb.OnServiceDiscoveredResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DiscoverySessionCallback{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnServiceDiscovered(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.OnServiceDiscovered(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnServiceDiscoveredResponse{}, nil
 }
 
 func (s *DiscoverySessionCallbackServer) OnServiceDiscoveredWithinRange(ctx context.Context, req *pb.OnServiceDiscoveredWithinRangeRequest) (*pb.OnServiceDiscoveredWithinRangeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DiscoverySessionCallback{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnServiceDiscoveredWithinRange(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.OnServiceDiscoveredWithinRange(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnServiceDiscoveredWithinRangeResponse{}, nil
 }
 
 func (s *DiscoverySessionCallbackServer) OnServiceLost(ctx context.Context, req *pb.OnServiceLostRequest) (*pb.OnServiceLostResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DiscoverySessionCallback{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnServiceLost(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.OnServiceLost(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnServiceLostResponse{}, nil
 }
 
 func (s *DiscoverySessionCallbackServer) OnSessionConfigFailed(ctx context.Context, req *pb.OnSessionConfigFailedRequest) (*pb.OnSessionConfigFailedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -571,7 +571,7 @@ func (s *DiscoverySessionCallbackServer) OnSessionConfigFailed(ctx context.Conte
 }
 
 func (s *DiscoverySessionCallbackServer) OnSessionConfigUpdated(ctx context.Context, req *pb.OnSessionConfigUpdatedRequest) (*pb.OnSessionConfigUpdatedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -584,7 +584,7 @@ func (s *DiscoverySessionCallbackServer) OnSessionConfigUpdated(ctx context.Cont
 }
 
 func (s *DiscoverySessionCallbackServer) OnSessionTerminated(ctx context.Context, req *pb.OnSessionTerminatedRequest) (*pb.OnSessionTerminatedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -597,13 +597,13 @@ func (s *DiscoverySessionCallbackServer) OnSessionTerminated(ctx context.Context
 }
 
 func (s *DiscoverySessionCallbackServer) OnSubscribeStarted(ctx context.Context, req *pb.OnSubscribeStartedRequest) (*pb.OnSubscribeStartedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DiscoverySessionCallback{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnSubscribeStarted(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.OnSubscribeStarted(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnSubscribeStartedResponse{}, nil
@@ -632,7 +632,7 @@ func (s *AttachCallbackServer) NewAttachCallback(ctx context.Context, req *pb.Ne
 }
 
 func (s *AttachCallbackServer) OnAttachFailed(ctx context.Context, req *pb.OnAttachFailedRequest) (*pb.OnAttachFailedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -645,20 +645,20 @@ func (s *AttachCallbackServer) OnAttachFailed(ctx context.Context, req *pb.OnAtt
 }
 
 func (s *AttachCallbackServer) OnAttached(ctx context.Context, req *pb.OnAttachedRequest) (*pb.OnAttachedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AttachCallback{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnAttached(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.OnAttached(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnAttachedResponse{}, nil
 }
 
 func (s *AttachCallbackServer) OnAwareSessionTerminated(ctx context.Context, req *pb.OnAwareSessionTerminatedRequest) (*pb.OnAwareSessionTerminatedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}

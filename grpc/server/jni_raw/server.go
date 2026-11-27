@@ -21,7 +21,8 @@ import (
 // Server implements pb.JNIServiceServer.
 type Server struct {
 	pb.UnimplementedJNIServiceServer
-	VM      *jni.VM
+	// VM attaches JNI envs; *jni.VM in production.
+	VM      handlestore.EnvRunner
 	Handles *handlestore.HandleStore
 	// AppContextHandle is the HandleStore handle for the Android
 	// application Context owned by the service. GetAppContext returns
@@ -32,32 +33,40 @@ type Server struct {
 	// JNI FindClass fails (native threads use BootClassLoader which
 	// can't find APK classes).
 	AppClassLoader int64
+	// Authorizer checks each Batch operation against its own method's
+	// grant; Batch fails with FailedPrecondition when it is nil.
+	Authorizer server.Authorizer
+	// HandleStoreService runs Batch release_handle operations.
+	HandleStoreService handlepb.HandleStoreServiceServer
 }
 
 func (s *Server) withEnv(fn func(env *jni.Env) error) error {
 	return s.VM.Do(fn)
 }
 
-// getObject looks up handle for the RPC that ctx belongs to, borrowing it
-// so it stays valid until that RPC settles. Returns nil for 0 or an
-// unknown handle.
+// borrowObject looks up handle for the RPC that ctx belongs to and borrows
+// it, so the object stays valid until that RPC's scope is released even
+// if the handle is released meanwhile. Returns nil when handle is 0, when
+// no live handle has that ID (never issued, released, or owned by a
+// released scope such as an ended connection), or when the RPC's own scope
+// is already released.
 //
-// Example: initElem = s.getObject(ctx, req.GetInitElement()).
-func (s *Server) getObject(
+// Example: initElem = s.borrowObject(ctx, req.GetInitElement()).
+func (s *Server) borrowObject(
 	ctx context.Context,
 	handle int64,
 ) *jni.Object {
-	return s.Handles.Get(handle, handlestore.ScopeFrom(ctx))
+	return s.Handles.Borrow(handle, handlestore.ScopeFrom(ctx))
 }
 
-// requireObject is getObject that reports an unknown handle as NotFound.
+// requireObject is borrowObject that reports a nil result as NotFound.
 //
 // Example: obj, err := s.requireObject(ctx, req.GetObjectHandle()).
 func (s *Server) requireObject(
 	ctx context.Context,
 	handle int64,
 ) (*jni.Object, error) {
-	obj := s.getObject(ctx, handle)
+	obj := s.borrowObject(ctx, handle)
 	if obj == nil {
 		// TODO(C2-13): give handles released by their scope a distinct
 		// ErrorInfo reason so clients can tell them from never-issued ones.
@@ -148,7 +157,7 @@ func (s *Server) jvaluesFromProto(
 	vals := make([]jni.Value, len(args))
 	for i, a := range args {
 		if l, ok := a.GetValue().(*pb.JValue_L); ok {
-			vals[i] = jni.ObjectValue(s.getObject(ctx, l.L))
+			vals[i] = jni.ObjectValue(s.borrowObject(ctx, l.L))
 		} else {
 			vals[i] = jvalueFromProto(a)
 		}
@@ -181,7 +190,7 @@ func (s *Server) GetAppContext(ctx context.Context, _ *pb.GetAppContextRequest) 
 	if s.AppContextHandle == 0 {
 		return nil, status.Error(codes.FailedPrecondition, "app context not available")
 	}
-	obj := s.getObject(ctx, s.AppContextHandle)
+	obj := s.borrowObject(ctx, s.AppContextHandle)
 	if obj == nil {
 		return nil, status.Errorf(codes.NotFound, "app context handle %d not found", s.AppContextHandle)
 	}
@@ -214,7 +223,7 @@ func (s *Server) FindClass(ctx context.Context, req *pb.FindClassRequest) (*pb.F
 		}
 		env.ExceptionClear()
 
-		clObj := s.getObject(ctx, s.AppClassLoader)
+		clObj := s.borrowObject(ctx, s.AppClassLoader)
 		if clObj == nil {
 			return err
 		}
@@ -874,7 +883,7 @@ func (s *Server) PushLocalFrame(_ context.Context, req *pb.PushLocalFrameRequest
 func (s *Server) PopLocalFrame(ctx context.Context, req *pb.PopLocalFrameRequest) (*pb.PopLocalFrameResponse, error) {
 	var handle int64
 	if err := s.withEnv(func(env *jni.Env) error {
-		result := env.PopLocalFrame(s.getObject(ctx, req.GetResultHandle()))
+		result := env.PopLocalFrame(s.borrowObject(ctx, req.GetResultHandle()))
 		if result != nil {
 			handle = s.putObject(ctx, env, result)
 		}
@@ -992,7 +1001,7 @@ func (s *Server) NewObjectArray(ctx context.Context, req *pb.NewObjectArrayReque
 	if err := s.withEnv(func(env *jni.Env) error {
 		var initElem *jni.Object
 		if req.GetInitElement() != 0 {
-			initElem = s.getObject(ctx, req.GetInitElement())
+			initElem = s.borrowObject(ctx, req.GetInitElement())
 		}
 		arr, err := env.NewObjectArray(req.GetLength(), cls, initElem)
 		if err != nil {
@@ -1037,7 +1046,7 @@ func (s *Server) SetObjectArrayElement(ctx context.Context, req *pb.SetObjectArr
 		arr := (*jni.ObjectArray)(unsafe.Pointer(obj))
 		var elem *jni.Object
 		if req.GetElementHandle() != 0 {
-			elem = s.getObject(ctx, req.GetElementHandle())
+			elem = s.borrowObject(ctx, req.GetElementHandle())
 		}
 		return env.SetObjectArrayElement(arr, req.GetIndex(), elem)
 	}); err != nil {
@@ -1249,7 +1258,7 @@ func (s *Server) setFieldValue(
 	case *pb.JValue_D:
 		env.SetDoubleField(obj, fid, v.D)
 	case *pb.JValue_L:
-		env.SetObjectField(obj, fid, s.getObject(ctx, v.L))
+		env.SetObjectField(obj, fid, s.borrowObject(ctx, v.L))
 	}
 	return nil
 }
@@ -1322,7 +1331,7 @@ func (s *Server) setStaticFieldValue(
 	case *pb.JValue_D:
 		env.SetStaticDoubleField(cls, fid, v.D)
 	case *pb.JValue_L:
-		env.SetStaticObjectField(cls, fid, s.getObject(ctx, v.L))
+		env.SetStaticObjectField(cls, fid, s.borrowObject(ctx, v.L))
 	}
 	return nil
 }

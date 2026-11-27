@@ -40,7 +40,7 @@ func (s *RootElementServer) NewRootElement(ctx context.Context, req *pb.NewRootE
 }
 
 func (s *RootElementServer) GetContentHandler(ctx context.Context, req *pb.GetContentHandlerRequest) (*pb.GetContentHandlerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}

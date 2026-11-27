@@ -66,7 +66,7 @@ func (s *ConsumerIrManagerServer) Transmit(ctx context.Context, req *pb.Transmit
 	}
 	defer mgr.Close()
 
-	if err := mgr.Transmit(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.Transmit(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.TransmitResponse{}, nil

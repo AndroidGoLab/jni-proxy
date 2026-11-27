@@ -29,7 +29,7 @@ func (s *AudioManagerServer) AbandonAudioFocus(ctx context.Context, req *pb.Aban
 	}
 	defer mgr.Close()
 
-	result, err := mgr.AbandonAudioFocus(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.AbandonAudioFocus(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -43,7 +43,7 @@ func (s *AudioManagerServer) AbandonAudioFocusRequestOp(ctx context.Context, req
 	}
 	defer mgr.Close()
 
-	result, err := mgr.AbandonAudioFocusRequest(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.AbandonAudioFocusRequest(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -57,7 +57,7 @@ func (s *AudioManagerServer) AddOnCommunicationDeviceChangedListener(ctx context
 	}
 	defer mgr.Close()
 
-	if err := mgr.AddOnCommunicationDeviceChangedListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.AddOnCommunicationDeviceChangedListener(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddOnCommunicationDeviceChangedListenerResponse{}, nil
@@ -70,7 +70,7 @@ func (s *AudioManagerServer) AddOnModeChangedListener(ctx context.Context, req *
 	}
 	defer mgr.Close()
 
-	if err := mgr.AddOnModeChangedListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.AddOnModeChangedListener(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddOnModeChangedListenerResponse{}, nil
@@ -83,7 +83,7 @@ func (s *AudioManagerServer) AddOnPreferredMixerAttributesChangedListener(ctx co
 	}
 	defer mgr.Close()
 
-	if err := mgr.AddOnPreferredMixerAttributesChangedListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.AddOnPreferredMixerAttributesChangedListener(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddOnPreferredMixerAttributesChangedListenerResponse{}, nil
@@ -161,7 +161,7 @@ func (s *AudioManagerServer) ClearPreferredMixerAttributes(ctx context.Context, 
 	}
 	defer mgr.Close()
 
-	result, err := mgr.ClearPreferredMixerAttributes(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.ClearPreferredMixerAttributes(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -175,7 +175,7 @@ func (s *AudioManagerServer) DispatchMediaKeyEvent(ctx context.Context, req *pb.
 	}
 	defer mgr.Close()
 
-	if err := mgr.DispatchMediaKeyEvent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.DispatchMediaKeyEvent(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DispatchMediaKeyEventResponse{}, nil
@@ -262,7 +262,7 @@ func (s *AudioManagerServer) GetAudioDevicesForAttributes(ctx context.Context, r
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetAudioDevicesForAttributes(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.GetAudioDevicesForAttributes(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -368,7 +368,7 @@ func (s *AudioManagerServer) GetDirectProfilesForAttributes(ctx context.Context,
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetDirectProfilesForAttributes(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.GetDirectProfilesForAttributes(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -456,7 +456,7 @@ func (s *AudioManagerServer) GetPreferredMixerAttributes(ctx context.Context, re
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetPreferredMixerAttributes(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.GetPreferredMixerAttributes(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -623,7 +623,7 @@ func (s *AudioManagerServer) GetSupportedMixerAttributes(ctx context.Context, re
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetSupportedMixerAttributes(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.GetSupportedMixerAttributes(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -660,7 +660,7 @@ func (s *AudioManagerServer) GetVolumeGroupIdForAttributes(ctx context.Context, 
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetVolumeGroupIdForAttributes(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.GetVolumeGroupIdForAttributes(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -895,7 +895,7 @@ func (s *AudioManagerServer) RegisterMediaButtonEventReceiver1(ctx context.Conte
 	}
 	defer mgr.Close()
 
-	if err := mgr.RegisterMediaButtonEventReceiver1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RegisterMediaButtonEventReceiver1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterMediaButtonEventReceiver1Response{}, nil
@@ -908,7 +908,7 @@ func (s *AudioManagerServer) RegisterMediaButtonEventReceiver1_1(ctx context.Con
 	}
 	defer mgr.Close()
 
-	if err := mgr.RegisterMediaButtonEventReceiver1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RegisterMediaButtonEventReceiver1_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterMediaButtonEventReceiver1_1Response{}, nil
@@ -921,7 +921,7 @@ func (s *AudioManagerServer) RegisterRemoteControlClient(ctx context.Context, re
 	}
 	defer mgr.Close()
 
-	if err := mgr.RegisterRemoteControlClient(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RegisterRemoteControlClient(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterRemoteControlClientResponse{}, nil
@@ -934,7 +934,7 @@ func (s *AudioManagerServer) RegisterRemoteController(ctx context.Context, req *
 	}
 	defer mgr.Close()
 
-	result, err := mgr.RegisterRemoteController(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.RegisterRemoteController(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -948,7 +948,7 @@ func (s *AudioManagerServer) RemoveOnCommunicationDeviceChangedListener(ctx cont
 	}
 	defer mgr.Close()
 
-	if err := mgr.RemoveOnCommunicationDeviceChangedListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RemoveOnCommunicationDeviceChangedListener(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveOnCommunicationDeviceChangedListenerResponse{}, nil
@@ -961,7 +961,7 @@ func (s *AudioManagerServer) RemoveOnModeChangedListener(ctx context.Context, re
 	}
 	defer mgr.Close()
 
-	if err := mgr.RemoveOnModeChangedListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RemoveOnModeChangedListener(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveOnModeChangedListenerResponse{}, nil
@@ -974,7 +974,7 @@ func (s *AudioManagerServer) RemoveOnPreferredMixerAttributesChangedListener(ctx
 	}
 	defer mgr.Close()
 
-	if err := mgr.RemoveOnPreferredMixerAttributesChangedListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RemoveOnPreferredMixerAttributesChangedListener(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveOnPreferredMixerAttributesChangedListenerResponse{}, nil
@@ -987,7 +987,7 @@ func (s *AudioManagerServer) RequestAudioFocus1(ctx context.Context, req *pb.Req
 	}
 	defer mgr.Close()
 
-	result, err := mgr.RequestAudioFocus1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.RequestAudioFocus1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1001,7 +1001,7 @@ func (s *AudioManagerServer) RequestAudioFocus3_1(ctx context.Context, req *pb.R
 	}
 	defer mgr.Close()
 
-	result, err := mgr.RequestAudioFocus3_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2())
+	result, err := mgr.RequestAudioFocus3_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1054,7 +1054,7 @@ func (s *AudioManagerServer) SetCommunicationDevice(ctx context.Context, req *pb
 	}
 	defer mgr.Close()
 
-	result, err := mgr.SetCommunicationDevice(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.SetCommunicationDevice(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1121,7 +1121,7 @@ func (s *AudioManagerServer) SetPreferredMixerAttributes(ctx context.Context, re
 	}
 	defer mgr.Close()
 
-	result, err := mgr.SetPreferredMixerAttributes(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.SetPreferredMixerAttributes(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1306,7 +1306,7 @@ func (s *AudioManagerServer) UnregisterAudioDeviceCallback(ctx context.Context, 
 	}
 	defer mgr.Close()
 
-	if err := mgr.UnregisterAudioDeviceCallback(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.UnregisterAudioDeviceCallback(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterAudioDeviceCallbackResponse{}, nil
@@ -1319,7 +1319,7 @@ func (s *AudioManagerServer) UnregisterAudioPlaybackCallback(ctx context.Context
 	}
 	defer mgr.Close()
 
-	if err := mgr.UnregisterAudioPlaybackCallback(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.UnregisterAudioPlaybackCallback(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterAudioPlaybackCallbackResponse{}, nil
@@ -1332,7 +1332,7 @@ func (s *AudioManagerServer) UnregisterAudioRecordingCallback(ctx context.Contex
 	}
 	defer mgr.Close()
 
-	if err := mgr.UnregisterAudioRecordingCallback(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.UnregisterAudioRecordingCallback(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterAudioRecordingCallbackResponse{}, nil
@@ -1345,7 +1345,7 @@ func (s *AudioManagerServer) UnregisterMediaButtonEventReceiver1(ctx context.Con
 	}
 	defer mgr.Close()
 
-	if err := mgr.UnregisterMediaButtonEventReceiver1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.UnregisterMediaButtonEventReceiver1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterMediaButtonEventReceiver1Response{}, nil
@@ -1358,7 +1358,7 @@ func (s *AudioManagerServer) UnregisterMediaButtonEventReceiver1_1(ctx context.C
 	}
 	defer mgr.Close()
 
-	if err := mgr.UnregisterMediaButtonEventReceiver1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.UnregisterMediaButtonEventReceiver1_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterMediaButtonEventReceiver1_1Response{}, nil
@@ -1371,7 +1371,7 @@ func (s *AudioManagerServer) UnregisterRemoteControlClient(ctx context.Context, 
 	}
 	defer mgr.Close()
 
-	if err := mgr.UnregisterRemoteControlClient(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.UnregisterRemoteControlClient(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterRemoteControlClientResponse{}, nil
@@ -1384,7 +1384,7 @@ func (s *AudioManagerServer) UnregisterRemoteController(ctx context.Context, req
 	}
 	defer mgr.Close()
 
-	if err := mgr.UnregisterRemoteController(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.UnregisterRemoteController(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterRemoteControllerResponse{}, nil
@@ -1397,7 +1397,7 @@ func (s *AudioManagerServer) GetDirectPlaybackSupport(ctx context.Context, req *
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetDirectPlaybackSupport(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.GetDirectPlaybackSupport(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1411,7 +1411,7 @@ func (s *AudioManagerServer) GetPlaybackOffloadSupport(ctx context.Context, req 
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetPlaybackOffloadSupport(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.GetPlaybackOffloadSupport(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1439,7 +1439,7 @@ func (s *AudioManagerServer) IsOffloadedPlaybackSupported(ctx context.Context, r
 	}
 	defer mgr.Close()
 
-	result, err := mgr.IsOffloadedPlaybackSupported(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.IsOffloadedPlaybackSupported(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}

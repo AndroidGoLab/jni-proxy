@@ -33,12 +33,11 @@ func (r *recordingCleanupCaller) callCleanup(_ context.Context, _ *jni.Env, c *p
 	return nil
 }
 
-func TestCleanupPinnerPinsObjectAndObjectArgs(t *testing.T) {
+func TestCleanupPinnerBorrowsObjectAndObjectArgs(t *testing.T) {
 	obj := newTestJNIObject(1)
 	arg := newTestJNIObject(2)
 	handles := &recordingCallbackHandleStore{
-		objects:     map[int64]*jni.Object{10: obj, 20: arg},
-		nextHandles: []int64{11, 21},
+		objects: map[int64]*jni.Object{10: obj, 20: arg},
 	}
 
 	c, err := cleanupPinner{handles: handles}.cleanup(&pb.RegisterCleanupRequest{
@@ -53,10 +52,10 @@ func TestCleanupPinnerPinsObjectAndObjectArgs(t *testing.T) {
 	})
 
 	require.NoError(t, err)
-	assert.Equal(t, []int64{11, 21}, handles.putHandles)
-	// The client may now release its own handles; the pins stay.
-	delete(handles.objects, 10)
-	delete(handles.objects, 20)
+	// Borrowed by the stream, not copied: the client's later release of
+	// 10 and 20 leaves the references alive until the stream ends.
+	assert.Equal(t, []int64{10, 20}, handles.borrowed)
+	assert.Empty(t, handles.putHandles)
 	assert.Same(t, obj, c.obj)
 	require.Len(t, c.args, 3)
 	assert.Equal(t, pb.JType_VOID, c.returnType)
@@ -68,7 +67,7 @@ func TestCleanupPinnerRejectsUnknownObjectHandle(t *testing.T) {
 	_, err := cleanupPinner{handles: handles}.cleanup(&pb.RegisterCleanupRequest{ObjectHandle: 99})
 
 	require.ErrorContains(t, err, "handle 99 not found")
-	assert.Empty(t, handles.putHandles)
+	assert.Empty(t, handles.borrowed)
 }
 
 func TestCleanupPinnerRejectsUnknownArgHandle(t *testing.T) {

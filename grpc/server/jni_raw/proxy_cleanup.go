@@ -30,34 +30,39 @@ func (s scopedHandleStore) Put(
 	return s.HandleStore.Put(env, obj, s.scope)
 }
 
-// Get looks up handle on behalf of the fixed scope, borrowing it until
-// that scope ends.
+// Borrow looks up handle on behalf of the fixed scope, borrowing it until
+// that scope is released.
 //
-// Example: callbackResultFromResponse resolves a client's result handle.
-func (s scopedHandleStore) Get(handle int64) *jni.Object {
-	return s.HandleStore.Get(handle, s.scope)
+// Example: a register_cleanup target stays valid until the stream ends.
+func (s scopedHandleStore) Borrow(handle int64) *jni.Object {
+	return s.HandleStore.Borrow(handle, s.scope)
 }
 
-// cleanupHandleStore resolves client handles and pins objects with
-// references owned by the stream.
+// BorrowLocal returns a local reference to handle's object, borrowed only
+// while BorrowLocal runs.
+//
+// Example: callbackResultFromResponse converts a client's result handle.
+func (s scopedHandleStore) BorrowLocal(
+	env *jni.Env,
+	handle int64,
+) *jni.Object {
+	return s.HandleStore.BorrowLocal(env, handle, s.scope)
+}
+
+// cleanupHandleStore resolves client handles into objects the stream
+// borrows until it ends.
 //
 // Example: scopedHandleStore for the Proxy stream scope.
 type cleanupHandleStore interface {
-	// Put stores obj with a stream-owned reference and returns its handle.
-	//
-	// Example: pinning a cleanup's target object.
-	Put(
-		env *jni.Env,
-		obj *jni.Object,
-	) int64
-	// Get resolves a handle, returning nil for an unknown one.
+	// Borrow resolves a handle and borrows it for the stream, returning
+	// nil for a handle that is not live.
 	//
 	// Example: resolving RegisterCleanupRequest.object_handle.
-	Get(handle int64) *jni.Object
+	Borrow(handle int64) *jni.Object
 }
 
 // pinnedCleanup is a registered stream-end call whose object and object
-// arguments are held by stream-owned references.
+// arguments are borrowed by the stream until it ends.
 //
 // Example: SensorManager.unregisterListener(proxy) registered by a client.
 type pinnedCleanup struct {
@@ -67,26 +72,25 @@ type pinnedCleanup struct {
 	args       []jni.Value
 }
 
-// cleanupPinner pins the handles of RegisterCleanupRequests with
-// stream-owned references, so a cleanup keeps working after the client
-// releases its own handles. It is used inside one VM.Do callback.
+// cleanupPinner resolves the handles of RegisterCleanupRequests into
+// objects borrowed by the stream until it ends, so a cleanup keeps working
+// after the client releases its own handles.
 //
-// Example: cleanupPinner{env: env, handles: streamHandles}.cleanup(req).
+// Example: cleanupPinner{handles: streamHandles}.cleanup(req).
 type cleanupPinner struct {
-	env     *jni.Env
 	handles cleanupHandleStore
 }
 
-// pin resolves handle and returns a new stream-owned reference to its
-// object, or an error for an unknown handle.
+// pin resolves handle and returns its object, borrowed by the stream, or
+// an error for a handle that is not live.
 //
 // Example: p.pin(req.GetObjectHandle()).
 func (p cleanupPinner) pin(handle int64) (*jni.Object, error) {
-	obj := p.handles.Get(handle)
+	obj := p.handles.Borrow(handle)
 	if obj == nil {
 		return nil, fmt.Errorf("handle %d not found", handle)
 	}
-	return p.handles.Get(p.handles.Put(p.env, obj)), nil
+	return obj, nil
 }
 
 // cleanup validates req and pins its object and object arguments. A zero

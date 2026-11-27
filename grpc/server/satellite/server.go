@@ -27,7 +27,7 @@ func (s *ManagerServer) RegisterStateChangeListener(ctx context.Context, req *pb
 	}
 	defer mgr.Close()
 
-	if err := mgr.RegisterStateChangeListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RegisterStateChangeListener(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterStateChangeListenerResponse{}, nil
@@ -40,7 +40,7 @@ func (s *ManagerServer) UnregisterStateChangeListener(ctx context.Context, req *
 	}
 	defer mgr.Close()
 
-	if err := mgr.UnregisterStateChangeListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.UnregisterStateChangeListener(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterStateChangeListenerResponse{}, nil

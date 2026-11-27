@@ -40,7 +40,7 @@ func (s *BooleanActionServer) NewBooleanAction(ctx context.Context, req *pb.NewB
 }
 
 func (s *BooleanActionServer) GetActionType(ctx context.Context, req *pb.GetActionTypeRequest) (*pb.GetActionTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -54,7 +54,7 @@ func (s *BooleanActionServer) GetActionType(ctx context.Context, req *pb.GetActi
 }
 
 func (s *BooleanActionServer) GetNewState(ctx context.Context, req *pb.GetNewStateRequest) (*pb.GetNewStateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -90,7 +90,7 @@ func (s *FloatActionServer) NewFloatAction(ctx context.Context, req *pb.NewFloat
 }
 
 func (s *FloatActionServer) GetActionType(ctx context.Context, req *pb.GetActionTypeRequest) (*pb.GetActionTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -104,7 +104,7 @@ func (s *FloatActionServer) GetActionType(ctx context.Context, req *pb.GetAction
 }
 
 func (s *FloatActionServer) GetNewValue(ctx context.Context, req *pb.GetNewValueRequest) (*pb.GetNewValueResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -140,7 +140,7 @@ func (s *CommandActionServer) NewCommandAction(ctx context.Context, req *pb.NewC
 }
 
 func (s *CommandActionServer) GetActionType(ctx context.Context, req *pb.GetActionTypeRequest) (*pb.GetActionTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -176,7 +176,7 @@ func (s *ModeActionServer) NewModeAction(ctx context.Context, req *pb.NewModeAct
 }
 
 func (s *ModeActionServer) GetActionType(ctx context.Context, req *pb.GetActionTypeRequest) (*pb.GetActionTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -190,7 +190,7 @@ func (s *ModeActionServer) GetActionType(ctx context.Context, req *pb.GetActionT
 }
 
 func (s *ModeActionServer) GetNewMode(ctx context.Context, req *pb.GetNewModeRequest) (*pb.GetNewModeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}

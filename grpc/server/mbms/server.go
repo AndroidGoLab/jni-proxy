@@ -40,7 +40,7 @@ func (s *StreamingSessionCallbackServer) NewStreamingSessionCallback(ctx context
 }
 
 func (s *StreamingSessionCallbackServer) OnError(ctx context.Context, req *pb.OnErrorRequest) (*pb.OnErrorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -53,7 +53,7 @@ func (s *StreamingSessionCallbackServer) OnError(ctx context.Context, req *pb.On
 }
 
 func (s *StreamingSessionCallbackServer) OnMiddlewareReady(ctx context.Context, req *pb.OnMiddlewareReadyRequest) (*pb.OnMiddlewareReadyResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -88,13 +88,13 @@ func (s *DownloadProgressListenerServer) NewDownloadProgressListener(ctx context
 }
 
 func (s *DownloadProgressListenerServer) OnProgressUpdated(ctx context.Context, req *pb.OnProgressUpdatedRequest) (*pb.OnProgressUpdatedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DownloadProgressListener{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnProgressUpdated(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5()); err != nil {
+	if err := mgr.OnProgressUpdated(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnProgressUpdatedResponse{}, nil
@@ -123,13 +123,13 @@ func (s *DownloadReceiverServer) NewDownloadReceiver(ctx context.Context, req *p
 }
 
 func (s *DownloadReceiverServer) OnReceive(ctx context.Context, req *pb.OnReceiveRequest) (*pb.OnReceiveResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DownloadReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnReceive(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.OnReceive(s.Ctx.Obj, s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnReceiveResponse{}, nil
@@ -158,7 +158,7 @@ func (s *DownloadSessionCallbackServer) NewDownloadSessionCallback(ctx context.C
 }
 
 func (s *DownloadSessionCallbackServer) OnError(ctx context.Context, req *pb.OnErrorRequest) (*pb.OnErrorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -171,7 +171,7 @@ func (s *DownloadSessionCallbackServer) OnError(ctx context.Context, req *pb.OnE
 }
 
 func (s *DownloadSessionCallbackServer) OnMiddlewareReady(ctx context.Context, req *pb.OnMiddlewareReadyRequest) (*pb.OnMiddlewareReadyResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -206,13 +206,13 @@ func (s *DownloadStatusListenerServer) NewDownloadStatusListener(ctx context.Con
 }
 
 func (s *DownloadStatusListenerServer) OnStatusUpdated(ctx context.Context, req *pb.OnStatusUpdatedRequest) (*pb.OnStatusUpdatedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DownloadStatusListener{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnStatusUpdated(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
+	if err := mgr.OnStatusUpdated(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnStatusUpdatedResponse{}, nil
@@ -241,7 +241,7 @@ func (s *StreamingServiceCallbackServer) NewStreamingServiceCallback(ctx context
 }
 
 func (s *StreamingServiceCallbackServer) OnBroadcastSignalStrengthUpdated(ctx context.Context, req *pb.OnBroadcastSignalStrengthUpdatedRequest) (*pb.OnBroadcastSignalStrengthUpdatedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -254,7 +254,7 @@ func (s *StreamingServiceCallbackServer) OnBroadcastSignalStrengthUpdated(ctx co
 }
 
 func (s *StreamingServiceCallbackServer) OnError(ctx context.Context, req *pb.OnErrorRequest) (*pb.OnErrorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -267,7 +267,7 @@ func (s *StreamingServiceCallbackServer) OnError(ctx context.Context, req *pb.On
 }
 
 func (s *StreamingServiceCallbackServer) OnMediaDescriptionUpdated(ctx context.Context, req *pb.OnMediaDescriptionUpdatedRequest) (*pb.OnMediaDescriptionUpdatedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -280,7 +280,7 @@ func (s *StreamingServiceCallbackServer) OnMediaDescriptionUpdated(ctx context.C
 }
 
 func (s *StreamingServiceCallbackServer) OnStreamMethodUpdated(ctx context.Context, req *pb.OnStreamMethodUpdatedRequest) (*pb.OnStreamMethodUpdatedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -293,7 +293,7 @@ func (s *StreamingServiceCallbackServer) OnStreamMethodUpdated(ctx context.Conte
 }
 
 func (s *StreamingServiceCallbackServer) OnStreamStateUpdated(ctx context.Context, req *pb.OnStreamStateUpdatedRequest) (*pb.OnStreamStateUpdatedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
+	rawObj := s.Handles.Borrow(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}

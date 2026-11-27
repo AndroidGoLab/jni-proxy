@@ -29,7 +29,7 @@ func (s *VibratorServer) AreAllEffectsSupported(ctx context.Context, req *pb.Are
 	}
 	defer mgr.Close()
 
-	result, err := mgr.AreAllEffectsSupported(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.AreAllEffectsSupported(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -43,7 +43,7 @@ func (s *VibratorServer) AreAllPrimitivesSupported(ctx context.Context, req *pb.
 	}
 	defer mgr.Close()
 
-	result, err := mgr.AreAllPrimitivesSupported(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.AreAllPrimitivesSupported(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -57,7 +57,7 @@ func (s *VibratorServer) AreEffectsSupported(ctx context.Context, req *pb.AreEff
 	}
 	defer mgr.Close()
 
-	result, err := mgr.AreEffectsSupported(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.AreEffectsSupported(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -94,7 +94,7 @@ func (s *VibratorServer) ArePrimitivesSupported(ctx context.Context, req *pb.Are
 	}
 	defer mgr.Close()
 
-	result, err := mgr.ArePrimitivesSupported(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.ArePrimitivesSupported(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -190,7 +190,7 @@ func (s *VibratorServer) GetPrimitiveDurations(ctx context.Context, req *pb.GetP
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetPrimitiveDurations(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
+	result, err := mgr.GetPrimitiveDurations(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -269,7 +269,7 @@ func (s *VibratorServer) Vibrate1(ctx context.Context, req *pb.Vibrate1Request) 
 	}
 	defer mgr.Close()
 
-	if err := mgr.Vibrate1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.Vibrate1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Vibrate1Response{}, nil
@@ -282,7 +282,7 @@ func (s *VibratorServer) Vibrate2_1(ctx context.Context, req *pb.Vibrate2_1Reque
 	}
 	defer mgr.Close()
 
-	if err := mgr.Vibrate2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.Vibrate2_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Vibrate2_1Response{}, nil
@@ -295,7 +295,7 @@ func (s *VibratorServer) Vibrate2_2(ctx context.Context, req *pb.Vibrate2_2Reque
 	}
 	defer mgr.Close()
 
-	if err := mgr.Vibrate2_2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.Vibrate2_2(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Vibrate2_2Response{}, nil
@@ -321,7 +321,7 @@ func (s *VibratorServer) Vibrate2_4(ctx context.Context, req *pb.Vibrate2_4Reque
 	}
 	defer mgr.Close()
 
-	if err := mgr.Vibrate2_4(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.Vibrate2_4(req.GetArg0(), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Vibrate2_4Response{}, nil
@@ -334,7 +334,7 @@ func (s *VibratorServer) Vibrate2_5(ctx context.Context, req *pb.Vibrate2_5Reque
 	}
 	defer mgr.Close()
 
-	if err := mgr.Vibrate2_5(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
+	if err := mgr.Vibrate2_5(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Vibrate2_5Response{}, nil
@@ -347,7 +347,7 @@ func (s *VibratorServer) Vibrate3_6(ctx context.Context, req *pb.Vibrate3_6Reque
 	}
 	defer mgr.Close()
 
-	if err := mgr.Vibrate3_6(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.Vibrate3_6(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Borrow(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Vibrate3_6Response{}, nil

@@ -29,7 +29,7 @@ func (s *ManagerServer) AddThermalHeadroomListener1(ctx context.Context, req *pb
 	}
 	defer mgr.Close()
 
-	if err := mgr.AddThermalHeadroomListener1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.AddThermalHeadroomListener1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddThermalHeadroomListener1Response{}, nil
@@ -42,7 +42,7 @@ func (s *ManagerServer) AddThermalHeadroomListener2_1(ctx context.Context, req *
 	}
 	defer mgr.Close()
 
-	if err := mgr.AddThermalHeadroomListener2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.AddThermalHeadroomListener2_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddThermalHeadroomListener2_1Response{}, nil
@@ -55,7 +55,7 @@ func (s *ManagerServer) AddThermalStatusListener1(ctx context.Context, req *pb.A
 	}
 	defer mgr.Close()
 
-	if err := mgr.AddThermalStatusListener1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.AddThermalStatusListener1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddThermalStatusListener1Response{}, nil
@@ -68,7 +68,7 @@ func (s *ManagerServer) AddThermalStatusListener2_1(ctx context.Context, req *pb
 	}
 	defer mgr.Close()
 
-	if err := mgr.AddThermalStatusListener2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.AddThermalStatusListener2_1(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Borrow(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddThermalStatusListener2_1Response{}, nil
@@ -378,7 +378,7 @@ func (s *ManagerServer) RemoveThermalHeadroomListener(ctx context.Context, req *
 	}
 	defer mgr.Close()
 
-	if err := mgr.RemoveThermalHeadroomListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RemoveThermalHeadroomListener(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveThermalHeadroomListenerResponse{}, nil
@@ -391,7 +391,7 @@ func (s *ManagerServer) RemoveThermalStatusListener(ctx context.Context, req *pb
 	}
 	defer mgr.Close()
 
-	if err := mgr.RemoveThermalStatusListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
+	if err := mgr.RemoveThermalStatusListener(s.Handles.Borrow(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveThermalStatusListenerResponse{}, nil

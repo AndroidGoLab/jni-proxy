@@ -500,10 +500,10 @@ func buildCallArgs(params []javagen.MergedParam) (string, bool) {
 			// parameters, so the client does not need to supply a handle.
 			parts = append(parts, "s.Ctx.Obj")
 		case p.IsObject && !p.IsString:
-			// Object handles are looked up in the HandleStore on behalf
-			// of the call's scope, which borrows them until it settles.
+			// Object handles are borrowed from the HandleStore by the
+			// call's scope until it is released.
 			protoGetter := fmt.Sprintf("req.Get%s()", exportName(p.GoName))
-			parts = append(parts, fmt.Sprintf("s.Handles.Get(%s, handlestore.ScopeFrom(ctx))", protoGetter))
+			parts = append(parts, fmt.Sprintf("s.Handles.Borrow(%s, handlestore.ScopeFrom(ctx))", protoGetter))
 			needsHandles = true
 		default:
 			// Strings, bools, and primitives use the proto getter.
