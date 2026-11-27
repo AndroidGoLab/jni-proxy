@@ -6,9 +6,9 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/AndroidGoLab/jni/tools/pkg/javagen"
 	"github.com/AndroidGoLab/jni-proxy/tools/pkg/protogen"
 	"github.com/AndroidGoLab/jni-proxy/tools/pkg/protoscan"
+	"github.com/AndroidGoLab/jni/tools/pkg/javagen"
 )
 
 // GenerateClient loads a Java API spec and overlay, merges them, builds client

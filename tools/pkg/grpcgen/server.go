@@ -6,9 +6,9 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/AndroidGoLab/jni/tools/pkg/javagen"
 	"github.com/AndroidGoLab/jni-proxy/tools/pkg/protogen"
 	"github.com/AndroidGoLab/jni-proxy/tools/pkg/protoscan"
+	"github.com/AndroidGoLab/jni/tools/pkg/javagen"
 )
 
 // GenerateServer loads a Java API spec and overlay, merges them, builds server
@@ -665,7 +665,6 @@ func protoCamelCase(s string) string {
 	}
 	return buf.String()
 }
-
 
 // isExported reports whether a Go name is exported (starts with uppercase).
 func isExported(name string) bool {

@@ -6,10 +6,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/AndroidGoLab/jni/spec"
-	"github.com/AndroidGoLab/jni/tools/pkg/javagen"
 	"github.com/AndroidGoLab/jni-proxy/tools/pkg/protogen"
 	"github.com/AndroidGoLab/jni-proxy/tools/pkg/protoscan"
+	"github.com/AndroidGoLab/jni/spec"
+	"github.com/AndroidGoLab/jni/tools/pkg/javagen"
 )
 
 func emptyGoNames() protoscan.GoNames {

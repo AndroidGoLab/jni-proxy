@@ -6,9 +6,9 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/AndroidGoLab/jni-proxy/tools/pkg/protogen"
 	"github.com/AndroidGoLab/jni/spec"
 	"github.com/AndroidGoLab/jni/tools/pkg/javagen"
-	"github.com/AndroidGoLab/jni-proxy/tools/pkg/protogen"
 )
 
 // loadSpec reads a spec YAML from the embedded spec.Java filesystem.
@@ -554,10 +554,10 @@ func TestBuildServerMethod_ObjectNoError(t *testing.T) {
 	}
 	sm := buildServerMethod(
 		m,
-		map[string]bool{},            // no data classes
-		map[string]string{},           // no java->data class mapping
+		map[string]bool{},                  // no data classes
+		map[string]string{},                // no java->data class mapping
 		map[string][]javagen.MergedField{}, // no data class fields
-		map[string]rpcInfo{},          // no proto RPC lookup
+		map[string]rpcInfo{},               // no proto RPC lookup
 		"TestService",
 		emptyGoNames(),
 	)
