@@ -85,6 +85,32 @@ func mustBatchRoutes() map[protoreflect.FieldNumber]batchRoute {
 	return routes
 }
 
+// batchMethod is a unary method an operation can name, found by its
+// request type, plus whether a BatchOperation field already maps to it.
+//
+// Example: methods[CallMethodRequest] holds CallMethod's route.
+type batchMethod struct {
+	// route is the method's route, without its result field yet.
+	route batchRoute
+	// desc is the method's descriptor.
+	desc protoreflect.MethodDescriptor
+	// mapped is set once a BatchOperation field maps to the method.
+	mapped bool
+}
+
+// batchServiceSource pairs a service's file descriptor with its generated
+// grpc.ServiceDesc and the server that runs its handlers.
+//
+// Example: {pb.File_proto_jni_raw_jni_raw_proto, &pb.JNIService_ServiceDesc, batchServiceJNI}.
+type batchServiceSource struct {
+	// file holds the service's proto descriptor.
+	file protoreflect.FileDescriptor
+	// desc is the generated service description with the handlers.
+	desc *grpc.ServiceDesc
+	// service selects the server the handlers run on.
+	service batchService
+}
+
 // buildBatchRoutes pairs every BatchOperation field with the one unary
 // method of JNIService or HandleStoreService taking that field's message,
 // and with the BatchResult field of the same name holding that method's
@@ -93,59 +119,82 @@ func mustBatchRoutes() map[protoreflect.FieldNumber]batchRoute {
 //
 // Example: routes, err := buildBatchRoutes().
 func buildBatchRoutes() (map[protoreflect.FieldNumber]batchRoute, error) {
-	type method struct {
-		route  batchRoute
-		desc   protoreflect.MethodDescriptor
-		mapped bool
-	}
-	byInput := map[protoreflect.FullName]*method{}
-	services := []struct {
-		file    protoreflect.FileDescriptor
-		desc    *grpc.ServiceDesc
-		service batchService
-	}{
+	methods := map[protoreflect.FullName]*batchMethod{}
+	for _, src := range []batchServiceSource{
 		{pb.File_proto_jni_raw_jni_raw_proto, &pb.JNIService_ServiceDesc, batchServiceJNI},
 		{handlepb.File_proto_handlestore_handlestore_proto, &handlepb.HandleStoreService_ServiceDesc, batchServiceHandleStore},
-	}
-	for _, svc := range services {
-		handlers := make(map[string]grpc.MethodHandler, len(svc.desc.Methods))
-		for _, m := range svc.desc.Methods {
-			handlers[m.MethodName] = m.Handler
-		}
-		sd := svc.file.Services().ByName(protoreflect.FullName(svc.desc.ServiceName).Name())
-		if sd == nil {
-			return nil, fmt.Errorf("service %s has no descriptor", svc.desc.ServiceName)
-		}
-		for i := range sd.Methods().Len() {
-			md := sd.Methods().Get(i)
-			if md.IsStreamingClient() || md.IsStreamingServer() ||
-				"/"+svc.desc.ServiceName+"/"+string(md.Name()) == pb.JNIService_Batch_FullMethodName {
-				continue
-			}
-			handler, ok := handlers[string(md.Name())]
-			if !ok {
-				return nil, fmt.Errorf("%s has no generated handler", md.FullName())
-			}
-			if _, dup := byInput[md.Input().FullName()]; dup {
-				return nil, fmt.Errorf("%s shares its request type with another method", md.FullName())
-			}
-			byInput[md.Input().FullName()] = &method{
-				route: batchRoute{
-					fullMethod: "/" + svc.desc.ServiceName + "/" + string(md.Name()),
-					service:    svc.service,
-					handler:    handler,
-				},
-				desc: md,
-			}
+	} {
+		if err := indexUnaryMethods(methods, src); err != nil {
+			return nil, err
 		}
 	}
+	routes, err := mapBatchFields(methods)
+	if err != nil {
+		return nil, err
+	}
+	for _, m := range methods {
+		if !m.mapped {
+			return nil, fmt.Errorf("%s has no batch operation", m.desc.FullName())
+		}
+	}
+	return routes, nil
+}
 
+// indexUnaryMethods adds src's unary methods, except Batch, to methods,
+// keyed by request type, with their generated handlers.
+//
+// Example: indexUnaryMethods(methods, jniServiceSource).
+func indexUnaryMethods(
+	methods map[protoreflect.FullName]*batchMethod,
+	src batchServiceSource,
+) error {
+	handlers := make(map[string]grpc.MethodHandler, len(src.desc.Methods))
+	for _, m := range src.desc.Methods {
+		handlers[m.MethodName] = m.Handler
+	}
+	sd := src.file.Services().ByName(protoreflect.FullName(src.desc.ServiceName).Name())
+	if sd == nil {
+		return fmt.Errorf("service %s has no descriptor", src.desc.ServiceName)
+	}
+	for i := range sd.Methods().Len() {
+		md := sd.Methods().Get(i)
+		fullMethod := "/" + src.desc.ServiceName + "/" + string(md.Name())
+		if md.IsStreamingClient() || md.IsStreamingServer() || fullMethod == pb.JNIService_Batch_FullMethodName {
+			continue
+		}
+		handler, ok := handlers[string(md.Name())]
+		if !ok {
+			return fmt.Errorf("%s has no generated handler", md.FullName())
+		}
+		if _, dup := methods[md.Input().FullName()]; dup {
+			return fmt.Errorf("%s shares its request type with another method", md.FullName())
+		}
+		methods[md.Input().FullName()] = &batchMethod{
+			route: batchRoute{
+				fullMethod: fullMethod,
+				service:    src.service,
+				handler:    handler,
+			},
+			desc: md,
+		}
+	}
+	return nil
+}
+
+// mapBatchFields maps each BatchOperation field to the method taking its
+// message and to the BatchResult field of the same name, marking each
+// method it uses as mapped.
+//
+// Example: routes, err := mapBatchFields(methods).
+func mapBatchFields(
+	methods map[protoreflect.FullName]*batchMethod,
+) (map[protoreflect.FieldNumber]batchRoute, error) {
 	resultFields := (&pb.BatchResult{}).ProtoReflect().Descriptor().Fields()
 	opFields := batchOperationOneof.Fields()
 	routes := make(map[protoreflect.FieldNumber]batchRoute, opFields.Len())
 	for i := range opFields.Len() {
 		f := opFields.Get(i)
-		m, ok := byInput[f.Message().FullName()]
+		m, ok := methods[f.Message().FullName()]
 		if !ok {
 			return nil, fmt.Errorf("operation %s takes %s, which no unary method takes", f.Name(), f.Message().FullName())
 		}
@@ -160,11 +209,6 @@ func buildBatchRoutes() (map[protoreflect.FieldNumber]batchRoute, error) {
 		route := m.route
 		route.resultField = rf
 		routes[f.Number()] = route
-	}
-	for _, m := range byInput {
-		if !m.mapped {
-			return nil, fmt.Errorf("%s has no batch operation", m.desc.FullName())
-		}
 	}
 	return routes, nil
 }

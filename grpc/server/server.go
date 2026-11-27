@@ -359,7 +359,13 @@ import (
 // The handles parameter provides the shared object handle store for services
 // that pass JNI object references over gRPC. HandleStoreService is not
 // among them: the caller registers the one instance jni_raw's Batch shares.
-func RegisterAll(s grpc.ServiceRegistrar, ctx *app.Context, handles *handlestore.HandleStore) {
+//
+// Example: server.RegisterAll(grpcServer, appCtx, handles).
+func RegisterAll(
+	s grpc.ServiceRegistrar,
+	ctx *app.Context,
+	handles *handlestore.HandleStore,
+) {
 	accessibilitypb.RegisterWindowInfoServiceServer(s, &accessibilityserver.WindowInfoServer{Ctx: ctx, Handles: handles})
 	accessibilitypb.RegisterRecordServiceServer(s, &accessibilityserver.RecordServer{Ctx: ctx, Handles: handles})
 	accessibilitypb.RegisterEventServiceServer(s, &accessibilityserver.EventServer{Ctx: ctx, Handles: handles})

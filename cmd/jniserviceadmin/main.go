@@ -7,8 +7,8 @@ import (
 	"strings"
 	"text/tabwriter"
 
-	"github.com/spf13/cobra"
 	"github.com/AndroidGoLab/jni-proxy/grpc/server/acl"
+	"github.com/spf13/cobra"
 )
 
 var (
@@ -120,7 +120,7 @@ var grantsApproveCmd = &cobra.Command{
 		"operation inside a batch is checked against its own method's grant\n" +
 		"(e.g. /jni_raw.JNIService/CallMethod, /handlestore.HandleStoreService/ReleaseHandle),\n" +
 		"so a client needs both.",
-	Args:  cobra.ExactArgs(2),
+	Args: cobra.ExactArgs(2),
 	RunE: func(_ *cobra.Command, args []string) error {
 		clientID := args[0]
 		pattern := args[1]
