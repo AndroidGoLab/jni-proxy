@@ -40,39 +40,39 @@ func (s *AgentHelperServer) NewAgentHelper(ctx context.Context, req *pb.NewAgent
 }
 
 func (s *AgentHelperServer) AddHelper(ctx context.Context, req *pb.AddHelperRequest) (*pb.AddHelperResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AgentHelper{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.AddHelper(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.AddHelper(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddHelperResponse{}, nil
 }
 
 func (s *AgentHelperServer) OnBackup(ctx context.Context, req *pb.OnBackupRequest) (*pb.OnBackupResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AgentHelper{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnBackup(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.OnBackup(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnBackupResponse{}, nil
 }
 
 func (s *AgentHelperServer) OnRestore(ctx context.Context, req *pb.OnRestoreRequest) (*pb.OnRestoreResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AgentHelper{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnRestore(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.OnRestore(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnRestoreResponse{}, nil
@@ -101,7 +101,7 @@ func (s *ManagerServer) NewManager(ctx context.Context, req *pb.NewManagerReques
 }
 
 func (s *ManagerServer) DataChanged0(ctx context.Context, req *pb.DataChanged0Request) (*pb.DataChanged0Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -114,7 +114,7 @@ func (s *ManagerServer) DataChanged0(ctx context.Context, req *pb.DataChanged0Re
 }
 
 func (s *ManagerServer) GetUserForAncestralSerialNumber(ctx context.Context, req *pb.GetUserForAncestralSerialNumberRequest) (*pb.GetUserForAncestralSerialNumberResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -137,13 +137,13 @@ func (s *ManagerServer) GetUserForAncestralSerialNumber(ctx context.Context, req
 }
 
 func (s *ManagerServer) RequestRestore(ctx context.Context, req *pb.RequestRestoreRequest) (*pb.RequestRestoreResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Manager{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.RequestRestore(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.RequestRestore(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -151,7 +151,7 @@ func (s *ManagerServer) RequestRestore(ctx context.Context, req *pb.RequestResto
 }
 
 func (s *ManagerServer) DataChanged1_1(ctx context.Context, req *pb.DataChanged1_1Request) (*pb.DataChanged1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -171,7 +171,7 @@ type SharedPreferencesBackupHelperServer struct {
 }
 
 func (s *SharedPreferencesBackupHelperServer) NewSharedPreferencesBackupHelper(ctx context.Context, req *pb.NewSharedPreferencesBackupHelperRequest) (*pb.NewSharedPreferencesBackupHelperResponse, error) {
-	obj, err := jnipkg.NewSharedPreferencesBackupHelper(s.Ctx.VM, s.Ctx.Obj, s.Handles.Get(req.GetArg1()))
+	obj, err := jnipkg.NewSharedPreferencesBackupHelper(s.Ctx.VM, s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -186,39 +186,39 @@ func (s *SharedPreferencesBackupHelperServer) NewSharedPreferencesBackupHelper(c
 }
 
 func (s *SharedPreferencesBackupHelperServer) PerformBackup(ctx context.Context, req *pb.SharedPreferencesBackupHelperPerformBackupRequest) (*pb.PerformBackupResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SharedPreferencesBackupHelper{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.PerformBackup(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.PerformBackup(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PerformBackupResponse{}, nil
 }
 
 func (s *SharedPreferencesBackupHelperServer) RestoreEntity(ctx context.Context, req *pb.SharedPreferencesBackupHelperRestoreEntityRequest) (*pb.RestoreEntityResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SharedPreferencesBackupHelper{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.RestoreEntity(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.RestoreEntity(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RestoreEntityResponse{}, nil
 }
 
 func (s *SharedPreferencesBackupHelperServer) WriteNewStateDescription(ctx context.Context, req *pb.SharedPreferencesBackupHelperWriteNewStateDescriptionRequest) (*pb.WriteNewStateDescriptionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SharedPreferencesBackupHelper{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteNewStateDescription(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.WriteNewStateDescription(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteNewStateDescriptionResponse{}, nil
@@ -232,7 +232,7 @@ type FileBackupHelperServer struct {
 }
 
 func (s *FileBackupHelperServer) NewFileBackupHelper(ctx context.Context, req *pb.NewFileBackupHelperRequest) (*pb.NewFileBackupHelperResponse, error) {
-	obj, err := jnipkg.NewFileBackupHelper(s.Ctx.VM, s.Ctx.Obj, s.Handles.Get(req.GetArg1()))
+	obj, err := jnipkg.NewFileBackupHelper(s.Ctx.VM, s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -247,39 +247,39 @@ func (s *FileBackupHelperServer) NewFileBackupHelper(ctx context.Context, req *p
 }
 
 func (s *FileBackupHelperServer) PerformBackup(ctx context.Context, req *pb.FileBackupHelperPerformBackupRequest) (*pb.PerformBackupResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.FileBackupHelper{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.PerformBackup(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.PerformBackup(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PerformBackupResponse{}, nil
 }
 
 func (s *FileBackupHelperServer) RestoreEntity(ctx context.Context, req *pb.FileBackupHelperRestoreEntityRequest) (*pb.RestoreEntityResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.FileBackupHelper{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.RestoreEntity(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.RestoreEntity(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RestoreEntityResponse{}, nil
 }
 
 func (s *FileBackupHelperServer) WriteNewStateDescription(ctx context.Context, req *pb.FileBackupHelperWriteNewStateDescriptionRequest) (*pb.WriteNewStateDescriptionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.FileBackupHelper{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteNewStateDescription(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.WriteNewStateDescription(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteNewStateDescriptionResponse{}, nil

@@ -75,7 +75,7 @@ func (s *ManagerServer) RegisterDeviceCallback(ctx context.Context, req *pb.Regi
 	}
 	defer mgr.Close()
 
-	if err := mgr.RegisterDeviceCallback(req.GetArg0(), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.RegisterDeviceCallback(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterDeviceCallbackResponse{}, nil
@@ -88,7 +88,7 @@ func (s *ManagerServer) UnregisterDeviceCallback(ctx context.Context, req *pb.Un
 	}
 	defer mgr.Close()
 
-	if err := mgr.UnregisterDeviceCallback(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.UnregisterDeviceCallback(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterDeviceCallbackResponse{}, nil

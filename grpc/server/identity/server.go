@@ -40,7 +40,7 @@ func (s *AccessControlProfileIdServer) NewAccessControlProfileId(ctx context.Con
 }
 
 func (s *AccessControlProfileIdServer) GetId(ctx context.Context, req *pb.GetIdRequest) (*pb.GetIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}

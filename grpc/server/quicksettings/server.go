@@ -40,7 +40,7 @@ func (s *TileServiceServer) NewTileService(ctx context.Context, req *pb.NewTileS
 }
 
 func (s *TileServiceServer) GetQsTile(ctx context.Context, req *pb.GetQsTileRequest) (*pb.GetQsTileResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -63,7 +63,7 @@ func (s *TileServiceServer) GetQsTile(ctx context.Context, req *pb.GetQsTileRequ
 }
 
 func (s *TileServiceServer) IsLocked(ctx context.Context, req *pb.IsLockedRequest) (*pb.IsLockedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -77,7 +77,7 @@ func (s *TileServiceServer) IsLocked(ctx context.Context, req *pb.IsLockedReques
 }
 
 func (s *TileServiceServer) IsSecure(ctx context.Context, req *pb.IsSecureRequest) (*pb.IsSecureResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -91,13 +91,13 @@ func (s *TileServiceServer) IsSecure(ctx context.Context, req *pb.IsSecureReques
 }
 
 func (s *TileServiceServer) OnBind(ctx context.Context, req *pb.OnBindRequest) (*pb.OnBindResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.TileService{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnBind(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.OnBind(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -114,7 +114,7 @@ func (s *TileServiceServer) OnBind(ctx context.Context, req *pb.OnBindRequest) (
 }
 
 func (s *TileServiceServer) OnClick(ctx context.Context, req *pb.OnClickRequest) (*pb.OnClickResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -127,7 +127,7 @@ func (s *TileServiceServer) OnClick(ctx context.Context, req *pb.OnClickRequest)
 }
 
 func (s *TileServiceServer) OnDestroy(ctx context.Context, req *pb.OnDestroyRequest) (*pb.OnDestroyResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -140,7 +140,7 @@ func (s *TileServiceServer) OnDestroy(ctx context.Context, req *pb.OnDestroyRequ
 }
 
 func (s *TileServiceServer) OnStartListening(ctx context.Context, req *pb.OnStartListeningRequest) (*pb.OnStartListeningResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -153,7 +153,7 @@ func (s *TileServiceServer) OnStartListening(ctx context.Context, req *pb.OnStar
 }
 
 func (s *TileServiceServer) OnStopListening(ctx context.Context, req *pb.OnStopListeningRequest) (*pb.OnStopListeningResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -166,7 +166,7 @@ func (s *TileServiceServer) OnStopListening(ctx context.Context, req *pb.OnStopL
 }
 
 func (s *TileServiceServer) OnTileAdded(ctx context.Context, req *pb.OnTileAddedRequest) (*pb.OnTileAddedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -179,7 +179,7 @@ func (s *TileServiceServer) OnTileAdded(ctx context.Context, req *pb.OnTileAdded
 }
 
 func (s *TileServiceServer) OnTileRemoved(ctx context.Context, req *pb.OnTileRemovedRequest) (*pb.OnTileRemovedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -192,65 +192,65 @@ func (s *TileServiceServer) OnTileRemoved(ctx context.Context, req *pb.OnTileRem
 }
 
 func (s *TileServiceServer) ShowDialog(ctx context.Context, req *pb.ShowDialogRequest) (*pb.ShowDialogResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.TileService{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.ShowDialog(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.ShowDialog(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ShowDialogResponse{}, nil
 }
 
 func (s *TileServiceServer) StartActivityAndCollapse1(ctx context.Context, req *pb.StartActivityAndCollapse1Request) (*pb.StartActivityAndCollapse1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.TileService{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.StartActivityAndCollapse1(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.StartActivityAndCollapse1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartActivityAndCollapse1Response{}, nil
 }
 
 func (s *TileServiceServer) StartActivityAndCollapse1_1(ctx context.Context, req *pb.StartActivityAndCollapse1_1Request) (*pb.StartActivityAndCollapse1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.TileService{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.StartActivityAndCollapse1_1(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.StartActivityAndCollapse1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartActivityAndCollapse1_1Response{}, nil
 }
 
 func (s *TileServiceServer) UnlockAndRun(ctx context.Context, req *pb.UnlockAndRunRequest) (*pb.UnlockAndRunResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.TileService{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.UnlockAndRun(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.UnlockAndRun(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnlockAndRunResponse{}, nil
 }
 
 func (s *TileServiceServer) RequestListeningState(ctx context.Context, req *pb.RequestListeningStateRequest) (*pb.RequestListeningStateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.TileService{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.RequestListeningState(s.Ctx.Obj, s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.RequestListeningState(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestListeningStateResponse{}, nil

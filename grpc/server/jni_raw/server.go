@@ -38,13 +38,29 @@ func (s *Server) withEnv(fn func(env *jni.Env) error) error {
 	return s.VM.Do(fn)
 }
 
-func (s *Server) getObject(handle int64) *jni.Object {
-	return s.Handles.Get(handle)
+// getObject looks up handle for the RPC that ctx belongs to, borrowing it
+// so it stays valid until that RPC settles. Returns nil for 0 or an
+// unknown handle.
+//
+// Example: initElem = s.getObject(ctx, req.GetInitElement()).
+func (s *Server) getObject(
+	ctx context.Context,
+	handle int64,
+) *jni.Object {
+	return s.Handles.Get(handle, handlestore.ScopeFrom(ctx))
 }
 
-func (s *Server) requireObject(handle int64) (*jni.Object, error) {
-	obj := s.Handles.Get(handle)
+// requireObject is getObject that reports an unknown handle as NotFound.
+//
+// Example: obj, err := s.requireObject(ctx, req.GetObjectHandle()).
+func (s *Server) requireObject(
+	ctx context.Context,
+	handle int64,
+) (*jni.Object, error) {
+	obj := s.getObject(ctx, handle)
 	if obj == nil {
+		// TODO(C2-13): give handles released by their scope a distinct
+		// ErrorInfo reason so clients can tell them from never-issued ones.
 		return nil, status.Errorf(codes.NotFound, "handle %d not found", handle)
 	}
 	return obj, nil
@@ -53,8 +69,13 @@ func (s *Server) requireObject(handle int64) (*jni.Object, error) {
 // requireClass retrieves a handle and casts it to *jni.Class.
 // The caller is responsible for ensuring the handle refers to a JNI class object.
 // Passing a non-class handle causes undefined JVM behavior.
-func (s *Server) requireClass(handle int64) (*jni.Class, error) {
-	obj, err := s.requireObject(handle)
+//
+// Example: cls, err := s.requireClass(ctx, req.GetClassHandle()).
+func (s *Server) requireClass(
+	ctx context.Context,
+	handle int64,
+) (*jni.Class, error) {
+	obj, err := s.requireObject(ctx, handle)
 	if err != nil {
 		return nil, err
 	}
@@ -62,7 +83,13 @@ func (s *Server) requireClass(handle int64) (*jni.Class, error) {
 }
 
 // putObject stores obj in the handle scope of the RPC that ctx belongs to.
-func (s *Server) putObject(ctx context.Context, env *jni.Env, obj *jni.Object) int64 {
+//
+// Example: handle = s.putObject(ctx, env, &cls.Object) in FindClass.
+func (s *Server) putObject(
+	ctx context.Context,
+	env *jni.Env,
+	obj *jni.Object,
+) int64 {
 	return s.Handles.Put(env, obj, handlestore.ScopeFrom(ctx))
 }
 
@@ -110,11 +137,18 @@ func jvalueFromProto(v *pb.JValue) jni.Value {
 	}
 }
 
-func jvaluesFromProto(args []*pb.JValue, handles *handlestore.HandleStore) []jni.Value {
+// jvaluesFromProto converts call arguments, resolving object handles for
+// the RPC that ctx belongs to.
+//
+// Example: args := s.jvaluesFromProto(ctx, req.GetArgs()) in CallMethod.
+func (s *Server) jvaluesFromProto(
+	ctx context.Context,
+	args []*pb.JValue,
+) []jni.Value {
 	vals := make([]jni.Value, len(args))
 	for i, a := range args {
 		if l, ok := a.GetValue().(*pb.JValue_L); ok {
-			vals[i] = jni.ObjectValue(handles.Get(l.L))
+			vals[i] = jni.ObjectValue(s.getObject(ctx, l.L))
 		} else {
 			vals[i] = jvalueFromProto(a)
 		}
@@ -140,11 +174,14 @@ func (s *Server) GetVersion(_ context.Context, _ *pb.GetVersionRequest) (*pb.Get
 // GetAppContext returns a fresh global reference handle for the Android
 // application Context, owned by the calling RPC's scope: it lives until the
 // caller releases it or its connection ends.
+//
+// Example: jnictl's Session.AppContext calls GetAppContext once and adopts
+// the returned handle.
 func (s *Server) GetAppContext(ctx context.Context, _ *pb.GetAppContextRequest) (*pb.GetAppContextResponse, error) {
 	if s.AppContextHandle == 0 {
 		return nil, status.Error(codes.FailedPrecondition, "app context not available")
 	}
-	obj := s.getObject(s.AppContextHandle)
+	obj := s.getObject(ctx, s.AppContextHandle)
 	if obj == nil {
 		return nil, status.Errorf(codes.NotFound, "app context handle %d not found", s.AppContextHandle)
 	}
@@ -177,7 +214,7 @@ func (s *Server) FindClass(ctx context.Context, req *pb.FindClassRequest) (*pb.F
 		}
 		env.ExceptionClear()
 
-		clObj := s.getObject(s.AppClassLoader)
+		clObj := s.getObject(ctx, s.AppClassLoader)
 		if clObj == nil {
 			return err
 		}
@@ -216,7 +253,7 @@ func (s *Server) FindClass(ctx context.Context, req *pb.FindClassRequest) (*pb.F
 }
 
 func (s *Server) GetSuperclass(ctx context.Context, req *pb.GetSuperclassRequest) (*pb.GetSuperclassResponse, error) {
-	cls, err := s.requireClass(req.GetClassHandle())
+	cls, err := s.requireClass(ctx, req.GetClassHandle())
 	if err != nil {
 		return nil, err
 	}
@@ -233,12 +270,12 @@ func (s *Server) GetSuperclass(ctx context.Context, req *pb.GetSuperclassRequest
 	return &pb.GetSuperclassResponse{ClassHandle: handle}, nil
 }
 
-func (s *Server) IsAssignableFrom(_ context.Context, req *pb.IsAssignableFromRequest) (*pb.IsAssignableFromResponse, error) {
-	c1, err := s.requireClass(req.GetClass1())
+func (s *Server) IsAssignableFrom(ctx context.Context, req *pb.IsAssignableFromRequest) (*pb.IsAssignableFromResponse, error) {
+	c1, err := s.requireClass(ctx, req.GetClass1())
 	if err != nil {
 		return nil, err
 	}
-	c2, err := s.requireClass(req.GetClass2())
+	c2, err := s.requireClass(ctx, req.GetClass2())
 	if err != nil {
 		return nil, err
 	}
@@ -255,7 +292,7 @@ func (s *Server) IsAssignableFrom(_ context.Context, req *pb.IsAssignableFromReq
 // ---- Object ----
 
 func (s *Server) AllocObject(ctx context.Context, req *pb.AllocObjectRequest) (*pb.AllocObjectResponse, error) {
-	cls, err := s.requireClass(req.GetClassHandle())
+	cls, err := s.requireClass(ctx, req.GetClassHandle())
 	if err != nil {
 		return nil, err
 	}
@@ -274,13 +311,13 @@ func (s *Server) AllocObject(ctx context.Context, req *pb.AllocObjectRequest) (*
 }
 
 func (s *Server) NewObject(ctx context.Context, req *pb.NewObjectRequest) (*pb.NewObjectResponse, error) {
-	cls, err := s.requireClass(req.GetClassHandle())
+	cls, err := s.requireClass(ctx, req.GetClassHandle())
 	if err != nil {
 		return nil, err
 	}
 	var handle int64
 	if err := s.withEnv(func(env *jni.Env) error {
-		args := jvaluesFromProto(req.GetArgs(), s.Handles)
+		args := s.jvaluesFromProto(ctx, req.GetArgs())
 		obj, err := env.NewObject(cls, methodID(req.GetMethodId()), args...)
 		if err != nil {
 			return err
@@ -294,7 +331,7 @@ func (s *Server) NewObject(ctx context.Context, req *pb.NewObjectRequest) (*pb.N
 }
 
 func (s *Server) GetObjectClass(ctx context.Context, req *pb.GetObjectClassRequest) (*pb.GetObjectClassResponse, error) {
-	obj, err := s.requireObject(req.GetObjectHandle())
+	obj, err := s.requireObject(ctx, req.GetObjectHandle())
 	if err != nil {
 		return nil, err
 	}
@@ -309,12 +346,12 @@ func (s *Server) GetObjectClass(ctx context.Context, req *pb.GetObjectClassReque
 	return &pb.GetObjectClassResponse{ClassHandle: handle}, nil
 }
 
-func (s *Server) IsInstanceOf(_ context.Context, req *pb.IsInstanceOfRequest) (*pb.IsInstanceOfResponse, error) {
-	obj, err := s.requireObject(req.GetObjectHandle())
+func (s *Server) IsInstanceOf(ctx context.Context, req *pb.IsInstanceOfRequest) (*pb.IsInstanceOfResponse, error) {
+	obj, err := s.requireObject(ctx, req.GetObjectHandle())
 	if err != nil {
 		return nil, err
 	}
-	cls, err := s.requireClass(req.GetClassHandle())
+	cls, err := s.requireClass(ctx, req.GetClassHandle())
 	if err != nil {
 		return nil, err
 	}
@@ -328,12 +365,12 @@ func (s *Server) IsInstanceOf(_ context.Context, req *pb.IsInstanceOfRequest) (*
 	return &pb.IsInstanceOfResponse{Result: result}, nil
 }
 
-func (s *Server) IsSameObject(_ context.Context, req *pb.IsSameObjectRequest) (*pb.IsSameObjectResponse, error) {
-	o1, err := s.requireObject(req.GetObject1())
+func (s *Server) IsSameObject(ctx context.Context, req *pb.IsSameObjectRequest) (*pb.IsSameObjectResponse, error) {
+	o1, err := s.requireObject(ctx, req.GetObject1())
 	if err != nil {
 		return nil, err
 	}
-	o2, err := s.requireObject(req.GetObject2())
+	o2, err := s.requireObject(ctx, req.GetObject2())
 	if err != nil {
 		return nil, err
 	}
@@ -347,8 +384,8 @@ func (s *Server) IsSameObject(_ context.Context, req *pb.IsSameObjectRequest) (*
 	return &pb.IsSameObjectResponse{Result: result}, nil
 }
 
-func (s *Server) GetObjectRefType(_ context.Context, req *pb.GetObjectRefTypeRequest) (*pb.GetObjectRefTypeResponse, error) {
-	obj, err := s.requireObject(req.GetObjectHandle())
+func (s *Server) GetObjectRefType(ctx context.Context, req *pb.GetObjectRefTypeRequest) (*pb.GetObjectRefTypeResponse, error) {
+	obj, err := s.requireObject(ctx, req.GetObjectHandle())
 	if err != nil {
 		return nil, err
 	}
@@ -386,8 +423,8 @@ func (s *Server) DeleteGlobalRef(_ context.Context, req *pb.DeleteGlobalRefReque
 
 // ---- Method/Field ID lookup ----
 
-func (s *Server) GetMethodID(_ context.Context, req *pb.GetMethodIDRequest) (*pb.GetMethodIDResponse, error) {
-	cls, err := s.requireClass(req.GetClassHandle())
+func (s *Server) GetMethodID(ctx context.Context, req *pb.GetMethodIDRequest) (*pb.GetMethodIDResponse, error) {
+	cls, err := s.requireClass(ctx, req.GetClassHandle())
 	if err != nil {
 		return nil, err
 	}
@@ -405,8 +442,8 @@ func (s *Server) GetMethodID(_ context.Context, req *pb.GetMethodIDRequest) (*pb
 	return &pb.GetMethodIDResponse{MethodId: id}, nil
 }
 
-func (s *Server) GetStaticMethodID(_ context.Context, req *pb.GetStaticMethodIDRequest) (*pb.GetStaticMethodIDResponse, error) {
-	cls, err := s.requireClass(req.GetClassHandle())
+func (s *Server) GetStaticMethodID(ctx context.Context, req *pb.GetStaticMethodIDRequest) (*pb.GetStaticMethodIDResponse, error) {
+	cls, err := s.requireClass(ctx, req.GetClassHandle())
 	if err != nil {
 		return nil, err
 	}
@@ -424,8 +461,8 @@ func (s *Server) GetStaticMethodID(_ context.Context, req *pb.GetStaticMethodIDR
 	return &pb.GetStaticMethodIDResponse{MethodId: id}, nil
 }
 
-func (s *Server) GetFieldID(_ context.Context, req *pb.GetFieldIDRequest) (*pb.GetFieldIDResponse, error) {
-	cls, err := s.requireClass(req.GetClassHandle())
+func (s *Server) GetFieldID(ctx context.Context, req *pb.GetFieldIDRequest) (*pb.GetFieldIDResponse, error) {
+	cls, err := s.requireClass(ctx, req.GetClassHandle())
 	if err != nil {
 		return nil, err
 	}
@@ -443,8 +480,8 @@ func (s *Server) GetFieldID(_ context.Context, req *pb.GetFieldIDRequest) (*pb.G
 	return &pb.GetFieldIDResponse{FieldId: id}, nil
 }
 
-func (s *Server) GetStaticFieldID(_ context.Context, req *pb.GetStaticFieldIDRequest) (*pb.GetStaticFieldIDResponse, error) {
-	cls, err := s.requireClass(req.GetClassHandle())
+func (s *Server) GetStaticFieldID(ctx context.Context, req *pb.GetStaticFieldIDRequest) (*pb.GetStaticFieldIDResponse, error) {
+	cls, err := s.requireClass(ctx, req.GetClassHandle())
 	if err != nil {
 		return nil, err
 	}
@@ -465,14 +502,14 @@ func (s *Server) GetStaticFieldID(_ context.Context, req *pb.GetStaticFieldIDReq
 // ---- Method calls ----
 
 func (s *Server) CallMethod(ctx context.Context, req *pb.CallMethodRequest) (*pb.CallMethodResponse, error) {
-	obj, err := s.requireObject(req.GetObjectHandle())
+	obj, err := s.requireObject(ctx, req.GetObjectHandle())
 	if err != nil {
 		return nil, err
 	}
 	var result *pb.JValue
 	if err := s.withEnv(func(env *jni.Env) error {
 		mid := methodID(req.GetMethodId())
-		args := jvaluesFromProto(req.GetArgs(), s.Handles)
+		args := s.jvaluesFromProto(ctx, req.GetArgs())
 		var err error
 		result, err = s.callMethod(ctx, env, obj, mid, req.GetReturnType(), args)
 		return err
@@ -483,14 +520,14 @@ func (s *Server) CallMethod(ctx context.Context, req *pb.CallMethodRequest) (*pb
 }
 
 func (s *Server) CallStaticMethod(ctx context.Context, req *pb.CallStaticMethodRequest) (*pb.CallStaticMethodResponse, error) {
-	cls, err := s.requireClass(req.GetClassHandle())
+	cls, err := s.requireClass(ctx, req.GetClassHandle())
 	if err != nil {
 		return nil, err
 	}
 	var result *pb.JValue
 	if err := s.withEnv(func(env *jni.Env) error {
 		mid := methodID(req.GetMethodId())
-		args := jvaluesFromProto(req.GetArgs(), s.Handles)
+		args := s.jvaluesFromProto(ctx, req.GetArgs())
 		var err error
 		result, err = s.callStaticMethod(ctx, env, cls, mid, req.GetReturnType(), args)
 		return err
@@ -501,18 +538,18 @@ func (s *Server) CallStaticMethod(ctx context.Context, req *pb.CallStaticMethodR
 }
 
 func (s *Server) CallNonvirtualMethod(ctx context.Context, req *pb.CallNonvirtualMethodRequest) (*pb.CallNonvirtualMethodResponse, error) {
-	obj, err := s.requireObject(req.GetObjectHandle())
+	obj, err := s.requireObject(ctx, req.GetObjectHandle())
 	if err != nil {
 		return nil, err
 	}
-	cls, err := s.requireClass(req.GetClassHandle())
+	cls, err := s.requireClass(ctx, req.GetClassHandle())
 	if err != nil {
 		return nil, err
 	}
 	var result *pb.JValue
 	if err := s.withEnv(func(env *jni.Env) error {
 		mid := methodID(req.GetMethodId())
-		args := jvaluesFromProto(req.GetArgs(), s.Handles)
+		args := s.jvaluesFromProto(ctx, req.GetArgs())
 		var err error
 		result, err = s.callNonvirtualMethod(ctx, env, obj, cls, mid, req.GetReturnType(), args)
 		return err
@@ -690,8 +727,8 @@ func (s *Server) NewStringUTF(ctx context.Context, req *pb.NewStringUTFRequest) 
 	return &pb.NewStringUTFResponse{StringHandle: handle}, nil
 }
 
-func (s *Server) GetStringUTFChars(_ context.Context, req *pb.GetStringUTFCharsRequest) (*pb.GetStringUTFCharsResponse, error) {
-	obj, err := s.requireObject(req.GetStringHandle())
+func (s *Server) GetStringUTFChars(ctx context.Context, req *pb.GetStringUTFCharsRequest) (*pb.GetStringUTFCharsResponse, error) {
+	obj, err := s.requireObject(ctx, req.GetStringHandle())
 	if err != nil {
 		return nil, err
 	}
@@ -706,8 +743,8 @@ func (s *Server) GetStringUTFChars(_ context.Context, req *pb.GetStringUTFCharsR
 	return &pb.GetStringUTFCharsResponse{Value: value}, nil
 }
 
-func (s *Server) GetStringLength(_ context.Context, req *pb.GetStringLengthRequest) (*pb.GetStringLengthResponse, error) {
-	obj, err := s.requireObject(req.GetStringHandle())
+func (s *Server) GetStringLength(ctx context.Context, req *pb.GetStringLengthRequest) (*pb.GetStringLengthResponse, error) {
+	obj, err := s.requireObject(ctx, req.GetStringHandle())
 	if err != nil {
 		return nil, err
 	}
@@ -769,8 +806,8 @@ func (s *Server) ExceptionOccurred(ctx context.Context, _ *pb.ExceptionOccurredR
 	return &pb.ExceptionOccurredResponse{ThrowableHandle: handle}, nil
 }
 
-func (s *Server) Throw(_ context.Context, req *pb.ThrowRequest) (*pb.ThrowResponse, error) {
-	obj, err := s.requireObject(req.GetThrowableHandle())
+func (s *Server) Throw(ctx context.Context, req *pb.ThrowRequest) (*pb.ThrowResponse, error) {
+	obj, err := s.requireObject(ctx, req.GetThrowableHandle())
 	if err != nil {
 		return nil, err
 	}
@@ -782,8 +819,8 @@ func (s *Server) Throw(_ context.Context, req *pb.ThrowRequest) (*pb.ThrowRespon
 	return &pb.ThrowResponse{}, nil
 }
 
-func (s *Server) ThrowNew(_ context.Context, req *pb.ThrowNewRequest) (*pb.ThrowNewResponse, error) {
-	cls, err := s.requireClass(req.GetClassHandle())
+func (s *Server) ThrowNew(ctx context.Context, req *pb.ThrowNewRequest) (*pb.ThrowNewResponse, error) {
+	cls, err := s.requireClass(ctx, req.GetClassHandle())
 	if err != nil {
 		return nil, err
 	}
@@ -797,8 +834,8 @@ func (s *Server) ThrowNew(_ context.Context, req *pb.ThrowNewRequest) (*pb.Throw
 
 // ---- Monitor ----
 
-func (s *Server) MonitorEnter(_ context.Context, req *pb.MonitorEnterRequest) (*pb.MonitorEnterResponse, error) {
-	obj, err := s.requireObject(req.GetObjectHandle())
+func (s *Server) MonitorEnter(ctx context.Context, req *pb.MonitorEnterRequest) (*pb.MonitorEnterResponse, error) {
+	obj, err := s.requireObject(ctx, req.GetObjectHandle())
 	if err != nil {
 		return nil, err
 	}
@@ -810,8 +847,8 @@ func (s *Server) MonitorEnter(_ context.Context, req *pb.MonitorEnterRequest) (*
 	return &pb.MonitorEnterResponse{}, nil
 }
 
-func (s *Server) MonitorExit(_ context.Context, req *pb.MonitorExitRequest) (*pb.MonitorExitResponse, error) {
-	obj, err := s.requireObject(req.GetObjectHandle())
+func (s *Server) MonitorExit(ctx context.Context, req *pb.MonitorExitRequest) (*pb.MonitorExitResponse, error) {
+	obj, err := s.requireObject(ctx, req.GetObjectHandle())
 	if err != nil {
 		return nil, err
 	}
@@ -837,7 +874,7 @@ func (s *Server) PushLocalFrame(_ context.Context, req *pb.PushLocalFrameRequest
 func (s *Server) PopLocalFrame(ctx context.Context, req *pb.PopLocalFrameRequest) (*pb.PopLocalFrameResponse, error) {
 	var handle int64
 	if err := s.withEnv(func(env *jni.Env) error {
-		result := env.PopLocalFrame(s.getObject(req.GetResultHandle()))
+		result := env.PopLocalFrame(s.getObject(ctx, req.GetResultHandle()))
 		if result != nil {
 			handle = s.putObject(ctx, env, result)
 		}
@@ -859,8 +896,8 @@ func (s *Server) EnsureLocalCapacity(_ context.Context, req *pb.EnsureLocalCapac
 
 // ---- Reflection ----
 
-func (s *Server) FromReflectedMethod(_ context.Context, req *pb.FromReflectedMethodRequest) (*pb.FromReflectedMethodResponse, error) {
-	obj, err := s.requireObject(req.GetMethodObject())
+func (s *Server) FromReflectedMethod(ctx context.Context, req *pb.FromReflectedMethodRequest) (*pb.FromReflectedMethodResponse, error) {
+	obj, err := s.requireObject(ctx, req.GetMethodObject())
 	if err != nil {
 		return nil, err
 	}
@@ -875,8 +912,8 @@ func (s *Server) FromReflectedMethod(_ context.Context, req *pb.FromReflectedMet
 	return &pb.FromReflectedMethodResponse{MethodId: id}, nil
 }
 
-func (s *Server) FromReflectedField(_ context.Context, req *pb.FromReflectedFieldRequest) (*pb.FromReflectedFieldResponse, error) {
-	obj, err := s.requireObject(req.GetFieldObject())
+func (s *Server) FromReflectedField(ctx context.Context, req *pb.FromReflectedFieldRequest) (*pb.FromReflectedFieldResponse, error) {
+	obj, err := s.requireObject(ctx, req.GetFieldObject())
 	if err != nil {
 		return nil, err
 	}
@@ -892,7 +929,7 @@ func (s *Server) FromReflectedField(_ context.Context, req *pb.FromReflectedFiel
 }
 
 func (s *Server) ToReflectedMethod(ctx context.Context, req *pb.ToReflectedMethodRequest) (*pb.ToReflectedMethodResponse, error) {
-	cls, err := s.requireClass(req.GetClassHandle())
+	cls, err := s.requireClass(ctx, req.GetClassHandle())
 	if err != nil {
 		return nil, err
 	}
@@ -910,7 +947,7 @@ func (s *Server) ToReflectedMethod(ctx context.Context, req *pb.ToReflectedMetho
 }
 
 func (s *Server) ToReflectedField(ctx context.Context, req *pb.ToReflectedFieldRequest) (*pb.ToReflectedFieldResponse, error) {
-	cls, err := s.requireClass(req.GetClassHandle())
+	cls, err := s.requireClass(ctx, req.GetClassHandle())
 	if err != nil {
 		return nil, err
 	}
@@ -929,8 +966,10 @@ func (s *Server) ToReflectedField(ctx context.Context, req *pb.ToReflectedFieldR
 
 // ---- Array operations ----
 
-func (s *Server) GetArrayLength(_ context.Context, req *pb.GetArrayLengthRequest) (*pb.GetArrayLengthResponse, error) {
-	obj, err := s.requireObject(req.GetArrayHandle())
+// TODO(C2-6): check the handle is an array (IsInstanceOf) before
+// GetArrayLength; ART aborts the whole service on a non-array handle.
+func (s *Server) GetArrayLength(ctx context.Context, req *pb.GetArrayLengthRequest) (*pb.GetArrayLengthResponse, error) {
+	obj, err := s.requireObject(ctx, req.GetArrayHandle())
 	if err != nil {
 		return nil, err
 	}
@@ -945,7 +984,7 @@ func (s *Server) GetArrayLength(_ context.Context, req *pb.GetArrayLengthRequest
 }
 
 func (s *Server) NewObjectArray(ctx context.Context, req *pb.NewObjectArrayRequest) (*pb.NewObjectArrayResponse, error) {
-	cls, err := s.requireClass(req.GetClassHandle())
+	cls, err := s.requireClass(ctx, req.GetClassHandle())
 	if err != nil {
 		return nil, err
 	}
@@ -953,7 +992,7 @@ func (s *Server) NewObjectArray(ctx context.Context, req *pb.NewObjectArrayReque
 	if err := s.withEnv(func(env *jni.Env) error {
 		var initElem *jni.Object
 		if req.GetInitElement() != 0 {
-			initElem = s.getObject(req.GetInitElement())
+			initElem = s.getObject(ctx, req.GetInitElement())
 		}
 		arr, err := env.NewObjectArray(req.GetLength(), cls, initElem)
 		if err != nil {
@@ -968,7 +1007,7 @@ func (s *Server) NewObjectArray(ctx context.Context, req *pb.NewObjectArrayReque
 }
 
 func (s *Server) GetObjectArrayElement(ctx context.Context, req *pb.GetObjectArrayElementRequest) (*pb.GetObjectArrayElementResponse, error) {
-	obj, err := s.requireObject(req.GetArrayHandle())
+	obj, err := s.requireObject(ctx, req.GetArrayHandle())
 	if err != nil {
 		return nil, err
 	}
@@ -989,8 +1028,8 @@ func (s *Server) GetObjectArrayElement(ctx context.Context, req *pb.GetObjectArr
 	return &pb.GetObjectArrayElementResponse{ElementHandle: handle}, nil
 }
 
-func (s *Server) SetObjectArrayElement(_ context.Context, req *pb.SetObjectArrayElementRequest) (*pb.SetObjectArrayElementResponse, error) {
-	obj, err := s.requireObject(req.GetArrayHandle())
+func (s *Server) SetObjectArrayElement(ctx context.Context, req *pb.SetObjectArrayElementRequest) (*pb.SetObjectArrayElementResponse, error) {
+	obj, err := s.requireObject(ctx, req.GetArrayHandle())
 	if err != nil {
 		return nil, err
 	}
@@ -998,7 +1037,7 @@ func (s *Server) SetObjectArrayElement(_ context.Context, req *pb.SetObjectArray
 		arr := (*jni.ObjectArray)(unsafe.Pointer(obj))
 		var elem *jni.Object
 		if req.GetElementHandle() != 0 {
-			elem = s.getObject(req.GetElementHandle())
+			elem = s.getObject(ctx, req.GetElementHandle())
 		}
 		return env.SetObjectArrayElement(arr, req.GetIndex(), elem)
 	}); err != nil {
@@ -1047,8 +1086,10 @@ func (s *Server) NewPrimitiveArray(ctx context.Context, req *pb.NewPrimitiveArra
 
 // ---- Bulk byte array transfer ----
 
-func (s *Server) GetByteArrayData(_ context.Context, req *pb.GetByteArrayDataRequest) (*pb.GetByteArrayDataResponse, error) {
-	obj, err := s.requireObject(req.GetArrayHandle())
+// TODO(C2-6): check the handle is a byte[] (IsInstanceOf) before reading;
+// ART aborts the whole service on a wrong-typed handle.
+func (s *Server) GetByteArrayData(ctx context.Context, req *pb.GetByteArrayDataRequest) (*pb.GetByteArrayDataResponse, error) {
+	obj, err := s.requireObject(ctx, req.GetArrayHandle())
 	if err != nil {
 		return nil, err
 	}
@@ -1071,7 +1112,7 @@ func (s *Server) GetByteArrayData(_ context.Context, req *pb.GetByteArrayDataReq
 // ---- Field access ----
 
 func (s *Server) GetField(ctx context.Context, req *pb.GetFieldValueRequest) (*pb.GetFieldValueResponse, error) {
-	obj, err := s.requireObject(req.GetObjectHandle())
+	obj, err := s.requireObject(ctx, req.GetObjectHandle())
 	if err != nil {
 		return nil, err
 	}
@@ -1087,8 +1128,8 @@ func (s *Server) GetField(ctx context.Context, req *pb.GetFieldValueRequest) (*p
 	return &pb.GetFieldValueResponse{Result: result}, nil
 }
 
-func (s *Server) SetField(_ context.Context, req *pb.SetFieldValueRequest) (*pb.SetFieldValueResponse, error) {
-	obj, err := s.requireObject(req.GetObjectHandle())
+func (s *Server) SetField(ctx context.Context, req *pb.SetFieldValueRequest) (*pb.SetFieldValueResponse, error) {
+	obj, err := s.requireObject(ctx, req.GetObjectHandle())
 	if err != nil {
 		return nil, err
 	}
@@ -1098,7 +1139,7 @@ func (s *Server) SetField(_ context.Context, req *pb.SetFieldValueRequest) (*pb.
 	}
 	if err := s.withEnv(func(env *jni.Env) error {
 		fid := fieldID(req.GetFieldId())
-		return s.setFieldValue(env, obj, fid, val)
+		return s.setFieldValue(ctx, env, obj, fid, val)
 	}); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1106,7 +1147,7 @@ func (s *Server) SetField(_ context.Context, req *pb.SetFieldValueRequest) (*pb.
 }
 
 func (s *Server) GetStaticField(ctx context.Context, req *pb.GetStaticFieldValueRequest) (*pb.GetStaticFieldValueResponse, error) {
-	cls, err := s.requireClass(req.GetClassHandle())
+	cls, err := s.requireClass(ctx, req.GetClassHandle())
 	if err != nil {
 		return nil, err
 	}
@@ -1122,8 +1163,8 @@ func (s *Server) GetStaticField(ctx context.Context, req *pb.GetStaticFieldValue
 	return &pb.GetStaticFieldValueResponse{Result: result}, nil
 }
 
-func (s *Server) SetStaticField(_ context.Context, req *pb.SetStaticFieldValueRequest) (*pb.SetStaticFieldValueResponse, error) {
-	cls, err := s.requireClass(req.GetClassHandle())
+func (s *Server) SetStaticField(ctx context.Context, req *pb.SetStaticFieldValueRequest) (*pb.SetStaticFieldValueResponse, error) {
+	cls, err := s.requireClass(ctx, req.GetClassHandle())
 	if err != nil {
 		return nil, err
 	}
@@ -1133,7 +1174,7 @@ func (s *Server) SetStaticField(_ context.Context, req *pb.SetStaticFieldValueRe
 	}
 	if err := s.withEnv(func(env *jni.Env) error {
 		fid := fieldID(req.GetFieldId())
-		return s.setStaticFieldValue(env, cls, fid, val)
+		return s.setStaticFieldValue(ctx, env, cls, fid, val)
 	}); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1177,6 +1218,7 @@ func (s *Server) getFieldValue(
 }
 
 func (s *Server) setFieldValue(
+	ctx context.Context,
 	env *jni.Env,
 	obj *jni.Object,
 	fid jni.FieldID,
@@ -1207,7 +1249,7 @@ func (s *Server) setFieldValue(
 	case *pb.JValue_D:
 		env.SetDoubleField(obj, fid, v.D)
 	case *pb.JValue_L:
-		env.SetObjectField(obj, fid, s.getObject(v.L))
+		env.SetObjectField(obj, fid, s.getObject(ctx, v.L))
 	}
 	return nil
 }
@@ -1249,6 +1291,7 @@ func (s *Server) getStaticFieldValue(
 }
 
 func (s *Server) setStaticFieldValue(
+	ctx context.Context,
 	env *jni.Env,
 	cls *jni.Class,
 	fid jni.FieldID,
@@ -1279,7 +1322,7 @@ func (s *Server) setStaticFieldValue(
 	case *pb.JValue_D:
 		env.SetStaticDoubleField(cls, fid, v.D)
 	case *pb.JValue_L:
-		env.SetStaticObjectField(cls, fid, s.getObject(v.L))
+		env.SetStaticObjectField(cls, fid, s.getObject(ctx, v.L))
 	}
 	return nil
 }

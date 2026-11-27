@@ -41,7 +41,7 @@ func (s *AdvancedProtectionManagerServer) RegisterAdvancedProtectionCallback(ctx
 	}
 	defer mgr.Close()
 
-	if err := mgr.RegisterAdvancedProtectionCallback(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.RegisterAdvancedProtectionCallback(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterAdvancedProtectionCallbackResponse{}, nil
@@ -54,7 +54,7 @@ func (s *AdvancedProtectionManagerServer) UnregisterAdvancedProtectionCallback(c
 	}
 	defer mgr.Close()
 
-	if err := mgr.UnregisterAdvancedProtectionCallback(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.UnregisterAdvancedProtectionCallback(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterAdvancedProtectionCallbackResponse{}, nil

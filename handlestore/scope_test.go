@@ -56,6 +56,73 @@ func newTestStore() (*HandleStore, *countingRefs) {
 	return newWithRefs(refs), refs
 }
 
+// has reports whether Get could still find handle, without borrowing it.
+func has(store *HandleStore, handle int64) bool {
+	store.mu.Lock()
+	defer store.mu.Unlock()
+	_, ok := store.objects[handle]
+	return ok
+}
+
+func TestStreamReleaseKeepsHandleBorrowedByOpenCall(t *testing.T) {
+	store, refs := newTestStore()
+	conn := store.NewScope(nil)
+	stream := store.NewScope(conn)
+	h := store.Put(nil, &jni.Object{}, stream)
+	call := store.NewScope(conn)
+	obj := store.Get(h, call)
+	require.NotNil(t, obj)
+
+	store.ReleaseScope(nil, stream)
+
+	// The call still uses obj: the reference must survive, but no new
+	// lookup may find the released handle.
+	assert.Len(t, refs.live, 1)
+	assert.False(t, has(store, h))
+	assert.Nil(t, store.Get(h, store.NewScope(conn)))
+
+	store.CommitScope(nil, call)
+
+	assert.Empty(t, refs.live)
+}
+
+func TestReleaseHandleKeepsReferenceBorrowedByOpenCall(t *testing.T) {
+	store, refs := newTestStore()
+	conn := store.NewScope(nil)
+	h := store.Put(nil, &jni.Object{}, conn)
+	call := store.NewScope(conn)
+	require.NotNil(t, store.Get(h, call))
+	store.Get(h, call)
+
+	store.Release(nil, h)
+	assert.Len(t, refs.live, 1)
+
+	store.ReleaseScope(nil, call)
+	assert.Empty(t, refs.live)
+	assert.Equal(t, 1, refs.deleted)
+}
+
+func TestGetByOwnerDoesNotBorrow(t *testing.T) {
+	store, refs := newTestStore()
+	scope := store.NewScope(nil)
+	h := store.Put(nil, &jni.Object{}, scope)
+
+	require.NotNil(t, store.Get(h, scope))
+	store.ReleaseScope(nil, scope)
+
+	assert.Empty(t, refs.live)
+}
+
+func TestGetFromReleasedScopeReturnsNil(t *testing.T) {
+	store, _ := newTestStore()
+	owner := store.NewScope(nil)
+	h := store.Put(nil, &jni.Object{}, owner)
+	late := store.NewScope(nil)
+	store.ReleaseScope(nil, late)
+
+	assert.Nil(t, store.Get(h, late))
+}
+
 func TestCommitScopeMovesHandlesToParent(t *testing.T) {
 	store, refs := newTestStore()
 	conn := store.NewScope(nil)
@@ -64,10 +131,10 @@ func TestCommitScopeMovesHandlesToParent(t *testing.T) {
 
 	store.CommitScope(nil, call)
 
-	assert.NotNil(t, store.Get(h))
+	assert.True(t, has(store, h))
 	assert.Len(t, refs.live, 1)
 	store.ReleaseScope(nil, conn)
-	assert.Nil(t, store.Get(h))
+	assert.False(t, has(store, h))
 	assert.Empty(t, refs.live)
 	assert.Zero(t, store.Len())
 }
@@ -81,8 +148,8 @@ func TestReleaseScopeDeletesOnlyItsHandles(t *testing.T) {
 
 	store.ReleaseScope(nil, call)
 
-	assert.NotNil(t, store.Get(kept))
-	assert.Nil(t, store.Get(dropped))
+	assert.True(t, has(store, kept))
+	assert.False(t, has(store, dropped))
 	assert.Len(t, refs.live, 1)
 }
 
@@ -96,14 +163,14 @@ func TestReleaseScopeDefersWhileChildOpen(t *testing.T) {
 	store.ReleaseScope(nil, conn)
 
 	// The running call may still use the connection's handles.
-	assert.NotNil(t, store.Get(connHandle))
+	assert.True(t, has(store, connHandle))
 	assert.Zero(t, store.Put(nil, &jni.Object{}, conn))
 	assert.Len(t, refs.live, 2)
 
 	store.CommitScope(nil, call)
 
-	assert.Nil(t, store.Get(connHandle))
-	assert.Nil(t, store.Get(callHandle))
+	assert.False(t, has(store, connHandle))
+	assert.False(t, has(store, callHandle))
 	assert.Empty(t, refs.live)
 	assert.Zero(t, store.Len())
 }
@@ -128,7 +195,7 @@ func TestCommitScopeIntoClosedParentReleases(t *testing.T) {
 
 	store.CommitScope(nil, call)
 
-	assert.Nil(t, store.Get(h))
+	assert.False(t, has(store, h))
 	assert.Empty(t, refs.live)
 }
 
@@ -212,7 +279,7 @@ func TestUnaryScopeInterceptorCommitsSuccessfulCall(t *testing.T) {
 
 	require.NoError(t, err)
 	assert.Equal(t, "ok", resp)
-	assert.NotNil(t, store.Get(h))
+	assert.True(t, has(store, h))
 	store.ReleaseScope(nil, conn)
 	assert.Empty(t, refs.live)
 }
@@ -285,7 +352,7 @@ func TestStreamScopeInterceptorReleasesOnReturn(t *testing.T) {
 
 	require.NoError(t, err)
 	assert.Len(t, refs.live, 1)
-	assert.NotNil(t, store.Get(connHandle))
+	assert.True(t, has(store, connHandle))
 }
 
 func TestConnScopeHandlerReleasesConnectionOnEnd(t *testing.T) {
@@ -312,7 +379,7 @@ func TestConnEndDuringCallKeepsHandlesUntilCallSettles(t *testing.T) {
 		func(ctx context.Context, _ any) (any, error) {
 			h.HandleConn(connCtx, &stats.ConnEnd{})
 			// Still usable: the call scope defers the connection release.
-			require.NotNil(t, store.Get(connHandle))
+			require.NotNil(t, store.Get(connHandle, ScopeFrom(ctx)))
 			store.Put(nil, &jni.Object{}, ScopeFrom(ctx))
 			return nil, nil
 		})

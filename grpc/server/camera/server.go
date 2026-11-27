@@ -172,7 +172,7 @@ func (s *ManagerServer) OpenCamera(ctx context.Context, req *pb.OpenCameraReques
 	}
 	defer mgr.Close()
 
-	if err := mgr.OpenCamera(req.GetArg0(), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.OpenCamera(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OpenCameraResponse{}, nil
@@ -185,7 +185,7 @@ func (s *ManagerServer) RegisterAvailabilityCallback(ctx context.Context, req *p
 	}
 	defer mgr.Close()
 
-	if err := mgr.RegisterAvailabilityCallback(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.RegisterAvailabilityCallback(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterAvailabilityCallbackResponse{}, nil
@@ -198,7 +198,7 @@ func (s *ManagerServer) RegisterTorchCallback(ctx context.Context, req *pb.Regis
 	}
 	defer mgr.Close()
 
-	if err := mgr.RegisterTorchCallback(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.RegisterTorchCallback(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterTorchCallbackResponse{}, nil
@@ -237,7 +237,7 @@ func (s *ManagerServer) UnregisterAvailabilityCallback(ctx context.Context, req 
 	}
 	defer mgr.Close()
 
-	if err := mgr.UnregisterAvailabilityCallback(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.UnregisterAvailabilityCallback(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterAvailabilityCallbackResponse{}, nil
@@ -250,7 +250,7 @@ func (s *ManagerServer) UnregisterTorchCallback(ctx context.Context, req *pb.Unr
 	}
 	defer mgr.Close()
 
-	if err := mgr.UnregisterTorchCallback(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.UnregisterTorchCallback(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterTorchCallbackResponse{}, nil

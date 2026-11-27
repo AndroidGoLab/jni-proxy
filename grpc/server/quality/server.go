@@ -40,7 +40,7 @@ func (s *AmbientBacklightSettingsServer) NewAmbientBacklightSettings(ctx context
 }
 
 func (s *AmbientBacklightSettingsServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -54,7 +54,7 @@ func (s *AmbientBacklightSettingsServer) DescribeContents(ctx context.Context, r
 }
 
 func (s *AmbientBacklightSettingsServer) GetColorFormat(ctx context.Context, req *pb.GetColorFormatRequest) (*pb.GetColorFormatResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -68,7 +68,7 @@ func (s *AmbientBacklightSettingsServer) GetColorFormat(ctx context.Context, req
 }
 
 func (s *AmbientBacklightSettingsServer) GetHorizontalZonesCount(ctx context.Context, req *pb.GetHorizontalZonesCountRequest) (*pb.GetHorizontalZonesCountResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -82,7 +82,7 @@ func (s *AmbientBacklightSettingsServer) GetHorizontalZonesCount(ctx context.Con
 }
 
 func (s *AmbientBacklightSettingsServer) GetMaxFps(ctx context.Context, req *pb.GetMaxFpsRequest) (*pb.GetMaxFpsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -96,7 +96,7 @@ func (s *AmbientBacklightSettingsServer) GetMaxFps(ctx context.Context, req *pb.
 }
 
 func (s *AmbientBacklightSettingsServer) GetSource(ctx context.Context, req *pb.GetSourceRequest) (*pb.GetSourceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -110,7 +110,7 @@ func (s *AmbientBacklightSettingsServer) GetSource(ctx context.Context, req *pb.
 }
 
 func (s *AmbientBacklightSettingsServer) GetThreshold(ctx context.Context, req *pb.GetThresholdRequest) (*pb.GetThresholdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -124,7 +124,7 @@ func (s *AmbientBacklightSettingsServer) GetThreshold(ctx context.Context, req *
 }
 
 func (s *AmbientBacklightSettingsServer) GetVerticalZonesCount(ctx context.Context, req *pb.GetVerticalZonesCountRequest) (*pb.GetVerticalZonesCountResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -138,7 +138,7 @@ func (s *AmbientBacklightSettingsServer) GetVerticalZonesCount(ctx context.Conte
 }
 
 func (s *AmbientBacklightSettingsServer) IsLetterboxOmitted(ctx context.Context, req *pb.IsLetterboxOmittedRequest) (*pb.IsLetterboxOmittedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -152,7 +152,7 @@ func (s *AmbientBacklightSettingsServer) IsLetterboxOmitted(ctx context.Context,
 }
 
 func (s *AmbientBacklightSettingsServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -166,13 +166,13 @@ func (s *AmbientBacklightSettingsServer) ToString(ctx context.Context, req *pb.T
 }
 
 func (s *AmbientBacklightSettingsServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AmbientBacklightSettings{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -186,7 +186,7 @@ type AmbientBacklightMetadataServer struct {
 }
 
 func (s *AmbientBacklightMetadataServer) NewAmbientBacklightMetadata(ctx context.Context, req *pb.NewAmbientBacklightMetadataRequest) (*pb.NewAmbientBacklightMetadataResponse, error) {
-	obj, err := jnipkg.NewAmbientBacklightMetadata(s.Ctx.VM, req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), s.Handles.Get(req.GetArg6()))
+	obj, err := jnipkg.NewAmbientBacklightMetadata(s.Ctx.VM, req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), s.Handles.Get(req.GetArg6(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -201,7 +201,7 @@ func (s *AmbientBacklightMetadataServer) NewAmbientBacklightMetadata(ctx context
 }
 
 func (s *AmbientBacklightMetadataServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -215,7 +215,7 @@ func (s *AmbientBacklightMetadataServer) DescribeContents(ctx context.Context, r
 }
 
 func (s *AmbientBacklightMetadataServer) GetColorFormat(ctx context.Context, req *pb.GetColorFormatRequest) (*pb.GetColorFormatResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -229,7 +229,7 @@ func (s *AmbientBacklightMetadataServer) GetColorFormat(ctx context.Context, req
 }
 
 func (s *AmbientBacklightMetadataServer) GetCompressionAlgorithm(ctx context.Context, req *pb.GetCompressionAlgorithmRequest) (*pb.GetCompressionAlgorithmResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -243,7 +243,7 @@ func (s *AmbientBacklightMetadataServer) GetCompressionAlgorithm(ctx context.Con
 }
 
 func (s *AmbientBacklightMetadataServer) GetHorizontalZonesCount(ctx context.Context, req *pb.GetHorizontalZonesCountRequest) (*pb.GetHorizontalZonesCountResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -257,7 +257,7 @@ func (s *AmbientBacklightMetadataServer) GetHorizontalZonesCount(ctx context.Con
 }
 
 func (s *AmbientBacklightMetadataServer) GetPackageName(ctx context.Context, req *pb.GetPackageNameRequest) (*pb.GetPackageNameResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -271,7 +271,7 @@ func (s *AmbientBacklightMetadataServer) GetPackageName(ctx context.Context, req
 }
 
 func (s *AmbientBacklightMetadataServer) GetSource(ctx context.Context, req *pb.GetSourceRequest) (*pb.GetSourceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -285,7 +285,7 @@ func (s *AmbientBacklightMetadataServer) GetSource(ctx context.Context, req *pb.
 }
 
 func (s *AmbientBacklightMetadataServer) GetVerticalZonesCount(ctx context.Context, req *pb.GetVerticalZonesCountRequest) (*pb.GetVerticalZonesCountResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -299,7 +299,7 @@ func (s *AmbientBacklightMetadataServer) GetVerticalZonesCount(ctx context.Conte
 }
 
 func (s *AmbientBacklightMetadataServer) GetZoneColors(ctx context.Context, req *pb.GetZoneColorsRequest) (*pb.GetZoneColorsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -322,7 +322,7 @@ func (s *AmbientBacklightMetadataServer) GetZoneColors(ctx context.Context, req 
 }
 
 func (s *AmbientBacklightMetadataServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -336,13 +336,13 @@ func (s *AmbientBacklightMetadataServer) ToString(ctx context.Context, req *pb.T
 }
 
 func (s *AmbientBacklightMetadataServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AmbientBacklightMetadata{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -356,7 +356,7 @@ type AmbientBacklightEventServer struct {
 }
 
 func (s *AmbientBacklightEventServer) NewAmbientBacklightEvent(ctx context.Context, req *pb.NewAmbientBacklightEventRequest) (*pb.NewAmbientBacklightEventResponse, error) {
-	obj, err := jnipkg.NewAmbientBacklightEvent(s.Ctx.VM, req.GetArg0(), s.Handles.Get(req.GetArg1()))
+	obj, err := jnipkg.NewAmbientBacklightEvent(s.Ctx.VM, req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -371,7 +371,7 @@ func (s *AmbientBacklightEventServer) NewAmbientBacklightEvent(ctx context.Conte
 }
 
 func (s *AmbientBacklightEventServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -385,13 +385,13 @@ func (s *AmbientBacklightEventServer) DescribeContents(ctx context.Context, req 
 }
 
 func (s *AmbientBacklightEventServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AmbientBacklightEvent{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -399,7 +399,7 @@ func (s *AmbientBacklightEventServer) Equals(ctx context.Context, req *pb.Equals
 }
 
 func (s *AmbientBacklightEventServer) GetEventType(ctx context.Context, req *pb.GetEventTypeRequest) (*pb.GetEventTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -413,7 +413,7 @@ func (s *AmbientBacklightEventServer) GetEventType(ctx context.Context, req *pb.
 }
 
 func (s *AmbientBacklightEventServer) GetMetadata(ctx context.Context, req *pb.GetMetadataRequest) (*pb.GetMetadataResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -436,7 +436,7 @@ func (s *AmbientBacklightEventServer) GetMetadata(ctx context.Context, req *pb.G
 }
 
 func (s *AmbientBacklightEventServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -450,7 +450,7 @@ func (s *AmbientBacklightEventServer) HashCode(ctx context.Context, req *pb.Hash
 }
 
 func (s *AmbientBacklightEventServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -464,13 +464,13 @@ func (s *AmbientBacklightEventServer) ToString(ctx context.Context, req *pb.ToSt
 }
 
 func (s *AmbientBacklightEventServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AmbientBacklightEvent{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -499,7 +499,7 @@ func (s *ActiveProcessingPictureServer) NewActiveProcessingPicture(ctx context.C
 }
 
 func (s *ActiveProcessingPictureServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -513,7 +513,7 @@ func (s *ActiveProcessingPictureServer) DescribeContents(ctx context.Context, re
 }
 
 func (s *ActiveProcessingPictureServer) GetId(ctx context.Context, req *pb.GetIdRequest) (*pb.GetIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -527,7 +527,7 @@ func (s *ActiveProcessingPictureServer) GetId(ctx context.Context, req *pb.GetId
 }
 
 func (s *ActiveProcessingPictureServer) GetProfileId(ctx context.Context, req *pb.ActiveProcessingPictureGetProfileIdRequest) (*pb.GetProfileIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -541,13 +541,13 @@ func (s *ActiveProcessingPictureServer) GetProfileId(ctx context.Context, req *p
 }
 
 func (s *ActiveProcessingPictureServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ActiveProcessingPicture{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -567,7 +567,7 @@ func (s *MediaQualityManagerServer) CreatePictureProfile(ctx context.Context, re
 	}
 	defer mgr.Close()
 
-	if err := mgr.CreatePictureProfile(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.CreatePictureProfile(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CreatePictureProfileResponse{}, nil
@@ -580,7 +580,7 @@ func (s *MediaQualityManagerServer) CreateSoundProfile(ctx context.Context, req 
 	}
 	defer mgr.Close()
 
-	if err := mgr.CreateSoundProfile(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.CreateSoundProfile(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CreateSoundProfileResponse{}, nil
@@ -593,7 +593,7 @@ func (s *MediaQualityManagerServer) GetAvailablePictureProfiles(ctx context.Cont
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetAvailablePictureProfiles(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetAvailablePictureProfiles(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -616,7 +616,7 @@ func (s *MediaQualityManagerServer) GetAvailableSoundProfiles(ctx context.Contex
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetAvailableSoundProfiles(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetAvailableSoundProfiles(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -639,7 +639,7 @@ func (s *MediaQualityManagerServer) GetPictureProfile(ctx context.Context, req *
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetPictureProfile(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()))
+	result, err := mgr.GetPictureProfile(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -662,7 +662,7 @@ func (s *MediaQualityManagerServer) GetSoundProfile(ctx context.Context, req *pb
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetSoundProfile(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()))
+	result, err := mgr.GetSoundProfile(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -741,7 +741,7 @@ func (s *MediaQualityManagerServer) RegisterAmbientBacklightCallback(ctx context
 	}
 	defer mgr.Close()
 
-	if err := mgr.RegisterAmbientBacklightCallback(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.RegisterAmbientBacklightCallback(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterAmbientBacklightCallbackResponse{}, nil
@@ -754,7 +754,7 @@ func (s *MediaQualityManagerServer) RegisterPictureProfileCallback(ctx context.C
 	}
 	defer mgr.Close()
 
-	if err := mgr.RegisterPictureProfileCallback(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.RegisterPictureProfileCallback(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterPictureProfileCallbackResponse{}, nil
@@ -767,7 +767,7 @@ func (s *MediaQualityManagerServer) RegisterSoundProfileCallback(ctx context.Con
 	}
 	defer mgr.Close()
 
-	if err := mgr.RegisterSoundProfileCallback(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.RegisterSoundProfileCallback(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterSoundProfileCallbackResponse{}, nil
@@ -819,7 +819,7 @@ func (s *MediaQualityManagerServer) SetAmbientBacklightSettings(ctx context.Cont
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetAmbientBacklightSettings(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetAmbientBacklightSettings(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetAmbientBacklightSettingsResponse{}, nil
@@ -832,7 +832,7 @@ func (s *MediaQualityManagerServer) UnregisterAmbientBacklightCallback(ctx conte
 	}
 	defer mgr.Close()
 
-	if err := mgr.UnregisterAmbientBacklightCallback(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.UnregisterAmbientBacklightCallback(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterAmbientBacklightCallbackResponse{}, nil
@@ -845,7 +845,7 @@ func (s *MediaQualityManagerServer) UnregisterPictureProfileCallback(ctx context
 	}
 	defer mgr.Close()
 
-	if err := mgr.UnregisterPictureProfileCallback(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.UnregisterPictureProfileCallback(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterPictureProfileCallbackResponse{}, nil
@@ -858,7 +858,7 @@ func (s *MediaQualityManagerServer) UnregisterSoundProfileCallback(ctx context.C
 	}
 	defer mgr.Close()
 
-	if err := mgr.UnregisterSoundProfileCallback(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.UnregisterSoundProfileCallback(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterSoundProfileCallbackResponse{}, nil
@@ -871,7 +871,7 @@ func (s *MediaQualityManagerServer) UpdatePictureProfile(ctx context.Context, re
 	}
 	defer mgr.Close()
 
-	if err := mgr.UpdatePictureProfile(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.UpdatePictureProfile(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UpdatePictureProfileResponse{}, nil
@@ -884,7 +884,7 @@ func (s *MediaQualityManagerServer) UpdateSoundProfile(ctx context.Context, req 
 	}
 	defer mgr.Close()
 
-	if err := mgr.UpdateSoundProfile(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.UpdateSoundProfile(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UpdateSoundProfileResponse{}, nil

@@ -40,7 +40,7 @@ func (s *ContractServer) NewContract(ctx context.Context, req *pb.NewContractReq
 }
 
 func (s *ContractServer) IsProfileId(ctx context.Context, req *pb.IsProfileIdRequest) (*pb.IsProfileIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}

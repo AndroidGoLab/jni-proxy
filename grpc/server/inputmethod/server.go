@@ -25,7 +25,7 @@ type InputContentInfoServer struct {
 }
 
 func (s *InputContentInfoServer) NewInputContentInfo(ctx context.Context, req *pb.NewInputContentInfoRequest) (*pb.NewInputContentInfoResponse, error) {
-	obj, err := jnipkg.NewInputContentInfo(s.Ctx.VM, s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
+	obj, err := jnipkg.NewInputContentInfo(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -40,7 +40,7 @@ func (s *InputContentInfoServer) NewInputContentInfo(ctx context.Context, req *p
 }
 
 func (s *InputContentInfoServer) DescribeContents(ctx context.Context, req *pb.InputContentInfoDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -54,7 +54,7 @@ func (s *InputContentInfoServer) DescribeContents(ctx context.Context, req *pb.I
 }
 
 func (s *InputContentInfoServer) GetContentUri(ctx context.Context, req *pb.GetContentUriRequest) (*pb.GetContentUriResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -77,7 +77,7 @@ func (s *InputContentInfoServer) GetContentUri(ctx context.Context, req *pb.GetC
 }
 
 func (s *InputContentInfoServer) GetDescription(ctx context.Context, req *pb.GetDescriptionRequest) (*pb.GetDescriptionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -100,7 +100,7 @@ func (s *InputContentInfoServer) GetDescription(ctx context.Context, req *pb.Get
 }
 
 func (s *InputContentInfoServer) GetLinkUri(ctx context.Context, req *pb.GetLinkUriRequest) (*pb.GetLinkUriResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -123,7 +123,7 @@ func (s *InputContentInfoServer) GetLinkUri(ctx context.Context, req *pb.GetLink
 }
 
 func (s *InputContentInfoServer) ReleasePermission(ctx context.Context, req *pb.ReleasePermissionRequest) (*pb.ReleasePermissionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -136,7 +136,7 @@ func (s *InputContentInfoServer) ReleasePermission(ctx context.Context, req *pb.
 }
 
 func (s *InputContentInfoServer) RequestPermission(ctx context.Context, req *pb.RequestPermissionRequest) (*pb.RequestPermissionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -149,13 +149,13 @@ func (s *InputContentInfoServer) RequestPermission(ctx context.Context, req *pb.
 }
 
 func (s *InputContentInfoServer) WriteToParcel(ctx context.Context, req *pb.InputContentInfoWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.InputContentInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -184,7 +184,7 @@ func (s *ExtractedTextServer) NewExtractedText(ctx context.Context, req *pb.NewE
 }
 
 func (s *ExtractedTextServer) DescribeContents(ctx context.Context, req *pb.ExtractedTextDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -198,13 +198,13 @@ func (s *ExtractedTextServer) DescribeContents(ctx context.Context, req *pb.Extr
 }
 
 func (s *ExtractedTextServer) WriteToParcel(ctx context.Context, req *pb.ExtractedTextWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ExtractedText{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -233,7 +233,7 @@ func (s *CorrectionInfoServer) NewCorrectionInfo(ctx context.Context, req *pb.Ne
 }
 
 func (s *CorrectionInfoServer) DescribeContents(ctx context.Context, req *pb.CorrectionInfoDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -247,7 +247,7 @@ func (s *CorrectionInfoServer) DescribeContents(ctx context.Context, req *pb.Cor
 }
 
 func (s *CorrectionInfoServer) GetNewText(ctx context.Context, req *pb.GetNewTextRequest) (*pb.GetNewTextResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -270,7 +270,7 @@ func (s *CorrectionInfoServer) GetNewText(ctx context.Context, req *pb.GetNewTex
 }
 
 func (s *CorrectionInfoServer) GetOffset(ctx context.Context, req *pb.GetOffsetRequest) (*pb.GetOffsetResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -284,7 +284,7 @@ func (s *CorrectionInfoServer) GetOffset(ctx context.Context, req *pb.GetOffsetR
 }
 
 func (s *CorrectionInfoServer) GetOldText(ctx context.Context, req *pb.GetOldTextRequest) (*pb.GetOldTextResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -307,7 +307,7 @@ func (s *CorrectionInfoServer) GetOldText(ctx context.Context, req *pb.GetOldTex
 }
 
 func (s *CorrectionInfoServer) ToString(ctx context.Context, req *pb.CorrectionInfoToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -321,13 +321,13 @@ func (s *CorrectionInfoServer) ToString(ctx context.Context, req *pb.CorrectionI
 }
 
 func (s *CorrectionInfoServer) WriteToParcel(ctx context.Context, req *pb.CorrectionInfoWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.CorrectionInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -356,7 +356,7 @@ func (s *TextBoundsInfoResultServer) NewTextBoundsInfoResult(ctx context.Context
 }
 
 func (s *TextBoundsInfoResultServer) GetResultCode(ctx context.Context, req *pb.GetResultCodeRequest) (*pb.GetResultCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -370,7 +370,7 @@ func (s *TextBoundsInfoResultServer) GetResultCode(ctx context.Context, req *pb.
 }
 
 func (s *TextBoundsInfoResultServer) GetTextBoundsInfo(ctx context.Context, req *pb.GetTextBoundsInfoRequest) (*pb.GetTextBoundsInfoResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -415,7 +415,7 @@ func (s *ExtractedTextRequestServer) NewExtractedTextRequestOp(ctx context.Conte
 }
 
 func (s *ExtractedTextRequestServer) DescribeContents(ctx context.Context, req *pb.ExtractedTextRequestDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -429,13 +429,13 @@ func (s *ExtractedTextRequestServer) DescribeContents(ctx context.Context, req *
 }
 
 func (s *ExtractedTextRequestServer) WriteToParcel(ctx context.Context, req *pb.ExtractedTextRequestWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ExtractedTextRequest{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -464,7 +464,7 @@ func (s *CompletionInfoServer) NewCompletionInfo(ctx context.Context, req *pb.Ne
 }
 
 func (s *CompletionInfoServer) DescribeContents(ctx context.Context, req *pb.CompletionInfoDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -478,7 +478,7 @@ func (s *CompletionInfoServer) DescribeContents(ctx context.Context, req *pb.Com
 }
 
 func (s *CompletionInfoServer) GetId(ctx context.Context, req *pb.GetIdRequest) (*pb.GetIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -492,7 +492,7 @@ func (s *CompletionInfoServer) GetId(ctx context.Context, req *pb.GetIdRequest) 
 }
 
 func (s *CompletionInfoServer) GetLabel(ctx context.Context, req *pb.GetLabelRequest) (*pb.GetLabelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -515,7 +515,7 @@ func (s *CompletionInfoServer) GetLabel(ctx context.Context, req *pb.GetLabelReq
 }
 
 func (s *CompletionInfoServer) GetPosition(ctx context.Context, req *pb.GetPositionRequest) (*pb.GetPositionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -529,7 +529,7 @@ func (s *CompletionInfoServer) GetPosition(ctx context.Context, req *pb.GetPosit
 }
 
 func (s *CompletionInfoServer) GetText(ctx context.Context, req *pb.GetTextRequest) (*pb.GetTextResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -552,7 +552,7 @@ func (s *CompletionInfoServer) GetText(ctx context.Context, req *pb.GetTextReque
 }
 
 func (s *CompletionInfoServer) ToString(ctx context.Context, req *pb.CompletionInfoToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -566,13 +566,13 @@ func (s *CompletionInfoServer) ToString(ctx context.Context, req *pb.CompletionI
 }
 
 func (s *CompletionInfoServer) WriteToParcel(ctx context.Context, req *pb.CompletionInfoWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.CompletionInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -601,7 +601,7 @@ func (s *EditorInfoServer) NewEditorInfo(ctx context.Context, req *pb.NewEditorI
 }
 
 func (s *EditorInfoServer) DescribeContents(ctx context.Context, req *pb.EditorInfoDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -615,20 +615,20 @@ func (s *EditorInfoServer) DescribeContents(ctx context.Context, req *pb.EditorI
 }
 
 func (s *EditorInfoServer) Dump(ctx context.Context, req *pb.DumpRequest) (*pb.DumpResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.EditorInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.Dump(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.Dump(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DumpResponse{}, nil
 }
 
 func (s *EditorInfoServer) GetAutofillId(ctx context.Context, req *pb.GetAutofillIdRequest) (*pb.GetAutofillIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -651,7 +651,7 @@ func (s *EditorInfoServer) GetAutofillId(ctx context.Context, req *pb.GetAutofil
 }
 
 func (s *EditorInfoServer) GetInitialSelectedText(ctx context.Context, req *pb.GetInitialSelectedTextRequest) (*pb.GetInitialSelectedTextResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -674,7 +674,7 @@ func (s *EditorInfoServer) GetInitialSelectedText(ctx context.Context, req *pb.G
 }
 
 func (s *EditorInfoServer) GetInitialSurroundingText(ctx context.Context, req *pb.GetInitialSurroundingTextRequest) (*pb.GetInitialSurroundingTextResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -697,7 +697,7 @@ func (s *EditorInfoServer) GetInitialSurroundingText(ctx context.Context, req *p
 }
 
 func (s *EditorInfoServer) GetInitialTextAfterCursor(ctx context.Context, req *pb.GetInitialTextAfterCursorRequest) (*pb.GetInitialTextAfterCursorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -720,7 +720,7 @@ func (s *EditorInfoServer) GetInitialTextAfterCursor(ctx context.Context, req *p
 }
 
 func (s *EditorInfoServer) GetInitialTextBeforeCursor(ctx context.Context, req *pb.GetInitialTextBeforeCursorRequest) (*pb.GetInitialTextBeforeCursorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -743,7 +743,7 @@ func (s *EditorInfoServer) GetInitialTextBeforeCursor(ctx context.Context, req *
 }
 
 func (s *EditorInfoServer) GetInitialToolType(ctx context.Context, req *pb.GetInitialToolTypeRequest) (*pb.GetInitialToolTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -757,7 +757,7 @@ func (s *EditorInfoServer) GetInitialToolType(ctx context.Context, req *pb.GetIn
 }
 
 func (s *EditorInfoServer) IsStylusHandwritingEnabled(ctx context.Context, req *pb.IsStylusHandwritingEnabledRequest) (*pb.IsStylusHandwritingEnabledResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -771,7 +771,7 @@ func (s *EditorInfoServer) IsStylusHandwritingEnabled(ctx context.Context, req *
 }
 
 func (s *EditorInfoServer) IsWritingToolsEnabled(ctx context.Context, req *pb.IsWritingToolsEnabledRequest) (*pb.IsWritingToolsEnabledResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -785,7 +785,7 @@ func (s *EditorInfoServer) IsWritingToolsEnabled(ctx context.Context, req *pb.Is
 }
 
 func (s *EditorInfoServer) MakeCompatible(ctx context.Context, req *pb.MakeCompatibleRequest) (*pb.MakeCompatibleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -798,20 +798,20 @@ func (s *EditorInfoServer) MakeCompatible(ctx context.Context, req *pb.MakeCompa
 }
 
 func (s *EditorInfoServer) SetAutofillId(ctx context.Context, req *pb.SetAutofillIdRequest) (*pb.SetAutofillIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.EditorInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetAutofillId(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetAutofillId(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetAutofillIdResponse{}, nil
 }
 
 func (s *EditorInfoServer) SetInitialSurroundingSubText(ctx context.Context, req *pb.SetInitialSurroundingSubTextRequest) (*pb.SetInitialSurroundingSubTextResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -824,7 +824,7 @@ func (s *EditorInfoServer) SetInitialSurroundingSubText(ctx context.Context, req
 }
 
 func (s *EditorInfoServer) SetInitialSurroundingText(ctx context.Context, req *pb.SetInitialSurroundingTextRequest) (*pb.SetInitialSurroundingTextResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -837,7 +837,7 @@ func (s *EditorInfoServer) SetInitialSurroundingText(ctx context.Context, req *p
 }
 
 func (s *EditorInfoServer) SetInitialToolType(ctx context.Context, req *pb.SetInitialToolTypeRequest) (*pb.SetInitialToolTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -850,7 +850,7 @@ func (s *EditorInfoServer) SetInitialToolType(ctx context.Context, req *pb.SetIn
 }
 
 func (s *EditorInfoServer) SetStylusHandwritingEnabled(ctx context.Context, req *pb.SetStylusHandwritingEnabledRequest) (*pb.SetStylusHandwritingEnabledResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -863,7 +863,7 @@ func (s *EditorInfoServer) SetStylusHandwritingEnabled(ctx context.Context, req 
 }
 
 func (s *EditorInfoServer) SetWritingToolsEnabled(ctx context.Context, req *pb.SetWritingToolsEnabledRequest) (*pb.SetWritingToolsEnabledResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -876,13 +876,13 @@ func (s *EditorInfoServer) SetWritingToolsEnabled(ctx context.Context, req *pb.S
 }
 
 func (s *EditorInfoServer) WriteToParcel(ctx context.Context, req *pb.EditorInfoWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.EditorInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -902,7 +902,7 @@ func (s *InputMethodManagerServer) AcceptStylusHandwritingDelegation1(ctx contex
 	}
 	defer mgr.Close()
 
-	result, err := mgr.AcceptStylusHandwritingDelegation1(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.AcceptStylusHandwritingDelegation1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -916,7 +916,7 @@ func (s *InputMethodManagerServer) AcceptStylusHandwritingDelegation2_1(ctx cont
 	}
 	defer mgr.Close()
 
-	result, err := mgr.AcceptStylusHandwritingDelegation2_1(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.AcceptStylusHandwritingDelegation2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -930,7 +930,7 @@ func (s *InputMethodManagerServer) DispatchKeyEventFromInputMethod(ctx context.C
 	}
 	defer mgr.Close()
 
-	if err := mgr.DispatchKeyEventFromInputMethod(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.DispatchKeyEventFromInputMethod(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DispatchKeyEventFromInputMethodResponse{}, nil
@@ -943,7 +943,7 @@ func (s *InputMethodManagerServer) DisplayCompletions(ctx context.Context, req *
 	}
 	defer mgr.Close()
 
-	if err := mgr.DisplayCompletions(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.DisplayCompletions(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DisplayCompletionsResponse{}, nil
@@ -1025,7 +1025,7 @@ func (s *InputMethodManagerServer) GetEnabledInputMethodSubtypeList(ctx context.
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetEnabledInputMethodSubtypeList(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.GetEnabledInputMethodSubtypeList(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1094,7 +1094,7 @@ func (s *InputMethodManagerServer) HideSoftInputFromInputMethod(ctx context.Cont
 	}
 	defer mgr.Close()
 
-	if err := mgr.HideSoftInputFromInputMethod(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.HideSoftInputFromInputMethod(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HideSoftInputFromInputMethodResponse{}, nil
@@ -1107,7 +1107,7 @@ func (s *InputMethodManagerServer) HideSoftInputFromWindow2(ctx context.Context,
 	}
 	defer mgr.Close()
 
-	result, err := mgr.HideSoftInputFromWindow2(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.HideSoftInputFromWindow2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1121,7 +1121,7 @@ func (s *InputMethodManagerServer) HideSoftInputFromWindow3_1(ctx context.Contex
 	}
 	defer mgr.Close()
 
-	result, err := mgr.HideSoftInputFromWindow3_1(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()))
+	result, err := mgr.HideSoftInputFromWindow3_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1135,7 +1135,7 @@ func (s *InputMethodManagerServer) HideStatusIcon(ctx context.Context, req *pb.H
 	}
 	defer mgr.Close()
 
-	if err := mgr.HideStatusIcon(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.HideStatusIcon(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.HideStatusIconResponse{}, nil
@@ -1148,7 +1148,7 @@ func (s *InputMethodManagerServer) InvalidateInput(ctx context.Context, req *pb.
 	}
 	defer mgr.Close()
 
-	if err := mgr.InvalidateInput(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.InvalidateInput(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.InvalidateInputResponse{}, nil
@@ -1189,7 +1189,7 @@ func (s *InputMethodManagerServer) IsActive1_1(ctx context.Context, req *pb.IsAc
 	}
 	defer mgr.Close()
 
-	result, err := mgr.IsActive1_1(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.IsActive1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1259,7 +1259,7 @@ func (s *InputMethodManagerServer) IsWatchingCursor(ctx context.Context, req *pb
 	}
 	defer mgr.Close()
 
-	result, err := mgr.IsWatchingCursor(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.IsWatchingCursor(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1273,7 +1273,7 @@ func (s *InputMethodManagerServer) PrepareStylusHandwritingDelegation1(ctx conte
 	}
 	defer mgr.Close()
 
-	if err := mgr.PrepareStylusHandwritingDelegation1(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.PrepareStylusHandwritingDelegation1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PrepareStylusHandwritingDelegation1Response{}, nil
@@ -1286,7 +1286,7 @@ func (s *InputMethodManagerServer) PrepareStylusHandwritingDelegation2_1(ctx con
 	}
 	defer mgr.Close()
 
-	if err := mgr.PrepareStylusHandwritingDelegation2_1(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.PrepareStylusHandwritingDelegation2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PrepareStylusHandwritingDelegation2_1Response{}, nil
@@ -1299,7 +1299,7 @@ func (s *InputMethodManagerServer) RestartInput(ctx context.Context, req *pb.Res
 	}
 	defer mgr.Close()
 
-	if err := mgr.RestartInput(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.RestartInput(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RestartInputResponse{}, nil
@@ -1312,7 +1312,7 @@ func (s *InputMethodManagerServer) SendAppPrivateCommand(ctx context.Context, re
 	}
 	defer mgr.Close()
 
-	if err := mgr.SendAppPrivateCommand(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.SendAppPrivateCommand(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SendAppPrivateCommandResponse{}, nil
@@ -1325,7 +1325,7 @@ func (s *InputMethodManagerServer) SetAdditionalInputMethodSubtypes(ctx context.
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetAdditionalInputMethodSubtypes(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.SetAdditionalInputMethodSubtypes(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetAdditionalInputMethodSubtypesResponse{}, nil
@@ -1338,7 +1338,7 @@ func (s *InputMethodManagerServer) SetCurrentInputMethodSubtype(ctx context.Cont
 	}
 	defer mgr.Close()
 
-	result, err := mgr.SetCurrentInputMethodSubtype(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.SetCurrentInputMethodSubtype(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1352,7 +1352,7 @@ func (s *InputMethodManagerServer) SetExplicitlyEnabledInputMethodSubtypes(ctx c
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetExplicitlyEnabledInputMethodSubtypes(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.SetExplicitlyEnabledInputMethodSubtypes(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetExplicitlyEnabledInputMethodSubtypesResponse{}, nil
@@ -1365,7 +1365,7 @@ func (s *InputMethodManagerServer) SetInputMethod(ctx context.Context, req *pb.S
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetInputMethod(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetInputMethod(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetInputMethodResponse{}, nil
@@ -1378,7 +1378,7 @@ func (s *InputMethodManagerServer) SetInputMethodAndSubtype(ctx context.Context,
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetInputMethodAndSubtype(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.SetInputMethodAndSubtype(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetInputMethodAndSubtypeResponse{}, nil
@@ -1391,7 +1391,7 @@ func (s *InputMethodManagerServer) ShouldOfferSwitchingToNextInputMethod(ctx con
 	}
 	defer mgr.Close()
 
-	result, err := mgr.ShouldOfferSwitchingToNextInputMethod(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.ShouldOfferSwitchingToNextInputMethod(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1431,7 +1431,7 @@ func (s *InputMethodManagerServer) ShowSoftInput2(ctx context.Context, req *pb.S
 	}
 	defer mgr.Close()
 
-	result, err := mgr.ShowSoftInput2(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.ShowSoftInput2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1445,7 +1445,7 @@ func (s *InputMethodManagerServer) ShowSoftInput3_1(ctx context.Context, req *pb
 	}
 	defer mgr.Close()
 
-	result, err := mgr.ShowSoftInput3_1(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()))
+	result, err := mgr.ShowSoftInput3_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1459,7 +1459,7 @@ func (s *InputMethodManagerServer) ShowSoftInputFromInputMethod(ctx context.Cont
 	}
 	defer mgr.Close()
 
-	if err := mgr.ShowSoftInputFromInputMethod(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.ShowSoftInputFromInputMethod(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ShowSoftInputFromInputMethodResponse{}, nil
@@ -1472,7 +1472,7 @@ func (s *InputMethodManagerServer) ShowStatusIcon(ctx context.Context, req *pb.S
 	}
 	defer mgr.Close()
 
-	if err := mgr.ShowStatusIcon(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2()); err != nil {
+	if err := mgr.ShowStatusIcon(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ShowStatusIconResponse{}, nil
@@ -1485,7 +1485,7 @@ func (s *InputMethodManagerServer) StartConnectionlessStylusHandwriting(ctx cont
 	}
 	defer mgr.Close()
 
-	if err := mgr.StartConnectionlessStylusHandwriting(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()), s.Handles.Get(req.GetArg3())); err != nil {
+	if err := mgr.StartConnectionlessStylusHandwriting(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartConnectionlessStylusHandwritingResponse{}, nil
@@ -1498,7 +1498,7 @@ func (s *InputMethodManagerServer) StartConnectionlessStylusHandwritingForDelega
 	}
 	defer mgr.Close()
 
-	if err := mgr.StartConnectionlessStylusHandwritingForDelegation5(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2(), s.Handles.Get(req.GetArg3()), s.Handles.Get(req.GetArg4())); err != nil {
+	if err := mgr.StartConnectionlessStylusHandwritingForDelegation5(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg4(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartConnectionlessStylusHandwritingForDelegation5Response{}, nil
@@ -1511,7 +1511,7 @@ func (s *InputMethodManagerServer) StartConnectionlessStylusHandwritingForDelega
 	}
 	defer mgr.Close()
 
-	if err := mgr.StartConnectionlessStylusHandwritingForDelegation4_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()), s.Handles.Get(req.GetArg3())); err != nil {
+	if err := mgr.StartConnectionlessStylusHandwritingForDelegation4_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartConnectionlessStylusHandwritingForDelegation4_1Response{}, nil
@@ -1524,7 +1524,7 @@ func (s *InputMethodManagerServer) StartStylusHandwriting(ctx context.Context, r
 	}
 	defer mgr.Close()
 
-	if err := mgr.StartStylusHandwriting(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.StartStylusHandwriting(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartStylusHandwritingResponse{}, nil
@@ -1537,7 +1537,7 @@ func (s *InputMethodManagerServer) SwitchToLastInputMethod(ctx context.Context, 
 	}
 	defer mgr.Close()
 
-	result, err := mgr.SwitchToLastInputMethod(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.SwitchToLastInputMethod(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1551,7 +1551,7 @@ func (s *InputMethodManagerServer) SwitchToNextInputMethod(ctx context.Context, 
 	}
 	defer mgr.Close()
 
-	result, err := mgr.SwitchToNextInputMethod(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.SwitchToNextInputMethod(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1578,7 +1578,7 @@ func (s *InputMethodManagerServer) ToggleSoftInputFromWindow(ctx context.Context
 	}
 	defer mgr.Close()
 
-	if err := mgr.ToggleSoftInputFromWindow(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2()); err != nil {
+	if err := mgr.ToggleSoftInputFromWindow(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ToggleSoftInputFromWindowResponse{}, nil
@@ -1591,7 +1591,7 @@ func (s *InputMethodManagerServer) UpdateCursor(ctx context.Context, req *pb.Inp
 	}
 	defer mgr.Close()
 
-	if err := mgr.UpdateCursor(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4()); err != nil {
+	if err := mgr.UpdateCursor(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UpdateCursorResponse{}, nil
@@ -1604,7 +1604,7 @@ func (s *InputMethodManagerServer) UpdateCursorAnchorInfo(ctx context.Context, r
 	}
 	defer mgr.Close()
 
-	if err := mgr.UpdateCursorAnchorInfo(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.UpdateCursorAnchorInfo(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UpdateCursorAnchorInfoResponse{}, nil
@@ -1617,7 +1617,7 @@ func (s *InputMethodManagerServer) UpdateExtractedText(ctx context.Context, req 
 	}
 	defer mgr.Close()
 
-	if err := mgr.UpdateExtractedText(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.UpdateExtractedText(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UpdateExtractedTextResponse{}, nil
@@ -1630,7 +1630,7 @@ func (s *InputMethodManagerServer) UpdateSelection(ctx context.Context, req *pb.
 	}
 	defer mgr.Close()
 
-	if err := mgr.UpdateSelection(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4()); err != nil {
+	if err := mgr.UpdateSelection(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UpdateSelectionResponse{}, nil
@@ -1643,7 +1643,7 @@ func (s *InputMethodManagerServer) ViewClicked(ctx context.Context, req *pb.Inpu
 	}
 	defer mgr.Close()
 
-	if err := mgr.ViewClicked(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.ViewClicked(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ViewClickedResponse{}, nil
@@ -1672,7 +1672,7 @@ func (s *SurroundingTextServer) NewSurroundingText(ctx context.Context, req *pb.
 }
 
 func (s *SurroundingTextServer) DescribeContents(ctx context.Context, req *pb.SurroundingTextDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1686,7 +1686,7 @@ func (s *SurroundingTextServer) DescribeContents(ctx context.Context, req *pb.Su
 }
 
 func (s *SurroundingTextServer) GetOffset(ctx context.Context, req *pb.GetOffsetRequest) (*pb.GetOffsetResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1700,7 +1700,7 @@ func (s *SurroundingTextServer) GetOffset(ctx context.Context, req *pb.GetOffset
 }
 
 func (s *SurroundingTextServer) GetSelectionEnd(ctx context.Context, req *pb.GetSelectionEndRequest) (*pb.GetSelectionEndResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1714,7 +1714,7 @@ func (s *SurroundingTextServer) GetSelectionEnd(ctx context.Context, req *pb.Get
 }
 
 func (s *SurroundingTextServer) GetSelectionStart(ctx context.Context, req *pb.GetSelectionStartRequest) (*pb.GetSelectionStartResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1728,7 +1728,7 @@ func (s *SurroundingTextServer) GetSelectionStart(ctx context.Context, req *pb.G
 }
 
 func (s *SurroundingTextServer) GetText(ctx context.Context, req *pb.GetTextRequest) (*pb.GetTextResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1751,13 +1751,13 @@ func (s *SurroundingTextServer) GetText(ctx context.Context, req *pb.GetTextRequ
 }
 
 func (s *SurroundingTextServer) WriteToParcel(ctx context.Context, req *pb.SurroundingTextWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SurroundingText{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -1771,7 +1771,7 @@ type InputBindingServer struct {
 }
 
 func (s *InputBindingServer) NewInputBinding(ctx context.Context, req *pb.NewInputBindingRequest) (*pb.NewInputBindingResponse, error) {
-	obj, err := jnipkg.NewInputBinding(s.Ctx.VM, s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2(), req.GetArg3())
+	obj, err := jnipkg.NewInputBinding(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), req.GetArg3())
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -1786,7 +1786,7 @@ func (s *InputBindingServer) NewInputBinding(ctx context.Context, req *pb.NewInp
 }
 
 func (s *InputBindingServer) DescribeContents(ctx context.Context, req *pb.InputBindingDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1800,7 +1800,7 @@ func (s *InputBindingServer) DescribeContents(ctx context.Context, req *pb.Input
 }
 
 func (s *InputBindingServer) GetConnection(ctx context.Context, req *pb.GetConnectionRequest) (*pb.GetConnectionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1823,7 +1823,7 @@ func (s *InputBindingServer) GetConnection(ctx context.Context, req *pb.GetConne
 }
 
 func (s *InputBindingServer) GetConnectionToken(ctx context.Context, req *pb.GetConnectionTokenRequest) (*pb.GetConnectionTokenResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1846,7 +1846,7 @@ func (s *InputBindingServer) GetConnectionToken(ctx context.Context, req *pb.Get
 }
 
 func (s *InputBindingServer) GetPid(ctx context.Context, req *pb.GetPidRequest) (*pb.GetPidResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1860,7 +1860,7 @@ func (s *InputBindingServer) GetPid(ctx context.Context, req *pb.GetPidRequest) 
 }
 
 func (s *InputBindingServer) GetUid(ctx context.Context, req *pb.GetUidRequest) (*pb.GetUidResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1874,7 +1874,7 @@ func (s *InputBindingServer) GetUid(ctx context.Context, req *pb.GetUidRequest) 
 }
 
 func (s *InputBindingServer) ToString(ctx context.Context, req *pb.InputBindingToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1888,13 +1888,13 @@ func (s *InputBindingServer) ToString(ctx context.Context, req *pb.InputBindingT
 }
 
 func (s *InputBindingServer) WriteToParcel(ctx context.Context, req *pb.InputBindingWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.InputBinding{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -1923,7 +1923,7 @@ func (s *InputMethodSubtypeServer) NewInputMethodSubtype(ctx context.Context, re
 }
 
 func (s *InputMethodSubtypeServer) ContainsExtraValueKey(ctx context.Context, req *pb.ContainsExtraValueKeyRequest) (*pb.ContainsExtraValueKeyResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1937,7 +1937,7 @@ func (s *InputMethodSubtypeServer) ContainsExtraValueKey(ctx context.Context, re
 }
 
 func (s *InputMethodSubtypeServer) DescribeContents(ctx context.Context, req *pb.InputMethodSubtypeDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1951,13 +1951,13 @@ func (s *InputMethodSubtypeServer) DescribeContents(ctx context.Context, req *pb
 }
 
 func (s *InputMethodSubtypeServer) Equals(ctx context.Context, req *pb.InputMethodSubtypeEqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.InputMethodSubtype{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1965,13 +1965,13 @@ func (s *InputMethodSubtypeServer) Equals(ctx context.Context, req *pb.InputMeth
 }
 
 func (s *InputMethodSubtypeServer) GetDisplayName(ctx context.Context, req *pb.GetDisplayNameRequest) (*pb.GetDisplayNameResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.InputMethodSubtype{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GetDisplayName(s.Ctx.Obj, req.GetArg1(), s.Handles.Get(req.GetArg2()))
+	result, err := mgr.GetDisplayName(s.Ctx.Obj, req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1988,7 +1988,7 @@ func (s *InputMethodSubtypeServer) GetDisplayName(ctx context.Context, req *pb.G
 }
 
 func (s *InputMethodSubtypeServer) GetExtraValue(ctx context.Context, req *pb.GetExtraValueRequest) (*pb.GetExtraValueResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2002,7 +2002,7 @@ func (s *InputMethodSubtypeServer) GetExtraValue(ctx context.Context, req *pb.Ge
 }
 
 func (s *InputMethodSubtypeServer) GetExtraValueOf(ctx context.Context, req *pb.GetExtraValueOfRequest) (*pb.GetExtraValueOfResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2016,7 +2016,7 @@ func (s *InputMethodSubtypeServer) GetExtraValueOf(ctx context.Context, req *pb.
 }
 
 func (s *InputMethodSubtypeServer) GetIconResId(ctx context.Context, req *pb.GetIconResIdRequest) (*pb.GetIconResIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2030,7 +2030,7 @@ func (s *InputMethodSubtypeServer) GetIconResId(ctx context.Context, req *pb.Get
 }
 
 func (s *InputMethodSubtypeServer) GetLanguageTag(ctx context.Context, req *pb.GetLanguageTagRequest) (*pb.GetLanguageTagResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2044,13 +2044,13 @@ func (s *InputMethodSubtypeServer) GetLanguageTag(ctx context.Context, req *pb.G
 }
 
 func (s *InputMethodSubtypeServer) GetLayoutDisplayName(ctx context.Context, req *pb.GetLayoutDisplayNameRequest) (*pb.GetLayoutDisplayNameResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.InputMethodSubtype{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GetLayoutDisplayName(s.Ctx.Obj, s.Handles.Get(req.GetArg1()))
+	result, err := mgr.GetLayoutDisplayName(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2067,7 +2067,7 @@ func (s *InputMethodSubtypeServer) GetLayoutDisplayName(ctx context.Context, req
 }
 
 func (s *InputMethodSubtypeServer) GetLayoutLabelNonLocalized(ctx context.Context, req *pb.GetLayoutLabelNonLocalizedRequest) (*pb.GetLayoutLabelNonLocalizedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2090,7 +2090,7 @@ func (s *InputMethodSubtypeServer) GetLayoutLabelNonLocalized(ctx context.Contex
 }
 
 func (s *InputMethodSubtypeServer) GetLayoutLabelResource(ctx context.Context, req *pb.GetLayoutLabelResourceRequest) (*pb.GetLayoutLabelResourceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2104,7 +2104,7 @@ func (s *InputMethodSubtypeServer) GetLayoutLabelResource(ctx context.Context, r
 }
 
 func (s *InputMethodSubtypeServer) GetLocale(ctx context.Context, req *pb.GetLocaleRequest) (*pb.GetLocaleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2118,7 +2118,7 @@ func (s *InputMethodSubtypeServer) GetLocale(ctx context.Context, req *pb.GetLoc
 }
 
 func (s *InputMethodSubtypeServer) GetMode(ctx context.Context, req *pb.GetModeRequest) (*pb.GetModeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2132,7 +2132,7 @@ func (s *InputMethodSubtypeServer) GetMode(ctx context.Context, req *pb.GetModeR
 }
 
 func (s *InputMethodSubtypeServer) GetNameOverride(ctx context.Context, req *pb.GetNameOverrideRequest) (*pb.GetNameOverrideResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2155,7 +2155,7 @@ func (s *InputMethodSubtypeServer) GetNameOverride(ctx context.Context, req *pb.
 }
 
 func (s *InputMethodSubtypeServer) GetNameResId(ctx context.Context, req *pb.GetNameResIdRequest) (*pb.GetNameResIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2169,7 +2169,7 @@ func (s *InputMethodSubtypeServer) GetNameResId(ctx context.Context, req *pb.Get
 }
 
 func (s *InputMethodSubtypeServer) GetPhysicalKeyboardHintLanguageTag(ctx context.Context, req *pb.GetPhysicalKeyboardHintLanguageTagRequest) (*pb.GetPhysicalKeyboardHintLanguageTagResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2192,7 +2192,7 @@ func (s *InputMethodSubtypeServer) GetPhysicalKeyboardHintLanguageTag(ctx contex
 }
 
 func (s *InputMethodSubtypeServer) GetPhysicalKeyboardHintLayoutType(ctx context.Context, req *pb.GetPhysicalKeyboardHintLayoutTypeRequest) (*pb.GetPhysicalKeyboardHintLayoutTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2206,7 +2206,7 @@ func (s *InputMethodSubtypeServer) GetPhysicalKeyboardHintLayoutType(ctx context
 }
 
 func (s *InputMethodSubtypeServer) HashCode(ctx context.Context, req *pb.InputMethodSubtypeHashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2220,7 +2220,7 @@ func (s *InputMethodSubtypeServer) HashCode(ctx context.Context, req *pb.InputMe
 }
 
 func (s *InputMethodSubtypeServer) IsAsciiCapable(ctx context.Context, req *pb.IsAsciiCapableRequest) (*pb.IsAsciiCapableResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2234,7 +2234,7 @@ func (s *InputMethodSubtypeServer) IsAsciiCapable(ctx context.Context, req *pb.I
 }
 
 func (s *InputMethodSubtypeServer) IsAuxiliary(ctx context.Context, req *pb.IsAuxiliaryRequest) (*pb.IsAuxiliaryResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2248,7 +2248,7 @@ func (s *InputMethodSubtypeServer) IsAuxiliary(ctx context.Context, req *pb.IsAu
 }
 
 func (s *InputMethodSubtypeServer) OverridesImplicitlyEnabledSubtype(ctx context.Context, req *pb.OverridesImplicitlyEnabledSubtypeRequest) (*pb.OverridesImplicitlyEnabledSubtypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2262,13 +2262,13 @@ func (s *InputMethodSubtypeServer) OverridesImplicitlyEnabledSubtype(ctx context
 }
 
 func (s *InputMethodSubtypeServer) WriteToParcel(ctx context.Context, req *pb.InputMethodSubtypeWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.InputMethodSubtype{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -2282,7 +2282,7 @@ type InputMethodInfoServer struct {
 }
 
 func (s *InputMethodInfoServer) NewInputMethodInfo(ctx context.Context, req *pb.NewInputMethodInfoRequest) (*pb.NewInputMethodInfoResponse, error) {
-	obj, err := jnipkg.NewInputMethodInfo(s.Ctx.VM, s.Ctx.Obj, s.Handles.Get(req.GetArg1()))
+	obj, err := jnipkg.NewInputMethodInfo(s.Ctx.VM, s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -2297,7 +2297,7 @@ func (s *InputMethodInfoServer) NewInputMethodInfo(ctx context.Context, req *pb.
 }
 
 func (s *InputMethodInfoServer) CreateImeLanguageSettingsActivityIntent(ctx context.Context, req *pb.CreateImeLanguageSettingsActivityIntentRequest) (*pb.CreateImeLanguageSettingsActivityIntentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2320,7 +2320,7 @@ func (s *InputMethodInfoServer) CreateImeLanguageSettingsActivityIntent(ctx cont
 }
 
 func (s *InputMethodInfoServer) CreateStylusHandwritingSettingsActivityIntent(ctx context.Context, req *pb.CreateStylusHandwritingSettingsActivityIntentRequest) (*pb.CreateStylusHandwritingSettingsActivityIntentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2343,7 +2343,7 @@ func (s *InputMethodInfoServer) CreateStylusHandwritingSettingsActivityIntent(ct
 }
 
 func (s *InputMethodInfoServer) DescribeContents(ctx context.Context, req *pb.InputMethodInfoDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2357,26 +2357,26 @@ func (s *InputMethodInfoServer) DescribeContents(ctx context.Context, req *pb.In
 }
 
 func (s *InputMethodInfoServer) Dump(ctx context.Context, req *pb.DumpRequest) (*pb.DumpResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.InputMethodInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.Dump(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.Dump(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DumpResponse{}, nil
 }
 
 func (s *InputMethodInfoServer) Equals(ctx context.Context, req *pb.InputMethodInfoEqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.InputMethodInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2384,7 +2384,7 @@ func (s *InputMethodInfoServer) Equals(ctx context.Context, req *pb.InputMethodI
 }
 
 func (s *InputMethodInfoServer) GetComponent(ctx context.Context, req *pb.GetComponentRequest) (*pb.GetComponentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2407,7 +2407,7 @@ func (s *InputMethodInfoServer) GetComponent(ctx context.Context, req *pb.GetCom
 }
 
 func (s *InputMethodInfoServer) GetConfigChanges(ctx context.Context, req *pb.GetConfigChangesRequest) (*pb.GetConfigChangesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2421,7 +2421,7 @@ func (s *InputMethodInfoServer) GetConfigChanges(ctx context.Context, req *pb.Ge
 }
 
 func (s *InputMethodInfoServer) GetId(ctx context.Context, req *pb.GetIdRequest) (*pb.InputMethodInfoGetIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2435,7 +2435,7 @@ func (s *InputMethodInfoServer) GetId(ctx context.Context, req *pb.GetIdRequest)
 }
 
 func (s *InputMethodInfoServer) GetIsDefaultResourceId(ctx context.Context, req *pb.GetIsDefaultResourceIdRequest) (*pb.GetIsDefaultResourceIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2449,7 +2449,7 @@ func (s *InputMethodInfoServer) GetIsDefaultResourceId(ctx context.Context, req 
 }
 
 func (s *InputMethodInfoServer) GetPackageName(ctx context.Context, req *pb.GetPackageNameRequest) (*pb.GetPackageNameResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2463,7 +2463,7 @@ func (s *InputMethodInfoServer) GetPackageName(ctx context.Context, req *pb.GetP
 }
 
 func (s *InputMethodInfoServer) GetServiceInfo(ctx context.Context, req *pb.GetServiceInfoRequest) (*pb.GetServiceInfoResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2486,7 +2486,7 @@ func (s *InputMethodInfoServer) GetServiceInfo(ctx context.Context, req *pb.GetS
 }
 
 func (s *InputMethodInfoServer) GetServiceName(ctx context.Context, req *pb.GetServiceNameRequest) (*pb.GetServiceNameResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2500,7 +2500,7 @@ func (s *InputMethodInfoServer) GetServiceName(ctx context.Context, req *pb.GetS
 }
 
 func (s *InputMethodInfoServer) GetSettingsActivity(ctx context.Context, req *pb.GetSettingsActivityRequest) (*pb.GetSettingsActivityResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2514,7 +2514,7 @@ func (s *InputMethodInfoServer) GetSettingsActivity(ctx context.Context, req *pb
 }
 
 func (s *InputMethodInfoServer) GetSubtypeAt(ctx context.Context, req *pb.GetSubtypeAtRequest) (*pb.GetSubtypeAtResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2537,7 +2537,7 @@ func (s *InputMethodInfoServer) GetSubtypeAt(ctx context.Context, req *pb.GetSub
 }
 
 func (s *InputMethodInfoServer) GetSubtypeCount(ctx context.Context, req *pb.GetSubtypeCountRequest) (*pb.GetSubtypeCountResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2551,7 +2551,7 @@ func (s *InputMethodInfoServer) GetSubtypeCount(ctx context.Context, req *pb.Get
 }
 
 func (s *InputMethodInfoServer) HashCode(ctx context.Context, req *pb.InputMethodInfoHashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2565,13 +2565,13 @@ func (s *InputMethodInfoServer) HashCode(ctx context.Context, req *pb.InputMetho
 }
 
 func (s *InputMethodInfoServer) LoadIcon(ctx context.Context, req *pb.LoadIconRequest) (*pb.LoadIconResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.InputMethodInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.LoadIcon(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.LoadIcon(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2588,13 +2588,13 @@ func (s *InputMethodInfoServer) LoadIcon(ctx context.Context, req *pb.LoadIconRe
 }
 
 func (s *InputMethodInfoServer) LoadLabel(ctx context.Context, req *pb.LoadLabelRequest) (*pb.LoadLabelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.InputMethodInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.LoadLabel(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.LoadLabel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2611,7 +2611,7 @@ func (s *InputMethodInfoServer) LoadLabel(ctx context.Context, req *pb.LoadLabel
 }
 
 func (s *InputMethodInfoServer) ShouldShowInInputMethodPicker(ctx context.Context, req *pb.ShouldShowInInputMethodPickerRequest) (*pb.ShouldShowInInputMethodPickerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2625,7 +2625,7 @@ func (s *InputMethodInfoServer) ShouldShowInInputMethodPicker(ctx context.Contex
 }
 
 func (s *InputMethodInfoServer) SupportsConnectionlessStylusHandwriting(ctx context.Context, req *pb.SupportsConnectionlessStylusHandwritingRequest) (*pb.SupportsConnectionlessStylusHandwritingResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2639,7 +2639,7 @@ func (s *InputMethodInfoServer) SupportsConnectionlessStylusHandwriting(ctx cont
 }
 
 func (s *InputMethodInfoServer) SupportsStylusHandwriting(ctx context.Context, req *pb.SupportsStylusHandwritingRequest) (*pb.SupportsStylusHandwritingResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2653,7 +2653,7 @@ func (s *InputMethodInfoServer) SupportsStylusHandwriting(ctx context.Context, r
 }
 
 func (s *InputMethodInfoServer) SuppressesSpellChecker(ctx context.Context, req *pb.SuppressesSpellCheckerRequest) (*pb.SuppressesSpellCheckerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2667,7 +2667,7 @@ func (s *InputMethodInfoServer) SuppressesSpellChecker(ctx context.Context, req 
 }
 
 func (s *InputMethodInfoServer) ToString(ctx context.Context, req *pb.InputMethodInfoToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2681,13 +2681,13 @@ func (s *InputMethodInfoServer) ToString(ctx context.Context, req *pb.InputMetho
 }
 
 func (s *InputMethodInfoServer) WriteToParcel(ctx context.Context, req *pb.InputMethodInfoWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.InputMethodInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -2701,7 +2701,7 @@ type BaseInputConnectionServer struct {
 }
 
 func (s *BaseInputConnectionServer) NewBaseInputConnection(ctx context.Context, req *pb.NewBaseInputConnectionRequest) (*pb.NewBaseInputConnectionResponse, error) {
-	obj, err := jnipkg.NewBaseInputConnection(s.Ctx.VM, s.Handles.Get(req.GetArg0()), req.GetArg1())
+	obj, err := jnipkg.NewBaseInputConnection(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -2716,7 +2716,7 @@ func (s *BaseInputConnectionServer) NewBaseInputConnection(ctx context.Context, 
 }
 
 func (s *BaseInputConnectionServer) BeginBatchEdit(ctx context.Context, req *pb.BaseInputConnectionBeginBatchEditRequest) (*pb.BeginBatchEditResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2730,7 +2730,7 @@ func (s *BaseInputConnectionServer) BeginBatchEdit(ctx context.Context, req *pb.
 }
 
 func (s *BaseInputConnectionServer) ClearMetaKeyStates(ctx context.Context, req *pb.BaseInputConnectionClearMetaKeyStatesRequest) (*pb.ClearMetaKeyStatesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2744,7 +2744,7 @@ func (s *BaseInputConnectionServer) ClearMetaKeyStates(ctx context.Context, req 
 }
 
 func (s *BaseInputConnectionServer) CloseConnection(ctx context.Context, req *pb.BaseInputConnectionCloseConnectionRequest) (*pb.CloseConnectionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2757,13 +2757,13 @@ func (s *BaseInputConnectionServer) CloseConnection(ctx context.Context, req *pb
 }
 
 func (s *BaseInputConnectionServer) CommitCompletion(ctx context.Context, req *pb.BaseInputConnectionCommitCompletionRequest) (*pb.CommitCompletionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.BaseInputConnection{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.CommitCompletion(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.CommitCompletion(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2771,13 +2771,13 @@ func (s *BaseInputConnectionServer) CommitCompletion(ctx context.Context, req *p
 }
 
 func (s *BaseInputConnectionServer) CommitContent(ctx context.Context, req *pb.BaseInputConnectionCommitContentRequest) (*pb.CommitContentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.BaseInputConnection{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.CommitContent(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()))
+	result, err := mgr.CommitContent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2785,13 +2785,13 @@ func (s *BaseInputConnectionServer) CommitContent(ctx context.Context, req *pb.B
 }
 
 func (s *BaseInputConnectionServer) CommitCorrection(ctx context.Context, req *pb.BaseInputConnectionCommitCorrectionRequest) (*pb.CommitCorrectionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.BaseInputConnection{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.CommitCorrection(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.CommitCorrection(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2799,7 +2799,7 @@ func (s *BaseInputConnectionServer) CommitCorrection(ctx context.Context, req *p
 }
 
 func (s *BaseInputConnectionServer) CommitText(ctx context.Context, req *pb.BaseInputConnectionCommitTextRequest) (*pb.CommitTextResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2813,7 +2813,7 @@ func (s *BaseInputConnectionServer) CommitText(ctx context.Context, req *pb.Base
 }
 
 func (s *BaseInputConnectionServer) DeleteSurroundingText(ctx context.Context, req *pb.BaseInputConnectionDeleteSurroundingTextRequest) (*pb.DeleteSurroundingTextResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2827,7 +2827,7 @@ func (s *BaseInputConnectionServer) DeleteSurroundingText(ctx context.Context, r
 }
 
 func (s *BaseInputConnectionServer) DeleteSurroundingTextInCodePoints(ctx context.Context, req *pb.BaseInputConnectionDeleteSurroundingTextInCodePointsRequest) (*pb.DeleteSurroundingTextInCodePointsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2841,7 +2841,7 @@ func (s *BaseInputConnectionServer) DeleteSurroundingTextInCodePoints(ctx contex
 }
 
 func (s *BaseInputConnectionServer) EndBatchEdit(ctx context.Context, req *pb.BaseInputConnectionEndBatchEditRequest) (*pb.EndBatchEditResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2855,7 +2855,7 @@ func (s *BaseInputConnectionServer) EndBatchEdit(ctx context.Context, req *pb.Ba
 }
 
 func (s *BaseInputConnectionServer) FinishComposingText(ctx context.Context, req *pb.BaseInputConnectionFinishComposingTextRequest) (*pb.FinishComposingTextResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2869,7 +2869,7 @@ func (s *BaseInputConnectionServer) FinishComposingText(ctx context.Context, req
 }
 
 func (s *BaseInputConnectionServer) GetCursorCapsMode(ctx context.Context, req *pb.BaseInputConnectionGetCursorCapsModeRequest) (*pb.GetCursorCapsModeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2883,7 +2883,7 @@ func (s *BaseInputConnectionServer) GetCursorCapsMode(ctx context.Context, req *
 }
 
 func (s *BaseInputConnectionServer) GetEditable(ctx context.Context, req *pb.GetEditableRequest) (*pb.GetEditableResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2906,13 +2906,13 @@ func (s *BaseInputConnectionServer) GetEditable(ctx context.Context, req *pb.Get
 }
 
 func (s *BaseInputConnectionServer) GetExtractedText(ctx context.Context, req *pb.BaseInputConnectionGetExtractedTextRequest) (*pb.GetExtractedTextResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.BaseInputConnection{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GetExtractedText(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.GetExtractedText(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2929,7 +2929,7 @@ func (s *BaseInputConnectionServer) GetExtractedText(ctx context.Context, req *p
 }
 
 func (s *BaseInputConnectionServer) GetHandler(ctx context.Context, req *pb.BaseInputConnectionGetHandlerRequest) (*pb.GetHandlerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2952,7 +2952,7 @@ func (s *BaseInputConnectionServer) GetHandler(ctx context.Context, req *pb.Base
 }
 
 func (s *BaseInputConnectionServer) GetSelectedText(ctx context.Context, req *pb.BaseInputConnectionGetSelectedTextRequest) (*pb.GetSelectedTextResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2975,7 +2975,7 @@ func (s *BaseInputConnectionServer) GetSelectedText(ctx context.Context, req *pb
 }
 
 func (s *BaseInputConnectionServer) GetSurroundingText(ctx context.Context, req *pb.GetSurroundingTextRequest) (*pb.GetSurroundingTextResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2998,7 +2998,7 @@ func (s *BaseInputConnectionServer) GetSurroundingText(ctx context.Context, req 
 }
 
 func (s *BaseInputConnectionServer) GetTextAfterCursor(ctx context.Context, req *pb.BaseInputConnectionGetTextAfterCursorRequest) (*pb.GetTextAfterCursorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3021,7 +3021,7 @@ func (s *BaseInputConnectionServer) GetTextAfterCursor(ctx context.Context, req 
 }
 
 func (s *BaseInputConnectionServer) GetTextBeforeCursor(ctx context.Context, req *pb.BaseInputConnectionGetTextBeforeCursorRequest) (*pb.GetTextBeforeCursorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3044,7 +3044,7 @@ func (s *BaseInputConnectionServer) GetTextBeforeCursor(ctx context.Context, req
 }
 
 func (s *BaseInputConnectionServer) PerformContextMenuAction(ctx context.Context, req *pb.BaseInputConnectionPerformContextMenuActionRequest) (*pb.PerformContextMenuActionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3058,7 +3058,7 @@ func (s *BaseInputConnectionServer) PerformContextMenuAction(ctx context.Context
 }
 
 func (s *BaseInputConnectionServer) PerformEditorAction(ctx context.Context, req *pb.BaseInputConnectionPerformEditorActionRequest) (*pb.PerformEditorActionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3072,13 +3072,13 @@ func (s *BaseInputConnectionServer) PerformEditorAction(ctx context.Context, req
 }
 
 func (s *BaseInputConnectionServer) PerformPrivateCommand(ctx context.Context, req *pb.BaseInputConnectionPerformPrivateCommandRequest) (*pb.PerformPrivateCommandResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.BaseInputConnection{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.PerformPrivateCommand(req.GetArg0(), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.PerformPrivateCommand(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3086,13 +3086,13 @@ func (s *BaseInputConnectionServer) PerformPrivateCommand(ctx context.Context, r
 }
 
 func (s *BaseInputConnectionServer) ReplaceText(ctx context.Context, req *pb.ReplaceTextRequest) (*pb.ReplaceTextResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.BaseInputConnection{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.ReplaceText(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), s.Handles.Get(req.GetArg4()))
+	result, err := mgr.ReplaceText(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), s.Handles.Get(req.GetArg4(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3100,7 +3100,7 @@ func (s *BaseInputConnectionServer) ReplaceText(ctx context.Context, req *pb.Rep
 }
 
 func (s *BaseInputConnectionServer) ReportFullscreenMode(ctx context.Context, req *pb.BaseInputConnectionReportFullscreenModeRequest) (*pb.ReportFullscreenModeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3114,7 +3114,7 @@ func (s *BaseInputConnectionServer) ReportFullscreenMode(ctx context.Context, re
 }
 
 func (s *BaseInputConnectionServer) RequestCursorUpdates(ctx context.Context, req *pb.BaseInputConnectionRequestCursorUpdatesRequest) (*pb.RequestCursorUpdatesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3128,13 +3128,13 @@ func (s *BaseInputConnectionServer) RequestCursorUpdates(ctx context.Context, re
 }
 
 func (s *BaseInputConnectionServer) SendKeyEvent(ctx context.Context, req *pb.BaseInputConnectionSendKeyEventRequest) (*pb.SendKeyEventResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.BaseInputConnection{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.SendKeyEvent(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.SendKeyEvent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3142,7 +3142,7 @@ func (s *BaseInputConnectionServer) SendKeyEvent(ctx context.Context, req *pb.Ba
 }
 
 func (s *BaseInputConnectionServer) SetComposingRegion(ctx context.Context, req *pb.BaseInputConnectionSetComposingRegionRequest) (*pb.SetComposingRegionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3156,7 +3156,7 @@ func (s *BaseInputConnectionServer) SetComposingRegion(ctx context.Context, req 
 }
 
 func (s *BaseInputConnectionServer) SetComposingText(ctx context.Context, req *pb.BaseInputConnectionSetComposingTextRequest) (*pb.SetComposingTextResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3170,7 +3170,7 @@ func (s *BaseInputConnectionServer) SetComposingText(ctx context.Context, req *p
 }
 
 func (s *BaseInputConnectionServer) SetSelection(ctx context.Context, req *pb.BaseInputConnectionSetSelectionRequest) (*pb.SetSelectionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3184,7 +3184,7 @@ func (s *BaseInputConnectionServer) SetSelection(ctx context.Context, req *pb.Ba
 }
 
 func (s *BaseInputConnectionServer) TakeSnapshot(ctx context.Context, req *pb.TakeSnapshotRequest) (*pb.TakeSnapshotResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3207,13 +3207,13 @@ func (s *BaseInputConnectionServer) TakeSnapshot(ctx context.Context, req *pb.Ta
 }
 
 func (s *BaseInputConnectionServer) GetComposingSpanEnd(ctx context.Context, req *pb.GetComposingSpanEndRequest) (*pb.GetComposingSpanEndResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.BaseInputConnection{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GetComposingSpanEnd(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetComposingSpanEnd(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3221,13 +3221,13 @@ func (s *BaseInputConnectionServer) GetComposingSpanEnd(ctx context.Context, req
 }
 
 func (s *BaseInputConnectionServer) GetComposingSpanStart(ctx context.Context, req *pb.GetComposingSpanStartRequest) (*pb.GetComposingSpanStartResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.BaseInputConnection{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GetComposingSpanStart(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetComposingSpanStart(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3235,26 +3235,26 @@ func (s *BaseInputConnectionServer) GetComposingSpanStart(ctx context.Context, r
 }
 
 func (s *BaseInputConnectionServer) RemoveComposingSpans(ctx context.Context, req *pb.RemoveComposingSpansRequest) (*pb.RemoveComposingSpansResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.BaseInputConnection{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.RemoveComposingSpans(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.RemoveComposingSpans(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveComposingSpansResponse{}, nil
 }
 
 func (s *BaseInputConnectionServer) SetComposingSpans(ctx context.Context, req *pb.SetComposingSpansRequest) (*pb.SetComposingSpansResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.BaseInputConnection{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetComposingSpans(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetComposingSpans(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetComposingSpansResponse{}, nil
@@ -3268,7 +3268,7 @@ type TextSnapshotServer struct {
 }
 
 func (s *TextSnapshotServer) NewTextSnapshot(ctx context.Context, req *pb.NewTextSnapshotRequest) (*pb.NewTextSnapshotResponse, error) {
-	obj, err := jnipkg.NewTextSnapshot(s.Ctx.VM, s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2(), req.GetArg3())
+	obj, err := jnipkg.NewTextSnapshot(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3())
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -3283,7 +3283,7 @@ func (s *TextSnapshotServer) NewTextSnapshot(ctx context.Context, req *pb.NewTex
 }
 
 func (s *TextSnapshotServer) GetCompositionEnd(ctx context.Context, req *pb.GetCompositionEndRequest) (*pb.GetCompositionEndResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3297,7 +3297,7 @@ func (s *TextSnapshotServer) GetCompositionEnd(ctx context.Context, req *pb.GetC
 }
 
 func (s *TextSnapshotServer) GetCompositionStart(ctx context.Context, req *pb.GetCompositionStartRequest) (*pb.GetCompositionStartResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3311,7 +3311,7 @@ func (s *TextSnapshotServer) GetCompositionStart(ctx context.Context, req *pb.Ge
 }
 
 func (s *TextSnapshotServer) GetCursorCapsMode(ctx context.Context, req *pb.TextSnapshotGetCursorCapsModeRequest) (*pb.GetCursorCapsModeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3325,7 +3325,7 @@ func (s *TextSnapshotServer) GetCursorCapsMode(ctx context.Context, req *pb.Text
 }
 
 func (s *TextSnapshotServer) GetSelectionEnd(ctx context.Context, req *pb.GetSelectionEndRequest) (*pb.GetSelectionEndResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3339,7 +3339,7 @@ func (s *TextSnapshotServer) GetSelectionEnd(ctx context.Context, req *pb.GetSel
 }
 
 func (s *TextSnapshotServer) GetSelectionStart(ctx context.Context, req *pb.GetSelectionStartRequest) (*pb.GetSelectionStartResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3353,7 +3353,7 @@ func (s *TextSnapshotServer) GetSelectionStart(ctx context.Context, req *pb.GetS
 }
 
 func (s *TextSnapshotServer) GetSurroundingText(ctx context.Context, req *pb.TextSnapshotGetSurroundingTextRequest) (*pb.GetSurroundingTextResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3383,7 +3383,7 @@ type InputConnectionWrapperServer struct {
 }
 
 func (s *InputConnectionWrapperServer) NewInputConnectionWrapper(ctx context.Context, req *pb.NewInputConnectionWrapperRequest) (*pb.NewInputConnectionWrapperResponse, error) {
-	obj, err := jnipkg.NewInputConnectionWrapper(s.Ctx.VM, s.Handles.Get(req.GetArg0()), req.GetArg1())
+	obj, err := jnipkg.NewInputConnectionWrapper(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -3398,7 +3398,7 @@ func (s *InputConnectionWrapperServer) NewInputConnectionWrapper(ctx context.Con
 }
 
 func (s *InputConnectionWrapperServer) BeginBatchEdit(ctx context.Context, req *pb.InputConnectionWrapperBeginBatchEditRequest) (*pb.BeginBatchEditResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3412,7 +3412,7 @@ func (s *InputConnectionWrapperServer) BeginBatchEdit(ctx context.Context, req *
 }
 
 func (s *InputConnectionWrapperServer) ClearMetaKeyStates(ctx context.Context, req *pb.InputConnectionWrapperClearMetaKeyStatesRequest) (*pb.ClearMetaKeyStatesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3426,7 +3426,7 @@ func (s *InputConnectionWrapperServer) ClearMetaKeyStates(ctx context.Context, r
 }
 
 func (s *InputConnectionWrapperServer) CloseConnection(ctx context.Context, req *pb.InputConnectionWrapperCloseConnectionRequest) (*pb.CloseConnectionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3439,13 +3439,13 @@ func (s *InputConnectionWrapperServer) CloseConnection(ctx context.Context, req 
 }
 
 func (s *InputConnectionWrapperServer) CommitCompletion(ctx context.Context, req *pb.InputConnectionWrapperCommitCompletionRequest) (*pb.CommitCompletionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.InputConnectionWrapper{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.CommitCompletion(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.CommitCompletion(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3453,13 +3453,13 @@ func (s *InputConnectionWrapperServer) CommitCompletion(ctx context.Context, req
 }
 
 func (s *InputConnectionWrapperServer) CommitContent(ctx context.Context, req *pb.InputConnectionWrapperCommitContentRequest) (*pb.CommitContentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.InputConnectionWrapper{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.CommitContent(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()))
+	result, err := mgr.CommitContent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3467,13 +3467,13 @@ func (s *InputConnectionWrapperServer) CommitContent(ctx context.Context, req *p
 }
 
 func (s *InputConnectionWrapperServer) CommitCorrection(ctx context.Context, req *pb.InputConnectionWrapperCommitCorrectionRequest) (*pb.CommitCorrectionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.InputConnectionWrapper{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.CommitCorrection(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.CommitCorrection(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3481,7 +3481,7 @@ func (s *InputConnectionWrapperServer) CommitCorrection(ctx context.Context, req
 }
 
 func (s *InputConnectionWrapperServer) CommitText2(ctx context.Context, req *pb.CommitText2Request) (*pb.CommitText2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3495,13 +3495,13 @@ func (s *InputConnectionWrapperServer) CommitText2(ctx context.Context, req *pb.
 }
 
 func (s *InputConnectionWrapperServer) CommitText3_1(ctx context.Context, req *pb.CommitText3_1Request) (*pb.CommitText3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.InputConnectionWrapper{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.CommitText3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()))
+	result, err := mgr.CommitText3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3509,7 +3509,7 @@ func (s *InputConnectionWrapperServer) CommitText3_1(ctx context.Context, req *p
 }
 
 func (s *InputConnectionWrapperServer) DeleteSurroundingText(ctx context.Context, req *pb.InputConnectionWrapperDeleteSurroundingTextRequest) (*pb.DeleteSurroundingTextResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3523,7 +3523,7 @@ func (s *InputConnectionWrapperServer) DeleteSurroundingText(ctx context.Context
 }
 
 func (s *InputConnectionWrapperServer) DeleteSurroundingTextInCodePoints(ctx context.Context, req *pb.InputConnectionWrapperDeleteSurroundingTextInCodePointsRequest) (*pb.DeleteSurroundingTextInCodePointsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3537,7 +3537,7 @@ func (s *InputConnectionWrapperServer) DeleteSurroundingTextInCodePoints(ctx con
 }
 
 func (s *InputConnectionWrapperServer) EndBatchEdit(ctx context.Context, req *pb.InputConnectionWrapperEndBatchEditRequest) (*pb.EndBatchEditResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3551,7 +3551,7 @@ func (s *InputConnectionWrapperServer) EndBatchEdit(ctx context.Context, req *pb
 }
 
 func (s *InputConnectionWrapperServer) FinishComposingText(ctx context.Context, req *pb.InputConnectionWrapperFinishComposingTextRequest) (*pb.FinishComposingTextResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3565,7 +3565,7 @@ func (s *InputConnectionWrapperServer) FinishComposingText(ctx context.Context, 
 }
 
 func (s *InputConnectionWrapperServer) GetCursorCapsMode(ctx context.Context, req *pb.InputConnectionWrapperGetCursorCapsModeRequest) (*pb.GetCursorCapsModeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3579,13 +3579,13 @@ func (s *InputConnectionWrapperServer) GetCursorCapsMode(ctx context.Context, re
 }
 
 func (s *InputConnectionWrapperServer) GetExtractedText(ctx context.Context, req *pb.InputConnectionWrapperGetExtractedTextRequest) (*pb.GetExtractedTextResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.InputConnectionWrapper{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GetExtractedText(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.GetExtractedText(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3602,7 +3602,7 @@ func (s *InputConnectionWrapperServer) GetExtractedText(ctx context.Context, req
 }
 
 func (s *InputConnectionWrapperServer) GetHandler(ctx context.Context, req *pb.InputConnectionWrapperGetHandlerRequest) (*pb.GetHandlerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3625,7 +3625,7 @@ func (s *InputConnectionWrapperServer) GetHandler(ctx context.Context, req *pb.I
 }
 
 func (s *InputConnectionWrapperServer) GetSelectedText(ctx context.Context, req *pb.InputConnectionWrapperGetSelectedTextRequest) (*pb.GetSelectedTextResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3648,7 +3648,7 @@ func (s *InputConnectionWrapperServer) GetSelectedText(ctx context.Context, req 
 }
 
 func (s *InputConnectionWrapperServer) GetSurroundingText(ctx context.Context, req *pb.GetSurroundingTextRequest) (*pb.GetSurroundingTextResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3671,7 +3671,7 @@ func (s *InputConnectionWrapperServer) GetSurroundingText(ctx context.Context, r
 }
 
 func (s *InputConnectionWrapperServer) GetTextAfterCursor(ctx context.Context, req *pb.InputConnectionWrapperGetTextAfterCursorRequest) (*pb.GetTextAfterCursorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3694,7 +3694,7 @@ func (s *InputConnectionWrapperServer) GetTextAfterCursor(ctx context.Context, r
 }
 
 func (s *InputConnectionWrapperServer) GetTextBeforeCursor(ctx context.Context, req *pb.InputConnectionWrapperGetTextBeforeCursorRequest) (*pb.GetTextBeforeCursorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3717,7 +3717,7 @@ func (s *InputConnectionWrapperServer) GetTextBeforeCursor(ctx context.Context, 
 }
 
 func (s *InputConnectionWrapperServer) PerformContextMenuAction(ctx context.Context, req *pb.InputConnectionWrapperPerformContextMenuActionRequest) (*pb.PerformContextMenuActionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3731,7 +3731,7 @@ func (s *InputConnectionWrapperServer) PerformContextMenuAction(ctx context.Cont
 }
 
 func (s *InputConnectionWrapperServer) PerformEditorAction(ctx context.Context, req *pb.InputConnectionWrapperPerformEditorActionRequest) (*pb.PerformEditorActionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3745,26 +3745,26 @@ func (s *InputConnectionWrapperServer) PerformEditorAction(ctx context.Context, 
 }
 
 func (s *InputConnectionWrapperServer) PerformHandwritingGesture(ctx context.Context, req *pb.PerformHandwritingGestureRequest) (*pb.PerformHandwritingGestureResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.InputConnectionWrapper{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.PerformHandwritingGesture(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.PerformHandwritingGesture(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PerformHandwritingGestureResponse{}, nil
 }
 
 func (s *InputConnectionWrapperServer) PerformPrivateCommand(ctx context.Context, req *pb.InputConnectionWrapperPerformPrivateCommandRequest) (*pb.PerformPrivateCommandResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.InputConnectionWrapper{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.PerformPrivateCommand(req.GetArg0(), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.PerformPrivateCommand(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3772,7 +3772,7 @@ func (s *InputConnectionWrapperServer) PerformPrivateCommand(ctx context.Context
 }
 
 func (s *InputConnectionWrapperServer) PerformSpellCheck(ctx context.Context, req *pb.PerformSpellCheckRequest) (*pb.PerformSpellCheckResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3786,13 +3786,13 @@ func (s *InputConnectionWrapperServer) PerformSpellCheck(ctx context.Context, re
 }
 
 func (s *InputConnectionWrapperServer) PreviewHandwritingGesture(ctx context.Context, req *pb.PreviewHandwritingGestureRequest) (*pb.PreviewHandwritingGestureResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.InputConnectionWrapper{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.PreviewHandwritingGesture(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.PreviewHandwritingGesture(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3800,13 +3800,13 @@ func (s *InputConnectionWrapperServer) PreviewHandwritingGesture(ctx context.Con
 }
 
 func (s *InputConnectionWrapperServer) ReplaceText(ctx context.Context, req *pb.ReplaceTextRequest) (*pb.ReplaceTextResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.InputConnectionWrapper{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.ReplaceText(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), s.Handles.Get(req.GetArg4()))
+	result, err := mgr.ReplaceText(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), s.Handles.Get(req.GetArg4(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3814,7 +3814,7 @@ func (s *InputConnectionWrapperServer) ReplaceText(ctx context.Context, req *pb.
 }
 
 func (s *InputConnectionWrapperServer) ReportFullscreenMode(ctx context.Context, req *pb.InputConnectionWrapperReportFullscreenModeRequest) (*pb.ReportFullscreenModeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3828,7 +3828,7 @@ func (s *InputConnectionWrapperServer) ReportFullscreenMode(ctx context.Context,
 }
 
 func (s *InputConnectionWrapperServer) RequestCursorUpdates1(ctx context.Context, req *pb.RequestCursorUpdates1Request) (*pb.RequestCursorUpdates1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3842,7 +3842,7 @@ func (s *InputConnectionWrapperServer) RequestCursorUpdates1(ctx context.Context
 }
 
 func (s *InputConnectionWrapperServer) RequestCursorUpdates2_1(ctx context.Context, req *pb.RequestCursorUpdates2_1Request) (*pb.RequestCursorUpdates2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3856,13 +3856,13 @@ func (s *InputConnectionWrapperServer) RequestCursorUpdates2_1(ctx context.Conte
 }
 
 func (s *InputConnectionWrapperServer) SendKeyEvent(ctx context.Context, req *pb.InputConnectionWrapperSendKeyEventRequest) (*pb.SendKeyEventResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.InputConnectionWrapper{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.SendKeyEvent(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.SendKeyEvent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3870,7 +3870,7 @@ func (s *InputConnectionWrapperServer) SendKeyEvent(ctx context.Context, req *pb
 }
 
 func (s *InputConnectionWrapperServer) SetComposingRegion2(ctx context.Context, req *pb.SetComposingRegion2Request) (*pb.SetComposingRegion2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3884,13 +3884,13 @@ func (s *InputConnectionWrapperServer) SetComposingRegion2(ctx context.Context, 
 }
 
 func (s *InputConnectionWrapperServer) SetComposingRegion3_1(ctx context.Context, req *pb.SetComposingRegion3_1Request) (*pb.SetComposingRegion3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.InputConnectionWrapper{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.SetComposingRegion3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()))
+	result, err := mgr.SetComposingRegion3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3898,7 +3898,7 @@ func (s *InputConnectionWrapperServer) SetComposingRegion3_1(ctx context.Context
 }
 
 func (s *InputConnectionWrapperServer) SetComposingText2(ctx context.Context, req *pb.SetComposingText2Request) (*pb.SetComposingText2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3912,13 +3912,13 @@ func (s *InputConnectionWrapperServer) SetComposingText2(ctx context.Context, re
 }
 
 func (s *InputConnectionWrapperServer) SetComposingText3_1(ctx context.Context, req *pb.SetComposingText3_1Request) (*pb.SetComposingText3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.InputConnectionWrapper{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.SetComposingText3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()))
+	result, err := mgr.SetComposingText3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3926,7 +3926,7 @@ func (s *InputConnectionWrapperServer) SetComposingText3_1(ctx context.Context, 
 }
 
 func (s *InputConnectionWrapperServer) SetImeConsumesInput(ctx context.Context, req *pb.SetImeConsumesInputRequest) (*pb.SetImeConsumesInputResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3940,7 +3940,7 @@ func (s *InputConnectionWrapperServer) SetImeConsumesInput(ctx context.Context, 
 }
 
 func (s *InputConnectionWrapperServer) SetSelection(ctx context.Context, req *pb.InputConnectionWrapperSetSelectionRequest) (*pb.SetSelectionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3954,20 +3954,20 @@ func (s *InputConnectionWrapperServer) SetSelection(ctx context.Context, req *pb
 }
 
 func (s *InputConnectionWrapperServer) SetTarget(ctx context.Context, req *pb.SetTargetRequest) (*pb.SetTargetResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.InputConnectionWrapper{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetTarget(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetTarget(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetTargetResponse{}, nil
 }
 
 func (s *InputConnectionWrapperServer) TakeSnapshot(ctx context.Context, req *pb.TakeSnapshotRequest) (*pb.TakeSnapshotResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3997,7 +3997,7 @@ type CursorAnchorInfoServer struct {
 }
 
 func (s *CursorAnchorInfoServer) NewCursorAnchorInfo(ctx context.Context, req *pb.NewCursorAnchorInfoRequest) (*pb.NewCursorAnchorInfoResponse, error) {
-	obj, err := jnipkg.NewCursorAnchorInfo(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
+	obj, err := jnipkg.NewCursorAnchorInfo(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -4012,7 +4012,7 @@ func (s *CursorAnchorInfoServer) NewCursorAnchorInfo(ctx context.Context, req *p
 }
 
 func (s *CursorAnchorInfoServer) DescribeContents(ctx context.Context, req *pb.CursorAnchorInfoDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4026,13 +4026,13 @@ func (s *CursorAnchorInfoServer) DescribeContents(ctx context.Context, req *pb.C
 }
 
 func (s *CursorAnchorInfoServer) Equals(ctx context.Context, req *pb.CursorAnchorInfoEqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.CursorAnchorInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -4040,7 +4040,7 @@ func (s *CursorAnchorInfoServer) Equals(ctx context.Context, req *pb.CursorAncho
 }
 
 func (s *CursorAnchorInfoServer) GetCharacterBounds(ctx context.Context, req *pb.CursorAnchorInfoGetCharacterBoundsRequest) (*pb.CursorAnchorInfoGetCharacterBoundsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4063,7 +4063,7 @@ func (s *CursorAnchorInfoServer) GetCharacterBounds(ctx context.Context, req *pb
 }
 
 func (s *CursorAnchorInfoServer) GetCharacterBoundsFlags(ctx context.Context, req *pb.GetCharacterBoundsFlagsRequest) (*pb.GetCharacterBoundsFlagsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4077,7 +4077,7 @@ func (s *CursorAnchorInfoServer) GetCharacterBoundsFlags(ctx context.Context, re
 }
 
 func (s *CursorAnchorInfoServer) GetComposingText(ctx context.Context, req *pb.GetComposingTextRequest) (*pb.GetComposingTextResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4100,7 +4100,7 @@ func (s *CursorAnchorInfoServer) GetComposingText(ctx context.Context, req *pb.G
 }
 
 func (s *CursorAnchorInfoServer) GetComposingTextStart(ctx context.Context, req *pb.GetComposingTextStartRequest) (*pb.GetComposingTextStartResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4114,7 +4114,7 @@ func (s *CursorAnchorInfoServer) GetComposingTextStart(ctx context.Context, req 
 }
 
 func (s *CursorAnchorInfoServer) GetEditorBoundsInfo(ctx context.Context, req *pb.GetEditorBoundsInfoRequest) (*pb.GetEditorBoundsInfoResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4137,7 +4137,7 @@ func (s *CursorAnchorInfoServer) GetEditorBoundsInfo(ctx context.Context, req *p
 }
 
 func (s *CursorAnchorInfoServer) GetInsertionMarkerBaseline(ctx context.Context, req *pb.GetInsertionMarkerBaselineRequest) (*pb.GetInsertionMarkerBaselineResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4151,7 +4151,7 @@ func (s *CursorAnchorInfoServer) GetInsertionMarkerBaseline(ctx context.Context,
 }
 
 func (s *CursorAnchorInfoServer) GetInsertionMarkerBottom(ctx context.Context, req *pb.GetInsertionMarkerBottomRequest) (*pb.GetInsertionMarkerBottomResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4165,7 +4165,7 @@ func (s *CursorAnchorInfoServer) GetInsertionMarkerBottom(ctx context.Context, r
 }
 
 func (s *CursorAnchorInfoServer) GetInsertionMarkerFlags(ctx context.Context, req *pb.GetInsertionMarkerFlagsRequest) (*pb.GetInsertionMarkerFlagsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4179,7 +4179,7 @@ func (s *CursorAnchorInfoServer) GetInsertionMarkerFlags(ctx context.Context, re
 }
 
 func (s *CursorAnchorInfoServer) GetInsertionMarkerHorizontal(ctx context.Context, req *pb.GetInsertionMarkerHorizontalRequest) (*pb.GetInsertionMarkerHorizontalResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4193,7 +4193,7 @@ func (s *CursorAnchorInfoServer) GetInsertionMarkerHorizontal(ctx context.Contex
 }
 
 func (s *CursorAnchorInfoServer) GetInsertionMarkerTop(ctx context.Context, req *pb.GetInsertionMarkerTopRequest) (*pb.GetInsertionMarkerTopResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4207,7 +4207,7 @@ func (s *CursorAnchorInfoServer) GetInsertionMarkerTop(ctx context.Context, req 
 }
 
 func (s *CursorAnchorInfoServer) GetMatrix(ctx context.Context, req *pb.CursorAnchorInfoGetMatrixRequest) (*pb.CursorAnchorInfoGetMatrixResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4230,7 +4230,7 @@ func (s *CursorAnchorInfoServer) GetMatrix(ctx context.Context, req *pb.CursorAn
 }
 
 func (s *CursorAnchorInfoServer) GetSelectionEnd(ctx context.Context, req *pb.GetSelectionEndRequest) (*pb.GetSelectionEndResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4244,7 +4244,7 @@ func (s *CursorAnchorInfoServer) GetSelectionEnd(ctx context.Context, req *pb.Ge
 }
 
 func (s *CursorAnchorInfoServer) GetSelectionStart(ctx context.Context, req *pb.GetSelectionStartRequest) (*pb.GetSelectionStartResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4258,7 +4258,7 @@ func (s *CursorAnchorInfoServer) GetSelectionStart(ctx context.Context, req *pb.
 }
 
 func (s *CursorAnchorInfoServer) GetTextAppearanceInfo(ctx context.Context, req *pb.GetTextAppearanceInfoRequest) (*pb.GetTextAppearanceInfoResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4281,7 +4281,7 @@ func (s *CursorAnchorInfoServer) GetTextAppearanceInfo(ctx context.Context, req 
 }
 
 func (s *CursorAnchorInfoServer) GetVisibleLineBounds(ctx context.Context, req *pb.GetVisibleLineBoundsRequest) (*pb.GetVisibleLineBoundsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4304,7 +4304,7 @@ func (s *CursorAnchorInfoServer) GetVisibleLineBounds(ctx context.Context, req *
 }
 
 func (s *CursorAnchorInfoServer) HashCode(ctx context.Context, req *pb.CursorAnchorInfoHashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4318,7 +4318,7 @@ func (s *CursorAnchorInfoServer) HashCode(ctx context.Context, req *pb.CursorAnc
 }
 
 func (s *CursorAnchorInfoServer) ToString(ctx context.Context, req *pb.CursorAnchorInfoToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4332,13 +4332,13 @@ func (s *CursorAnchorInfoServer) ToString(ctx context.Context, req *pb.CursorAnc
 }
 
 func (s *CursorAnchorInfoServer) WriteToParcel(ctx context.Context, req *pb.CursorAnchorInfoWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.CursorAnchorInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil

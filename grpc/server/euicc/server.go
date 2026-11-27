@@ -40,7 +40,7 @@ func (s *InfoServer) NewInfo(ctx context.Context, req *pb.NewInfoRequest) (*pb.N
 }
 
 func (s *InfoServer) DescribeContents(ctx context.Context, req *pb.InfoDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -54,7 +54,7 @@ func (s *InfoServer) DescribeContents(ctx context.Context, req *pb.InfoDescribeC
 }
 
 func (s *InfoServer) GetOsVersion(ctx context.Context, req *pb.GetOsVersionRequest) (*pb.GetOsVersionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -68,13 +68,13 @@ func (s *InfoServer) GetOsVersion(ctx context.Context, req *pb.GetOsVersionReque
 }
 
 func (s *InfoServer) WriteToParcel(ctx context.Context, req *pb.InfoWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Info{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -117,7 +117,7 @@ func (s *ManagerServer) DeleteSubscription(ctx context.Context, req *pb.DeleteSu
 	}
 	defer mgr.Close()
 
-	if err := mgr.DeleteSubscription(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.DeleteSubscription(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DeleteSubscriptionResponse{}, nil
@@ -130,7 +130,7 @@ func (s *ManagerServer) DownloadSubscription(ctx context.Context, req *pb.Downlo
 	}
 	defer mgr.Close()
 
-	if err := mgr.DownloadSubscription(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.DownloadSubscription(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DownloadSubscriptionResponse{}, nil
@@ -222,7 +222,7 @@ func (s *ManagerServer) StartResolutionActivity(ctx context.Context, req *pb.Sta
 	}
 	defer mgr.Close()
 
-	if err := mgr.StartResolutionActivity(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()), s.Handles.Get(req.GetArg3())); err != nil {
+	if err := mgr.StartResolutionActivity(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartResolutionActivityResponse{}, nil
@@ -235,7 +235,7 @@ func (s *ManagerServer) SwitchToSubscription2(ctx context.Context, req *pb.Switc
 	}
 	defer mgr.Close()
 
-	if err := mgr.SwitchToSubscription2(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.SwitchToSubscription2(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SwitchToSubscription2Response{}, nil
@@ -248,7 +248,7 @@ func (s *ManagerServer) SwitchToSubscription3_1(ctx context.Context, req *pb.Swi
 	}
 	defer mgr.Close()
 
-	if err := mgr.SwitchToSubscription3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.SwitchToSubscription3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SwitchToSubscription3_1Response{}, nil
@@ -261,7 +261,7 @@ func (s *ManagerServer) UpdateSubscriptionNickname(ctx context.Context, req *pb.
 	}
 	defer mgr.Close()
 
-	if err := mgr.UpdateSubscriptionNickname(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.UpdateSubscriptionNickname(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UpdateSubscriptionNicknameResponse{}, nil

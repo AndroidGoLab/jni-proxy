@@ -101,12 +101,6 @@ func MergeServerData(dst, src *ServerData) {
 		}
 		seenSvc[s.GoType] = true
 		dst.Services = append(dst.Services, s)
-		if s.NeedsHandles {
-			dst.NeedsHandles = true
-		}
-	}
-	if src.NeedsJNI {
-		dst.NeedsJNI = true
 	}
 
 	seenDC := make(map[string]bool, len(dst.DataClasses))
@@ -139,20 +133,6 @@ func MergeServerData(dst, src *ServerData) {
 			filtered = append(filtered, svc)
 		}
 		dst.Services = filtered
-	}
-
-	// Recalculate flags after filtering.
-	dst.NeedsJNI = false
-	dst.NeedsHandles = false
-	for _, svc := range dst.Services {
-		if svc.NeedsHandles {
-			dst.NeedsHandles = true
-		}
-		for _, m := range svc.Methods {
-			if m.IsConstructor || m.ReturnKind == "data_class" || m.ReturnKind == "object" {
-				dst.NeedsJNI = true
-			}
-		}
 	}
 
 	assignImportAliases(dst)
@@ -297,7 +277,6 @@ func buildServerData(
 		case "constructor":
 			svc.InstantiationKind = "constructor"
 			svc.NeedsHandles = true
-			data.NeedsHandles = true
 		}
 
 		// For constructor classes, try to find a constructor RPC in
@@ -327,7 +306,6 @@ func buildServerData(
 				ResultExpr:    "result",
 			}
 			svc.Methods = append(svc.Methods, ctorMethod)
-			data.NeedsJNI = true
 		}
 
 		seenMethod := make(map[string]bool)
@@ -340,12 +318,8 @@ func buildServerData(
 				continue
 			}
 			seenMethod[sm.GoName] = true
-			if sm.ReturnKind == "data_class" || sm.ReturnKind == "object" {
-				data.NeedsJNI = true
-			}
 			if sm.NeedsHandles {
 				svc.NeedsHandles = true
-				data.NeedsHandles = true
 			}
 			svc.Methods = append(svc.Methods, sm)
 		}
@@ -367,20 +341,6 @@ func buildServerData(
 		validServices = append(validServices, svc)
 	}
 	data.Services = validServices
-
-	// Recalculate NeedsJNI/NeedsHandles after filtering.
-	data.NeedsJNI = false
-	data.NeedsHandles = false
-	for _, svc := range data.Services {
-		if svc.NeedsHandles {
-			data.NeedsHandles = true
-		}
-		for _, m := range svc.Methods {
-			if m.IsConstructor || m.ReturnKind == "data_class" || m.ReturnKind == "object" {
-				data.NeedsJNI = true
-			}
-		}
-	}
 
 	assignImportAliases(data)
 	return data
@@ -540,9 +500,10 @@ func buildCallArgs(params []javagen.MergedParam) (string, bool) {
 			// parameters, so the client does not need to supply a handle.
 			parts = append(parts, "s.Ctx.Obj")
 		case p.IsObject && !p.IsString:
-			// Object handles are looked up in the HandleStore.
+			// Object handles are looked up in the HandleStore on behalf
+			// of the call's scope, which borrows them until it settles.
 			protoGetter := fmt.Sprintf("req.Get%s()", exportName(p.GoName))
-			parts = append(parts, fmt.Sprintf("s.Handles.Get(%s)", protoGetter))
+			parts = append(parts, fmt.Sprintf("s.Handles.Get(%s, handlestore.ScopeFrom(ctx))", protoGetter))
 			needsHandles = true
 		default:
 			// Strings, bools, and primitives use the proto getter.

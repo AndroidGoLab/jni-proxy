@@ -41,7 +41,7 @@ func (s *AppSearchExceptionServer) NewAppSearchException(ctx context.Context, re
 }
 
 func (s *AppSearchExceptionServer) GetResultCode(ctx context.Context, req *pb.GetResultCodeRequest) (*pb.GetResultCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -62,7 +62,7 @@ type InvalidSelectorsExceptionServer struct {
 }
 
 func (s *InvalidSelectorsExceptionServer) NewInvalidSelectorsException(ctx context.Context, req *pb.NewInvalidSelectorsExceptionRequest) (*pb.NewInvalidSelectorsExceptionResponse, error) {
-	obj, err := jnipkg2.NewInvalidSelectorsException(s.Ctx.VM, req.GetArg0(), s.Handles.Get(req.GetArg1()))
+	obj, err := jnipkg2.NewInvalidSelectorsException(s.Ctx.VM, req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -77,7 +77,7 @@ func (s *InvalidSelectorsExceptionServer) NewInvalidSelectorsException(ctx conte
 }
 
 func (s *InvalidSelectorsExceptionServer) GetIpSecPacketInfo(ctx context.Context, req *pb.GetIpSecPacketInfoRequest) (*pb.GetIpSecPacketInfoResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -100,7 +100,7 @@ func (s *InvalidSelectorsExceptionServer) GetIpSecPacketInfo(ctx context.Context
 }
 
 func (s *InvalidSelectorsExceptionServer) GetIpSecSpi(ctx context.Context, req *pb.GetIpSecSpiRequest) (*pb.GetIpSecSpiResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -136,7 +136,7 @@ func (s *InvalidKeExceptionServer) NewInvalidKeException(ctx context.Context, re
 }
 
 func (s *InvalidKeExceptionServer) GetDhGroup(ctx context.Context, req *pb.GetDhGroupRequest) (*pb.GetDhGroupResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -157,7 +157,7 @@ type IkeNetworkLostExceptionServer struct {
 }
 
 func (s *IkeNetworkLostExceptionServer) NewIkeNetworkLostException(ctx context.Context, req *pb.NewIkeNetworkLostExceptionRequest) (*pb.NewIkeNetworkLostExceptionResponse, error) {
-	obj, err := jnipkg2.NewIkeNetworkLostException(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
+	obj, err := jnipkg2.NewIkeNetworkLostException(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -172,7 +172,7 @@ func (s *IkeNetworkLostExceptionServer) NewIkeNetworkLostException(ctx context.C
 }
 
 func (s *IkeNetworkLostExceptionServer) GetNetwork(ctx context.Context, req *pb.GetNetworkRequest) (*pb.GetNetworkResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -217,7 +217,7 @@ func (s *InvalidMajorVersionExceptionServer) NewInvalidMajorVersionException(ctx
 }
 
 func (s *InvalidMajorVersionExceptionServer) GetMajorVersion(ctx context.Context, req *pb.GetMajorVersionRequest) (*pb.GetMajorVersionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -238,7 +238,7 @@ type IkeIOExceptionServer struct {
 }
 
 func (s *IkeIOExceptionServer) NewIkeIOException(ctx context.Context, req *pb.NewIkeIOExceptionRequest) (*pb.NewIkeIOExceptionResponse, error) {
-	obj, err := jnipkg2.NewIkeIOException(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
+	obj, err := jnipkg2.NewIkeIOException(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -253,7 +253,7 @@ func (s *IkeIOExceptionServer) NewIkeIOException(ctx context.Context, req *pb.Ne
 }
 
 func (s *IkeIOExceptionServer) GetCause0(ctx context.Context, req *pb.GetCause0Request) (*pb.GetCause0Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -276,7 +276,7 @@ func (s *IkeIOExceptionServer) GetCause0(ctx context.Context, req *pb.GetCause0R
 }
 
 func (s *IkeIOExceptionServer) GetCause0_1(ctx context.Context, req *pb.GetCause0_1Request) (*pb.GetCause0_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}

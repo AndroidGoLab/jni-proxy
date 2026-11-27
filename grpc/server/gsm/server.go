@@ -40,7 +40,7 @@ func (s *SmsMessageServer) NewSmsMessage(ctx context.Context, req *pb.NewSmsMess
 }
 
 func (s *SmsMessageServer) GetDisplayMessageBody(ctx context.Context, req *pb.GetDisplayMessageBodyRequest) (*pb.GetDisplayMessageBodyResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -54,7 +54,7 @@ func (s *SmsMessageServer) GetDisplayMessageBody(ctx context.Context, req *pb.Ge
 }
 
 func (s *SmsMessageServer) GetDisplayOriginatingAddress(ctx context.Context, req *pb.GetDisplayOriginatingAddressRequest) (*pb.GetDisplayOriginatingAddressResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -68,7 +68,7 @@ func (s *SmsMessageServer) GetDisplayOriginatingAddress(ctx context.Context, req
 }
 
 func (s *SmsMessageServer) GetEmailBody(ctx context.Context, req *pb.GetEmailBodyRequest) (*pb.GetEmailBodyResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -82,7 +82,7 @@ func (s *SmsMessageServer) GetEmailBody(ctx context.Context, req *pb.GetEmailBod
 }
 
 func (s *SmsMessageServer) GetEmailFrom(ctx context.Context, req *pb.GetEmailFromRequest) (*pb.GetEmailFromResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -96,7 +96,7 @@ func (s *SmsMessageServer) GetEmailFrom(ctx context.Context, req *pb.GetEmailFro
 }
 
 func (s *SmsMessageServer) GetIndexOnSim(ctx context.Context, req *pb.GetIndexOnSimRequest) (*pb.GetIndexOnSimResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -110,7 +110,7 @@ func (s *SmsMessageServer) GetIndexOnSim(ctx context.Context, req *pb.GetIndexOn
 }
 
 func (s *SmsMessageServer) GetMessageBody(ctx context.Context, req *pb.GetMessageBodyRequest) (*pb.GetMessageBodyResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -124,7 +124,7 @@ func (s *SmsMessageServer) GetMessageBody(ctx context.Context, req *pb.GetMessag
 }
 
 func (s *SmsMessageServer) GetMessageClass(ctx context.Context, req *pb.GetMessageClassRequest) (*pb.GetMessageClassResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -147,7 +147,7 @@ func (s *SmsMessageServer) GetMessageClass(ctx context.Context, req *pb.GetMessa
 }
 
 func (s *SmsMessageServer) GetOriginatingAddress(ctx context.Context, req *pb.GetOriginatingAddressRequest) (*pb.GetOriginatingAddressResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -161,7 +161,7 @@ func (s *SmsMessageServer) GetOriginatingAddress(ctx context.Context, req *pb.Ge
 }
 
 func (s *SmsMessageServer) GetPdu(ctx context.Context, req *pb.GetPduRequest) (*pb.GetPduResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -184,7 +184,7 @@ func (s *SmsMessageServer) GetPdu(ctx context.Context, req *pb.GetPduRequest) (*
 }
 
 func (s *SmsMessageServer) GetProtocolIdentifier(ctx context.Context, req *pb.GetProtocolIdentifierRequest) (*pb.GetProtocolIdentifierResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -198,7 +198,7 @@ func (s *SmsMessageServer) GetProtocolIdentifier(ctx context.Context, req *pb.Ge
 }
 
 func (s *SmsMessageServer) GetPseudoSubject(ctx context.Context, req *pb.GetPseudoSubjectRequest) (*pb.GetPseudoSubjectResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -212,7 +212,7 @@ func (s *SmsMessageServer) GetPseudoSubject(ctx context.Context, req *pb.GetPseu
 }
 
 func (s *SmsMessageServer) GetServiceCenterAddress(ctx context.Context, req *pb.GetServiceCenterAddressRequest) (*pb.GetServiceCenterAddressResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -226,7 +226,7 @@ func (s *SmsMessageServer) GetServiceCenterAddress(ctx context.Context, req *pb.
 }
 
 func (s *SmsMessageServer) GetStatus(ctx context.Context, req *pb.GetStatusRequest) (*pb.GetStatusResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -240,7 +240,7 @@ func (s *SmsMessageServer) GetStatus(ctx context.Context, req *pb.GetStatusReque
 }
 
 func (s *SmsMessageServer) GetStatusOnSim(ctx context.Context, req *pb.GetStatusOnSimRequest) (*pb.GetStatusOnSimResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -254,7 +254,7 @@ func (s *SmsMessageServer) GetStatusOnSim(ctx context.Context, req *pb.GetStatus
 }
 
 func (s *SmsMessageServer) GetTimestampMillis(ctx context.Context, req *pb.GetTimestampMillisRequest) (*pb.GetTimestampMillisResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -268,7 +268,7 @@ func (s *SmsMessageServer) GetTimestampMillis(ctx context.Context, req *pb.GetTi
 }
 
 func (s *SmsMessageServer) GetUserData(ctx context.Context, req *pb.GetUserDataRequest) (*pb.GetUserDataResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -291,7 +291,7 @@ func (s *SmsMessageServer) GetUserData(ctx context.Context, req *pb.GetUserDataR
 }
 
 func (s *SmsMessageServer) IsCphsMwiMessage(ctx context.Context, req *pb.IsCphsMwiMessageRequest) (*pb.IsCphsMwiMessageResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -305,7 +305,7 @@ func (s *SmsMessageServer) IsCphsMwiMessage(ctx context.Context, req *pb.IsCphsM
 }
 
 func (s *SmsMessageServer) IsEmail(ctx context.Context, req *pb.IsEmailRequest) (*pb.IsEmailResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -319,7 +319,7 @@ func (s *SmsMessageServer) IsEmail(ctx context.Context, req *pb.IsEmailRequest) 
 }
 
 func (s *SmsMessageServer) IsMWIClearMessage(ctx context.Context, req *pb.IsMWIClearMessageRequest) (*pb.IsMWIClearMessageResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -333,7 +333,7 @@ func (s *SmsMessageServer) IsMWIClearMessage(ctx context.Context, req *pb.IsMWIC
 }
 
 func (s *SmsMessageServer) IsMWISetMessage(ctx context.Context, req *pb.IsMWISetMessageRequest) (*pb.IsMWISetMessageResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -347,7 +347,7 @@ func (s *SmsMessageServer) IsMWISetMessage(ctx context.Context, req *pb.IsMWISet
 }
 
 func (s *SmsMessageServer) IsMwiDontStore(ctx context.Context, req *pb.IsMwiDontStoreRequest) (*pb.IsMwiDontStoreResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -361,7 +361,7 @@ func (s *SmsMessageServer) IsMwiDontStore(ctx context.Context, req *pb.IsMwiDont
 }
 
 func (s *SmsMessageServer) IsReplace(ctx context.Context, req *pb.IsReplaceRequest) (*pb.IsReplaceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -375,7 +375,7 @@ func (s *SmsMessageServer) IsReplace(ctx context.Context, req *pb.IsReplaceReque
 }
 
 func (s *SmsMessageServer) IsReplyPathPresent(ctx context.Context, req *pb.IsReplyPathPresentRequest) (*pb.IsReplyPathPresentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -389,7 +389,7 @@ func (s *SmsMessageServer) IsReplyPathPresent(ctx context.Context, req *pb.IsRep
 }
 
 func (s *SmsMessageServer) IsStatusReportMessage(ctx context.Context, req *pb.IsStatusReportMessageRequest) (*pb.IsStatusReportMessageResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -403,7 +403,7 @@ func (s *SmsMessageServer) IsStatusReportMessage(ctx context.Context, req *pb.Is
 }
 
 func (s *SmsMessageServer) CalculateLength2(ctx context.Context, req *pb.CalculateLength2Request) (*pb.CalculateLength2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -426,7 +426,7 @@ func (s *SmsMessageServer) CalculateLength2(ctx context.Context, req *pb.Calcula
 }
 
 func (s *SmsMessageServer) CalculateLength2_1(ctx context.Context, req *pb.CalculateLength2_1Request) (*pb.CalculateLength2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -449,13 +449,13 @@ func (s *SmsMessageServer) CalculateLength2_1(ctx context.Context, req *pb.Calcu
 }
 
 func (s *SmsMessageServer) CreateFromPdu(ctx context.Context, req *pb.CreateFromPduRequest) (*pb.CreateFromPduResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SmsMessage{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.CreateFromPdu(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.CreateFromPdu(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -472,7 +472,7 @@ func (s *SmsMessageServer) CreateFromPdu(ctx context.Context, req *pb.CreateFrom
 }
 
 func (s *SmsMessageServer) GetSubmitPdu4(ctx context.Context, req *pb.GetSubmitPdu4Request) (*pb.GetSubmitPdu4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -495,13 +495,13 @@ func (s *SmsMessageServer) GetSubmitPdu4(ctx context.Context, req *pb.GetSubmitP
 }
 
 func (s *SmsMessageServer) GetSubmitPdu5_1(ctx context.Context, req *pb.GetSubmitPdu5_1Request) (*pb.GetSubmitPdu5_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SmsMessage{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GetSubmitPdu5_1(req.GetArg0(), req.GetArg1(), int16(req.GetArg2()), s.Handles.Get(req.GetArg3()), req.GetArg4())
+	result, err := mgr.GetSubmitPdu5_1(req.GetArg0(), req.GetArg1(), int16(req.GetArg2()), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -518,7 +518,7 @@ func (s *SmsMessageServer) GetSubmitPdu5_1(ctx context.Context, req *pb.GetSubmi
 }
 
 func (s *SmsMessageServer) GetTPLayerLengthForPDU(ctx context.Context, req *pb.GetTPLayerLengthForPDURequest) (*pb.GetTPLayerLengthForPDUResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -554,13 +554,13 @@ func (s *CellLocationServer) NewCellLocation(ctx context.Context, req *pb.NewCel
 }
 
 func (s *CellLocationServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.CellLocation{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -568,20 +568,20 @@ func (s *CellLocationServer) Equals(ctx context.Context, req *pb.EqualsRequest) 
 }
 
 func (s *CellLocationServer) FillInNotifierBundle(ctx context.Context, req *pb.FillInNotifierBundleRequest) (*pb.FillInNotifierBundleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.CellLocation{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.FillInNotifierBundle(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.FillInNotifierBundle(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.FillInNotifierBundleResponse{}, nil
 }
 
 func (s *CellLocationServer) GetCid(ctx context.Context, req *pb.GetCidRequest) (*pb.GetCidResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -595,7 +595,7 @@ func (s *CellLocationServer) GetCid(ctx context.Context, req *pb.GetCidRequest) 
 }
 
 func (s *CellLocationServer) GetLac(ctx context.Context, req *pb.GetLacRequest) (*pb.GetLacResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -609,7 +609,7 @@ func (s *CellLocationServer) GetLac(ctx context.Context, req *pb.GetLacRequest) 
 }
 
 func (s *CellLocationServer) GetPsc(ctx context.Context, req *pb.GetPscRequest) (*pb.GetPscResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -623,7 +623,7 @@ func (s *CellLocationServer) GetPsc(ctx context.Context, req *pb.GetPscRequest) 
 }
 
 func (s *CellLocationServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -637,7 +637,7 @@ func (s *CellLocationServer) HashCode(ctx context.Context, req *pb.HashCodeReque
 }
 
 func (s *CellLocationServer) SetLacAndCid(ctx context.Context, req *pb.SetLacAndCidRequest) (*pb.SetLacAndCidResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -650,7 +650,7 @@ func (s *CellLocationServer) SetLacAndCid(ctx context.Context, req *pb.SetLacAnd
 }
 
 func (s *CellLocationServer) SetStateInvalid(ctx context.Context, req *pb.SetStateInvalidRequest) (*pb.SetStateInvalidResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -663,7 +663,7 @@ func (s *CellLocationServer) SetStateInvalid(ctx context.Context, req *pb.SetSta
 }
 
 func (s *CellLocationServer) ToString(ctx context.Context, req *pb.CellLocationToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}

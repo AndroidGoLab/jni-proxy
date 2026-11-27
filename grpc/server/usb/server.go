@@ -40,7 +40,7 @@ func (s *RequestServer) NewRequest(ctx context.Context, req *pb.NewRequestReques
 }
 
 func (s *RequestServer) Cancel(ctx context.Context, req *pb.CancelRequest) (*pb.CancelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -54,7 +54,7 @@ func (s *RequestServer) Cancel(ctx context.Context, req *pb.CancelRequest) (*pb.
 }
 
 func (s *RequestServer) Close(ctx context.Context, req *pb.RequestCloseRequest) (*pb.CloseResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -67,7 +67,7 @@ func (s *RequestServer) Close(ctx context.Context, req *pb.RequestCloseRequest) 
 }
 
 func (s *RequestServer) GetClientData(ctx context.Context, req *pb.GetClientDataRequest) (*pb.GetClientDataResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -90,7 +90,7 @@ func (s *RequestServer) GetClientData(ctx context.Context, req *pb.GetClientData
 }
 
 func (s *RequestServer) GetEndpoint(ctx context.Context, req *pb.GetEndpointRequest) (*pb.GetEndpointResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -113,13 +113,13 @@ func (s *RequestServer) GetEndpoint(ctx context.Context, req *pb.GetEndpointRequ
 }
 
 func (s *RequestServer) Initialize(ctx context.Context, req *pb.InitializeRequest) (*pb.InitializeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Request{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Initialize(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.Initialize(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -127,13 +127,13 @@ func (s *RequestServer) Initialize(ctx context.Context, req *pb.InitializeReques
 }
 
 func (s *RequestServer) SetClientData(ctx context.Context, req *pb.SetClientDataRequest) (*pb.SetClientDataResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Request{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetClientData(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetClientData(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetClientDataResponse{}, nil
@@ -176,7 +176,7 @@ func (s *ManagerServer) HasPermission1(ctx context.Context, req *pb.HasPermissio
 	}
 	defer mgr.Close()
 
-	result, err := mgr.HasPermission1(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.HasPermission1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -190,7 +190,7 @@ func (s *ManagerServer) HasPermission1_1(ctx context.Context, req *pb.HasPermiss
 	}
 	defer mgr.Close()
 
-	result, err := mgr.HasPermission1_1(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.HasPermission1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -204,7 +204,7 @@ func (s *ManagerServer) OpenAccessory(ctx context.Context, req *pb.OpenAccessory
 	}
 	defer mgr.Close()
 
-	result, err := mgr.OpenAccessory(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.OpenAccessory(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -227,7 +227,7 @@ func (s *ManagerServer) OpenAccessoryInputStream(ctx context.Context, req *pb.Op
 	}
 	defer mgr.Close()
 
-	result, err := mgr.OpenAccessoryInputStream(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.OpenAccessoryInputStream(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -250,7 +250,7 @@ func (s *ManagerServer) OpenAccessoryOutputStream(ctx context.Context, req *pb.O
 	}
 	defer mgr.Close()
 
-	result, err := mgr.OpenAccessoryOutputStream(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.OpenAccessoryOutputStream(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -273,7 +273,7 @@ func (s *ManagerServer) OpenDevice(ctx context.Context, req *pb.OpenDeviceReques
 	}
 	defer mgr.Close()
 
-	result, err := mgr.OpenDevice(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.OpenDevice(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -296,7 +296,7 @@ func (s *ManagerServer) RequestPermission2(ctx context.Context, req *pb.RequestP
 	}
 	defer mgr.Close()
 
-	if err := mgr.RequestPermission2(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.RequestPermission2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestPermission2Response{}, nil
@@ -309,7 +309,7 @@ func (s *ManagerServer) RequestPermission2_1(ctx context.Context, req *pb.Reques
 	}
 	defer mgr.Close()
 
-	if err := mgr.RequestPermission2_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.RequestPermission2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestPermission2_1Response{}, nil

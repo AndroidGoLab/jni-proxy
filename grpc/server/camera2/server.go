@@ -40,7 +40,7 @@ func (s *CameraAccessExceptionServer) NewCameraAccessException(ctx context.Conte
 }
 
 func (s *CameraAccessExceptionServer) GetReason(ctx context.Context, req *pb.CameraAccessExceptionGetReasonRequest) (*pb.GetReasonResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -61,7 +61,7 @@ type DngCreatorServer struct {
 }
 
 func (s *DngCreatorServer) NewDngCreator(ctx context.Context, req *pb.NewDngCreatorRequest) (*pb.NewDngCreatorResponse, error) {
-	obj, err := jnipkg.NewDngCreator(s.Ctx.VM, s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
+	obj, err := jnipkg.NewDngCreator(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -76,7 +76,7 @@ func (s *DngCreatorServer) NewDngCreator(ctx context.Context, req *pb.NewDngCrea
 }
 
 func (s *DngCreatorServer) Close(ctx context.Context, req *pb.DngCreatorCloseRequest) (*pb.CloseResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -89,7 +89,7 @@ func (s *DngCreatorServer) Close(ctx context.Context, req *pb.DngCreatorCloseReq
 }
 
 func (s *DngCreatorServer) SetDescription(ctx context.Context, req *pb.SetDescriptionRequest) (*pb.SetDescriptionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -112,13 +112,13 @@ func (s *DngCreatorServer) SetDescription(ctx context.Context, req *pb.SetDescri
 }
 
 func (s *DngCreatorServer) SetLocation(ctx context.Context, req *pb.SetLocationRequest) (*pb.SetLocationResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DngCreator{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.SetLocation(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.SetLocation(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -135,7 +135,7 @@ func (s *DngCreatorServer) SetLocation(ctx context.Context, req *pb.SetLocationR
 }
 
 func (s *DngCreatorServer) SetOrientation(ctx context.Context, req *pb.SetOrientationRequest) (*pb.SetOrientationResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -158,13 +158,13 @@ func (s *DngCreatorServer) SetOrientation(ctx context.Context, req *pb.SetOrient
 }
 
 func (s *DngCreatorServer) SetThumbnail1(ctx context.Context, req *pb.SetThumbnail1Request) (*pb.SetThumbnail1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DngCreator{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.SetThumbnail1(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.SetThumbnail1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -181,13 +181,13 @@ func (s *DngCreatorServer) SetThumbnail1(ctx context.Context, req *pb.SetThumbna
 }
 
 func (s *DngCreatorServer) SetThumbnail1_1(ctx context.Context, req *pb.SetThumbnail1_1Request) (*pb.SetThumbnail1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DngCreator{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.SetThumbnail1_1(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.SetThumbnail1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -204,26 +204,26 @@ func (s *DngCreatorServer) SetThumbnail1_1(ctx context.Context, req *pb.SetThumb
 }
 
 func (s *DngCreatorServer) WriteImage(ctx context.Context, req *pb.WriteImageRequest) (*pb.WriteImageResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DngCreator{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteImage(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.WriteImage(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteImageResponse{}, nil
 }
 
 func (s *DngCreatorServer) WriteInputStream(ctx context.Context, req *pb.WriteInputStreamRequest) (*pb.WriteInputStreamResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DngCreator{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteInputStream(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()), req.GetArg3()); err != nil {
+	if err := mgr.WriteInputStream(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteInputStreamResponse{}, nil
@@ -237,7 +237,7 @@ type MultiResolutionImageReaderServer struct {
 }
 
 func (s *MultiResolutionImageReaderServer) NewMultiResolutionImageReader(ctx context.Context, req *pb.NewMultiResolutionImageReaderRequest) (*pb.NewMultiResolutionImageReaderResponse, error) {
-	obj, err := jnipkg.NewMultiResolutionImageReader(s.Ctx.VM, s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2())
+	obj, err := jnipkg.NewMultiResolutionImageReader(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2())
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -252,7 +252,7 @@ func (s *MultiResolutionImageReaderServer) NewMultiResolutionImageReader(ctx con
 }
 
 func (s *MultiResolutionImageReaderServer) Close(ctx context.Context, req *pb.MultiResolutionImageReaderCloseRequest) (*pb.CloseResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -265,7 +265,7 @@ func (s *MultiResolutionImageReaderServer) Close(ctx context.Context, req *pb.Mu
 }
 
 func (s *MultiResolutionImageReaderServer) Flush(ctx context.Context, req *pb.FlushRequest) (*pb.FlushResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -278,13 +278,13 @@ func (s *MultiResolutionImageReaderServer) Flush(ctx context.Context, req *pb.Fl
 }
 
 func (s *MultiResolutionImageReaderServer) GetStreamInfoForImageReader(ctx context.Context, req *pb.GetStreamInfoForImageReaderRequest) (*pb.GetStreamInfoForImageReaderResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MultiResolutionImageReader{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GetStreamInfoForImageReader(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetStreamInfoForImageReader(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -301,7 +301,7 @@ func (s *MultiResolutionImageReaderServer) GetStreamInfoForImageReader(ctx conte
 }
 
 func (s *MultiResolutionImageReaderServer) GetSurface(ctx context.Context, req *pb.GetSurfaceRequest) (*pb.GetSurfaceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -324,13 +324,13 @@ func (s *MultiResolutionImageReaderServer) GetSurface(ctx context.Context, req *
 }
 
 func (s *MultiResolutionImageReaderServer) SetOnImageAvailableListener(ctx context.Context, req *pb.SetOnImageAvailableListenerRequest) (*pb.SetOnImageAvailableListenerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MultiResolutionImageReader{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetOnImageAvailableListener(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.SetOnImageAvailableListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetOnImageAvailableListenerResponse{}, nil

@@ -451,7 +451,7 @@ func TestBuildCallArgs(t *testing.T) {
 			params: []javagen.MergedParam{
 				{GoName: "listener", GoType: "*jni.Object", IsObject: true},
 			},
-			want:        "s.Handles.Get(req.GetListener())",
+			want:        "s.Handles.Get(req.GetListener(), handlestore.ScopeFrom(ctx))",
 			wantHandles: true,
 		},
 		{
@@ -461,7 +461,7 @@ func TestBuildCallArgs(t *testing.T) {
 				{GoName: "minTimeMs", GoType: "int64"},
 				{GoName: "listener", GoType: "*jni.Object", IsObject: true},
 			},
-			want:        "req.GetProvider(), req.GetMinTimeMs(), s.Handles.Get(req.GetListener())",
+			want:        "req.GetProvider(), req.GetMinTimeMs(), s.Handles.Get(req.GetListener(), handlestore.ScopeFrom(ctx))",
 			wantHandles: true,
 		},
 		{

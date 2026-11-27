@@ -40,13 +40,13 @@ func (s *TimeServer) NewTime(ctx context.Context, req *pb.NewTimeRequest) (*pb.N
 }
 
 func (s *TimeServer) After(ctx context.Context, req *pb.AfterRequest) (*pb.AfterResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Time{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.After(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.After(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -54,13 +54,13 @@ func (s *TimeServer) After(ctx context.Context, req *pb.AfterRequest) (*pb.After
 }
 
 func (s *TimeServer) Before(ctx context.Context, req *pb.BeforeRequest) (*pb.BeforeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Time{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Before(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.Before(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -68,7 +68,7 @@ func (s *TimeServer) Before(ctx context.Context, req *pb.BeforeRequest) (*pb.Bef
 }
 
 func (s *TimeServer) Clear(ctx context.Context, req *pb.ClearRequest) (*pb.ClearResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -81,7 +81,7 @@ func (s *TimeServer) Clear(ctx context.Context, req *pb.ClearRequest) (*pb.Clear
 }
 
 func (s *TimeServer) Format(ctx context.Context, req *pb.FormatRequest) (*pb.FormatResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -95,7 +95,7 @@ func (s *TimeServer) Format(ctx context.Context, req *pb.FormatRequest) (*pb.For
 }
 
 func (s *TimeServer) Format2445(ctx context.Context, req *pb.Format2445Request) (*pb.Format2445Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -109,7 +109,7 @@ func (s *TimeServer) Format2445(ctx context.Context, req *pb.Format2445Request) 
 }
 
 func (s *TimeServer) Format3339(ctx context.Context, req *pb.Format3339Request) (*pb.Format3339Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -123,7 +123,7 @@ func (s *TimeServer) Format3339(ctx context.Context, req *pb.Format3339Request) 
 }
 
 func (s *TimeServer) GetActualMaximum(ctx context.Context, req *pb.GetActualMaximumRequest) (*pb.GetActualMaximumResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -137,7 +137,7 @@ func (s *TimeServer) GetActualMaximum(ctx context.Context, req *pb.GetActualMaxi
 }
 
 func (s *TimeServer) GetWeekNumber(ctx context.Context, req *pb.GetWeekNumberRequest) (*pb.GetWeekNumberResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -151,7 +151,7 @@ func (s *TimeServer) GetWeekNumber(ctx context.Context, req *pb.GetWeekNumberReq
 }
 
 func (s *TimeServer) Normalize(ctx context.Context, req *pb.NormalizeRequest) (*pb.NormalizeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -165,7 +165,7 @@ func (s *TimeServer) Normalize(ctx context.Context, req *pb.NormalizeRequest) (*
 }
 
 func (s *TimeServer) Parse(ctx context.Context, req *pb.ParseRequest) (*pb.ParseResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -179,7 +179,7 @@ func (s *TimeServer) Parse(ctx context.Context, req *pb.ParseRequest) (*pb.Parse
 }
 
 func (s *TimeServer) Parse3339(ctx context.Context, req *pb.Parse3339Request) (*pb.Parse3339Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -193,20 +193,20 @@ func (s *TimeServer) Parse3339(ctx context.Context, req *pb.Parse3339Request) (*
 }
 
 func (s *TimeServer) Set1(ctx context.Context, req *pb.Set1Request) (*pb.Set1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Time{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.Set1(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.Set1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Set1Response{}, nil
 }
 
 func (s *TimeServer) Set3_1(ctx context.Context, req *pb.Set3_1Request) (*pb.Set3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -219,7 +219,7 @@ func (s *TimeServer) Set3_1(ctx context.Context, req *pb.Set3_1Request) (*pb.Set
 }
 
 func (s *TimeServer) Set6_2(ctx context.Context, req *pb.Set6_2Request) (*pb.Set6_2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -232,7 +232,7 @@ func (s *TimeServer) Set6_2(ctx context.Context, req *pb.Set6_2Request) (*pb.Set
 }
 
 func (s *TimeServer) Set1_3(ctx context.Context, req *pb.Set1_3Request) (*pb.Set1_3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -245,7 +245,7 @@ func (s *TimeServer) Set1_3(ctx context.Context, req *pb.Set1_3Request) (*pb.Set
 }
 
 func (s *TimeServer) SetJulianDay(ctx context.Context, req *pb.SetJulianDayRequest) (*pb.SetJulianDayResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -259,7 +259,7 @@ func (s *TimeServer) SetJulianDay(ctx context.Context, req *pb.SetJulianDayReque
 }
 
 func (s *TimeServer) SetToNow(ctx context.Context, req *pb.SetToNowRequest) (*pb.SetToNowResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -272,7 +272,7 @@ func (s *TimeServer) SetToNow(ctx context.Context, req *pb.SetToNowRequest) (*pb
 }
 
 func (s *TimeServer) SwitchTimezone(ctx context.Context, req *pb.SwitchTimezoneRequest) (*pb.SwitchTimezoneResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -285,7 +285,7 @@ func (s *TimeServer) SwitchTimezone(ctx context.Context, req *pb.SwitchTimezoneR
 }
 
 func (s *TimeServer) ToMillis(ctx context.Context, req *pb.ToMillisRequest) (*pb.ToMillisResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -299,7 +299,7 @@ func (s *TimeServer) ToMillis(ctx context.Context, req *pb.ToMillisRequest) (*pb
 }
 
 func (s *TimeServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -313,13 +313,13 @@ func (s *TimeServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb
 }
 
 func (s *TimeServer) Compare(ctx context.Context, req *pb.CompareRequest) (*pb.CompareResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Time{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Compare(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.Compare(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -327,7 +327,7 @@ func (s *TimeServer) Compare(ctx context.Context, req *pb.CompareRequest) (*pb.C
 }
 
 func (s *TimeServer) GetCurrentTimezone(ctx context.Context, req *pb.GetCurrentTimezoneRequest) (*pb.GetCurrentTimezoneResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -341,7 +341,7 @@ func (s *TimeServer) GetCurrentTimezone(ctx context.Context, req *pb.GetCurrentT
 }
 
 func (s *TimeServer) GetJulianDay(ctx context.Context, req *pb.GetJulianDayRequest) (*pb.GetJulianDayResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -355,7 +355,7 @@ func (s *TimeServer) GetJulianDay(ctx context.Context, req *pb.GetJulianDayReque
 }
 
 func (s *TimeServer) GetJulianMondayFromWeeksSinceEpoch(ctx context.Context, req *pb.GetJulianMondayFromWeeksSinceEpochRequest) (*pb.GetJulianMondayFromWeeksSinceEpochResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -369,7 +369,7 @@ func (s *TimeServer) GetJulianMondayFromWeeksSinceEpoch(ctx context.Context, req
 }
 
 func (s *TimeServer) GetWeeksSinceEpochFromJulianDay(ctx context.Context, req *pb.GetWeeksSinceEpochFromJulianDayRequest) (*pb.GetWeeksSinceEpochFromJulianDayResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -383,13 +383,13 @@ func (s *TimeServer) GetWeeksSinceEpochFromJulianDay(ctx context.Context, req *p
 }
 
 func (s *TimeServer) IsEpoch(ctx context.Context, req *pb.IsEpochRequest) (*pb.IsEpochResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Time{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.IsEpoch(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.IsEpoch(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -419,13 +419,13 @@ func (s *DateFormatServer) NewDateFormat(ctx context.Context, req *pb.NewDateFor
 }
 
 func (s *DateFormatServer) Format2(ctx context.Context, req *pb.Format2Request) (*pb.Format2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DateFormat{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Format2(req.GetArg0(), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.Format2(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -442,13 +442,13 @@ func (s *DateFormatServer) Format2(ctx context.Context, req *pb.Format2Request) 
 }
 
 func (s *DateFormatServer) Format2_1(ctx context.Context, req *pb.Format2_1Request) (*pb.Format2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DateFormat{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Format2_1(req.GetArg0(), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.Format2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -465,7 +465,7 @@ func (s *DateFormatServer) Format2_1(ctx context.Context, req *pb.Format2_1Reque
 }
 
 func (s *DateFormatServer) Format2_2(ctx context.Context, req *pb.Format2_2Request) (*pb.Format2_2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -488,13 +488,13 @@ func (s *DateFormatServer) Format2_2(ctx context.Context, req *pb.Format2_2Reque
 }
 
 func (s *DateFormatServer) GetBestDateTimePattern(ctx context.Context, req *pb.GetBestDateTimePatternRequest) (*pb.GetBestDateTimePatternResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DateFormat{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GetBestDateTimePattern(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.GetBestDateTimePattern(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -502,7 +502,7 @@ func (s *DateFormatServer) GetBestDateTimePattern(ctx context.Context, req *pb.G
 }
 
 func (s *DateFormatServer) GetDateFormat(ctx context.Context, req *pb.GetDateFormatRequest) (*pb.GetDateFormatResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -525,7 +525,7 @@ func (s *DateFormatServer) GetDateFormat(ctx context.Context, req *pb.GetDateFor
 }
 
 func (s *DateFormatServer) GetDateFormatOrder(ctx context.Context, req *pb.GetDateFormatOrderRequest) (*pb.GetDateFormatOrderResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -548,7 +548,7 @@ func (s *DateFormatServer) GetDateFormatOrder(ctx context.Context, req *pb.GetDa
 }
 
 func (s *DateFormatServer) GetLongDateFormat(ctx context.Context, req *pb.GetLongDateFormatRequest) (*pb.GetLongDateFormatResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -571,7 +571,7 @@ func (s *DateFormatServer) GetLongDateFormat(ctx context.Context, req *pb.GetLon
 }
 
 func (s *DateFormatServer) GetMediumDateFormat(ctx context.Context, req *pb.GetMediumDateFormatRequest) (*pb.GetMediumDateFormatResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -594,7 +594,7 @@ func (s *DateFormatServer) GetMediumDateFormat(ctx context.Context, req *pb.GetM
 }
 
 func (s *DateFormatServer) GetTimeFormat(ctx context.Context, req *pb.GetTimeFormatRequest) (*pb.GetTimeFormatResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -617,7 +617,7 @@ func (s *DateFormatServer) GetTimeFormat(ctx context.Context, req *pb.GetTimeFor
 }
 
 func (s *DateFormatServer) Is24HourFormat(ctx context.Context, req *pb.Is24HourFormatRequest) (*pb.Is24HourFormatResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -653,13 +653,13 @@ func (s *DateUtilsServer) NewDateUtils(ctx context.Context, req *pb.NewDateUtils
 }
 
 func (s *DateUtilsServer) FormatDateRange5(ctx context.Context, req *pb.FormatDateRange5Request) (*pb.FormatDateRange5Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DateUtils{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.FormatDateRange5(s.Ctx.Obj, s.Handles.Get(req.GetArg1()), req.GetArg2(), req.GetArg3(), req.GetArg4())
+	result, err := mgr.FormatDateRange5(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), req.GetArg3(), req.GetArg4())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -676,13 +676,13 @@ func (s *DateUtilsServer) FormatDateRange5(ctx context.Context, req *pb.FormatDa
 }
 
 func (s *DateUtilsServer) FormatDateRange6_1(ctx context.Context, req *pb.FormatDateRange6_1Request) (*pb.FormatDateRange6_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DateUtils{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.FormatDateRange6_1(s.Ctx.Obj, s.Handles.Get(req.GetArg1()), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5())
+	result, err := mgr.FormatDateRange6_1(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -699,7 +699,7 @@ func (s *DateUtilsServer) FormatDateRange6_1(ctx context.Context, req *pb.Format
 }
 
 func (s *DateUtilsServer) FormatDateRange4_2(ctx context.Context, req *pb.FormatDateRange4_2Request) (*pb.FormatDateRange4_2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -713,7 +713,7 @@ func (s *DateUtilsServer) FormatDateRange4_2(ctx context.Context, req *pb.Format
 }
 
 func (s *DateUtilsServer) FormatDateTime(ctx context.Context, req *pb.FormatDateTimeRequest) (*pb.FormatDateTimeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -727,13 +727,13 @@ func (s *DateUtilsServer) FormatDateTime(ctx context.Context, req *pb.FormatDate
 }
 
 func (s *DateUtilsServer) FormatElapsedTime2(ctx context.Context, req *pb.FormatElapsedTime2Request) (*pb.FormatElapsedTime2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DateUtils{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.FormatElapsedTime2(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.FormatElapsedTime2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -741,7 +741,7 @@ func (s *DateUtilsServer) FormatElapsedTime2(ctx context.Context, req *pb.Format
 }
 
 func (s *DateUtilsServer) FormatElapsedTime1_1(ctx context.Context, req *pb.FormatElapsedTime1_1Request) (*pb.FormatElapsedTime1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -755,7 +755,7 @@ func (s *DateUtilsServer) FormatElapsedTime1_1(ctx context.Context, req *pb.Form
 }
 
 func (s *DateUtilsServer) FormatSameDayTime(ctx context.Context, req *pb.FormatSameDayTimeRequest) (*pb.FormatSameDayTimeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -778,7 +778,7 @@ func (s *DateUtilsServer) FormatSameDayTime(ctx context.Context, req *pb.FormatS
 }
 
 func (s *DateUtilsServer) GetAMPMString(ctx context.Context, req *pb.GetAMPMStringRequest) (*pb.GetAMPMStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -792,7 +792,7 @@ func (s *DateUtilsServer) GetAMPMString(ctx context.Context, req *pb.GetAMPMStri
 }
 
 func (s *DateUtilsServer) GetDayOfWeekString(ctx context.Context, req *pb.GetDayOfWeekStringRequest) (*pb.GetDayOfWeekStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -806,7 +806,7 @@ func (s *DateUtilsServer) GetDayOfWeekString(ctx context.Context, req *pb.GetDay
 }
 
 func (s *DateUtilsServer) GetMonthString(ctx context.Context, req *pb.GetMonthStringRequest) (*pb.GetMonthStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -820,7 +820,7 @@ func (s *DateUtilsServer) GetMonthString(ctx context.Context, req *pb.GetMonthSt
 }
 
 func (s *DateUtilsServer) GetRelativeDateTimeString(ctx context.Context, req *pb.GetRelativeDateTimeStringRequest) (*pb.GetRelativeDateTimeStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -843,7 +843,7 @@ func (s *DateUtilsServer) GetRelativeDateTimeString(ctx context.Context, req *pb
 }
 
 func (s *DateUtilsServer) GetRelativeTimeSpanString2(ctx context.Context, req *pb.GetRelativeTimeSpanString2Request) (*pb.GetRelativeTimeSpanString2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -866,7 +866,7 @@ func (s *DateUtilsServer) GetRelativeTimeSpanString2(ctx context.Context, req *p
 }
 
 func (s *DateUtilsServer) GetRelativeTimeSpanString3_1(ctx context.Context, req *pb.GetRelativeTimeSpanString3_1Request) (*pb.GetRelativeTimeSpanString3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -889,7 +889,7 @@ func (s *DateUtilsServer) GetRelativeTimeSpanString3_1(ctx context.Context, req 
 }
 
 func (s *DateUtilsServer) GetRelativeTimeSpanString1_2(ctx context.Context, req *pb.GetRelativeTimeSpanString1_2Request) (*pb.GetRelativeTimeSpanString1_2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -912,7 +912,7 @@ func (s *DateUtilsServer) GetRelativeTimeSpanString1_2(ctx context.Context, req 
 }
 
 func (s *DateUtilsServer) GetRelativeTimeSpanString3_3(ctx context.Context, req *pb.GetRelativeTimeSpanString3_3Request) (*pb.GetRelativeTimeSpanString3_3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -935,7 +935,7 @@ func (s *DateUtilsServer) GetRelativeTimeSpanString3_3(ctx context.Context, req 
 }
 
 func (s *DateUtilsServer) GetRelativeTimeSpanString4_4(ctx context.Context, req *pb.GetRelativeTimeSpanString4_4Request) (*pb.GetRelativeTimeSpanString4_4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -958,7 +958,7 @@ func (s *DateUtilsServer) GetRelativeTimeSpanString4_4(ctx context.Context, req 
 }
 
 func (s *DateUtilsServer) IsToday(ctx context.Context, req *pb.IsTodayRequest) (*pb.IsTodayResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}

@@ -25,7 +25,7 @@ type NdefRecordServer struct {
 }
 
 func (s *NdefRecordServer) NewNdefRecord(ctx context.Context, req *pb.NewNdefRecordRequest) (*pb.NewNdefRecordResponse, error) {
-	obj, err := jnipkg.NewNdefRecord(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
+	obj, err := jnipkg.NewNdefRecord(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -40,7 +40,7 @@ func (s *NdefRecordServer) NewNdefRecord(ctx context.Context, req *pb.NewNdefRec
 }
 
 func (s *NdefRecordServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -54,13 +54,13 @@ func (s *NdefRecordServer) DescribeContents(ctx context.Context, req *pb.Describ
 }
 
 func (s *NdefRecordServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.NdefRecord{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -68,7 +68,7 @@ func (s *NdefRecordServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*
 }
 
 func (s *NdefRecordServer) GetId(ctx context.Context, req *pb.GetIdRequest) (*pb.GetIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -91,7 +91,7 @@ func (s *NdefRecordServer) GetId(ctx context.Context, req *pb.GetIdRequest) (*pb
 }
 
 func (s *NdefRecordServer) GetPayload(ctx context.Context, req *pb.GetPayloadRequest) (*pb.GetPayloadResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -114,7 +114,7 @@ func (s *NdefRecordServer) GetPayload(ctx context.Context, req *pb.GetPayloadReq
 }
 
 func (s *NdefRecordServer) GetTnf(ctx context.Context, req *pb.GetTnfRequest) (*pb.GetTnfResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -128,7 +128,7 @@ func (s *NdefRecordServer) GetTnf(ctx context.Context, req *pb.GetTnfRequest) (*
 }
 
 func (s *NdefRecordServer) GetType(ctx context.Context, req *pb.GetTypeRequest) (*pb.GetTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -151,7 +151,7 @@ func (s *NdefRecordServer) GetType(ctx context.Context, req *pb.GetTypeRequest) 
 }
 
 func (s *NdefRecordServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -165,7 +165,7 @@ func (s *NdefRecordServer) HashCode(ctx context.Context, req *pb.HashCodeRequest
 }
 
 func (s *NdefRecordServer) ToByteArray(ctx context.Context, req *pb.ToByteArrayRequest) (*pb.ToByteArrayResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -188,7 +188,7 @@ func (s *NdefRecordServer) ToByteArray(ctx context.Context, req *pb.ToByteArrayR
 }
 
 func (s *NdefRecordServer) ToMimeType(ctx context.Context, req *pb.ToMimeTypeRequest) (*pb.ToMimeTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -202,7 +202,7 @@ func (s *NdefRecordServer) ToMimeType(ctx context.Context, req *pb.ToMimeTypeReq
 }
 
 func (s *NdefRecordServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -216,7 +216,7 @@ func (s *NdefRecordServer) ToString(ctx context.Context, req *pb.ToStringRequest
 }
 
 func (s *NdefRecordServer) ToUri(ctx context.Context, req *pb.ToUriRequest) (*pb.ToUriResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -239,20 +239,20 @@ func (s *NdefRecordServer) ToUri(ctx context.Context, req *pb.ToUriRequest) (*pb
 }
 
 func (s *NdefRecordServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.NdefRecord{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
 
 func (s *NdefRecordServer) CreateApplicationRecord(ctx context.Context, req *pb.CreateApplicationRecordRequest) (*pb.CreateApplicationRecordResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -275,13 +275,13 @@ func (s *NdefRecordServer) CreateApplicationRecord(ctx context.Context, req *pb.
 }
 
 func (s *NdefRecordServer) CreateExternal(ctx context.Context, req *pb.CreateExternalRequest) (*pb.CreateExternalResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.NdefRecord{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.CreateExternal(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()))
+	result, err := mgr.CreateExternal(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -298,13 +298,13 @@ func (s *NdefRecordServer) CreateExternal(ctx context.Context, req *pb.CreateExt
 }
 
 func (s *NdefRecordServer) CreateMime(ctx context.Context, req *pb.CreateMimeRequest) (*pb.CreateMimeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.NdefRecord{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.CreateMime(req.GetArg0(), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.CreateMime(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -321,7 +321,7 @@ func (s *NdefRecordServer) CreateMime(ctx context.Context, req *pb.CreateMimeReq
 }
 
 func (s *NdefRecordServer) CreateTextRecord(ctx context.Context, req *pb.CreateTextRecordRequest) (*pb.CreateTextRecordResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -344,13 +344,13 @@ func (s *NdefRecordServer) CreateTextRecord(ctx context.Context, req *pb.CreateT
 }
 
 func (s *NdefRecordServer) CreateUri1(ctx context.Context, req *pb.CreateUri1Request) (*pb.CreateUri1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.NdefRecord{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.CreateUri1(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.CreateUri1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -367,7 +367,7 @@ func (s *NdefRecordServer) CreateUri1(ctx context.Context, req *pb.CreateUri1Req
 }
 
 func (s *NdefRecordServer) CreateUri1_1(ctx context.Context, req *pb.CreateUri1_1Request) (*pb.CreateUri1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -412,7 +412,7 @@ func (s *AvailableNfcAntennaServer) NewAvailableNfcAntenna(ctx context.Context, 
 }
 
 func (s *AvailableNfcAntennaServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -426,13 +426,13 @@ func (s *AvailableNfcAntennaServer) DescribeContents(ctx context.Context, req *p
 }
 
 func (s *AvailableNfcAntennaServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AvailableNfcAntenna{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -440,7 +440,7 @@ func (s *AvailableNfcAntennaServer) Equals(ctx context.Context, req *pb.EqualsRe
 }
 
 func (s *AvailableNfcAntennaServer) GetLocationX(ctx context.Context, req *pb.GetLocationXRequest) (*pb.GetLocationXResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -454,7 +454,7 @@ func (s *AvailableNfcAntennaServer) GetLocationX(ctx context.Context, req *pb.Ge
 }
 
 func (s *AvailableNfcAntennaServer) GetLocationY(ctx context.Context, req *pb.GetLocationYRequest) (*pb.GetLocationYResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -468,7 +468,7 @@ func (s *AvailableNfcAntennaServer) GetLocationY(ctx context.Context, req *pb.Ge
 }
 
 func (s *AvailableNfcAntennaServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -482,7 +482,7 @@ func (s *AvailableNfcAntennaServer) HashCode(ctx context.Context, req *pb.HashCo
 }
 
 func (s *AvailableNfcAntennaServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -496,13 +496,13 @@ func (s *AvailableNfcAntennaServer) ToString(ctx context.Context, req *pb.ToStri
 }
 
 func (s *AvailableNfcAntennaServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AvailableNfcAntenna{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -516,7 +516,7 @@ type NdefMessageServer struct {
 }
 
 func (s *NdefMessageServer) NewNdefMessage(ctx context.Context, req *pb.NewNdefMessageRequest) (*pb.NewNdefMessageResponse, error) {
-	obj, err := jnipkg.NewNdefMessage(s.Ctx.VM, s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
+	obj, err := jnipkg.NewNdefMessage(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -531,7 +531,7 @@ func (s *NdefMessageServer) NewNdefMessage(ctx context.Context, req *pb.NewNdefM
 }
 
 func (s *NdefMessageServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -545,13 +545,13 @@ func (s *NdefMessageServer) DescribeContents(ctx context.Context, req *pb.Descri
 }
 
 func (s *NdefMessageServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.NdefMessage{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -559,7 +559,7 @@ func (s *NdefMessageServer) Equals(ctx context.Context, req *pb.EqualsRequest) (
 }
 
 func (s *NdefMessageServer) GetByteArrayLength(ctx context.Context, req *pb.GetByteArrayLengthRequest) (*pb.GetByteArrayLengthResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -573,7 +573,7 @@ func (s *NdefMessageServer) GetByteArrayLength(ctx context.Context, req *pb.GetB
 }
 
 func (s *NdefMessageServer) GetRecords(ctx context.Context, req *pb.GetRecordsRequest) (*pb.GetRecordsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -596,7 +596,7 @@ func (s *NdefMessageServer) GetRecords(ctx context.Context, req *pb.GetRecordsRe
 }
 
 func (s *NdefMessageServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -610,7 +610,7 @@ func (s *NdefMessageServer) HashCode(ctx context.Context, req *pb.HashCodeReques
 }
 
 func (s *NdefMessageServer) ToByteArray(ctx context.Context, req *pb.ToByteArrayRequest) (*pb.ToByteArrayResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -633,7 +633,7 @@ func (s *NdefMessageServer) ToByteArray(ctx context.Context, req *pb.ToByteArray
 }
 
 func (s *NdefMessageServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -647,13 +647,13 @@ func (s *NdefMessageServer) ToString(ctx context.Context, req *pb.ToStringReques
 }
 
 func (s *NdefMessageServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.NdefMessage{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -697,7 +697,7 @@ type AntennaInfoServer struct {
 }
 
 func (s *AntennaInfoServer) NewAntennaInfo(ctx context.Context, req *pb.NewAntennaInfoRequest) (*pb.NewAntennaInfoResponse, error) {
-	obj, err := jnipkg.NewAntennaInfo(s.Ctx.VM, req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3()))
+	obj, err := jnipkg.NewAntennaInfo(s.Ctx.VM, req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -712,7 +712,7 @@ func (s *AntennaInfoServer) NewAntennaInfo(ctx context.Context, req *pb.NewAnten
 }
 
 func (s *AntennaInfoServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -726,7 +726,7 @@ func (s *AntennaInfoServer) DescribeContents(ctx context.Context, req *pb.Descri
 }
 
 func (s *AntennaInfoServer) GetAvailableNfcAntennas(ctx context.Context, req *pb.GetAvailableNfcAntennasRequest) (*pb.GetAvailableNfcAntennasResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -749,7 +749,7 @@ func (s *AntennaInfoServer) GetAvailableNfcAntennas(ctx context.Context, req *pb
 }
 
 func (s *AntennaInfoServer) GetDeviceHeight(ctx context.Context, req *pb.GetDeviceHeightRequest) (*pb.GetDeviceHeightResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -763,7 +763,7 @@ func (s *AntennaInfoServer) GetDeviceHeight(ctx context.Context, req *pb.GetDevi
 }
 
 func (s *AntennaInfoServer) GetDeviceWidth(ctx context.Context, req *pb.GetDeviceWidthRequest) (*pb.GetDeviceWidthResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -777,7 +777,7 @@ func (s *AntennaInfoServer) GetDeviceWidth(ctx context.Context, req *pb.GetDevic
 }
 
 func (s *AntennaInfoServer) IsDeviceFoldable(ctx context.Context, req *pb.IsDeviceFoldableRequest) (*pb.IsDeviceFoldableResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -791,13 +791,13 @@ func (s *AntennaInfoServer) IsDeviceFoldable(ctx context.Context, req *pb.IsDevi
 }
 
 func (s *AntennaInfoServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AntennaInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil

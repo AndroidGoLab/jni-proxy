@@ -25,7 +25,7 @@ type ThumbnailTemplateServer struct {
 }
 
 func (s *ThumbnailTemplateServer) NewThumbnailTemplate(ctx context.Context, req *pb.NewThumbnailTemplateRequest) (*pb.NewThumbnailTemplateResponse, error) {
-	obj, err := jnipkg.NewThumbnailTemplate(s.Ctx.VM, req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()), req.GetArg3())
+	obj, err := jnipkg.NewThumbnailTemplate(s.Ctx.VM, req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3())
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -40,7 +40,7 @@ func (s *ThumbnailTemplateServer) NewThumbnailTemplate(ctx context.Context, req 
 }
 
 func (s *ThumbnailTemplateServer) GetContentDescription(ctx context.Context, req *pb.GetContentDescriptionRequest) (*pb.GetContentDescriptionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -63,7 +63,7 @@ func (s *ThumbnailTemplateServer) GetContentDescription(ctx context.Context, req
 }
 
 func (s *ThumbnailTemplateServer) GetTemplateType(ctx context.Context, req *pb.GetTemplateTypeRequest) (*pb.GetTemplateTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -77,7 +77,7 @@ func (s *ThumbnailTemplateServer) GetTemplateType(ctx context.Context, req *pb.G
 }
 
 func (s *ThumbnailTemplateServer) GetThumbnail(ctx context.Context, req *pb.GetThumbnailRequest) (*pb.GetThumbnailResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -100,7 +100,7 @@ func (s *ThumbnailTemplateServer) GetThumbnail(ctx context.Context, req *pb.GetT
 }
 
 func (s *ThumbnailTemplateServer) IsActive(ctx context.Context, req *pb.IsActiveRequest) (*pb.IsActiveResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -136,7 +136,7 @@ func (s *StatelessTemplateServer) NewStatelessTemplate(ctx context.Context, req 
 }
 
 func (s *StatelessTemplateServer) GetTemplateType(ctx context.Context, req *pb.GetTemplateTypeRequest) (*pb.GetTemplateTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -157,7 +157,7 @@ type ToggleRangeTemplateServer struct {
 }
 
 func (s *ToggleRangeTemplateServer) NewToggleRangeTemplate(ctx context.Context, req *pb.NewToggleRangeTemplateRequest) (*pb.NewToggleRangeTemplateResponse, error) {
-	obj, err := jnipkg.NewToggleRangeTemplate(s.Ctx.VM, req.GetArg0(), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()))
+	obj, err := jnipkg.NewToggleRangeTemplate(s.Ctx.VM, req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -172,7 +172,7 @@ func (s *ToggleRangeTemplateServer) NewToggleRangeTemplate(ctx context.Context, 
 }
 
 func (s *ToggleRangeTemplateServer) GetActionDescription(ctx context.Context, req *pb.GetActionDescriptionRequest) (*pb.GetActionDescriptionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -195,7 +195,7 @@ func (s *ToggleRangeTemplateServer) GetActionDescription(ctx context.Context, re
 }
 
 func (s *ToggleRangeTemplateServer) GetRange(ctx context.Context, req *pb.GetRangeRequest) (*pb.GetRangeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -218,7 +218,7 @@ func (s *ToggleRangeTemplateServer) GetRange(ctx context.Context, req *pb.GetRan
 }
 
 func (s *ToggleRangeTemplateServer) GetTemplateType(ctx context.Context, req *pb.GetTemplateTypeRequest) (*pb.GetTemplateTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -232,7 +232,7 @@ func (s *ToggleRangeTemplateServer) GetTemplateType(ctx context.Context, req *pb
 }
 
 func (s *ToggleRangeTemplateServer) IsChecked(ctx context.Context, req *pb.IsCheckedRequest) (*pb.IsCheckedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -268,7 +268,7 @@ func (s *RangeTemplateServer) NewRangeTemplate(ctx context.Context, req *pb.NewR
 }
 
 func (s *RangeTemplateServer) GetCurrentValue(ctx context.Context, req *pb.GetCurrentValueRequest) (*pb.GetCurrentValueResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -282,7 +282,7 @@ func (s *RangeTemplateServer) GetCurrentValue(ctx context.Context, req *pb.GetCu
 }
 
 func (s *RangeTemplateServer) GetFormatString(ctx context.Context, req *pb.GetFormatStringRequest) (*pb.GetFormatStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -305,7 +305,7 @@ func (s *RangeTemplateServer) GetFormatString(ctx context.Context, req *pb.GetFo
 }
 
 func (s *RangeTemplateServer) GetMaxValue(ctx context.Context, req *pb.GetMaxValueRequest) (*pb.GetMaxValueResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -319,7 +319,7 @@ func (s *RangeTemplateServer) GetMaxValue(ctx context.Context, req *pb.GetMaxVal
 }
 
 func (s *RangeTemplateServer) GetMinValue(ctx context.Context, req *pb.GetMinValueRequest) (*pb.GetMinValueResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -333,7 +333,7 @@ func (s *RangeTemplateServer) GetMinValue(ctx context.Context, req *pb.GetMinVal
 }
 
 func (s *RangeTemplateServer) GetStepValue(ctx context.Context, req *pb.GetStepValueRequest) (*pb.GetStepValueResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -347,7 +347,7 @@ func (s *RangeTemplateServer) GetStepValue(ctx context.Context, req *pb.GetStepV
 }
 
 func (s *RangeTemplateServer) GetTemplateType(ctx context.Context, req *pb.GetTemplateTypeRequest) (*pb.GetTemplateTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -368,7 +368,7 @@ type TemperatureControlTemplateServer struct {
 }
 
 func (s *TemperatureControlTemplateServer) NewTemperatureControlTemplate(ctx context.Context, req *pb.NewTemperatureControlTemplateRequest) (*pb.NewTemperatureControlTemplateResponse, error) {
-	obj, err := jnipkg.NewTemperatureControlTemplate(s.Ctx.VM, req.GetArg0(), s.Handles.Get(req.GetArg1()), req.GetArg2(), req.GetArg3(), req.GetArg4())
+	obj, err := jnipkg.NewTemperatureControlTemplate(s.Ctx.VM, req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), req.GetArg3(), req.GetArg4())
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -383,7 +383,7 @@ func (s *TemperatureControlTemplateServer) NewTemperatureControlTemplate(ctx con
 }
 
 func (s *TemperatureControlTemplateServer) GetCurrentActiveMode(ctx context.Context, req *pb.GetCurrentActiveModeRequest) (*pb.GetCurrentActiveModeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -397,7 +397,7 @@ func (s *TemperatureControlTemplateServer) GetCurrentActiveMode(ctx context.Cont
 }
 
 func (s *TemperatureControlTemplateServer) GetCurrentMode(ctx context.Context, req *pb.GetCurrentModeRequest) (*pb.GetCurrentModeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -411,7 +411,7 @@ func (s *TemperatureControlTemplateServer) GetCurrentMode(ctx context.Context, r
 }
 
 func (s *TemperatureControlTemplateServer) GetModes(ctx context.Context, req *pb.GetModesRequest) (*pb.GetModesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -425,7 +425,7 @@ func (s *TemperatureControlTemplateServer) GetModes(ctx context.Context, req *pb
 }
 
 func (s *TemperatureControlTemplateServer) GetTemplate(ctx context.Context, req *pb.GetTemplateRequest) (*pb.GetTemplateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -448,7 +448,7 @@ func (s *TemperatureControlTemplateServer) GetTemplate(ctx context.Context, req 
 }
 
 func (s *TemperatureControlTemplateServer) GetTemplateType(ctx context.Context, req *pb.GetTemplateTypeRequest) (*pb.GetTemplateTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -469,7 +469,7 @@ type ToggleTemplateServer struct {
 }
 
 func (s *ToggleTemplateServer) NewToggleTemplate(ctx context.Context, req *pb.NewToggleTemplateRequest) (*pb.NewToggleTemplateResponse, error) {
-	obj, err := jnipkg.NewToggleTemplate(s.Ctx.VM, req.GetArg0(), s.Handles.Get(req.GetArg1()))
+	obj, err := jnipkg.NewToggleTemplate(s.Ctx.VM, req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -484,7 +484,7 @@ func (s *ToggleTemplateServer) NewToggleTemplate(ctx context.Context, req *pb.Ne
 }
 
 func (s *ToggleTemplateServer) GetContentDescription(ctx context.Context, req *pb.GetContentDescriptionRequest) (*pb.GetContentDescriptionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -507,7 +507,7 @@ func (s *ToggleTemplateServer) GetContentDescription(ctx context.Context, req *p
 }
 
 func (s *ToggleTemplateServer) GetTemplateType(ctx context.Context, req *pb.GetTemplateTypeRequest) (*pb.GetTemplateTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -521,7 +521,7 @@ func (s *ToggleTemplateServer) GetTemplateType(ctx context.Context, req *pb.GetT
 }
 
 func (s *ToggleTemplateServer) IsChecked(ctx context.Context, req *pb.IsCheckedRequest) (*pb.IsCheckedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -557,7 +557,7 @@ func (s *ControlButtonServer) NewControlButton(ctx context.Context, req *pb.NewC
 }
 
 func (s *ControlButtonServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -571,7 +571,7 @@ func (s *ControlButtonServer) DescribeContents(ctx context.Context, req *pb.Desc
 }
 
 func (s *ControlButtonServer) GetActionDescription(ctx context.Context, req *pb.GetActionDescriptionRequest) (*pb.GetActionDescriptionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -594,7 +594,7 @@ func (s *ControlButtonServer) GetActionDescription(ctx context.Context, req *pb.
 }
 
 func (s *ControlButtonServer) IsChecked(ctx context.Context, req *pb.IsCheckedRequest) (*pb.IsCheckedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -608,13 +608,13 @@ func (s *ControlButtonServer) IsChecked(ctx context.Context, req *pb.IsCheckedRe
 }
 
 func (s *ControlButtonServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ControlButton{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil

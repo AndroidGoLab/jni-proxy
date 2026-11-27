@@ -40,33 +40,33 @@ func (s *DisplayLutsServer) NewDisplayLuts(ctx context.Context, req *pb.NewDispl
 }
 
 func (s *DisplayLutsServer) Set1(ctx context.Context, req *pb.Set1Request) (*pb.Set1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DisplayLuts{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.Set1(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.Set1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Set1Response{}, nil
 }
 
 func (s *DisplayLutsServer) Set2_1(ctx context.Context, req *pb.Set2_1Request) (*pb.Set2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DisplayLuts{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.Set2_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.Set2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Set2_1Response{}, nil
 }
 
 func (s *DisplayLutsServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -87,7 +87,7 @@ type SyncFenceServer struct {
 }
 
 func (s *SyncFenceServer) NewSyncFence(ctx context.Context, req *pb.NewSyncFenceRequest) (*pb.NewSyncFenceResponse, error) {
-	obj, err := jnipkg.NewSyncFence(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
+	obj, err := jnipkg.NewSyncFence(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -102,13 +102,13 @@ func (s *SyncFenceServer) NewSyncFence(ctx context.Context, req *pb.NewSyncFence
 }
 
 func (s *SyncFenceServer) Await(ctx context.Context, req *pb.AwaitRequest) (*pb.AwaitResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SyncFence{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Await(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.Await(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -116,7 +116,7 @@ func (s *SyncFenceServer) Await(ctx context.Context, req *pb.AwaitRequest) (*pb.
 }
 
 func (s *SyncFenceServer) AwaitForever(ctx context.Context, req *pb.AwaitForeverRequest) (*pb.AwaitForeverResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -130,7 +130,7 @@ func (s *SyncFenceServer) AwaitForever(ctx context.Context, req *pb.AwaitForever
 }
 
 func (s *SyncFenceServer) Close(ctx context.Context, req *pb.CloseRequest) (*pb.CloseResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -143,7 +143,7 @@ func (s *SyncFenceServer) Close(ctx context.Context, req *pb.CloseRequest) (*pb.
 }
 
 func (s *SyncFenceServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -157,7 +157,7 @@ func (s *SyncFenceServer) DescribeContents(ctx context.Context, req *pb.Describe
 }
 
 func (s *SyncFenceServer) GetSignalTime(ctx context.Context, req *pb.GetSignalTimeRequest) (*pb.GetSignalTimeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -171,7 +171,7 @@ func (s *SyncFenceServer) GetSignalTime(ctx context.Context, req *pb.GetSignalTi
 }
 
 func (s *SyncFenceServer) IsValid(ctx context.Context, req *pb.IsValidRequest) (*pb.IsValidResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -185,13 +185,13 @@ func (s *SyncFenceServer) IsValid(ctx context.Context, req *pb.IsValidRequest) (
 }
 
 func (s *SyncFenceServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SyncFence{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -220,7 +220,7 @@ func (s *GeomagneticFieldServer) NewGeomagneticField(ctx context.Context, req *p
 }
 
 func (s *GeomagneticFieldServer) GetDeclination(ctx context.Context, req *pb.GetDeclinationRequest) (*pb.GetDeclinationResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -234,7 +234,7 @@ func (s *GeomagneticFieldServer) GetDeclination(ctx context.Context, req *pb.Get
 }
 
 func (s *GeomagneticFieldServer) GetFieldStrength(ctx context.Context, req *pb.GetFieldStrengthRequest) (*pb.GetFieldStrengthResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -248,7 +248,7 @@ func (s *GeomagneticFieldServer) GetFieldStrength(ctx context.Context, req *pb.G
 }
 
 func (s *GeomagneticFieldServer) GetHorizontalStrength(ctx context.Context, req *pb.GetHorizontalStrengthRequest) (*pb.GetHorizontalStrengthResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -262,7 +262,7 @@ func (s *GeomagneticFieldServer) GetHorizontalStrength(ctx context.Context, req 
 }
 
 func (s *GeomagneticFieldServer) GetInclination(ctx context.Context, req *pb.GetInclinationRequest) (*pb.GetInclinationResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -276,7 +276,7 @@ func (s *GeomagneticFieldServer) GetInclination(ctx context.Context, req *pb.Get
 }
 
 func (s *GeomagneticFieldServer) GetX(ctx context.Context, req *pb.GetXRequest) (*pb.GetXResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -290,7 +290,7 @@ func (s *GeomagneticFieldServer) GetX(ctx context.Context, req *pb.GetXRequest) 
 }
 
 func (s *GeomagneticFieldServer) GetY(ctx context.Context, req *pb.GetYRequest) (*pb.GetYResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -304,7 +304,7 @@ func (s *GeomagneticFieldServer) GetY(ctx context.Context, req *pb.GetYRequest) 
 }
 
 func (s *GeomagneticFieldServer) GetZ(ctx context.Context, req *pb.GetZRequest) (*pb.GetZResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -331,7 +331,7 @@ func (s *SensorManagerServer) CancelTriggerSensor(ctx context.Context, req *pb.C
 	}
 	defer mgr.Close()
 
-	result, err := mgr.CancelTriggerSensor(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.CancelTriggerSensor(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -345,7 +345,7 @@ func (s *SensorManagerServer) CreateDirectChannel1(ctx context.Context, req *pb.
 	}
 	defer mgr.Close()
 
-	result, err := mgr.CreateDirectChannel1(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.CreateDirectChannel1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -368,7 +368,7 @@ func (s *SensorManagerServer) CreateDirectChannel1_1(ctx context.Context, req *p
 	}
 	defer mgr.Close()
 
-	result, err := mgr.CreateDirectChannel1_1(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.CreateDirectChannel1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -391,7 +391,7 @@ func (s *SensorManagerServer) Flush(ctx context.Context, req *pb.FlushRequest) (
 	}
 	defer mgr.Close()
 
-	result, err := mgr.Flush(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.Flush(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -525,7 +525,7 @@ func (s *SensorManagerServer) RegisterDynamicSensorCallback(ctx context.Context,
 	}
 	defer mgr.Close()
 
-	if err := mgr.RegisterDynamicSensorCallback(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.RegisterDynamicSensorCallback(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterDynamicSensorCallbackResponse{}, nil
@@ -538,7 +538,7 @@ func (s *SensorManagerServer) RegisterListener3(ctx context.Context, req *pb.Reg
 	}
 	defer mgr.Close()
 
-	result, err := mgr.RegisterListener3(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2())
+	result, err := mgr.RegisterListener3(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -552,7 +552,7 @@ func (s *SensorManagerServer) RegisterListener4_1(ctx context.Context, req *pb.R
 	}
 	defer mgr.Close()
 
-	result, err := mgr.RegisterListener4_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2(), req.GetArg3())
+	result, err := mgr.RegisterListener4_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), req.GetArg3())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -566,7 +566,7 @@ func (s *SensorManagerServer) RegisterListener2_2(ctx context.Context, req *pb.R
 	}
 	defer mgr.Close()
 
-	result, err := mgr.RegisterListener2_2(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.RegisterListener2_2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -580,7 +580,7 @@ func (s *SensorManagerServer) RegisterListener3_3(ctx context.Context, req *pb.R
 	}
 	defer mgr.Close()
 
-	result, err := mgr.RegisterListener3_3(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2())
+	result, err := mgr.RegisterListener3_3(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -594,7 +594,7 @@ func (s *SensorManagerServer) RequestTriggerSensor(ctx context.Context, req *pb.
 	}
 	defer mgr.Close()
 
-	result, err := mgr.RequestTriggerSensor(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.RequestTriggerSensor(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -608,7 +608,7 @@ func (s *SensorManagerServer) UnregisterDynamicSensorCallback(ctx context.Contex
 	}
 	defer mgr.Close()
 
-	if err := mgr.UnregisterDynamicSensorCallback(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.UnregisterDynamicSensorCallback(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterDynamicSensorCallbackResponse{}, nil
@@ -621,7 +621,7 @@ func (s *SensorManagerServer) UnregisterListener1(ctx context.Context, req *pb.U
 	}
 	defer mgr.Close()
 
-	if err := mgr.UnregisterListener1(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.UnregisterListener1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterListener1Response{}, nil
@@ -634,7 +634,7 @@ func (s *SensorManagerServer) UnregisterListener2_1(ctx context.Context, req *pb
 	}
 	defer mgr.Close()
 
-	if err := mgr.UnregisterListener2_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.UnregisterListener2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterListener2_1Response{}, nil
@@ -647,7 +647,7 @@ func (s *SensorManagerServer) UnregisterListener1_2(ctx context.Context, req *pb
 	}
 	defer mgr.Close()
 
-	if err := mgr.UnregisterListener1_2(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.UnregisterListener1_2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterListener1_2Response{}, nil
@@ -660,7 +660,7 @@ func (s *SensorManagerServer) UnregisterListener2_3(ctx context.Context, req *pb
 	}
 	defer mgr.Close()
 
-	if err := mgr.UnregisterListener2_3(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.UnregisterListener2_3(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterListener2_3Response{}, nil
@@ -687,7 +687,7 @@ func (s *SensorManagerServer) GetAngleChange(ctx context.Context, req *pb.GetAng
 	}
 	defer mgr.Close()
 
-	if err := mgr.GetAngleChange(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.GetAngleChange(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetAngleChangeResponse{}, nil
@@ -700,7 +700,7 @@ func (s *SensorManagerServer) GetInclination(ctx context.Context, req *pb.Sensor
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetInclination(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetInclination(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -714,7 +714,7 @@ func (s *SensorManagerServer) GetOrientation(ctx context.Context, req *pb.GetOri
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetOrientation(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.GetOrientation(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -737,7 +737,7 @@ func (s *SensorManagerServer) GetQuaternionFromVector(ctx context.Context, req *
 	}
 	defer mgr.Close()
 
-	if err := mgr.GetQuaternionFromVector(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.GetQuaternionFromVector(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetQuaternionFromVectorResponse{}, nil
@@ -750,7 +750,7 @@ func (s *SensorManagerServer) GetRotationMatrix(ctx context.Context, req *pb.Get
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetRotationMatrix(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()), s.Handles.Get(req.GetArg3()))
+	result, err := mgr.GetRotationMatrix(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -764,7 +764,7 @@ func (s *SensorManagerServer) GetRotationMatrixFromVector(ctx context.Context, r
 	}
 	defer mgr.Close()
 
-	if err := mgr.GetRotationMatrixFromVector(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.GetRotationMatrixFromVector(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetRotationMatrixFromVectorResponse{}, nil
@@ -777,7 +777,7 @@ func (s *SensorManagerServer) RemapCoordinateSystem(ctx context.Context, req *pb
 	}
 	defer mgr.Close()
 
-	result, err := mgr.RemapCoordinateSystem(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3()))
+	result, err := mgr.RemapCoordinateSystem(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}

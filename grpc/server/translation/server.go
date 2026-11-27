@@ -25,7 +25,7 @@ type SpecServer struct {
 }
 
 func (s *SpecServer) NewSpec(ctx context.Context, req *pb.NewSpecRequest) (*pb.NewSpecResponse, error) {
-	obj, err := jnipkg.NewSpec(s.Ctx.VM, s.Handles.Get(req.GetArg0()), req.GetArg1())
+	obj, err := jnipkg.NewSpec(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -40,7 +40,7 @@ func (s *SpecServer) NewSpec(ctx context.Context, req *pb.NewSpecRequest) (*pb.N
 }
 
 func (s *SpecServer) DescribeContents(ctx context.Context, req *pb.SpecDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -54,13 +54,13 @@ func (s *SpecServer) DescribeContents(ctx context.Context, req *pb.SpecDescribeC
 }
 
 func (s *SpecServer) Equals(ctx context.Context, req *pb.SpecEqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Spec{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -68,7 +68,7 @@ func (s *SpecServer) Equals(ctx context.Context, req *pb.SpecEqualsRequest) (*pb
 }
 
 func (s *SpecServer) GetDataFormat(ctx context.Context, req *pb.GetDataFormatRequest) (*pb.GetDataFormatResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -82,7 +82,7 @@ func (s *SpecServer) GetDataFormat(ctx context.Context, req *pb.GetDataFormatReq
 }
 
 func (s *SpecServer) GetLocale(ctx context.Context, req *pb.GetLocaleRequest) (*pb.GetLocaleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -105,7 +105,7 @@ func (s *SpecServer) GetLocale(ctx context.Context, req *pb.GetLocaleRequest) (*
 }
 
 func (s *SpecServer) HashCode(ctx context.Context, req *pb.SpecHashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -119,7 +119,7 @@ func (s *SpecServer) HashCode(ctx context.Context, req *pb.SpecHashCodeRequest) 
 }
 
 func (s *SpecServer) ToString(ctx context.Context, req *pb.SpecToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -133,13 +133,13 @@ func (s *SpecServer) ToString(ctx context.Context, req *pb.SpecToStringRequest) 
 }
 
 func (s *SpecServer) WriteToParcel(ctx context.Context, req *pb.SpecWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Spec{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil

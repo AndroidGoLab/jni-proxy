@@ -40,7 +40,7 @@ func (s *SearchRecentSuggestionsServer) NewSearchRecentSuggestions(ctx context.C
 }
 
 func (s *SearchRecentSuggestionsServer) ClearHistory(ctx context.Context, req *pb.ClearHistoryRequest) (*pb.ClearHistoryResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -53,7 +53,7 @@ func (s *SearchRecentSuggestionsServer) ClearHistory(ctx context.Context, req *p
 }
 
 func (s *SearchRecentSuggestionsServer) SaveRecentQuery(ctx context.Context, req *pb.SaveRecentQueryRequest) (*pb.SaveRecentQueryResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -88,7 +88,7 @@ func (s *BrowserServer) NewBrowser(ctx context.Context, req *pb.NewBrowserReques
 }
 
 func (s *BrowserServer) SendString(ctx context.Context, req *pb.SendStringRequest) (*pb.SendStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -123,7 +123,7 @@ func (s *FontRequestServer) NewFontRequest(ctx context.Context, req *pb.NewFontR
 }
 
 func (s *FontRequestServer) GetCertificates(ctx context.Context, req *pb.GetCertificatesRequest) (*pb.GetCertificatesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -146,7 +146,7 @@ func (s *FontRequestServer) GetCertificates(ctx context.Context, req *pb.GetCert
 }
 
 func (s *FontRequestServer) GetProviderAuthority(ctx context.Context, req *pb.GetProviderAuthorityRequest) (*pb.GetProviderAuthorityResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -160,7 +160,7 @@ func (s *FontRequestServer) GetProviderAuthority(ctx context.Context, req *pb.Ge
 }
 
 func (s *FontRequestServer) GetProviderPackage(ctx context.Context, req *pb.GetProviderPackageRequest) (*pb.GetProviderPackageResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -174,7 +174,7 @@ func (s *FontRequestServer) GetProviderPackage(ctx context.Context, req *pb.GetP
 }
 
 func (s *FontRequestServer) GetQuery(ctx context.Context, req *pb.GetQueryRequest) (*pb.GetQueryResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -188,7 +188,7 @@ func (s *FontRequestServer) GetQuery(ctx context.Context, req *pb.GetQueryReques
 }
 
 func (s *FontRequestServer) ToString(ctx context.Context, req *pb.FontRequestToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}

@@ -31,7 +31,7 @@ func (s *TextClassificationManagerServer) CreateTextClassificationSession(ctx co
 	}
 	defer mgr.Close()
 
-	result, err := mgr.CreateTextClassificationSession(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.CreateTextClassificationSession(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -77,7 +77,7 @@ func (s *TextClassificationManagerServer) SetTextClassificationSessionFactory(ct
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetTextClassificationSessionFactory(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetTextClassificationSessionFactory(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetTextClassificationSessionFactoryResponse{}, nil
@@ -90,7 +90,7 @@ func (s *TextClassificationManagerServer) SetTextClassifier(ctx context.Context,
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetTextClassifier(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetTextClassifier(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetTextClassifierResponse{}, nil
@@ -104,7 +104,7 @@ type ConversationActionsServer struct {
 }
 
 func (s *ConversationActionsServer) NewConversationActions(ctx context.Context, req *pb.NewConversationActionsRequest) (*pb.NewConversationActionsResponse, error) {
-	obj, err := jnipkg.NewConversationActions(s.Ctx.VM, s.Handles.Get(req.GetArg0()), req.GetArg1())
+	obj, err := jnipkg.NewConversationActions(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -119,7 +119,7 @@ func (s *ConversationActionsServer) NewConversationActions(ctx context.Context, 
 }
 
 func (s *ConversationActionsServer) DescribeContents(ctx context.Context, req *pb.ConversationActionsDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -133,7 +133,7 @@ func (s *ConversationActionsServer) DescribeContents(ctx context.Context, req *p
 }
 
 func (s *ConversationActionsServer) GetConversationActions(ctx context.Context, req *pb.GetConversationActionsRequest) (*pb.GetConversationActionsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -156,7 +156,7 @@ func (s *ConversationActionsServer) GetConversationActions(ctx context.Context, 
 }
 
 func (s *ConversationActionsServer) GetId(ctx context.Context, req *pb.ConversationActionsGetIdRequest) (*pb.GetIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -170,13 +170,13 @@ func (s *ConversationActionsServer) GetId(ctx context.Context, req *pb.Conversat
 }
 
 func (s *ConversationActionsServer) WriteToParcel(ctx context.Context, req *pb.ConversationActionsWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ConversationActions{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil

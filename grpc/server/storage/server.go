@@ -29,7 +29,7 @@ func (s *ManagerServer) AllocateBytes2(ctx context.Context, req *pb.AllocateByte
 	}
 	defer mgr.Close()
 
-	if err := mgr.AllocateBytes2(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.AllocateBytes2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AllocateBytes2Response{}, nil
@@ -42,7 +42,7 @@ func (s *ManagerServer) AllocateBytes2_1(ctx context.Context, req *pb.AllocateBy
 	}
 	defer mgr.Close()
 
-	if err := mgr.AllocateBytes2_1(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.AllocateBytes2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AllocateBytes2_1Response{}, nil
@@ -55,7 +55,7 @@ func (s *ManagerServer) GetAllocatableBytes(ctx context.Context, req *pb.GetAllo
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetAllocatableBytes(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetAllocatableBytes(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -69,7 +69,7 @@ func (s *ManagerServer) GetCacheQuotaBytes(ctx context.Context, req *pb.GetCache
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetCacheQuotaBytes(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetCacheQuotaBytes(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -83,7 +83,7 @@ func (s *ManagerServer) GetCacheSizeBytes(ctx context.Context, req *pb.GetCacheS
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetCacheSizeBytes(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetCacheSizeBytes(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -180,7 +180,7 @@ func (s *ManagerServer) GetStorageVolume1(ctx context.Context, req *pb.GetStorag
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetStorageVolume1(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetStorageVolume1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -203,7 +203,7 @@ func (s *ManagerServer) GetStorageVolume1_1(ctx context.Context, req *pb.GetStor
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetStorageVolume1_1(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetStorageVolume1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -272,7 +272,7 @@ func (s *ManagerServer) GetUuidForPath(ctx context.Context, req *pb.GetUuidForPa
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetUuidForPath(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetUuidForPath(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -295,7 +295,7 @@ func (s *ManagerServer) IsAllocationSupported(ctx context.Context, req *pb.IsAll
 	}
 	defer mgr.Close()
 
-	result, err := mgr.IsAllocationSupported(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.IsAllocationSupported(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -309,7 +309,7 @@ func (s *ManagerServer) IsCacheBehaviorGroup(ctx context.Context, req *pb.IsCach
 	}
 	defer mgr.Close()
 
-	result, err := mgr.IsCacheBehaviorGroup(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.IsCacheBehaviorGroup(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -323,7 +323,7 @@ func (s *ManagerServer) IsCacheBehaviorTombstone(ctx context.Context, req *pb.Is
 	}
 	defer mgr.Close()
 
-	result, err := mgr.IsCacheBehaviorTombstone(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.IsCacheBehaviorTombstone(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -351,7 +351,7 @@ func (s *ManagerServer) IsEncrypted(ctx context.Context, req *pb.IsEncryptedRequ
 	}
 	defer mgr.Close()
 
-	result, err := mgr.IsEncrypted(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.IsEncrypted(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -379,7 +379,7 @@ func (s *ManagerServer) MountObb(ctx context.Context, req *pb.MountObbRequest) (
 	}
 	defer mgr.Close()
 
-	result, err := mgr.MountObb(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()))
+	result, err := mgr.MountObb(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -393,7 +393,7 @@ func (s *ManagerServer) RegisterStorageVolumeCallback(ctx context.Context, req *
 	}
 	defer mgr.Close()
 
-	if err := mgr.RegisterStorageVolumeCallback(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.RegisterStorageVolumeCallback(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterStorageVolumeCallbackResponse{}, nil
@@ -406,7 +406,7 @@ func (s *ManagerServer) SetCacheBehaviorGroup(ctx context.Context, req *pb.SetCa
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetCacheBehaviorGroup(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetCacheBehaviorGroup(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCacheBehaviorGroupResponse{}, nil
@@ -419,7 +419,7 @@ func (s *ManagerServer) SetCacheBehaviorTombstone(ctx context.Context, req *pb.S
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetCacheBehaviorTombstone(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetCacheBehaviorTombstone(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCacheBehaviorTombstoneResponse{}, nil
@@ -432,7 +432,7 @@ func (s *ManagerServer) UnmountObb(ctx context.Context, req *pb.UnmountObbReques
 	}
 	defer mgr.Close()
 
-	result, err := mgr.UnmountObb(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()))
+	result, err := mgr.UnmountObb(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -446,7 +446,7 @@ func (s *ManagerServer) UnregisterStorageVolumeCallback(ctx context.Context, req
 	}
 	defer mgr.Close()
 
-	if err := mgr.UnregisterStorageVolumeCallback(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.UnregisterStorageVolumeCallback(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterStorageVolumeCallbackResponse{}, nil

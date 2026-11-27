@@ -40,20 +40,20 @@ func (s *ResourcesLoaderServer) NewResourcesLoader(ctx context.Context, req *pb.
 }
 
 func (s *ResourcesLoaderServer) AddProvider(ctx context.Context, req *pb.AddProviderRequest) (*pb.AddProviderResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ResourcesLoader{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.AddProvider(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.AddProvider(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddProviderResponse{}, nil
 }
 
 func (s *ResourcesLoaderServer) ClearProviders(ctx context.Context, req *pb.ClearProvidersRequest) (*pb.ClearProvidersResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -66,7 +66,7 @@ func (s *ResourcesLoaderServer) ClearProviders(ctx context.Context, req *pb.Clea
 }
 
 func (s *ResourcesLoaderServer) GetProviders(ctx context.Context, req *pb.GetProvidersRequest) (*pb.GetProvidersResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -89,13 +89,13 @@ func (s *ResourcesLoaderServer) GetProviders(ctx context.Context, req *pb.GetPro
 }
 
 func (s *ResourcesLoaderServer) RemoveProvider(ctx context.Context, req *pb.RemoveProviderRequest) (*pb.RemoveProviderResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ResourcesLoader{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.RemoveProvider(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.RemoveProvider(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveProviderResponse{}, nil

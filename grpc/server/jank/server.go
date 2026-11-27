@@ -25,7 +25,7 @@ type AppJankStatsServer struct {
 }
 
 func (s *AppJankStatsServer) NewAppJankStats(ctx context.Context, req *pb.NewAppJankStatsRequest) (*pb.NewAppJankStatsResponse, error) {
-	obj, err := jnipkg.NewAppJankStats(s.Ctx.VM, req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), s.Handles.Get(req.GetArg7()))
+	obj, err := jnipkg.NewAppJankStats(s.Ctx.VM, req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), s.Handles.Get(req.GetArg7(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -40,7 +40,7 @@ func (s *AppJankStatsServer) NewAppJankStats(ctx context.Context, req *pb.NewApp
 }
 
 func (s *AppJankStatsServer) GetJankyFrameCount(ctx context.Context, req *pb.GetJankyFrameCountRequest) (*pb.GetJankyFrameCountResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -54,7 +54,7 @@ func (s *AppJankStatsServer) GetJankyFrameCount(ctx context.Context, req *pb.Get
 }
 
 func (s *AppJankStatsServer) GetNavigationComponent(ctx context.Context, req *pb.GetNavigationComponentRequest) (*pb.GetNavigationComponentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -68,7 +68,7 @@ func (s *AppJankStatsServer) GetNavigationComponent(ctx context.Context, req *pb
 }
 
 func (s *AppJankStatsServer) GetRelativeFrameTimeHistogram(ctx context.Context, req *pb.GetRelativeFrameTimeHistogramRequest) (*pb.GetRelativeFrameTimeHistogramResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -91,7 +91,7 @@ func (s *AppJankStatsServer) GetRelativeFrameTimeHistogram(ctx context.Context, 
 }
 
 func (s *AppJankStatsServer) GetTotalFrameCount(ctx context.Context, req *pb.GetTotalFrameCountRequest) (*pb.GetTotalFrameCountResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -105,7 +105,7 @@ func (s *AppJankStatsServer) GetTotalFrameCount(ctx context.Context, req *pb.Get
 }
 
 func (s *AppJankStatsServer) GetUid(ctx context.Context, req *pb.GetUidRequest) (*pb.GetUidResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -119,7 +119,7 @@ func (s *AppJankStatsServer) GetUid(ctx context.Context, req *pb.GetUidRequest) 
 }
 
 func (s *AppJankStatsServer) GetWidgetCategory(ctx context.Context, req *pb.GetWidgetCategoryRequest) (*pb.GetWidgetCategoryResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -133,7 +133,7 @@ func (s *AppJankStatsServer) GetWidgetCategory(ctx context.Context, req *pb.GetW
 }
 
 func (s *AppJankStatsServer) GetWidgetId(ctx context.Context, req *pb.GetWidgetIdRequest) (*pb.GetWidgetIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -147,7 +147,7 @@ func (s *AppJankStatsServer) GetWidgetId(ctx context.Context, req *pb.GetWidgetI
 }
 
 func (s *AppJankStatsServer) GetWidgetState(ctx context.Context, req *pb.GetWidgetStateRequest) (*pb.GetWidgetStateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -183,7 +183,7 @@ func (s *RelativeFrameTimeHistogramServer) NewRelativeFrameTimeHistogram(ctx con
 }
 
 func (s *RelativeFrameTimeHistogramServer) AddRelativeFrameTimeMillis(ctx context.Context, req *pb.AddRelativeFrameTimeMillisRequest) (*pb.AddRelativeFrameTimeMillisResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -196,7 +196,7 @@ func (s *RelativeFrameTimeHistogramServer) AddRelativeFrameTimeMillis(ctx contex
 }
 
 func (s *RelativeFrameTimeHistogramServer) GetBucketCounters(ctx context.Context, req *pb.GetBucketCountersRequest) (*pb.GetBucketCountersResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -219,7 +219,7 @@ func (s *RelativeFrameTimeHistogramServer) GetBucketCounters(ctx context.Context
 }
 
 func (s *RelativeFrameTimeHistogramServer) GetBucketEndpointsMillis(ctx context.Context, req *pb.GetBucketEndpointsMillisRequest) (*pb.GetBucketEndpointsMillisResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}

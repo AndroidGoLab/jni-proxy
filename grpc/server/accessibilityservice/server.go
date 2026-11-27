@@ -40,7 +40,7 @@ func (s *AccessibilityServiceInfoServer) NewAccessibilityServiceInfo(ctx context
 }
 
 func (s *AccessibilityServiceInfoServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -54,13 +54,13 @@ func (s *AccessibilityServiceInfoServer) DescribeContents(ctx context.Context, r
 }
 
 func (s *AccessibilityServiceInfoServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AccessibilityServiceInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -68,7 +68,7 @@ func (s *AccessibilityServiceInfoServer) Equals(ctx context.Context, req *pb.Equ
 }
 
 func (s *AccessibilityServiceInfoServer) GetCanRetrieveWindowContent(ctx context.Context, req *pb.GetCanRetrieveWindowContentRequest) (*pb.GetCanRetrieveWindowContentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -82,7 +82,7 @@ func (s *AccessibilityServiceInfoServer) GetCanRetrieveWindowContent(ctx context
 }
 
 func (s *AccessibilityServiceInfoServer) GetCapabilities(ctx context.Context, req *pb.GetCapabilitiesRequest) (*pb.GetCapabilitiesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -96,7 +96,7 @@ func (s *AccessibilityServiceInfoServer) GetCapabilities(ctx context.Context, re
 }
 
 func (s *AccessibilityServiceInfoServer) GetDescription(ctx context.Context, req *pb.GetDescriptionRequest) (*pb.GetDescriptionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -110,7 +110,7 @@ func (s *AccessibilityServiceInfoServer) GetDescription(ctx context.Context, req
 }
 
 func (s *AccessibilityServiceInfoServer) GetId(ctx context.Context, req *pb.GetIdRequest) (*pb.GetIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -124,7 +124,7 @@ func (s *AccessibilityServiceInfoServer) GetId(ctx context.Context, req *pb.GetI
 }
 
 func (s *AccessibilityServiceInfoServer) GetInteractiveUiTimeoutMillis(ctx context.Context, req *pb.GetInteractiveUiTimeoutMillisRequest) (*pb.GetInteractiveUiTimeoutMillisResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -138,7 +138,7 @@ func (s *AccessibilityServiceInfoServer) GetInteractiveUiTimeoutMillis(ctx conte
 }
 
 func (s *AccessibilityServiceInfoServer) GetMotionEventSources(ctx context.Context, req *pb.GetMotionEventSourcesRequest) (*pb.GetMotionEventSourcesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -152,7 +152,7 @@ func (s *AccessibilityServiceInfoServer) GetMotionEventSources(ctx context.Conte
 }
 
 func (s *AccessibilityServiceInfoServer) GetNonInteractiveUiTimeoutMillis(ctx context.Context, req *pb.GetNonInteractiveUiTimeoutMillisRequest) (*pb.GetNonInteractiveUiTimeoutMillisResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -166,7 +166,7 @@ func (s *AccessibilityServiceInfoServer) GetNonInteractiveUiTimeoutMillis(ctx co
 }
 
 func (s *AccessibilityServiceInfoServer) GetResolveInfo(ctx context.Context, req *pb.GetResolveInfoRequest) (*pb.GetResolveInfoResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -189,7 +189,7 @@ func (s *AccessibilityServiceInfoServer) GetResolveInfo(ctx context.Context, req
 }
 
 func (s *AccessibilityServiceInfoServer) GetSettingsActivityName(ctx context.Context, req *pb.GetSettingsActivityNameRequest) (*pb.GetSettingsActivityNameResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -203,7 +203,7 @@ func (s *AccessibilityServiceInfoServer) GetSettingsActivityName(ctx context.Con
 }
 
 func (s *AccessibilityServiceInfoServer) GetTileServiceName(ctx context.Context, req *pb.GetTileServiceNameRequest) (*pb.GetTileServiceNameResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -217,7 +217,7 @@ func (s *AccessibilityServiceInfoServer) GetTileServiceName(ctx context.Context,
 }
 
 func (s *AccessibilityServiceInfoServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -231,7 +231,7 @@ func (s *AccessibilityServiceInfoServer) HashCode(ctx context.Context, req *pb.H
 }
 
 func (s *AccessibilityServiceInfoServer) IsAccessibilityTool(ctx context.Context, req *pb.IsAccessibilityToolRequest) (*pb.IsAccessibilityToolResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -245,13 +245,13 @@ func (s *AccessibilityServiceInfoServer) IsAccessibilityTool(ctx context.Context
 }
 
 func (s *AccessibilityServiceInfoServer) LoadDescription(ctx context.Context, req *pb.LoadDescriptionRequest) (*pb.LoadDescriptionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AccessibilityServiceInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.LoadDescription(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.LoadDescription(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -259,13 +259,13 @@ func (s *AccessibilityServiceInfoServer) LoadDescription(ctx context.Context, re
 }
 
 func (s *AccessibilityServiceInfoServer) LoadIntro(ctx context.Context, req *pb.LoadIntroRequest) (*pb.LoadIntroResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AccessibilityServiceInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.LoadIntro(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.LoadIntro(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -282,13 +282,13 @@ func (s *AccessibilityServiceInfoServer) LoadIntro(ctx context.Context, req *pb.
 }
 
 func (s *AccessibilityServiceInfoServer) LoadSummary(ctx context.Context, req *pb.LoadSummaryRequest) (*pb.LoadSummaryResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AccessibilityServiceInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.LoadSummary(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.LoadSummary(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -305,7 +305,7 @@ func (s *AccessibilityServiceInfoServer) LoadSummary(ctx context.Context, req *p
 }
 
 func (s *AccessibilityServiceInfoServer) SetInteractiveUiTimeoutMillis(ctx context.Context, req *pb.SetInteractiveUiTimeoutMillisRequest) (*pb.SetInteractiveUiTimeoutMillisResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -318,7 +318,7 @@ func (s *AccessibilityServiceInfoServer) SetInteractiveUiTimeoutMillis(ctx conte
 }
 
 func (s *AccessibilityServiceInfoServer) SetMotionEventSources(ctx context.Context, req *pb.SetMotionEventSourcesRequest) (*pb.SetMotionEventSourcesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -331,7 +331,7 @@ func (s *AccessibilityServiceInfoServer) SetMotionEventSources(ctx context.Conte
 }
 
 func (s *AccessibilityServiceInfoServer) SetNonInteractiveUiTimeoutMillis(ctx context.Context, req *pb.SetNonInteractiveUiTimeoutMillisRequest) (*pb.SetNonInteractiveUiTimeoutMillisResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -344,7 +344,7 @@ func (s *AccessibilityServiceInfoServer) SetNonInteractiveUiTimeoutMillis(ctx co
 }
 
 func (s *AccessibilityServiceInfoServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -358,20 +358,20 @@ func (s *AccessibilityServiceInfoServer) ToString(ctx context.Context, req *pb.T
 }
 
 func (s *AccessibilityServiceInfoServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AccessibilityServiceInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
 
 func (s *AccessibilityServiceInfoServer) CapabilityToString(ctx context.Context, req *pb.CapabilityToStringRequest) (*pb.CapabilityToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -385,7 +385,7 @@ func (s *AccessibilityServiceInfoServer) CapabilityToString(ctx context.Context,
 }
 
 func (s *AccessibilityServiceInfoServer) FeedbackTypeToString(ctx context.Context, req *pb.FeedbackTypeToStringRequest) (*pb.FeedbackTypeToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -399,7 +399,7 @@ func (s *AccessibilityServiceInfoServer) FeedbackTypeToString(ctx context.Contex
 }
 
 func (s *AccessibilityServiceInfoServer) FlagToString(ctx context.Context, req *pb.FlagToStringRequest) (*pb.FlagToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -420,7 +420,7 @@ type InputMethodServer struct {
 }
 
 func (s *InputMethodServer) NewInputMethod(ctx context.Context, req *pb.NewInputMethodRequest) (*pb.NewInputMethodResponse, error) {
-	obj, err := jnipkg.NewInputMethod(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
+	obj, err := jnipkg.NewInputMethod(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -435,7 +435,7 @@ func (s *InputMethodServer) NewInputMethod(ctx context.Context, req *pb.NewInput
 }
 
 func (s *InputMethodServer) GetCurrentInputConnection(ctx context.Context, req *pb.GetCurrentInputConnectionRequest) (*pb.GetCurrentInputConnectionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -458,7 +458,7 @@ func (s *InputMethodServer) GetCurrentInputConnection(ctx context.Context, req *
 }
 
 func (s *InputMethodServer) GetCurrentInputEditorInfo(ctx context.Context, req *pb.GetCurrentInputEditorInfoRequest) (*pb.GetCurrentInputEditorInfoResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -481,7 +481,7 @@ func (s *InputMethodServer) GetCurrentInputEditorInfo(ctx context.Context, req *
 }
 
 func (s *InputMethodServer) GetCurrentInputStarted(ctx context.Context, req *pb.GetCurrentInputStartedRequest) (*pb.GetCurrentInputStartedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -495,7 +495,7 @@ func (s *InputMethodServer) GetCurrentInputStarted(ctx context.Context, req *pb.
 }
 
 func (s *InputMethodServer) OnFinishInput(ctx context.Context, req *pb.OnFinishInputRequest) (*pb.OnFinishInputResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -508,20 +508,20 @@ func (s *InputMethodServer) OnFinishInput(ctx context.Context, req *pb.OnFinishI
 }
 
 func (s *InputMethodServer) OnStartInput(ctx context.Context, req *pb.OnStartInputRequest) (*pb.OnStartInputResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.InputMethod{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnStartInput(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.OnStartInput(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnStartInputResponse{}, nil
 }
 
 func (s *InputMethodServer) OnUpdateSelection(ctx context.Context, req *pb.OnUpdateSelectionRequest) (*pb.OnUpdateSelectionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -541,7 +541,7 @@ type AccessibilityGestureEventServer struct {
 }
 
 func (s *AccessibilityGestureEventServer) NewAccessibilityGestureEvent(ctx context.Context, req *pb.NewAccessibilityGestureEventRequest) (*pb.NewAccessibilityGestureEventResponse, error) {
-	obj, err := jnipkg.NewAccessibilityGestureEvent(s.Ctx.VM, req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()))
+	obj, err := jnipkg.NewAccessibilityGestureEvent(s.Ctx.VM, req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -556,7 +556,7 @@ func (s *AccessibilityGestureEventServer) NewAccessibilityGestureEvent(ctx conte
 }
 
 func (s *AccessibilityGestureEventServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -570,7 +570,7 @@ func (s *AccessibilityGestureEventServer) DescribeContents(ctx context.Context, 
 }
 
 func (s *AccessibilityGestureEventServer) GetDisplayId(ctx context.Context, req *pb.AccessibilityGestureEventGetDisplayIdRequest) (*pb.GetDisplayIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -584,7 +584,7 @@ func (s *AccessibilityGestureEventServer) GetDisplayId(ctx context.Context, req 
 }
 
 func (s *AccessibilityGestureEventServer) GetGestureId(ctx context.Context, req *pb.GetGestureIdRequest) (*pb.GetGestureIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -598,7 +598,7 @@ func (s *AccessibilityGestureEventServer) GetGestureId(ctx context.Context, req 
 }
 
 func (s *AccessibilityGestureEventServer) GetMotionEvents(ctx context.Context, req *pb.GetMotionEventsRequest) (*pb.GetMotionEventsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -621,7 +621,7 @@ func (s *AccessibilityGestureEventServer) GetMotionEvents(ctx context.Context, r
 }
 
 func (s *AccessibilityGestureEventServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -635,20 +635,20 @@ func (s *AccessibilityGestureEventServer) ToString(ctx context.Context, req *pb.
 }
 
 func (s *AccessibilityGestureEventServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AccessibilityGestureEvent{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
 
 func (s *AccessibilityGestureEventServer) GestureIdToString(ctx context.Context, req *pb.GestureIdToStringRequest) (*pb.GestureIdToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}

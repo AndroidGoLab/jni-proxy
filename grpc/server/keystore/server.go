@@ -151,7 +151,7 @@ type WrappedKeyEntryServer struct {
 }
 
 func (s *WrappedKeyEntryServer) NewWrappedKeyEntry(ctx context.Context, req *pb.NewWrappedKeyEntryRequest) (*pb.NewWrappedKeyEntryResponse, error) {
-	obj, err := jnipkg.NewWrappedKeyEntry(s.Ctx.VM, s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3()))
+	obj, err := jnipkg.NewWrappedKeyEntry(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -166,7 +166,7 @@ func (s *WrappedKeyEntryServer) NewWrappedKeyEntry(ctx context.Context, req *pb.
 }
 
 func (s *WrappedKeyEntryServer) GetAlgorithmParameterSpec(ctx context.Context, req *pb.GetAlgorithmParameterSpecRequest) (*pb.GetAlgorithmParameterSpecResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -189,7 +189,7 @@ func (s *WrappedKeyEntryServer) GetAlgorithmParameterSpec(ctx context.Context, r
 }
 
 func (s *WrappedKeyEntryServer) GetTransformation(ctx context.Context, req *pb.GetTransformationRequest) (*pb.GetTransformationResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -203,7 +203,7 @@ func (s *WrappedKeyEntryServer) GetTransformation(ctx context.Context, req *pb.G
 }
 
 func (s *WrappedKeyEntryServer) GetWrappedKeyBytes(ctx context.Context, req *pb.GetWrappedKeyBytesRequest) (*pb.GetWrappedKeyBytesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -226,7 +226,7 @@ func (s *WrappedKeyEntryServer) GetWrappedKeyBytes(ctx context.Context, req *pb.
 }
 
 func (s *WrappedKeyEntryServer) GetWrappingKeyAlias(ctx context.Context, req *pb.GetWrappingKeyAliasRequest) (*pb.GetWrappingKeyAliasResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -262,7 +262,7 @@ func (s *BackendBusyExceptionServer) NewBackendBusyException(ctx context.Context
 }
 
 func (s *BackendBusyExceptionServer) GetBackOffHintMillis(ctx context.Context, req *pb.GetBackOffHintMillisRequest) (*pb.GetBackOffHintMillisResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}

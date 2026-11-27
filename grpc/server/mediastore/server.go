@@ -40,7 +40,7 @@ func (s *MediaStoreServer) NewMediaStore(ctx context.Context, req *pb.NewMediaSt
 }
 
 func (s *MediaStoreServer) CanManageMedia(ctx context.Context, req *pb.CanManageMediaRequest) (*pb.CanManageMediaResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -54,13 +54,13 @@ func (s *MediaStoreServer) CanManageMedia(ctx context.Context, req *pb.CanManage
 }
 
 func (s *MediaStoreServer) GetDocumentUri(ctx context.Context, req *pb.GetDocumentUriRequest) (*pb.GetDocumentUriResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MediaStore{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GetDocumentUri(s.Ctx.Obj, s.Handles.Get(req.GetArg1()))
+	result, err := mgr.GetDocumentUri(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -77,7 +77,7 @@ func (s *MediaStoreServer) GetDocumentUri(ctx context.Context, req *pb.GetDocume
 }
 
 func (s *MediaStoreServer) GetExternalVolumeNames(ctx context.Context, req *pb.GetExternalVolumeNamesRequest) (*pb.GetExternalVolumeNamesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -100,7 +100,7 @@ func (s *MediaStoreServer) GetExternalVolumeNames(ctx context.Context, req *pb.G
 }
 
 func (s *MediaStoreServer) GetGeneration(ctx context.Context, req *pb.GetGenerationRequest) (*pb.GetGenerationResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -114,7 +114,7 @@ func (s *MediaStoreServer) GetGeneration(ctx context.Context, req *pb.GetGenerat
 }
 
 func (s *MediaStoreServer) GetMediaScannerUri(ctx context.Context, req *pb.GetMediaScannerUriRequest) (*pb.GetMediaScannerUriResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -137,13 +137,13 @@ func (s *MediaStoreServer) GetMediaScannerUri(ctx context.Context, req *pb.GetMe
 }
 
 func (s *MediaStoreServer) GetMediaUri(ctx context.Context, req *pb.GetMediaUriRequest) (*pb.GetMediaUriResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MediaStore{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GetMediaUri(s.Ctx.Obj, s.Handles.Get(req.GetArg1()))
+	result, err := mgr.GetMediaUri(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -160,13 +160,13 @@ func (s *MediaStoreServer) GetMediaUri(ctx context.Context, req *pb.GetMediaUriR
 }
 
 func (s *MediaStoreServer) GetOriginalMediaFormatFileDescriptor(ctx context.Context, req *pb.GetOriginalMediaFormatFileDescriptorRequest) (*pb.GetOriginalMediaFormatFileDescriptorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MediaStore{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GetOriginalMediaFormatFileDescriptor(s.Ctx.Obj, s.Handles.Get(req.GetArg1()))
+	result, err := mgr.GetOriginalMediaFormatFileDescriptor(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -183,7 +183,7 @@ func (s *MediaStoreServer) GetOriginalMediaFormatFileDescriptor(ctx context.Cont
 }
 
 func (s *MediaStoreServer) GetPickImagesMaxLimit(ctx context.Context, req *pb.GetPickImagesMaxLimitRequest) (*pb.GetPickImagesMaxLimitResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -197,7 +197,7 @@ func (s *MediaStoreServer) GetPickImagesMaxLimit(ctx context.Context, req *pb.Ge
 }
 
 func (s *MediaStoreServer) GetRecentExternalVolumeNames(ctx context.Context, req *pb.GetRecentExternalVolumeNamesRequest) (*pb.GetRecentExternalVolumeNamesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -220,13 +220,13 @@ func (s *MediaStoreServer) GetRecentExternalVolumeNames(ctx context.Context, req
 }
 
 func (s *MediaStoreServer) GetRedactedUri(ctx context.Context, req *pb.GetRedactedUriRequest) (*pb.GetRedactedUriResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MediaStore{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GetRedactedUri(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.GetRedactedUri(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -243,13 +243,13 @@ func (s *MediaStoreServer) GetRedactedUri(ctx context.Context, req *pb.GetRedact
 }
 
 func (s *MediaStoreServer) GetRequireOriginal(ctx context.Context, req *pb.GetRequireOriginalRequest) (*pb.GetRequireOriginalResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MediaStore{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GetRequireOriginal(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetRequireOriginal(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -257,7 +257,7 @@ func (s *MediaStoreServer) GetRequireOriginal(ctx context.Context, req *pb.GetRe
 }
 
 func (s *MediaStoreServer) GetVersion1(ctx context.Context, req *pb.GetVersion1Request) (*pb.GetVersion1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -271,7 +271,7 @@ func (s *MediaStoreServer) GetVersion1(ctx context.Context, req *pb.GetVersion1R
 }
 
 func (s *MediaStoreServer) GetVersion2_1(ctx context.Context, req *pb.GetVersion2_1Request) (*pb.GetVersion2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -285,13 +285,13 @@ func (s *MediaStoreServer) GetVersion2_1(ctx context.Context, req *pb.GetVersion
 }
 
 func (s *MediaStoreServer) GetVolumeName(ctx context.Context, req *pb.GetVolumeNameRequest) (*pb.GetVolumeNameResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MediaStore{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GetVolumeName(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetVolumeName(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -299,13 +299,13 @@ func (s *MediaStoreServer) GetVolumeName(ctx context.Context, req *pb.GetVolumeN
 }
 
 func (s *MediaStoreServer) IsCurrentCloudMediaProviderAuthority(ctx context.Context, req *pb.IsCurrentCloudMediaProviderAuthorityRequest) (*pb.IsCurrentCloudMediaProviderAuthorityResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MediaStore{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.IsCurrentCloudMediaProviderAuthority(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.IsCurrentCloudMediaProviderAuthority(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -313,13 +313,13 @@ func (s *MediaStoreServer) IsCurrentCloudMediaProviderAuthority(ctx context.Cont
 }
 
 func (s *MediaStoreServer) IsCurrentSystemGallery(ctx context.Context, req *pb.IsCurrentSystemGalleryRequest) (*pb.IsCurrentSystemGalleryResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MediaStore{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.IsCurrentSystemGallery(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2())
+	result, err := mgr.IsCurrentSystemGallery(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -327,13 +327,13 @@ func (s *MediaStoreServer) IsCurrentSystemGallery(ctx context.Context, req *pb.I
 }
 
 func (s *MediaStoreServer) IsSupportedCloudMediaProviderAuthority(ctx context.Context, req *pb.IsSupportedCloudMediaProviderAuthorityRequest) (*pb.IsSupportedCloudMediaProviderAuthorityResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MediaStore{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.IsSupportedCloudMediaProviderAuthority(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.IsSupportedCloudMediaProviderAuthority(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -341,26 +341,26 @@ func (s *MediaStoreServer) IsSupportedCloudMediaProviderAuthority(ctx context.Co
 }
 
 func (s *MediaStoreServer) NotifyCloudMediaChangedEvent(ctx context.Context, req *pb.NotifyCloudMediaChangedEventRequest) (*pb.NotifyCloudMediaChangedEventResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MediaStore{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.NotifyCloudMediaChangedEvent(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2()); err != nil {
+	if err := mgr.NotifyCloudMediaChangedEvent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.NotifyCloudMediaChangedEventResponse{}, nil
 }
 
 func (s *MediaStoreServer) OpenAssetFileDescriptor(ctx context.Context, req *pb.OpenAssetFileDescriptorRequest) (*pb.OpenAssetFileDescriptorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MediaStore{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OpenAssetFileDescriptor(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2(), s.Handles.Get(req.GetArg3()))
+	result, err := mgr.OpenAssetFileDescriptor(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -377,13 +377,13 @@ func (s *MediaStoreServer) OpenAssetFileDescriptor(ctx context.Context, req *pb.
 }
 
 func (s *MediaStoreServer) OpenFileDescriptor(ctx context.Context, req *pb.OpenFileDescriptorRequest) (*pb.OpenFileDescriptorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MediaStore{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OpenFileDescriptor(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2(), s.Handles.Get(req.GetArg3()))
+	result, err := mgr.OpenFileDescriptor(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -400,13 +400,13 @@ func (s *MediaStoreServer) OpenFileDescriptor(ctx context.Context, req *pb.OpenF
 }
 
 func (s *MediaStoreServer) OpenTypedAssetFileDescriptor(ctx context.Context, req *pb.OpenTypedAssetFileDescriptorRequest) (*pb.OpenTypedAssetFileDescriptorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MediaStore{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OpenTypedAssetFileDescriptor(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2(), s.Handles.Get(req.GetArg3()), s.Handles.Get(req.GetArg4()))
+	result, err := mgr.OpenTypedAssetFileDescriptor(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg4(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -423,13 +423,13 @@ func (s *MediaStoreServer) OpenTypedAssetFileDescriptor(ctx context.Context, req
 }
 
 func (s *MediaStoreServer) SetIncludePending(ctx context.Context, req *pb.SetIncludePendingRequest) (*pb.SetIncludePendingResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MediaStore{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.SetIncludePending(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.SetIncludePending(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -446,13 +446,13 @@ func (s *MediaStoreServer) SetIncludePending(ctx context.Context, req *pb.SetInc
 }
 
 func (s *MediaStoreServer) SetRequireOriginal(ctx context.Context, req *pb.SetRequireOriginalRequest) (*pb.SetRequireOriginalResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MediaStore{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.SetRequireOriginal(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.SetRequireOriginal(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}

@@ -66,7 +66,7 @@ func (s *WifiRttManagerServer) StartRanging(ctx context.Context, req *pb.StartRa
 	}
 	defer mgr.Close()
 
-	if err := mgr.StartRanging(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.StartRanging(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartRangingResponse{}, nil

@@ -40,13 +40,13 @@ func (s *AdIdServer) NewAdId(ctx context.Context, req *pb.NewAdIdRequest) (*pb.N
 }
 
 func (s *AdIdServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AdId{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -54,7 +54,7 @@ func (s *AdIdServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.Equ
 }
 
 func (s *AdIdServer) GetAdId(ctx context.Context, req *pb.GetAdIdRequest) (*pb.GetAdIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -68,7 +68,7 @@ func (s *AdIdServer) GetAdId(ctx context.Context, req *pb.GetAdIdRequest) (*pb.G
 }
 
 func (s *AdIdServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -82,7 +82,7 @@ func (s *AdIdServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb
 }
 
 func (s *AdIdServer) IsLimitAdTrackingEnabled(ctx context.Context, req *pb.IsLimitAdTrackingEnabledRequest) (*pb.IsLimitAdTrackingEnabledResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -96,7 +96,7 @@ func (s *AdIdServer) IsLimitAdTrackingEnabled(ctx context.Context, req *pb.IsLim
 }
 
 func (s *AdIdServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}

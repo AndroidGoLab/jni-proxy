@@ -23,10 +23,12 @@ func TestGetAppContextZeroHandleReturnsFailedPrecondition(t *testing.T) {
 }
 
 func TestGetAppContextMissingStoredHandleReturnsNotFound(t *testing.T) {
+	handles := handlestore.New()
+	ctx := handlestore.WithScope(context.Background(), handles.NewScope(nil))
 	_, err := (&Server{
 		AppContextHandle: 1,
-		Handles:          handlestore.New(),
-	}).GetAppContext(context.Background(), &pb.GetAppContextRequest{})
+		Handles:          handles,
+	}).GetAppContext(ctx, &pb.GetAppContextRequest{})
 
 	require.Error(t, err)
 	assert.Equal(t, codes.NotFound, status.Code(err))

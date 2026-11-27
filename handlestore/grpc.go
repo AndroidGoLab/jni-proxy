@@ -2,6 +2,8 @@ package handlestore
 
 import (
 	"context"
+	// TODO(go-belt): log through go-belt's context logger once jni-proxy
+	// moves off log/slog repo-wide.
 	"log/slog"
 
 	"github.com/AndroidGoLab/jni"
@@ -124,7 +126,10 @@ func UnaryScopeInterceptor(
 		}
 		scope := handles.NewScope(ScopeFrom(ctx))
 		resp, err := handler(WithScope(ctx, scope), req)
-		keep := err == nil && ctx.Err() == nil
+		// Read once: the same value decides both the settle and the reply,
+		// so a committed call is never answered as cancelled.
+		ctxErr := ctx.Err()
+		keep := err == nil && ctxErr == nil
 		if doErr := vm.Do(
 			// settleCall commits or releases the call scope.
 			//
@@ -147,7 +152,7 @@ func UnaryScopeInterceptor(
 		if err != nil {
 			return nil, err
 		}
-		if ctxErr := ctx.Err(); ctxErr != nil {
+		if ctxErr != nil {
 			return nil, status.FromContextError(ctxErr).Err()
 		}
 		return resp, nil

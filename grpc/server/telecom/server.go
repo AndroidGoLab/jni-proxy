@@ -40,7 +40,7 @@ func (s *QueryLocationExceptionServer) NewQueryLocationException(ctx context.Con
 }
 
 func (s *QueryLocationExceptionServer) DescribeContents(ctx context.Context, req *pb.QueryLocationExceptionDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -54,7 +54,7 @@ func (s *QueryLocationExceptionServer) DescribeContents(ctx context.Context, req
 }
 
 func (s *QueryLocationExceptionServer) GetCode(ctx context.Context, req *pb.GetCodeRequest) (*pb.GetCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -68,13 +68,13 @@ func (s *QueryLocationExceptionServer) GetCode(ctx context.Context, req *pb.GetC
 }
 
 func (s *QueryLocationExceptionServer) WriteToParcel(ctx context.Context, req *pb.QueryLocationExceptionWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.QueryLocationException{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -103,7 +103,7 @@ func (s *VideoProfileServer) NewVideoProfile(ctx context.Context, req *pb.NewVid
 }
 
 func (s *VideoProfileServer) DescribeContents(ctx context.Context, req *pb.VideoProfileDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -117,7 +117,7 @@ func (s *VideoProfileServer) DescribeContents(ctx context.Context, req *pb.Video
 }
 
 func (s *VideoProfileServer) GetQuality(ctx context.Context, req *pb.GetQualityRequest) (*pb.GetQualityResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -131,7 +131,7 @@ func (s *VideoProfileServer) GetQuality(ctx context.Context, req *pb.GetQualityR
 }
 
 func (s *VideoProfileServer) GetVideoState(ctx context.Context, req *pb.GetVideoStateRequest) (*pb.GetVideoStateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -145,7 +145,7 @@ func (s *VideoProfileServer) GetVideoState(ctx context.Context, req *pb.GetVideo
 }
 
 func (s *VideoProfileServer) ToString(ctx context.Context, req *pb.VideoProfileToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -159,20 +159,20 @@ func (s *VideoProfileServer) ToString(ctx context.Context, req *pb.VideoProfileT
 }
 
 func (s *VideoProfileServer) WriteToParcel(ctx context.Context, req *pb.VideoProfileWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.VideoProfile{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
 
 func (s *VideoProfileServer) IsAudioOnly(ctx context.Context, req *pb.IsAudioOnlyRequest) (*pb.IsAudioOnlyResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -186,7 +186,7 @@ func (s *VideoProfileServer) IsAudioOnly(ctx context.Context, req *pb.IsAudioOnl
 }
 
 func (s *VideoProfileServer) IsBidirectional(ctx context.Context, req *pb.IsBidirectionalRequest) (*pb.IsBidirectionalResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -200,7 +200,7 @@ func (s *VideoProfileServer) IsBidirectional(ctx context.Context, req *pb.IsBidi
 }
 
 func (s *VideoProfileServer) IsPaused(ctx context.Context, req *pb.IsPausedRequest) (*pb.IsPausedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -214,7 +214,7 @@ func (s *VideoProfileServer) IsPaused(ctx context.Context, req *pb.IsPausedReque
 }
 
 func (s *VideoProfileServer) IsReceptionEnabled(ctx context.Context, req *pb.IsReceptionEnabledRequest) (*pb.IsReceptionEnabledResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -228,7 +228,7 @@ func (s *VideoProfileServer) IsReceptionEnabled(ctx context.Context, req *pb.IsR
 }
 
 func (s *VideoProfileServer) IsTransmissionEnabled(ctx context.Context, req *pb.IsTransmissionEnabledRequest) (*pb.IsTransmissionEnabledResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -242,7 +242,7 @@ func (s *VideoProfileServer) IsTransmissionEnabled(ctx context.Context, req *pb.
 }
 
 func (s *VideoProfileServer) IsVideo(ctx context.Context, req *pb.IsVideoRequest) (*pb.IsVideoResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -256,7 +256,7 @@ func (s *VideoProfileServer) IsVideo(ctx context.Context, req *pb.IsVideoRequest
 }
 
 func (s *VideoProfileServer) VideoStateToString(ctx context.Context, req *pb.VideoStateToStringRequest) (*pb.VideoStateToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -277,7 +277,7 @@ type PhoneAccountHandleServer struct {
 }
 
 func (s *PhoneAccountHandleServer) NewPhoneAccountHandle(ctx context.Context, req *pb.NewPhoneAccountHandleRequest) (*pb.NewPhoneAccountHandleResponse, error) {
-	obj, err := jnipkg.NewPhoneAccountHandle(s.Ctx.VM, s.Handles.Get(req.GetArg0()), req.GetArg1())
+	obj, err := jnipkg.NewPhoneAccountHandle(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -292,7 +292,7 @@ func (s *PhoneAccountHandleServer) NewPhoneAccountHandle(ctx context.Context, re
 }
 
 func (s *PhoneAccountHandleServer) DescribeContents(ctx context.Context, req *pb.PhoneAccountHandleDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -306,13 +306,13 @@ func (s *PhoneAccountHandleServer) DescribeContents(ctx context.Context, req *pb
 }
 
 func (s *PhoneAccountHandleServer) Equals(ctx context.Context, req *pb.PhoneAccountHandleEqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.PhoneAccountHandle{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -320,7 +320,7 @@ func (s *PhoneAccountHandleServer) Equals(ctx context.Context, req *pb.PhoneAcco
 }
 
 func (s *PhoneAccountHandleServer) GetComponentName(ctx context.Context, req *pb.GetComponentNameRequest) (*pb.GetComponentNameResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -343,7 +343,7 @@ func (s *PhoneAccountHandleServer) GetComponentName(ctx context.Context, req *pb
 }
 
 func (s *PhoneAccountHandleServer) GetId(ctx context.Context, req *pb.GetIdRequest) (*pb.GetIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -357,7 +357,7 @@ func (s *PhoneAccountHandleServer) GetId(ctx context.Context, req *pb.GetIdReque
 }
 
 func (s *PhoneAccountHandleServer) GetUserHandle(ctx context.Context, req *pb.GetUserHandleRequest) (*pb.GetUserHandleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -380,7 +380,7 @@ func (s *PhoneAccountHandleServer) GetUserHandle(ctx context.Context, req *pb.Ge
 }
 
 func (s *PhoneAccountHandleServer) HashCode(ctx context.Context, req *pb.PhoneAccountHandleHashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -394,7 +394,7 @@ func (s *PhoneAccountHandleServer) HashCode(ctx context.Context, req *pb.PhoneAc
 }
 
 func (s *PhoneAccountHandleServer) ToString(ctx context.Context, req *pb.PhoneAccountHandleToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -408,13 +408,13 @@ func (s *PhoneAccountHandleServer) ToString(ctx context.Context, req *pb.PhoneAc
 }
 
 func (s *PhoneAccountHandleServer) WriteToParcel(ctx context.Context, req *pb.PhoneAccountHandleWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.PhoneAccountHandle{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -428,7 +428,7 @@ type StatusHintsServer struct {
 }
 
 func (s *StatusHintsServer) NewStatusHints(ctx context.Context, req *pb.NewStatusHintsRequest) (*pb.NewStatusHintsResponse, error) {
-	obj, err := jnipkg.NewStatusHints(s.Ctx.VM, req.GetArg0(), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()))
+	obj, err := jnipkg.NewStatusHints(s.Ctx.VM, req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -443,7 +443,7 @@ func (s *StatusHintsServer) NewStatusHints(ctx context.Context, req *pb.NewStatu
 }
 
 func (s *StatusHintsServer) DescribeContents(ctx context.Context, req *pb.StatusHintsDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -457,13 +457,13 @@ func (s *StatusHintsServer) DescribeContents(ctx context.Context, req *pb.Status
 }
 
 func (s *StatusHintsServer) Equals(ctx context.Context, req *pb.StatusHintsEqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.StatusHints{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -471,7 +471,7 @@ func (s *StatusHintsServer) Equals(ctx context.Context, req *pb.StatusHintsEqual
 }
 
 func (s *StatusHintsServer) GetExtras(ctx context.Context, req *pb.StatusHintsGetExtrasRequest) (*pb.GetExtrasResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -494,7 +494,7 @@ func (s *StatusHintsServer) GetExtras(ctx context.Context, req *pb.StatusHintsGe
 }
 
 func (s *StatusHintsServer) GetIcon(ctx context.Context, req *pb.StatusHintsGetIconRequest) (*pb.GetIconResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -517,7 +517,7 @@ func (s *StatusHintsServer) GetIcon(ctx context.Context, req *pb.StatusHintsGetI
 }
 
 func (s *StatusHintsServer) GetLabel(ctx context.Context, req *pb.StatusHintsGetLabelRequest) (*pb.GetLabelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -540,7 +540,7 @@ func (s *StatusHintsServer) GetLabel(ctx context.Context, req *pb.StatusHintsGet
 }
 
 func (s *StatusHintsServer) HashCode(ctx context.Context, req *pb.StatusHintsHashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -554,13 +554,13 @@ func (s *StatusHintsServer) HashCode(ctx context.Context, req *pb.StatusHintsHas
 }
 
 func (s *StatusHintsServer) WriteToParcel(ctx context.Context, req *pb.StatusHintsWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.StatusHints{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -574,7 +574,7 @@ type PhoneAccountSuggestionServer struct {
 }
 
 func (s *PhoneAccountSuggestionServer) NewPhoneAccountSuggestion(ctx context.Context, req *pb.NewPhoneAccountSuggestionRequest) (*pb.NewPhoneAccountSuggestionResponse, error) {
-	obj, err := jnipkg.NewPhoneAccountSuggestion(s.Ctx.VM, s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2())
+	obj, err := jnipkg.NewPhoneAccountSuggestion(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2())
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -589,7 +589,7 @@ func (s *PhoneAccountSuggestionServer) NewPhoneAccountSuggestion(ctx context.Con
 }
 
 func (s *PhoneAccountSuggestionServer) DescribeContents(ctx context.Context, req *pb.PhoneAccountSuggestionDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -603,13 +603,13 @@ func (s *PhoneAccountSuggestionServer) DescribeContents(ctx context.Context, req
 }
 
 func (s *PhoneAccountSuggestionServer) Equals(ctx context.Context, req *pb.PhoneAccountSuggestionEqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.PhoneAccountSuggestion{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -617,7 +617,7 @@ func (s *PhoneAccountSuggestionServer) Equals(ctx context.Context, req *pb.Phone
 }
 
 func (s *PhoneAccountSuggestionServer) GetPhoneAccountHandle(ctx context.Context, req *pb.PhoneAccountSuggestionGetPhoneAccountHandleRequest) (*pb.GetPhoneAccountHandleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -640,7 +640,7 @@ func (s *PhoneAccountSuggestionServer) GetPhoneAccountHandle(ctx context.Context
 }
 
 func (s *PhoneAccountSuggestionServer) GetReason(ctx context.Context, req *pb.GetReasonRequest) (*pb.GetReasonResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -654,7 +654,7 @@ func (s *PhoneAccountSuggestionServer) GetReason(ctx context.Context, req *pb.Ge
 }
 
 func (s *PhoneAccountSuggestionServer) HashCode(ctx context.Context, req *pb.PhoneAccountSuggestionHashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -668,7 +668,7 @@ func (s *PhoneAccountSuggestionServer) HashCode(ctx context.Context, req *pb.Pho
 }
 
 func (s *PhoneAccountSuggestionServer) ShouldAutoSelect(ctx context.Context, req *pb.ShouldAutoSelectRequest) (*pb.ShouldAutoSelectResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -682,13 +682,13 @@ func (s *PhoneAccountSuggestionServer) ShouldAutoSelect(ctx context.Context, req
 }
 
 func (s *PhoneAccountSuggestionServer) WriteToParcel(ctx context.Context, req *pb.PhoneAccountSuggestionWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.PhoneAccountSuggestion{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -717,7 +717,7 @@ func (s *CallEndpointExceptionServer) NewCallEndpointException(ctx context.Conte
 }
 
 func (s *CallEndpointExceptionServer) DescribeContents(ctx context.Context, req *pb.CallEndpointExceptionDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -731,7 +731,7 @@ func (s *CallEndpointExceptionServer) DescribeContents(ctx context.Context, req 
 }
 
 func (s *CallEndpointExceptionServer) GetCode(ctx context.Context, req *pb.GetCodeRequest) (*pb.GetCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -745,13 +745,13 @@ func (s *CallEndpointExceptionServer) GetCode(ctx context.Context, req *pb.GetCo
 }
 
 func (s *CallEndpointExceptionServer) WriteToParcel(ctx context.Context, req *pb.CallEndpointExceptionWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.CallEndpointException{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -765,7 +765,7 @@ type ConnectionRequestServer struct {
 }
 
 func (s *ConnectionRequestServer) NewConnectionRequest(ctx context.Context, req *pb.NewConnectionRequestRequest) (*pb.NewConnectionRequestResponse, error) {
-	obj, err := jnipkg.NewConnectionRequest(s.Ctx.VM, s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()))
+	obj, err := jnipkg.NewConnectionRequest(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -780,7 +780,7 @@ func (s *ConnectionRequestServer) NewConnectionRequest(ctx context.Context, req 
 }
 
 func (s *ConnectionRequestServer) DescribeContents(ctx context.Context, req *pb.ConnectionRequestDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -794,7 +794,7 @@ func (s *ConnectionRequestServer) DescribeContents(ctx context.Context, req *pb.
 }
 
 func (s *ConnectionRequestServer) GetAccountHandle(ctx context.Context, req *pb.ConnectionRequestGetAccountHandleRequest) (*pb.GetAccountHandleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -817,7 +817,7 @@ func (s *ConnectionRequestServer) GetAccountHandle(ctx context.Context, req *pb.
 }
 
 func (s *ConnectionRequestServer) GetAddress(ctx context.Context, req *pb.ConnectionRequestGetAddressRequest) (*pb.GetAddressResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -840,7 +840,7 @@ func (s *ConnectionRequestServer) GetAddress(ctx context.Context, req *pb.Connec
 }
 
 func (s *ConnectionRequestServer) GetExtras(ctx context.Context, req *pb.ConnectionRequestGetExtrasRequest) (*pb.GetExtrasResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -863,7 +863,7 @@ func (s *ConnectionRequestServer) GetExtras(ctx context.Context, req *pb.Connect
 }
 
 func (s *ConnectionRequestServer) GetParticipants(ctx context.Context, req *pb.GetParticipantsRequest) (*pb.GetParticipantsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -886,7 +886,7 @@ func (s *ConnectionRequestServer) GetParticipants(ctx context.Context, req *pb.G
 }
 
 func (s *ConnectionRequestServer) GetRttTextStream(ctx context.Context, req *pb.GetRttTextStreamRequest) (*pb.GetRttTextStreamResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -909,7 +909,7 @@ func (s *ConnectionRequestServer) GetRttTextStream(ctx context.Context, req *pb.
 }
 
 func (s *ConnectionRequestServer) GetVideoState(ctx context.Context, req *pb.GetVideoStateRequest) (*pb.GetVideoStateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -923,7 +923,7 @@ func (s *ConnectionRequestServer) GetVideoState(ctx context.Context, req *pb.Get
 }
 
 func (s *ConnectionRequestServer) IsAdhocConferenceCall(ctx context.Context, req *pb.IsAdhocConferenceCallRequest) (*pb.IsAdhocConferenceCallResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -937,7 +937,7 @@ func (s *ConnectionRequestServer) IsAdhocConferenceCall(ctx context.Context, req
 }
 
 func (s *ConnectionRequestServer) IsRequestingRtt(ctx context.Context, req *pb.IsRequestingRttRequest) (*pb.IsRequestingRttResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -951,7 +951,7 @@ func (s *ConnectionRequestServer) IsRequestingRtt(ctx context.Context, req *pb.I
 }
 
 func (s *ConnectionRequestServer) ToString(ctx context.Context, req *pb.ConnectionRequestToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -965,13 +965,13 @@ func (s *ConnectionRequestServer) ToString(ctx context.Context, req *pb.Connecti
 }
 
 func (s *ConnectionRequestServer) WriteToParcel(ctx context.Context, req *pb.ConnectionRequestWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ConnectionRequest{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -1000,7 +1000,7 @@ func (s *DisconnectCauseServer) NewDisconnectCause(ctx context.Context, req *pb.
 }
 
 func (s *DisconnectCauseServer) DescribeContents(ctx context.Context, req *pb.DisconnectCauseDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1014,13 +1014,13 @@ func (s *DisconnectCauseServer) DescribeContents(ctx context.Context, req *pb.Di
 }
 
 func (s *DisconnectCauseServer) Equals(ctx context.Context, req *pb.DisconnectCauseEqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DisconnectCause{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1028,7 +1028,7 @@ func (s *DisconnectCauseServer) Equals(ctx context.Context, req *pb.DisconnectCa
 }
 
 func (s *DisconnectCauseServer) GetCode(ctx context.Context, req *pb.GetCodeRequest) (*pb.GetCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1042,7 +1042,7 @@ func (s *DisconnectCauseServer) GetCode(ctx context.Context, req *pb.GetCodeRequ
 }
 
 func (s *DisconnectCauseServer) GetDescription(ctx context.Context, req *pb.GetDescriptionRequest) (*pb.GetDescriptionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1065,7 +1065,7 @@ func (s *DisconnectCauseServer) GetDescription(ctx context.Context, req *pb.GetD
 }
 
 func (s *DisconnectCauseServer) GetLabel(ctx context.Context, req *pb.DisconnectCauseGetLabelRequest) (*pb.GetLabelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1088,7 +1088,7 @@ func (s *DisconnectCauseServer) GetLabel(ctx context.Context, req *pb.Disconnect
 }
 
 func (s *DisconnectCauseServer) GetReason(ctx context.Context, req *pb.GetReasonRequest) (*pb.DisconnectCauseGetReasonResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1102,7 +1102,7 @@ func (s *DisconnectCauseServer) GetReason(ctx context.Context, req *pb.GetReason
 }
 
 func (s *DisconnectCauseServer) GetTone(ctx context.Context, req *pb.GetToneRequest) (*pb.GetToneResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1116,7 +1116,7 @@ func (s *DisconnectCauseServer) GetTone(ctx context.Context, req *pb.GetToneRequ
 }
 
 func (s *DisconnectCauseServer) HashCode(ctx context.Context, req *pb.DisconnectCauseHashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1130,7 +1130,7 @@ func (s *DisconnectCauseServer) HashCode(ctx context.Context, req *pb.Disconnect
 }
 
 func (s *DisconnectCauseServer) ToString(ctx context.Context, req *pb.DisconnectCauseToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1144,13 +1144,13 @@ func (s *DisconnectCauseServer) ToString(ctx context.Context, req *pb.Disconnect
 }
 
 func (s *DisconnectCauseServer) WriteToParcel(ctx context.Context, req *pb.DisconnectCauseWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DisconnectCause{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -1179,7 +1179,7 @@ func (s *CallExceptionServer) NewCallException(ctx context.Context, req *pb.NewC
 }
 
 func (s *CallExceptionServer) DescribeContents(ctx context.Context, req *pb.CallExceptionDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1193,7 +1193,7 @@ func (s *CallExceptionServer) DescribeContents(ctx context.Context, req *pb.Call
 }
 
 func (s *CallExceptionServer) GetCode(ctx context.Context, req *pb.GetCodeRequest) (*pb.GetCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1207,13 +1207,13 @@ func (s *CallExceptionServer) GetCode(ctx context.Context, req *pb.GetCodeReques
 }
 
 func (s *CallExceptionServer) WriteToParcel(ctx context.Context, req *pb.CallExceptionWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.CallException{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -1227,7 +1227,7 @@ type CallEndpointServer struct {
 }
 
 func (s *CallEndpointServer) NewCallEndpoint(ctx context.Context, req *pb.NewCallEndpointRequest) (*pb.NewCallEndpointResponse, error) {
-	obj, err := jnipkg.NewCallEndpoint(s.Ctx.VM, req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()))
+	obj, err := jnipkg.NewCallEndpoint(s.Ctx.VM, req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -1242,7 +1242,7 @@ func (s *CallEndpointServer) NewCallEndpoint(ctx context.Context, req *pb.NewCal
 }
 
 func (s *CallEndpointServer) DescribeContents(ctx context.Context, req *pb.CallEndpointDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1256,13 +1256,13 @@ func (s *CallEndpointServer) DescribeContents(ctx context.Context, req *pb.CallE
 }
 
 func (s *CallEndpointServer) Equals(ctx context.Context, req *pb.CallEndpointEqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.CallEndpoint{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1270,7 +1270,7 @@ func (s *CallEndpointServer) Equals(ctx context.Context, req *pb.CallEndpointEqu
 }
 
 func (s *CallEndpointServer) GetEndpointName(ctx context.Context, req *pb.GetEndpointNameRequest) (*pb.GetEndpointNameResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1293,7 +1293,7 @@ func (s *CallEndpointServer) GetEndpointName(ctx context.Context, req *pb.GetEnd
 }
 
 func (s *CallEndpointServer) GetEndpointType(ctx context.Context, req *pb.GetEndpointTypeRequest) (*pb.GetEndpointTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1307,7 +1307,7 @@ func (s *CallEndpointServer) GetEndpointType(ctx context.Context, req *pb.GetEnd
 }
 
 func (s *CallEndpointServer) GetIdentifier(ctx context.Context, req *pb.GetIdentifierRequest) (*pb.GetIdentifierResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1330,7 +1330,7 @@ func (s *CallEndpointServer) GetIdentifier(ctx context.Context, req *pb.GetIdent
 }
 
 func (s *CallEndpointServer) HashCode(ctx context.Context, req *pb.CallEndpointHashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1344,7 +1344,7 @@ func (s *CallEndpointServer) HashCode(ctx context.Context, req *pb.CallEndpointH
 }
 
 func (s *CallEndpointServer) ToString(ctx context.Context, req *pb.CallEndpointToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1358,13 +1358,13 @@ func (s *CallEndpointServer) ToString(ctx context.Context, req *pb.CallEndpointT
 }
 
 func (s *CallEndpointServer) WriteToParcel(ctx context.Context, req *pb.CallEndpointWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.CallEndpoint{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -1384,7 +1384,7 @@ func (s *ManagerServer) AcceptHandover(ctx context.Context, req *pb.AcceptHandov
 	}
 	defer mgr.Close()
 
-	if err := mgr.AcceptHandover(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.AcceptHandover(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AcceptHandoverResponse{}, nil
@@ -1423,7 +1423,7 @@ func (s *ManagerServer) AddNewIncomingCall(ctx context.Context, req *pb.AddNewIn
 	}
 	defer mgr.Close()
 
-	if err := mgr.AddNewIncomingCall(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.AddNewIncomingCall(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddNewIncomingCallResponse{}, nil
@@ -1436,7 +1436,7 @@ func (s *ManagerServer) AddNewIncomingConference(ctx context.Context, req *pb.Ad
 	}
 	defer mgr.Close()
 
-	if err := mgr.AddNewIncomingConference(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.AddNewIncomingConference(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddNewIncomingConferenceResponse{}, nil
@@ -1499,7 +1499,7 @@ func (s *ManagerServer) GetAdnUriForPhoneAccount(ctx context.Context, req *pb.Ge
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetAdnUriForPhoneAccount(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetAdnUriForPhoneAccount(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1582,7 +1582,7 @@ func (s *ManagerServer) GetLine1Number(ctx context.Context, req *pb.GetLine1Numb
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetLine1Number(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetLine1Number(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1619,7 +1619,7 @@ func (s *ManagerServer) GetPhoneAccount(ctx context.Context, req *pb.GetPhoneAcc
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetPhoneAccount(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetPhoneAccount(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1771,7 +1771,7 @@ func (s *ManagerServer) GetVoiceMailNumber(ctx context.Context, req *pb.GetVoice
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetVoiceMailNumber(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetVoiceMailNumber(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1799,7 +1799,7 @@ func (s *ManagerServer) HandleMmi2_1(ctx context.Context, req *pb.HandleMmi2_1Re
 	}
 	defer mgr.Close()
 
-	result, err := mgr.HandleMmi2_1(req.GetArg0(), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.HandleMmi2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1855,7 +1855,7 @@ func (s *ManagerServer) IsIncomingCallPermitted(ctx context.Context, req *pb.IsI
 	}
 	defer mgr.Close()
 
-	result, err := mgr.IsIncomingCallPermitted(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.IsIncomingCallPermitted(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1869,7 +1869,7 @@ func (s *ManagerServer) IsOutgoingCallPermitted(ctx context.Context, req *pb.IsO
 	}
 	defer mgr.Close()
 
-	result, err := mgr.IsOutgoingCallPermitted(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.IsOutgoingCallPermitted(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1897,7 +1897,7 @@ func (s *ManagerServer) IsVoiceMailNumber(ctx context.Context, req *pb.IsVoiceMa
 	}
 	defer mgr.Close()
 
-	result, err := mgr.IsVoiceMailNumber(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.IsVoiceMailNumber(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1911,7 +1911,7 @@ func (s *ManagerServer) PlaceCall(ctx context.Context, req *pb.PlaceCallRequest)
 	}
 	defer mgr.Close()
 
-	if err := mgr.PlaceCall(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.PlaceCall(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PlaceCallResponse{}, nil
@@ -1924,7 +1924,7 @@ func (s *ManagerServer) RegisterPhoneAccount(ctx context.Context, req *pb.Regist
 	}
 	defer mgr.Close()
 
-	if err := mgr.RegisterPhoneAccount(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.RegisterPhoneAccount(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterPhoneAccountResponse{}, nil
@@ -1963,7 +1963,7 @@ func (s *ManagerServer) UnregisterPhoneAccount(ctx context.Context, req *pb.Unre
 	}
 	defer mgr.Close()
 
-	if err := mgr.UnregisterPhoneAccount(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.UnregisterPhoneAccount(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterPhoneAccountResponse{}, nil
@@ -1977,7 +1977,7 @@ type GatewayInfoServer struct {
 }
 
 func (s *GatewayInfoServer) NewGatewayInfo(ctx context.Context, req *pb.NewGatewayInfoRequest) (*pb.NewGatewayInfoResponse, error) {
-	obj, err := jnipkg.NewGatewayInfo(s.Ctx.VM, req.GetArg0(), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()))
+	obj, err := jnipkg.NewGatewayInfo(s.Ctx.VM, req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -1992,7 +1992,7 @@ func (s *GatewayInfoServer) NewGatewayInfo(ctx context.Context, req *pb.NewGatew
 }
 
 func (s *GatewayInfoServer) DescribeContents(ctx context.Context, req *pb.GatewayInfoDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2006,7 +2006,7 @@ func (s *GatewayInfoServer) DescribeContents(ctx context.Context, req *pb.Gatewa
 }
 
 func (s *GatewayInfoServer) GetGatewayAddress(ctx context.Context, req *pb.GetGatewayAddressRequest) (*pb.GetGatewayAddressResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2029,7 +2029,7 @@ func (s *GatewayInfoServer) GetGatewayAddress(ctx context.Context, req *pb.GetGa
 }
 
 func (s *GatewayInfoServer) GetGatewayProviderPackageName(ctx context.Context, req *pb.GetGatewayProviderPackageNameRequest) (*pb.GetGatewayProviderPackageNameResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2043,7 +2043,7 @@ func (s *GatewayInfoServer) GetGatewayProviderPackageName(ctx context.Context, r
 }
 
 func (s *GatewayInfoServer) GetOriginalAddress(ctx context.Context, req *pb.GetOriginalAddressRequest) (*pb.GetOriginalAddressResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2066,7 +2066,7 @@ func (s *GatewayInfoServer) GetOriginalAddress(ctx context.Context, req *pb.GetO
 }
 
 func (s *GatewayInfoServer) IsEmpty(ctx context.Context, req *pb.IsEmptyRequest) (*pb.IsEmptyResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2080,13 +2080,13 @@ func (s *GatewayInfoServer) IsEmpty(ctx context.Context, req *pb.IsEmptyRequest)
 }
 
 func (s *GatewayInfoServer) WriteToParcel(ctx context.Context, req *pb.GatewayInfoWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GatewayInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -2115,7 +2115,7 @@ func (s *CallAudioStateServer) NewCallAudioState(ctx context.Context, req *pb.Ne
 }
 
 func (s *CallAudioStateServer) DescribeContents(ctx context.Context, req *pb.CallAudioStateDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2129,13 +2129,13 @@ func (s *CallAudioStateServer) DescribeContents(ctx context.Context, req *pb.Cal
 }
 
 func (s *CallAudioStateServer) Equals(ctx context.Context, req *pb.CallAudioStateEqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.CallAudioState{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2143,7 +2143,7 @@ func (s *CallAudioStateServer) Equals(ctx context.Context, req *pb.CallAudioStat
 }
 
 func (s *CallAudioStateServer) GetActiveBluetoothDevice(ctx context.Context, req *pb.GetActiveBluetoothDeviceRequest) (*pb.GetActiveBluetoothDeviceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2166,7 +2166,7 @@ func (s *CallAudioStateServer) GetActiveBluetoothDevice(ctx context.Context, req
 }
 
 func (s *CallAudioStateServer) GetRoute(ctx context.Context, req *pb.GetRouteRequest) (*pb.GetRouteResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2180,7 +2180,7 @@ func (s *CallAudioStateServer) GetRoute(ctx context.Context, req *pb.GetRouteReq
 }
 
 func (s *CallAudioStateServer) GetSupportedBluetoothDevices(ctx context.Context, req *pb.GetSupportedBluetoothDevicesRequest) (*pb.GetSupportedBluetoothDevicesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2203,7 +2203,7 @@ func (s *CallAudioStateServer) GetSupportedBluetoothDevices(ctx context.Context,
 }
 
 func (s *CallAudioStateServer) GetSupportedRouteMask(ctx context.Context, req *pb.GetSupportedRouteMaskRequest) (*pb.GetSupportedRouteMaskResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2217,7 +2217,7 @@ func (s *CallAudioStateServer) GetSupportedRouteMask(ctx context.Context, req *p
 }
 
 func (s *CallAudioStateServer) IsMuted(ctx context.Context, req *pb.IsMutedRequest) (*pb.IsMutedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2231,7 +2231,7 @@ func (s *CallAudioStateServer) IsMuted(ctx context.Context, req *pb.IsMutedReque
 }
 
 func (s *CallAudioStateServer) ToString(ctx context.Context, req *pb.CallAudioStateToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2245,20 +2245,20 @@ func (s *CallAudioStateServer) ToString(ctx context.Context, req *pb.CallAudioSt
 }
 
 func (s *CallAudioStateServer) WriteToParcel(ctx context.Context, req *pb.CallAudioStateWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.CallAudioState{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
 
 func (s *CallAudioStateServer) AudioRouteToString(ctx context.Context, req *pb.AudioRouteToStringRequest) (*pb.AudioRouteToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}

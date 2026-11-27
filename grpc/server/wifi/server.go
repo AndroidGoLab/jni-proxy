@@ -40,7 +40,7 @@ func (s *ScanResultServer) NewScanResult(ctx context.Context, req *pb.NewScanRes
 }
 
 func (s *ScanResultServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -54,7 +54,7 @@ func (s *ScanResultServer) DescribeContents(ctx context.Context, req *pb.Describ
 }
 
 func (s *ScanResultServer) GetAffiliatedMloLinks(ctx context.Context, req *pb.GetAffiliatedMloLinksRequest) (*pb.GetAffiliatedMloLinksResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -77,7 +77,7 @@ func (s *ScanResultServer) GetAffiliatedMloLinks(ctx context.Context, req *pb.Ge
 }
 
 func (s *ScanResultServer) GetApMldMacAddress(ctx context.Context, req *pb.GetApMldMacAddressRequest) (*pb.GetApMldMacAddressResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -100,7 +100,7 @@ func (s *ScanResultServer) GetApMldMacAddress(ctx context.Context, req *pb.GetAp
 }
 
 func (s *ScanResultServer) GetApMloLinkId(ctx context.Context, req *pb.GetApMloLinkIdRequest) (*pb.GetApMloLinkIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -114,7 +114,7 @@ func (s *ScanResultServer) GetApMloLinkId(ctx context.Context, req *pb.GetApMloL
 }
 
 func (s *ScanResultServer) GetInformationElements(ctx context.Context, req *pb.GetInformationElementsRequest) (*pb.GetInformationElementsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -137,7 +137,7 @@ func (s *ScanResultServer) GetInformationElements(ctx context.Context, req *pb.G
 }
 
 func (s *ScanResultServer) GetSecurityTypes(ctx context.Context, req *pb.GetSecurityTypesRequest) (*pb.GetSecurityTypesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -160,7 +160,7 @@ func (s *ScanResultServer) GetSecurityTypes(ctx context.Context, req *pb.GetSecu
 }
 
 func (s *ScanResultServer) GetWifiSsid(ctx context.Context, req *pb.GetWifiSsidRequest) (*pb.GetWifiSsidResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -183,7 +183,7 @@ func (s *ScanResultServer) GetWifiSsid(ctx context.Context, req *pb.GetWifiSsidR
 }
 
 func (s *ScanResultServer) GetWifiStandard(ctx context.Context, req *pb.GetWifiStandardRequest) (*pb.GetWifiStandardResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -197,7 +197,7 @@ func (s *ScanResultServer) GetWifiStandard(ctx context.Context, req *pb.GetWifiS
 }
 
 func (s *ScanResultServer) Is80211AzNtbResponder(ctx context.Context, req *pb.Is80211AzNtbResponderRequest) (*pb.Is80211AzNtbResponderResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -211,7 +211,7 @@ func (s *ScanResultServer) Is80211AzNtbResponder(ctx context.Context, req *pb.Is
 }
 
 func (s *ScanResultServer) Is80211McResponder(ctx context.Context, req *pb.Is80211McResponderRequest) (*pb.Is80211McResponderResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -225,7 +225,7 @@ func (s *ScanResultServer) Is80211McResponder(ctx context.Context, req *pb.Is802
 }
 
 func (s *ScanResultServer) IsPasspointNetwork(ctx context.Context, req *pb.IsPasspointNetworkRequest) (*pb.IsPasspointNetworkResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -239,7 +239,7 @@ func (s *ScanResultServer) IsPasspointNetwork(ctx context.Context, req *pb.IsPas
 }
 
 func (s *ScanResultServer) IsRangingFrameProtectionRequired(ctx context.Context, req *pb.IsRangingFrameProtectionRequiredRequest) (*pb.IsRangingFrameProtectionRequiredResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -253,7 +253,7 @@ func (s *ScanResultServer) IsRangingFrameProtectionRequired(ctx context.Context,
 }
 
 func (s *ScanResultServer) IsSecureHeLtfSupported(ctx context.Context, req *pb.IsSecureHeLtfSupportedRequest) (*pb.IsSecureHeLtfSupportedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -267,7 +267,7 @@ func (s *ScanResultServer) IsSecureHeLtfSupported(ctx context.Context, req *pb.I
 }
 
 func (s *ScanResultServer) IsTwtResponder(ctx context.Context, req *pb.IsTwtResponderRequest) (*pb.IsTwtResponderResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -281,7 +281,7 @@ func (s *ScanResultServer) IsTwtResponder(ctx context.Context, req *pb.IsTwtResp
 }
 
 func (s *ScanResultServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -295,20 +295,20 @@ func (s *ScanResultServer) ToString(ctx context.Context, req *pb.ToStringRequest
 }
 
 func (s *ScanResultServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ScanResult{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
 
 func (s *ScanResultServer) ConvertChannelToFrequencyMhzIfSupported(ctx context.Context, req *pb.ConvertChannelToFrequencyMhzIfSupportedRequest) (*pb.ConvertChannelToFrequencyMhzIfSupportedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -322,7 +322,7 @@ func (s *ScanResultServer) ConvertChannelToFrequencyMhzIfSupported(ctx context.C
 }
 
 func (s *ScanResultServer) ConvertFrequencyMhzToChannelIfSupported(ctx context.Context, req *pb.ConvertFrequencyMhzToChannelIfSupportedRequest) (*pb.ConvertFrequencyMhzToChannelIfSupportedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -358,7 +358,7 @@ func (s *EnterpriseConfigServer) NewEnterpriseConfig(ctx context.Context, req *p
 }
 
 func (s *EnterpriseConfigServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -372,7 +372,7 @@ func (s *EnterpriseConfigServer) DescribeContents(ctx context.Context, req *pb.D
 }
 
 func (s *EnterpriseConfigServer) EnableTrustOnFirstUse(ctx context.Context, req *pb.EnableTrustOnFirstUseRequest) (*pb.EnableTrustOnFirstUseResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -385,7 +385,7 @@ func (s *EnterpriseConfigServer) EnableTrustOnFirstUse(ctx context.Context, req 
 }
 
 func (s *EnterpriseConfigServer) GetAltSubjectMatch(ctx context.Context, req *pb.GetAltSubjectMatchRequest) (*pb.GetAltSubjectMatchResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -399,7 +399,7 @@ func (s *EnterpriseConfigServer) GetAltSubjectMatch(ctx context.Context, req *pb
 }
 
 func (s *EnterpriseConfigServer) GetAnonymousIdentity(ctx context.Context, req *pb.GetAnonymousIdentityRequest) (*pb.GetAnonymousIdentityResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -413,7 +413,7 @@ func (s *EnterpriseConfigServer) GetAnonymousIdentity(ctx context.Context, req *
 }
 
 func (s *EnterpriseConfigServer) GetCaCertificate(ctx context.Context, req *pb.GetCaCertificateRequest) (*pb.GetCaCertificateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -436,7 +436,7 @@ func (s *EnterpriseConfigServer) GetCaCertificate(ctx context.Context, req *pb.G
 }
 
 func (s *EnterpriseConfigServer) GetCaCertificates(ctx context.Context, req *pb.GetCaCertificatesRequest) (*pb.GetCaCertificatesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -459,7 +459,7 @@ func (s *EnterpriseConfigServer) GetCaCertificates(ctx context.Context, req *pb.
 }
 
 func (s *EnterpriseConfigServer) GetClientCertificate(ctx context.Context, req *pb.GetClientCertificateRequest) (*pb.GetClientCertificateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -482,7 +482,7 @@ func (s *EnterpriseConfigServer) GetClientCertificate(ctx context.Context, req *
 }
 
 func (s *EnterpriseConfigServer) GetClientCertificateChain(ctx context.Context, req *pb.GetClientCertificateChainRequest) (*pb.GetClientCertificateChainResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -505,7 +505,7 @@ func (s *EnterpriseConfigServer) GetClientCertificateChain(ctx context.Context, 
 }
 
 func (s *EnterpriseConfigServer) GetClientKeyPairAlias(ctx context.Context, req *pb.GetClientKeyPairAliasRequest) (*pb.GetClientKeyPairAliasResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -519,7 +519,7 @@ func (s *EnterpriseConfigServer) GetClientKeyPairAlias(ctx context.Context, req 
 }
 
 func (s *EnterpriseConfigServer) GetClientPrivateKey(ctx context.Context, req *pb.GetClientPrivateKeyRequest) (*pb.GetClientPrivateKeyResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -542,7 +542,7 @@ func (s *EnterpriseConfigServer) GetClientPrivateKey(ctx context.Context, req *p
 }
 
 func (s *EnterpriseConfigServer) GetDecoratedIdentityPrefix(ctx context.Context, req *pb.GetDecoratedIdentityPrefixRequest) (*pb.GetDecoratedIdentityPrefixResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -556,7 +556,7 @@ func (s *EnterpriseConfigServer) GetDecoratedIdentityPrefix(ctx context.Context,
 }
 
 func (s *EnterpriseConfigServer) GetDomainSuffixMatch(ctx context.Context, req *pb.GetDomainSuffixMatchRequest) (*pb.GetDomainSuffixMatchResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -570,7 +570,7 @@ func (s *EnterpriseConfigServer) GetDomainSuffixMatch(ctx context.Context, req *
 }
 
 func (s *EnterpriseConfigServer) GetEapMethod(ctx context.Context, req *pb.GetEapMethodRequest) (*pb.GetEapMethodResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -584,7 +584,7 @@ func (s *EnterpriseConfigServer) GetEapMethod(ctx context.Context, req *pb.GetEa
 }
 
 func (s *EnterpriseConfigServer) GetIdentity(ctx context.Context, req *pb.GetIdentityRequest) (*pb.GetIdentityResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -598,7 +598,7 @@ func (s *EnterpriseConfigServer) GetIdentity(ctx context.Context, req *pb.GetIde
 }
 
 func (s *EnterpriseConfigServer) GetMinimumTlsVersion(ctx context.Context, req *pb.GetMinimumTlsVersionRequest) (*pb.GetMinimumTlsVersionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -612,7 +612,7 @@ func (s *EnterpriseConfigServer) GetMinimumTlsVersion(ctx context.Context, req *
 }
 
 func (s *EnterpriseConfigServer) GetPassword(ctx context.Context, req *pb.GetPasswordRequest) (*pb.GetPasswordResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -626,7 +626,7 @@ func (s *EnterpriseConfigServer) GetPassword(ctx context.Context, req *pb.GetPas
 }
 
 func (s *EnterpriseConfigServer) GetPhase2Method(ctx context.Context, req *pb.GetPhase2MethodRequest) (*pb.GetPhase2MethodResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -640,7 +640,7 @@ func (s *EnterpriseConfigServer) GetPhase2Method(ctx context.Context, req *pb.Ge
 }
 
 func (s *EnterpriseConfigServer) GetPlmn(ctx context.Context, req *pb.GetPlmnRequest) (*pb.GetPlmnResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -654,7 +654,7 @@ func (s *EnterpriseConfigServer) GetPlmn(ctx context.Context, req *pb.GetPlmnReq
 }
 
 func (s *EnterpriseConfigServer) GetRealm(ctx context.Context, req *pb.GetRealmRequest) (*pb.GetRealmResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -668,7 +668,7 @@ func (s *EnterpriseConfigServer) GetRealm(ctx context.Context, req *pb.GetRealmR
 }
 
 func (s *EnterpriseConfigServer) GetSubjectMatch(ctx context.Context, req *pb.GetSubjectMatchRequest) (*pb.GetSubjectMatchResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -682,7 +682,7 @@ func (s *EnterpriseConfigServer) GetSubjectMatch(ctx context.Context, req *pb.Ge
 }
 
 func (s *EnterpriseConfigServer) HasCaCertificate(ctx context.Context, req *pb.HasCaCertificateRequest) (*pb.HasCaCertificateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -696,7 +696,7 @@ func (s *EnterpriseConfigServer) HasCaCertificate(ctx context.Context, req *pb.H
 }
 
 func (s *EnterpriseConfigServer) IsAuthenticationSimBased(ctx context.Context, req *pb.IsAuthenticationSimBasedRequest) (*pb.IsAuthenticationSimBasedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -710,7 +710,7 @@ func (s *EnterpriseConfigServer) IsAuthenticationSimBased(ctx context.Context, r
 }
 
 func (s *EnterpriseConfigServer) IsEapMethodServerCertUsed(ctx context.Context, req *pb.IsEapMethodServerCertUsedRequest) (*pb.IsEapMethodServerCertUsedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -724,7 +724,7 @@ func (s *EnterpriseConfigServer) IsEapMethodServerCertUsed(ctx context.Context, 
 }
 
 func (s *EnterpriseConfigServer) IsServerCertValidationEnabled(ctx context.Context, req *pb.IsServerCertValidationEnabledRequest) (*pb.IsServerCertValidationEnabledResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -738,7 +738,7 @@ func (s *EnterpriseConfigServer) IsServerCertValidationEnabled(ctx context.Conte
 }
 
 func (s *EnterpriseConfigServer) IsTrustOnFirstUseEnabled(ctx context.Context, req *pb.IsTrustOnFirstUseEnabledRequest) (*pb.IsTrustOnFirstUseEnabledResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -752,7 +752,7 @@ func (s *EnterpriseConfigServer) IsTrustOnFirstUseEnabled(ctx context.Context, r
 }
 
 func (s *EnterpriseConfigServer) SetAltSubjectMatch(ctx context.Context, req *pb.SetAltSubjectMatchRequest) (*pb.SetAltSubjectMatchResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -765,7 +765,7 @@ func (s *EnterpriseConfigServer) SetAltSubjectMatch(ctx context.Context, req *pb
 }
 
 func (s *EnterpriseConfigServer) SetAnonymousIdentity(ctx context.Context, req *pb.SetAnonymousIdentityRequest) (*pb.SetAnonymousIdentityResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -778,59 +778,59 @@ func (s *EnterpriseConfigServer) SetAnonymousIdentity(ctx context.Context, req *
 }
 
 func (s *EnterpriseConfigServer) SetCaCertificate(ctx context.Context, req *pb.SetCaCertificateRequest) (*pb.SetCaCertificateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.EnterpriseConfig{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetCaCertificate(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetCaCertificate(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCaCertificateResponse{}, nil
 }
 
 func (s *EnterpriseConfigServer) SetCaCertificates(ctx context.Context, req *pb.SetCaCertificatesRequest) (*pb.SetCaCertificatesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.EnterpriseConfig{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetCaCertificates(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetCaCertificates(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCaCertificatesResponse{}, nil
 }
 
 func (s *EnterpriseConfigServer) SetClientKeyEntry(ctx context.Context, req *pb.SetClientKeyEntryRequest) (*pb.SetClientKeyEntryResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.EnterpriseConfig{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetClientKeyEntry(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.SetClientKeyEntry(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetClientKeyEntryResponse{}, nil
 }
 
 func (s *EnterpriseConfigServer) SetClientKeyEntryWithCertificateChain(ctx context.Context, req *pb.SetClientKeyEntryWithCertificateChainRequest) (*pb.SetClientKeyEntryWithCertificateChainResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.EnterpriseConfig{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetClientKeyEntryWithCertificateChain(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.SetClientKeyEntryWithCertificateChain(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetClientKeyEntryWithCertificateChainResponse{}, nil
 }
 
 func (s *EnterpriseConfigServer) SetClientKeyPairAlias(ctx context.Context, req *pb.SetClientKeyPairAliasRequest) (*pb.SetClientKeyPairAliasResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -843,7 +843,7 @@ func (s *EnterpriseConfigServer) SetClientKeyPairAlias(ctx context.Context, req 
 }
 
 func (s *EnterpriseConfigServer) SetDecoratedIdentityPrefix(ctx context.Context, req *pb.SetDecoratedIdentityPrefixRequest) (*pb.SetDecoratedIdentityPrefixResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -856,7 +856,7 @@ func (s *EnterpriseConfigServer) SetDecoratedIdentityPrefix(ctx context.Context,
 }
 
 func (s *EnterpriseConfigServer) SetDomainSuffixMatch(ctx context.Context, req *pb.SetDomainSuffixMatchRequest) (*pb.SetDomainSuffixMatchResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -869,7 +869,7 @@ func (s *EnterpriseConfigServer) SetDomainSuffixMatch(ctx context.Context, req *
 }
 
 func (s *EnterpriseConfigServer) SetEapMethod(ctx context.Context, req *pb.SetEapMethodRequest) (*pb.SetEapMethodResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -882,7 +882,7 @@ func (s *EnterpriseConfigServer) SetEapMethod(ctx context.Context, req *pb.SetEa
 }
 
 func (s *EnterpriseConfigServer) SetIdentity(ctx context.Context, req *pb.SetIdentityRequest) (*pb.SetIdentityResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -895,7 +895,7 @@ func (s *EnterpriseConfigServer) SetIdentity(ctx context.Context, req *pb.SetIde
 }
 
 func (s *EnterpriseConfigServer) SetMinimumTlsVersion(ctx context.Context, req *pb.SetMinimumTlsVersionRequest) (*pb.SetMinimumTlsVersionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -908,7 +908,7 @@ func (s *EnterpriseConfigServer) SetMinimumTlsVersion(ctx context.Context, req *
 }
 
 func (s *EnterpriseConfigServer) SetPassword(ctx context.Context, req *pb.SetPasswordRequest) (*pb.SetPasswordResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -921,7 +921,7 @@ func (s *EnterpriseConfigServer) SetPassword(ctx context.Context, req *pb.SetPas
 }
 
 func (s *EnterpriseConfigServer) SetPhase2Method(ctx context.Context, req *pb.SetPhase2MethodRequest) (*pb.SetPhase2MethodResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -934,7 +934,7 @@ func (s *EnterpriseConfigServer) SetPhase2Method(ctx context.Context, req *pb.Se
 }
 
 func (s *EnterpriseConfigServer) SetPlmn(ctx context.Context, req *pb.SetPlmnRequest) (*pb.SetPlmnResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -947,7 +947,7 @@ func (s *EnterpriseConfigServer) SetPlmn(ctx context.Context, req *pb.SetPlmnReq
 }
 
 func (s *EnterpriseConfigServer) SetRealm(ctx context.Context, req *pb.SetRealmRequest) (*pb.SetRealmResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -960,7 +960,7 @@ func (s *EnterpriseConfigServer) SetRealm(ctx context.Context, req *pb.SetRealmR
 }
 
 func (s *EnterpriseConfigServer) SetSubjectMatch(ctx context.Context, req *pb.SetSubjectMatchRequest) (*pb.SetSubjectMatchResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -973,7 +973,7 @@ func (s *EnterpriseConfigServer) SetSubjectMatch(ctx context.Context, req *pb.Se
 }
 
 func (s *EnterpriseConfigServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -987,13 +987,13 @@ func (s *EnterpriseConfigServer) ToString(ctx context.Context, req *pb.ToStringR
 }
 
 func (s *EnterpriseConfigServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.EnterpriseConfig{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -1022,7 +1022,7 @@ func (s *MloLinkServer) NewMloLink(ctx context.Context, req *pb.NewMloLinkReques
 }
 
 func (s *MloLinkServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1036,13 +1036,13 @@ func (s *MloLinkServer) DescribeContents(ctx context.Context, req *pb.DescribeCo
 }
 
 func (s *MloLinkServer) Equals(ctx context.Context, req *pb.MloLinkEqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MloLink{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1050,7 +1050,7 @@ func (s *MloLinkServer) Equals(ctx context.Context, req *pb.MloLinkEqualsRequest
 }
 
 func (s *MloLinkServer) GetApMacAddress(ctx context.Context, req *pb.GetApMacAddressRequest) (*pb.GetApMacAddressResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1073,7 +1073,7 @@ func (s *MloLinkServer) GetApMacAddress(ctx context.Context, req *pb.GetApMacAdd
 }
 
 func (s *MloLinkServer) GetBand(ctx context.Context, req *pb.GetBandRequest) (*pb.GetBandResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1087,7 +1087,7 @@ func (s *MloLinkServer) GetBand(ctx context.Context, req *pb.GetBandRequest) (*p
 }
 
 func (s *MloLinkServer) GetChannel(ctx context.Context, req *pb.GetChannelRequest) (*pb.GetChannelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1101,7 +1101,7 @@ func (s *MloLinkServer) GetChannel(ctx context.Context, req *pb.GetChannelReques
 }
 
 func (s *MloLinkServer) GetLinkId(ctx context.Context, req *pb.GetLinkIdRequest) (*pb.GetLinkIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1115,7 +1115,7 @@ func (s *MloLinkServer) GetLinkId(ctx context.Context, req *pb.GetLinkIdRequest)
 }
 
 func (s *MloLinkServer) GetRssi(ctx context.Context, req *pb.GetRssiRequest) (*pb.GetRssiResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1129,7 +1129,7 @@ func (s *MloLinkServer) GetRssi(ctx context.Context, req *pb.GetRssiRequest) (*p
 }
 
 func (s *MloLinkServer) GetRxLinkSpeedMbps(ctx context.Context, req *pb.GetRxLinkSpeedMbpsRequest) (*pb.GetRxLinkSpeedMbpsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1143,7 +1143,7 @@ func (s *MloLinkServer) GetRxLinkSpeedMbps(ctx context.Context, req *pb.GetRxLin
 }
 
 func (s *MloLinkServer) GetStaMacAddress(ctx context.Context, req *pb.GetStaMacAddressRequest) (*pb.GetStaMacAddressResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1166,7 +1166,7 @@ func (s *MloLinkServer) GetStaMacAddress(ctx context.Context, req *pb.GetStaMacA
 }
 
 func (s *MloLinkServer) GetState(ctx context.Context, req *pb.GetStateRequest) (*pb.GetStateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1180,7 +1180,7 @@ func (s *MloLinkServer) GetState(ctx context.Context, req *pb.GetStateRequest) (
 }
 
 func (s *MloLinkServer) GetTxLinkSpeedMbps(ctx context.Context, req *pb.GetTxLinkSpeedMbpsRequest) (*pb.GetTxLinkSpeedMbpsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1194,7 +1194,7 @@ func (s *MloLinkServer) GetTxLinkSpeedMbps(ctx context.Context, req *pb.GetTxLin
 }
 
 func (s *MloLinkServer) HashCode(ctx context.Context, req *pb.MloLinkHashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1208,7 +1208,7 @@ func (s *MloLinkServer) HashCode(ctx context.Context, req *pb.MloLinkHashCodeReq
 }
 
 func (s *MloLinkServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1222,13 +1222,13 @@ func (s *MloLinkServer) ToString(ctx context.Context, req *pb.ToStringRequest) (
 }
 
 func (s *MloLinkServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MloLink{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -1257,7 +1257,7 @@ func (s *AvailableChannelServer) NewAvailableChannel(ctx context.Context, req *p
 }
 
 func (s *AvailableChannelServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1271,13 +1271,13 @@ func (s *AvailableChannelServer) DescribeContents(ctx context.Context, req *pb.D
 }
 
 func (s *AvailableChannelServer) Equals(ctx context.Context, req *pb.AvailableChannelEqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AvailableChannel{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1285,7 +1285,7 @@ func (s *AvailableChannelServer) Equals(ctx context.Context, req *pb.AvailableCh
 }
 
 func (s *AvailableChannelServer) GetChannelWidth(ctx context.Context, req *pb.GetChannelWidthRequest) (*pb.GetChannelWidthResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1299,7 +1299,7 @@ func (s *AvailableChannelServer) GetChannelWidth(ctx context.Context, req *pb.Ge
 }
 
 func (s *AvailableChannelServer) GetFrequencyMhz(ctx context.Context, req *pb.GetFrequencyMhzRequest) (*pb.GetFrequencyMhzResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1313,7 +1313,7 @@ func (s *AvailableChannelServer) GetFrequencyMhz(ctx context.Context, req *pb.Ge
 }
 
 func (s *AvailableChannelServer) GetOperationalModes(ctx context.Context, req *pb.GetOperationalModesRequest) (*pb.GetOperationalModesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1327,7 +1327,7 @@ func (s *AvailableChannelServer) GetOperationalModes(ctx context.Context, req *p
 }
 
 func (s *AvailableChannelServer) HashCode(ctx context.Context, req *pb.AvailableChannelHashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1341,7 +1341,7 @@ func (s *AvailableChannelServer) HashCode(ctx context.Context, req *pb.Available
 }
 
 func (s *AvailableChannelServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1355,13 +1355,13 @@ func (s *AvailableChannelServer) ToString(ctx context.Context, req *pb.ToStringR
 }
 
 func (s *AvailableChannelServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AvailableChannel{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -1390,7 +1390,7 @@ func (s *ConfigurationServer) NewConfiguration(ctx context.Context, req *pb.NewC
 }
 
 func (s *ConfigurationServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1404,7 +1404,7 @@ func (s *ConfigurationServer) DescribeContents(ctx context.Context, req *pb.Desc
 }
 
 func (s *ConfigurationServer) GetHttpProxy(ctx context.Context, req *pb.GetHttpProxyRequest) (*pb.GetHttpProxyResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1427,7 +1427,7 @@ func (s *ConfigurationServer) GetHttpProxy(ctx context.Context, req *pb.GetHttpP
 }
 
 func (s *ConfigurationServer) GetKey(ctx context.Context, req *pb.GetKeyRequest) (*pb.GetKeyResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1441,7 +1441,7 @@ func (s *ConfigurationServer) GetKey(ctx context.Context, req *pb.GetKeyRequest)
 }
 
 func (s *ConfigurationServer) GetMacRandomizationSetting(ctx context.Context, req *pb.ConfigurationGetMacRandomizationSettingRequest) (*pb.GetMacRandomizationSettingResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1455,7 +1455,7 @@ func (s *ConfigurationServer) GetMacRandomizationSetting(ctx context.Context, re
 }
 
 func (s *ConfigurationServer) GetRandomizedMacAddress(ctx context.Context, req *pb.GetRandomizedMacAddressRequest) (*pb.GetRandomizedMacAddressResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1478,7 +1478,7 @@ func (s *ConfigurationServer) GetRandomizedMacAddress(ctx context.Context, req *
 }
 
 func (s *ConfigurationServer) IsDppConfigurator(ctx context.Context, req *pb.IsDppConfiguratorRequest) (*pb.IsDppConfiguratorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1492,7 +1492,7 @@ func (s *ConfigurationServer) IsDppConfigurator(ctx context.Context, req *pb.IsD
 }
 
 func (s *ConfigurationServer) IsPasspoint(ctx context.Context, req *pb.IsPasspointRequest) (*pb.IsPasspointResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1506,33 +1506,33 @@ func (s *ConfigurationServer) IsPasspoint(ctx context.Context, req *pb.IsPasspoi
 }
 
 func (s *ConfigurationServer) SetHttpProxy(ctx context.Context, req *pb.SetHttpProxyRequest) (*pb.SetHttpProxyResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Configuration{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetHttpProxy(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetHttpProxy(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetHttpProxyResponse{}, nil
 }
 
 func (s *ConfigurationServer) SetIpConfiguration(ctx context.Context, req *pb.SetIpConfigurationRequest) (*pb.SetIpConfigurationResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Configuration{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetIpConfiguration(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetIpConfiguration(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetIpConfigurationResponse{}, nil
 }
 
 func (s *ConfigurationServer) SetMacRandomizationSetting(ctx context.Context, req *pb.ConfigurationSetMacRandomizationSettingRequest) (*pb.ConfigurationSetMacRandomizationSettingResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1545,7 +1545,7 @@ func (s *ConfigurationServer) SetMacRandomizationSetting(ctx context.Context, re
 }
 
 func (s *ConfigurationServer) SetSecurityParams(ctx context.Context, req *pb.SetSecurityParamsRequest) (*pb.SetSecurityParamsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1558,7 +1558,7 @@ func (s *ConfigurationServer) SetSecurityParams(ctx context.Context, req *pb.Set
 }
 
 func (s *ConfigurationServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1572,13 +1572,13 @@ func (s *ConfigurationServer) ToString(ctx context.Context, req *pb.ToStringRequ
 }
 
 func (s *ConfigurationServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Configuration{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -1598,7 +1598,7 @@ func (s *ManagerServer) AddLocalOnlyConnectionFailureListener(ctx context.Contex
 	}
 	defer mgr.Close()
 
-	if err := mgr.AddLocalOnlyConnectionFailureListener(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.AddLocalOnlyConnectionFailureListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddLocalOnlyConnectionFailureListenerResponse{}, nil
@@ -1611,7 +1611,7 @@ func (s *ManagerServer) AddNetwork(ctx context.Context, req *pb.AddNetworkReques
 	}
 	defer mgr.Close()
 
-	result, err := mgr.AddNetwork(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.AddNetwork(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1625,7 +1625,7 @@ func (s *ManagerServer) AddNetworkPrivileged(ctx context.Context, req *pb.AddNet
 	}
 	defer mgr.Close()
 
-	result, err := mgr.AddNetworkPrivileged(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.AddNetworkPrivileged(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1648,7 +1648,7 @@ func (s *ManagerServer) AddOrUpdatePasspointConfiguration(ctx context.Context, r
 	}
 	defer mgr.Close()
 
-	if err := mgr.AddOrUpdatePasspointConfiguration(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.AddOrUpdatePasspointConfiguration(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddOrUpdatePasspointConfigurationResponse{}, nil
@@ -1661,7 +1661,7 @@ func (s *ManagerServer) AddSuggestionConnectionStatusListener(ctx context.Contex
 	}
 	defer mgr.Close()
 
-	if err := mgr.AddSuggestionConnectionStatusListener(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.AddSuggestionConnectionStatusListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddSuggestionConnectionStatusListenerResponse{}, nil
@@ -1674,7 +1674,7 @@ func (s *ManagerServer) AddSuggestionUserApprovalStatusListener(ctx context.Cont
 	}
 	defer mgr.Close()
 
-	if err := mgr.AddSuggestionUserApprovalStatusListener(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.AddSuggestionUserApprovalStatusListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddSuggestionUserApprovalStatusListenerResponse{}, nil
@@ -1687,7 +1687,7 @@ func (s *ManagerServer) AddWifiStateChangedListener(ctx context.Context, req *pb
 	}
 	defer mgr.Close()
 
-	if err := mgr.AddWifiStateChangedListener(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.AddWifiStateChangedListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddWifiStateChangedListenerResponse{}, nil
@@ -1727,7 +1727,7 @@ func (s *ManagerServer) CancelWps(ctx context.Context, req *pb.CancelWpsRequest)
 	}
 	defer mgr.Close()
 
-	if err := mgr.CancelWps(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.CancelWps(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CancelWpsResponse{}, nil
@@ -1823,7 +1823,7 @@ func (s *ManagerServer) DisallowCurrentSuggestedNetwork(ctx context.Context, req
 	}
 	defer mgr.Close()
 
-	if err := mgr.DisallowCurrentSuggestedNetwork(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.DisallowCurrentSuggestedNetwork(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DisallowCurrentSuggestedNetworkResponse{}, nil
@@ -2770,7 +2770,7 @@ func (s *ManagerServer) QuerySendDhcpHostnameRestriction(ctx context.Context, re
 	}
 	defer mgr.Close()
 
-	if err := mgr.QuerySendDhcpHostnameRestriction(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.QuerySendDhcpHostnameRestriction(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.QuerySendDhcpHostnameRestrictionResponse{}, nil
@@ -2811,7 +2811,7 @@ func (s *ManagerServer) RegisterScanResultsCallback(ctx context.Context, req *pb
 	}
 	defer mgr.Close()
 
-	if err := mgr.RegisterScanResultsCallback(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.RegisterScanResultsCallback(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterScanResultsCallbackResponse{}, nil
@@ -2824,7 +2824,7 @@ func (s *ManagerServer) RegisterSubsystemRestartTrackingCallback(ctx context.Con
 	}
 	defer mgr.Close()
 
-	if err := mgr.RegisterSubsystemRestartTrackingCallback(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.RegisterSubsystemRestartTrackingCallback(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterSubsystemRestartTrackingCallbackResponse{}, nil
@@ -2837,7 +2837,7 @@ func (s *ManagerServer) RemoveLocalOnlyConnectionFailureListener(ctx context.Con
 	}
 	defer mgr.Close()
 
-	if err := mgr.RemoveLocalOnlyConnectionFailureListener(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.RemoveLocalOnlyConnectionFailureListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveLocalOnlyConnectionFailureListenerResponse{}, nil
@@ -2891,7 +2891,7 @@ func (s *ManagerServer) RemovePerSsidRoamingMode(ctx context.Context, req *pb.Re
 	}
 	defer mgr.Close()
 
-	if err := mgr.RemovePerSsidRoamingMode(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.RemovePerSsidRoamingMode(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemovePerSsidRoamingModeResponse{}, nil
@@ -2904,7 +2904,7 @@ func (s *ManagerServer) RemoveSuggestionConnectionStatusListener(ctx context.Con
 	}
 	defer mgr.Close()
 
-	if err := mgr.RemoveSuggestionConnectionStatusListener(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.RemoveSuggestionConnectionStatusListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveSuggestionConnectionStatusListenerResponse{}, nil
@@ -2917,7 +2917,7 @@ func (s *ManagerServer) RemoveSuggestionUserApprovalStatusListener(ctx context.C
 	}
 	defer mgr.Close()
 
-	if err := mgr.RemoveSuggestionUserApprovalStatusListener(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.RemoveSuggestionUserApprovalStatusListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveSuggestionUserApprovalStatusListenerResponse{}, nil
@@ -2930,7 +2930,7 @@ func (s *ManagerServer) RemoveWifiStateChangedListener(ctx context.Context, req 
 	}
 	defer mgr.Close()
 
-	if err := mgr.RemoveWifiStateChangedListener(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.RemoveWifiStateChangedListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveWifiStateChangedListenerResponse{}, nil
@@ -2957,7 +2957,7 @@ func (s *ManagerServer) SetPerSsidRoamingMode(ctx context.Context, req *pb.SetPe
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetPerSsidRoamingMode(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetPerSsidRoamingMode(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPerSsidRoamingModeResponse{}, nil
@@ -2983,7 +2983,7 @@ func (s *ManagerServer) SetTdlsEnabled(ctx context.Context, req *pb.SetTdlsEnabl
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetTdlsEnabled(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetTdlsEnabled(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetTdlsEnabledResponse{}, nil
@@ -3023,7 +3023,7 @@ func (s *ManagerServer) StartLocalOnlyHotspotWithConfiguration(ctx context.Conte
 	}
 	defer mgr.Close()
 
-	if err := mgr.StartLocalOnlyHotspotWithConfiguration(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.StartLocalOnlyHotspotWithConfiguration(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartLocalOnlyHotspotWithConfigurationResponse{}, nil
@@ -3050,7 +3050,7 @@ func (s *ManagerServer) StartWps(ctx context.Context, req *pb.StartWpsRequest) (
 	}
 	defer mgr.Close()
 
-	if err := mgr.StartWps(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.StartWps(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartWpsResponse{}, nil
@@ -3063,7 +3063,7 @@ func (s *ManagerServer) UnregisterScanResultsCallback(ctx context.Context, req *
 	}
 	defer mgr.Close()
 
-	if err := mgr.UnregisterScanResultsCallback(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.UnregisterScanResultsCallback(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterScanResultsCallbackResponse{}, nil
@@ -3076,7 +3076,7 @@ func (s *ManagerServer) UnregisterSubsystemRestartTrackingCallback(ctx context.C
 	}
 	defer mgr.Close()
 
-	if err := mgr.UnregisterSubsystemRestartTrackingCallback(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.UnregisterSubsystemRestartTrackingCallback(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterSubsystemRestartTrackingCallbackResponse{}, nil
@@ -3089,7 +3089,7 @@ func (s *ManagerServer) UpdateNetwork(ctx context.Context, req *pb.UpdateNetwork
 	}
 	defer mgr.Close()
 
-	result, err := mgr.UpdateNetwork(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.UpdateNetwork(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3103,7 +3103,7 @@ func (s *ManagerServer) ValidateSoftApConfiguration(ctx context.Context, req *pb
 	}
 	defer mgr.Close()
 
-	result, err := mgr.ValidateSoftApConfiguration(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.ValidateSoftApConfiguration(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3161,7 +3161,7 @@ func (s *WpsInfoServer) NewWpsInfo(ctx context.Context, req *pb.NewWpsInfoReques
 }
 
 func (s *WpsInfoServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3175,7 +3175,7 @@ func (s *WpsInfoServer) DescribeContents(ctx context.Context, req *pb.DescribeCo
 }
 
 func (s *WpsInfoServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3189,13 +3189,13 @@ func (s *WpsInfoServer) ToString(ctx context.Context, req *pb.ToStringRequest) (
 }
 
 func (s *WpsInfoServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.WpsInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil

@@ -27,7 +27,7 @@ func (s *HealthConnectManagerServer) CreateMedicalDataSource(ctx context.Context
 	}
 	defer mgr.Close()
 
-	if err := mgr.CreateMedicalDataSource(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.CreateMedicalDataSource(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CreateMedicalDataSourceResponse{}, nil
@@ -40,7 +40,7 @@ func (s *HealthConnectManagerServer) DeleteMedicalDataSourceWithData(ctx context
 	}
 	defer mgr.Close()
 
-	if err := mgr.DeleteMedicalDataSourceWithData(req.GetArg0(), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.DeleteMedicalDataSourceWithData(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DeleteMedicalDataSourceWithDataResponse{}, nil
@@ -53,7 +53,7 @@ func (s *HealthConnectManagerServer) DeleteMedicalResources3(ctx context.Context
 	}
 	defer mgr.Close()
 
-	if err := mgr.DeleteMedicalResources3(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.DeleteMedicalResources3(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DeleteMedicalResources3Response{}, nil
@@ -66,7 +66,7 @@ func (s *HealthConnectManagerServer) DeleteMedicalResources3_1(ctx context.Conte
 	}
 	defer mgr.Close()
 
-	if err := mgr.DeleteMedicalResources3_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.DeleteMedicalResources3_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DeleteMedicalResources3_1Response{}, nil
@@ -79,7 +79,7 @@ func (s *HealthConnectManagerServer) DeleteRecords4(ctx context.Context, req *pb
 	}
 	defer mgr.Close()
 
-	if err := mgr.DeleteRecords4(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()), s.Handles.Get(req.GetArg3())); err != nil {
+	if err := mgr.DeleteRecords4(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DeleteRecords4Response{}, nil
@@ -92,7 +92,7 @@ func (s *HealthConnectManagerServer) DeleteRecords3_1(ctx context.Context, req *
 	}
 	defer mgr.Close()
 
-	if err := mgr.DeleteRecords3_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.DeleteRecords3_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DeleteRecords3_1Response{}, nil
@@ -105,7 +105,7 @@ func (s *HealthConnectManagerServer) GetChangeLogToken(ctx context.Context, req 
 	}
 	defer mgr.Close()
 
-	if err := mgr.GetChangeLogToken(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.GetChangeLogToken(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetChangeLogTokenResponse{}, nil
@@ -118,7 +118,7 @@ func (s *HealthConnectManagerServer) GetChangeLogs(ctx context.Context, req *pb.
 	}
 	defer mgr.Close()
 
-	if err := mgr.GetChangeLogs(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.GetChangeLogs(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetChangeLogsResponse{}, nil
@@ -131,7 +131,7 @@ func (s *HealthConnectManagerServer) GetMedicalDataSources3(ctx context.Context,
 	}
 	defer mgr.Close()
 
-	if err := mgr.GetMedicalDataSources3(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.GetMedicalDataSources3(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetMedicalDataSources3Response{}, nil
@@ -144,7 +144,7 @@ func (s *HealthConnectManagerServer) GetMedicalDataSources3_1(ctx context.Contex
 	}
 	defer mgr.Close()
 
-	if err := mgr.GetMedicalDataSources3_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.GetMedicalDataSources3_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetMedicalDataSources3_1Response{}, nil
@@ -157,7 +157,7 @@ func (s *HealthConnectManagerServer) InsertRecords(ctx context.Context, req *pb.
 	}
 	defer mgr.Close()
 
-	if err := mgr.InsertRecords(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.InsertRecords(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.InsertRecordsResponse{}, nil
@@ -170,7 +170,7 @@ func (s *HealthConnectManagerServer) ReadMedicalResources3(ctx context.Context, 
 	}
 	defer mgr.Close()
 
-	if err := mgr.ReadMedicalResources3(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.ReadMedicalResources3(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ReadMedicalResources3Response{}, nil
@@ -183,7 +183,7 @@ func (s *HealthConnectManagerServer) ReadMedicalResources3_1(ctx context.Context
 	}
 	defer mgr.Close()
 
-	if err := mgr.ReadMedicalResources3_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.ReadMedicalResources3_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ReadMedicalResources3_1Response{}, nil
@@ -196,7 +196,7 @@ func (s *HealthConnectManagerServer) UpdateRecords(ctx context.Context, req *pb.
 	}
 	defer mgr.Close()
 
-	if err := mgr.UpdateRecords(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.UpdateRecords(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UpdateRecordsResponse{}, nil
@@ -209,7 +209,7 @@ func (s *HealthConnectManagerServer) UpsertMedicalResources(ctx context.Context,
 	}
 	defer mgr.Close()
 
-	if err := mgr.UpsertMedicalResources(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.UpsertMedicalResources(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UpsertMedicalResourcesResponse{}, nil

@@ -40,26 +40,26 @@ func (s *ConverterServer) NewConverter(ctx context.Context, req *pb.NewConverter
 }
 
 func (s *ConverterServer) AddMslAltitudeToLocation(ctx context.Context, req *pb.AddMslAltitudeToLocationRequest) (*pb.AddMslAltitudeToLocationResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Converter{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.AddMslAltitudeToLocation(s.Ctx.Obj, s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.AddMslAltitudeToLocation(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddMslAltitudeToLocationResponse{}, nil
 }
 
 func (s *ConverterServer) TryAddMslAltitudeToLocation(ctx context.Context, req *pb.TryAddMslAltitudeToLocationRequest) (*pb.TryAddMslAltitudeToLocationResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Converter{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.TryAddMslAltitudeToLocation(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.TryAddMslAltitudeToLocation(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}

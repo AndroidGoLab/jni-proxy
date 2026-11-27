@@ -1,6 +1,7 @@
 package jni_raw
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"io"
@@ -42,7 +43,7 @@ func (s *Server) Proxy(stream pb.JNIService_ProxyServer) error {
 	ifaceHandles := createReq.GetInterfaceClassHandles()
 	ifaces := make([]*jni.Class, len(ifaceHandles))
 	for i, h := range ifaceHandles {
-		cls, err := s.requireClass(h)
+		cls, err := s.requireClass(stream.Context(), h)
 		if err != nil {
 			return err
 		}
@@ -165,7 +166,7 @@ func (s *Server) Proxy(stream pb.JNIService_ProxyServer) error {
 
 			// Load the adapter class via AppClassLoader (native threads
 			// use BootClassLoader which cannot find APK classes).
-			adapterCls, loadErr := s.loadClassViaAppClassLoader(env, adapterJavaName)
+			adapterCls, loadErr := s.loadClassViaAppClassLoader(stream.Context(), env, adapterJavaName)
 			if loadErr != nil {
 				return fmt.Errorf("loading adapter class %s: %w", adapterJavaName, loadErr)
 			}
@@ -281,6 +282,7 @@ func (s *Server) Proxy(stream pb.JNIService_ProxyServer) error {
 // AppClassLoader. This is necessary because native threads attach to
 // BootClassLoader which cannot see APK classes.
 func (s *Server) loadClassViaAppClassLoader(
+	ctx context.Context,
 	env *jni.Env,
 	javaClassName string,
 ) (*jni.Class, error) {
@@ -296,7 +298,7 @@ func (s *Server) loadClassViaAppClassLoader(
 	}
 	env.ExceptionClear()
 
-	clObj := s.getObject(s.AppClassLoader)
+	clObj := s.getObject(ctx, s.AppClassLoader)
 	if clObj == nil {
 		return nil, fmt.Errorf("AppClassLoader handle %d not found", s.AppClassLoader)
 	}

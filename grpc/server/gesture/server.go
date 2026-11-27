@@ -40,7 +40,7 @@ func (s *PointServer) NewPoint(ctx context.Context, req *pb.NewPointRequest) (*p
 }
 
 func (s *PointServer) Clone(ctx context.Context, req *pb.CloneRequest) (*pb.CloneResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -70,7 +70,7 @@ type StrokeServer struct {
 }
 
 func (s *StrokeServer) NewStroke(ctx context.Context, req *pb.NewStrokeRequest) (*pb.NewStrokeResponse, error) {
-	obj, err := jnipkg.NewStroke(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
+	obj, err := jnipkg.NewStroke(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -85,7 +85,7 @@ func (s *StrokeServer) NewStroke(ctx context.Context, req *pb.NewStrokeRequest) 
 }
 
 func (s *StrokeServer) ClearPath(ctx context.Context, req *pb.ClearPathRequest) (*pb.ClearPathResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -98,7 +98,7 @@ func (s *StrokeServer) ClearPath(ctx context.Context, req *pb.ClearPathRequest) 
 }
 
 func (s *StrokeServer) Clone(ctx context.Context, req *pb.CloneRequest) (*pb.CloneResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -121,7 +121,7 @@ func (s *StrokeServer) Clone(ctx context.Context, req *pb.CloneRequest) (*pb.Clo
 }
 
 func (s *StrokeServer) ComputeOrientedBoundingBox(ctx context.Context, req *pb.StrokeComputeOrientedBoundingBoxRequest) (*pb.ComputeOrientedBoundingBoxResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -144,7 +144,7 @@ func (s *StrokeServer) ComputeOrientedBoundingBox(ctx context.Context, req *pb.S
 }
 
 func (s *StrokeServer) GetPath(ctx context.Context, req *pb.GetPathRequest) (*pb.GetPathResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -167,7 +167,7 @@ func (s *StrokeServer) GetPath(ctx context.Context, req *pb.GetPathRequest) (*pb
 }
 
 func (s *StrokeServer) ToPath(ctx context.Context, req *pb.ToPathRequest) (*pb.ToPathResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -212,46 +212,46 @@ func (s *OverlayViewServer) NewOverlayView(ctx context.Context, req *pb.NewOverl
 }
 
 func (s *OverlayViewServer) AddOnGestureListener(ctx context.Context, req *pb.AddOnGestureListenerRequest) (*pb.AddOnGestureListenerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.OverlayView{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.AddOnGestureListener(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.AddOnGestureListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddOnGestureListenerResponse{}, nil
 }
 
 func (s *OverlayViewServer) AddOnGesturePerformedListener(ctx context.Context, req *pb.AddOnGesturePerformedListenerRequest) (*pb.AddOnGesturePerformedListenerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.OverlayView{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.AddOnGesturePerformedListener(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.AddOnGesturePerformedListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddOnGesturePerformedListenerResponse{}, nil
 }
 
 func (s *OverlayViewServer) AddOnGesturingListener(ctx context.Context, req *pb.AddOnGesturingListenerRequest) (*pb.AddOnGesturingListenerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.OverlayView{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.AddOnGesturingListener(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.AddOnGesturingListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddOnGesturingListenerResponse{}, nil
 }
 
 func (s *OverlayViewServer) CancelClearAnimation(ctx context.Context, req *pb.CancelClearAnimationRequest) (*pb.CancelClearAnimationResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -264,7 +264,7 @@ func (s *OverlayViewServer) CancelClearAnimation(ctx context.Context, req *pb.Ca
 }
 
 func (s *OverlayViewServer) CancelGesture(ctx context.Context, req *pb.CancelGestureRequest) (*pb.CancelGestureResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -277,7 +277,7 @@ func (s *OverlayViewServer) CancelGesture(ctx context.Context, req *pb.CancelGes
 }
 
 func (s *OverlayViewServer) Clear(ctx context.Context, req *pb.ClearRequest) (*pb.ClearResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -290,13 +290,13 @@ func (s *OverlayViewServer) Clear(ctx context.Context, req *pb.ClearRequest) (*p
 }
 
 func (s *OverlayViewServer) DispatchTouchEvent(ctx context.Context, req *pb.DispatchTouchEventRequest) (*pb.DispatchTouchEventResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.OverlayView{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.DispatchTouchEvent(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.DispatchTouchEvent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -304,20 +304,20 @@ func (s *OverlayViewServer) DispatchTouchEvent(ctx context.Context, req *pb.Disp
 }
 
 func (s *OverlayViewServer) Draw(ctx context.Context, req *pb.DrawRequest) (*pb.DrawResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.OverlayView{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.Draw(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.Draw(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DrawResponse{}, nil
 }
 
 func (s *OverlayViewServer) GetCurrentStroke(ctx context.Context, req *pb.GetCurrentStrokeRequest) (*pb.GetCurrentStrokeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -340,7 +340,7 @@ func (s *OverlayViewServer) GetCurrentStroke(ctx context.Context, req *pb.GetCur
 }
 
 func (s *OverlayViewServer) GetFadeOffset(ctx context.Context, req *pb.GetFadeOffsetRequest) (*pb.GetFadeOffsetResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -354,7 +354,7 @@ func (s *OverlayViewServer) GetFadeOffset(ctx context.Context, req *pb.GetFadeOf
 }
 
 func (s *OverlayViewServer) GetGesture(ctx context.Context, req *pb.GetGestureRequest) (*pb.GetGestureResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -377,7 +377,7 @@ func (s *OverlayViewServer) GetGesture(ctx context.Context, req *pb.GetGestureRe
 }
 
 func (s *OverlayViewServer) GetGestureColor(ctx context.Context, req *pb.GetGestureColorRequest) (*pb.GetGestureColorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -391,7 +391,7 @@ func (s *OverlayViewServer) GetGestureColor(ctx context.Context, req *pb.GetGest
 }
 
 func (s *OverlayViewServer) GetGesturePath0(ctx context.Context, req *pb.GetGesturePath0Request) (*pb.GetGesturePath0Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -414,13 +414,13 @@ func (s *OverlayViewServer) GetGesturePath0(ctx context.Context, req *pb.GetGest
 }
 
 func (s *OverlayViewServer) GetGesturePath1_1(ctx context.Context, req *pb.GetGesturePath1_1Request) (*pb.GetGesturePath1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.OverlayView{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GetGesturePath1_1(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetGesturePath1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -437,7 +437,7 @@ func (s *OverlayViewServer) GetGesturePath1_1(ctx context.Context, req *pb.GetGe
 }
 
 func (s *OverlayViewServer) GetGestureStrokeAngleThreshold(ctx context.Context, req *pb.GetGestureStrokeAngleThresholdRequest) (*pb.GetGestureStrokeAngleThresholdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -451,7 +451,7 @@ func (s *OverlayViewServer) GetGestureStrokeAngleThreshold(ctx context.Context, 
 }
 
 func (s *OverlayViewServer) GetGestureStrokeLengthThreshold(ctx context.Context, req *pb.GetGestureStrokeLengthThresholdRequest) (*pb.GetGestureStrokeLengthThresholdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -465,7 +465,7 @@ func (s *OverlayViewServer) GetGestureStrokeLengthThreshold(ctx context.Context,
 }
 
 func (s *OverlayViewServer) GetGestureStrokeSquarenessTreshold(ctx context.Context, req *pb.GetGestureStrokeSquarenessTresholdRequest) (*pb.GetGestureStrokeSquarenessTresholdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -479,7 +479,7 @@ func (s *OverlayViewServer) GetGestureStrokeSquarenessTreshold(ctx context.Conte
 }
 
 func (s *OverlayViewServer) GetGestureStrokeType(ctx context.Context, req *pb.GetGestureStrokeTypeRequest) (*pb.GetGestureStrokeTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -493,7 +493,7 @@ func (s *OverlayViewServer) GetGestureStrokeType(ctx context.Context, req *pb.Ge
 }
 
 func (s *OverlayViewServer) GetGestureStrokeWidth(ctx context.Context, req *pb.GetGestureStrokeWidthRequest) (*pb.GetGestureStrokeWidthResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -507,7 +507,7 @@ func (s *OverlayViewServer) GetGestureStrokeWidth(ctx context.Context, req *pb.G
 }
 
 func (s *OverlayViewServer) GetOrientation(ctx context.Context, req *pb.GetOrientationRequest) (*pb.GetOrientationResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -521,7 +521,7 @@ func (s *OverlayViewServer) GetOrientation(ctx context.Context, req *pb.GetOrien
 }
 
 func (s *OverlayViewServer) GetUncertainGestureColor(ctx context.Context, req *pb.GetUncertainGestureColorRequest) (*pb.GetUncertainGestureColorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -535,7 +535,7 @@ func (s *OverlayViewServer) GetUncertainGestureColor(ctx context.Context, req *p
 }
 
 func (s *OverlayViewServer) IsEventsInterceptionEnabled(ctx context.Context, req *pb.IsEventsInterceptionEnabledRequest) (*pb.IsEventsInterceptionEnabledResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -549,7 +549,7 @@ func (s *OverlayViewServer) IsEventsInterceptionEnabled(ctx context.Context, req
 }
 
 func (s *OverlayViewServer) IsFadeEnabled(ctx context.Context, req *pb.IsFadeEnabledRequest) (*pb.IsFadeEnabledResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -563,7 +563,7 @@ func (s *OverlayViewServer) IsFadeEnabled(ctx context.Context, req *pb.IsFadeEna
 }
 
 func (s *OverlayViewServer) IsGestureVisible(ctx context.Context, req *pb.IsGestureVisibleRequest) (*pb.IsGestureVisibleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -577,7 +577,7 @@ func (s *OverlayViewServer) IsGestureVisible(ctx context.Context, req *pb.IsGest
 }
 
 func (s *OverlayViewServer) IsGesturing(ctx context.Context, req *pb.IsGesturingRequest) (*pb.IsGesturingResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -591,7 +591,7 @@ func (s *OverlayViewServer) IsGesturing(ctx context.Context, req *pb.IsGesturing
 }
 
 func (s *OverlayViewServer) RemoveAllOnGestureListeners(ctx context.Context, req *pb.RemoveAllOnGestureListenersRequest) (*pb.RemoveAllOnGestureListenersResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -604,7 +604,7 @@ func (s *OverlayViewServer) RemoveAllOnGestureListeners(ctx context.Context, req
 }
 
 func (s *OverlayViewServer) RemoveAllOnGesturePerformedListeners(ctx context.Context, req *pb.RemoveAllOnGesturePerformedListenersRequest) (*pb.RemoveAllOnGesturePerformedListenersResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -617,7 +617,7 @@ func (s *OverlayViewServer) RemoveAllOnGesturePerformedListeners(ctx context.Con
 }
 
 func (s *OverlayViewServer) RemoveAllOnGesturingListeners(ctx context.Context, req *pb.RemoveAllOnGesturingListenersRequest) (*pb.RemoveAllOnGesturingListenersResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -630,46 +630,46 @@ func (s *OverlayViewServer) RemoveAllOnGesturingListeners(ctx context.Context, r
 }
 
 func (s *OverlayViewServer) RemoveOnGestureListener(ctx context.Context, req *pb.RemoveOnGestureListenerRequest) (*pb.RemoveOnGestureListenerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.OverlayView{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.RemoveOnGestureListener(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.RemoveOnGestureListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveOnGestureListenerResponse{}, nil
 }
 
 func (s *OverlayViewServer) RemoveOnGesturePerformedListener(ctx context.Context, req *pb.RemoveOnGesturePerformedListenerRequest) (*pb.RemoveOnGesturePerformedListenerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.OverlayView{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.RemoveOnGesturePerformedListener(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.RemoveOnGesturePerformedListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveOnGesturePerformedListenerResponse{}, nil
 }
 
 func (s *OverlayViewServer) RemoveOnGesturingListener(ctx context.Context, req *pb.RemoveOnGesturingListenerRequest) (*pb.RemoveOnGesturingListenerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.OverlayView{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.RemoveOnGesturingListener(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.RemoveOnGesturingListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveOnGesturingListenerResponse{}, nil
 }
 
 func (s *OverlayViewServer) SetEventsInterceptionEnabled(ctx context.Context, req *pb.SetEventsInterceptionEnabledRequest) (*pb.SetEventsInterceptionEnabledResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -682,7 +682,7 @@ func (s *OverlayViewServer) SetEventsInterceptionEnabled(ctx context.Context, re
 }
 
 func (s *OverlayViewServer) SetFadeEnabled(ctx context.Context, req *pb.SetFadeEnabledRequest) (*pb.SetFadeEnabledResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -695,7 +695,7 @@ func (s *OverlayViewServer) SetFadeEnabled(ctx context.Context, req *pb.SetFadeE
 }
 
 func (s *OverlayViewServer) SetFadeOffset(ctx context.Context, req *pb.SetFadeOffsetRequest) (*pb.SetFadeOffsetResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -708,20 +708,20 @@ func (s *OverlayViewServer) SetFadeOffset(ctx context.Context, req *pb.SetFadeOf
 }
 
 func (s *OverlayViewServer) SetGesture(ctx context.Context, req *pb.SetGestureRequest) (*pb.SetGestureResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.OverlayView{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetGesture(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetGesture(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetGestureResponse{}, nil
 }
 
 func (s *OverlayViewServer) SetGestureColor(ctx context.Context, req *pb.SetGestureColorRequest) (*pb.SetGestureColorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -734,7 +734,7 @@ func (s *OverlayViewServer) SetGestureColor(ctx context.Context, req *pb.SetGest
 }
 
 func (s *OverlayViewServer) SetGestureStrokeAngleThreshold(ctx context.Context, req *pb.SetGestureStrokeAngleThresholdRequest) (*pb.SetGestureStrokeAngleThresholdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -747,7 +747,7 @@ func (s *OverlayViewServer) SetGestureStrokeAngleThreshold(ctx context.Context, 
 }
 
 func (s *OverlayViewServer) SetGestureStrokeLengthThreshold(ctx context.Context, req *pb.SetGestureStrokeLengthThresholdRequest) (*pb.SetGestureStrokeLengthThresholdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -760,7 +760,7 @@ func (s *OverlayViewServer) SetGestureStrokeLengthThreshold(ctx context.Context,
 }
 
 func (s *OverlayViewServer) SetGestureStrokeSquarenessTreshold(ctx context.Context, req *pb.SetGestureStrokeSquarenessTresholdRequest) (*pb.SetGestureStrokeSquarenessTresholdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -773,7 +773,7 @@ func (s *OverlayViewServer) SetGestureStrokeSquarenessTreshold(ctx context.Conte
 }
 
 func (s *OverlayViewServer) SetGestureStrokeType(ctx context.Context, req *pb.SetGestureStrokeTypeRequest) (*pb.SetGestureStrokeTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -786,7 +786,7 @@ func (s *OverlayViewServer) SetGestureStrokeType(ctx context.Context, req *pb.Se
 }
 
 func (s *OverlayViewServer) SetGestureStrokeWidth(ctx context.Context, req *pb.SetGestureStrokeWidthRequest) (*pb.SetGestureStrokeWidthResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -799,7 +799,7 @@ func (s *OverlayViewServer) SetGestureStrokeWidth(ctx context.Context, req *pb.S
 }
 
 func (s *OverlayViewServer) SetGestureVisible(ctx context.Context, req *pb.SetGestureVisibleRequest) (*pb.SetGestureVisibleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -812,7 +812,7 @@ func (s *OverlayViewServer) SetGestureVisible(ctx context.Context, req *pb.SetGe
 }
 
 func (s *OverlayViewServer) SetOrientation(ctx context.Context, req *pb.SetOrientationRequest) (*pb.SetOrientationResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -825,7 +825,7 @@ func (s *OverlayViewServer) SetOrientation(ctx context.Context, req *pb.SetOrien
 }
 
 func (s *OverlayViewServer) SetUncertainGestureColor(ctx context.Context, req *pb.SetUncertainGestureColorRequest) (*pb.SetUncertainGestureColorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -860,20 +860,20 @@ func (s *StoreServer) NewStore(ctx context.Context, req *pb.NewStoreRequest) (*p
 }
 
 func (s *StoreServer) AddGesture(ctx context.Context, req *pb.StoreAddGestureRequest) (*pb.AddGestureResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Store{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.AddGesture(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.AddGesture(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddGestureResponse{}, nil
 }
 
 func (s *StoreServer) GetGestureEntries(ctx context.Context, req *pb.StoreGetGestureEntriesRequest) (*pb.GetGestureEntriesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -896,7 +896,7 @@ func (s *StoreServer) GetGestureEntries(ctx context.Context, req *pb.StoreGetGes
 }
 
 func (s *StoreServer) GetGestures(ctx context.Context, req *pb.StoreGetGesturesRequest) (*pb.GetGesturesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -919,7 +919,7 @@ func (s *StoreServer) GetGestures(ctx context.Context, req *pb.StoreGetGesturesR
 }
 
 func (s *StoreServer) GetOrientationStyle(ctx context.Context, req *pb.StoreGetOrientationStyleRequest) (*pb.GetOrientationStyleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -933,7 +933,7 @@ func (s *StoreServer) GetOrientationStyle(ctx context.Context, req *pb.StoreGetO
 }
 
 func (s *StoreServer) GetSequenceType(ctx context.Context, req *pb.StoreGetSequenceTypeRequest) (*pb.GetSequenceTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -947,7 +947,7 @@ func (s *StoreServer) GetSequenceType(ctx context.Context, req *pb.StoreGetSeque
 }
 
 func (s *StoreServer) HasChanged(ctx context.Context, req *pb.HasChangedRequest) (*pb.HasChangedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -961,39 +961,39 @@ func (s *StoreServer) HasChanged(ctx context.Context, req *pb.HasChangedRequest)
 }
 
 func (s *StoreServer) Load1(ctx context.Context, req *pb.Load1Request) (*pb.Load1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Store{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.Load1(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.Load1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Load1Response{}, nil
 }
 
 func (s *StoreServer) Load2_1(ctx context.Context, req *pb.Load2_1Request) (*pb.Load2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Store{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.Load2_1(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.Load2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Load2_1Response{}, nil
 }
 
 func (s *StoreServer) Recognize(ctx context.Context, req *pb.StoreRecognizeRequest) (*pb.RecognizeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Store{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Recognize(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.Recognize(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1010,7 +1010,7 @@ func (s *StoreServer) Recognize(ctx context.Context, req *pb.StoreRecognizeReque
 }
 
 func (s *StoreServer) RemoveEntry(ctx context.Context, req *pb.StoreRemoveEntryRequest) (*pb.RemoveEntryResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1023,46 +1023,46 @@ func (s *StoreServer) RemoveEntry(ctx context.Context, req *pb.StoreRemoveEntryR
 }
 
 func (s *StoreServer) RemoveGesture(ctx context.Context, req *pb.StoreRemoveGestureRequest) (*pb.RemoveGestureResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Store{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.RemoveGesture(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.RemoveGesture(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveGestureResponse{}, nil
 }
 
 func (s *StoreServer) Save1(ctx context.Context, req *pb.Save1Request) (*pb.Save1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Store{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.Save1(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.Save1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Save1Response{}, nil
 }
 
 func (s *StoreServer) Save2_1(ctx context.Context, req *pb.Save2_1Request) (*pb.Save2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Store{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.Save2_1(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.Save2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Save2_1Response{}, nil
 }
 
 func (s *StoreServer) SetOrientationStyle(ctx context.Context, req *pb.StoreSetOrientationStyleRequest) (*pb.SetOrientationStyleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1075,7 +1075,7 @@ func (s *StoreServer) SetOrientationStyle(ctx context.Context, req *pb.StoreSetO
 }
 
 func (s *StoreServer) SetSequenceType(ctx context.Context, req *pb.StoreSetSequenceTypeRequest) (*pb.SetSequenceTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1110,20 +1110,20 @@ func (s *GestureServer) NewGesture(ctx context.Context, req *pb.NewGestureReques
 }
 
 func (s *GestureServer) AddStroke(ctx context.Context, req *pb.AddStrokeRequest) (*pb.AddStrokeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Gesture{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.AddStroke(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.AddStroke(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddStrokeResponse{}, nil
 }
 
 func (s *GestureServer) Clone(ctx context.Context, req *pb.CloneRequest) (*pb.CloneResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1146,7 +1146,7 @@ func (s *GestureServer) Clone(ctx context.Context, req *pb.CloneRequest) (*pb.Cl
 }
 
 func (s *GestureServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1160,7 +1160,7 @@ func (s *GestureServer) DescribeContents(ctx context.Context, req *pb.DescribeCo
 }
 
 func (s *GestureServer) GetBoundingBox(ctx context.Context, req *pb.GetBoundingBoxRequest) (*pb.GetBoundingBoxResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1183,7 +1183,7 @@ func (s *GestureServer) GetBoundingBox(ctx context.Context, req *pb.GetBoundingB
 }
 
 func (s *GestureServer) GetID(ctx context.Context, req *pb.GetIDRequest) (*pb.GetIDResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1197,7 +1197,7 @@ func (s *GestureServer) GetID(ctx context.Context, req *pb.GetIDRequest) (*pb.Ge
 }
 
 func (s *GestureServer) GetLength(ctx context.Context, req *pb.GetLengthRequest) (*pb.GetLengthResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1211,7 +1211,7 @@ func (s *GestureServer) GetLength(ctx context.Context, req *pb.GetLengthRequest)
 }
 
 func (s *GestureServer) GetStrokes(ctx context.Context, req *pb.GetStrokesRequest) (*pb.GetStrokesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1234,7 +1234,7 @@ func (s *GestureServer) GetStrokes(ctx context.Context, req *pb.GetStrokesReques
 }
 
 func (s *GestureServer) GetStrokesCount(ctx context.Context, req *pb.GetStrokesCountRequest) (*pb.GetStrokesCountResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1248,7 +1248,7 @@ func (s *GestureServer) GetStrokesCount(ctx context.Context, req *pb.GetStrokesC
 }
 
 func (s *GestureServer) ToBitmap4(ctx context.Context, req *pb.ToBitmap4Request) (*pb.ToBitmap4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1271,7 +1271,7 @@ func (s *GestureServer) ToBitmap4(ctx context.Context, req *pb.ToBitmap4Request)
 }
 
 func (s *GestureServer) ToBitmap5_1(ctx context.Context, req *pb.ToBitmap5_1Request) (*pb.ToBitmap5_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1294,7 +1294,7 @@ func (s *GestureServer) ToBitmap5_1(ctx context.Context, req *pb.ToBitmap5_1Requ
 }
 
 func (s *GestureServer) ToPath0(ctx context.Context, req *pb.ToPath0Request) (*pb.ToPath0Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1317,13 +1317,13 @@ func (s *GestureServer) ToPath0(ctx context.Context, req *pb.ToPath0Request) (*p
 }
 
 func (s *GestureServer) ToPath1_1(ctx context.Context, req *pb.ToPath1_1Request) (*pb.ToPath1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Gesture{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.ToPath1_1(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.ToPath1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1340,13 +1340,13 @@ func (s *GestureServer) ToPath1_1(ctx context.Context, req *pb.ToPath1_1Request)
 }
 
 func (s *GestureServer) ToPath5_2(ctx context.Context, req *pb.ToPath5_2Request) (*pb.ToPath5_2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Gesture{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.ToPath5_2(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4())
+	result, err := mgr.ToPath5_2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1363,7 +1363,7 @@ func (s *GestureServer) ToPath5_2(ctx context.Context, req *pb.ToPath5_2Request)
 }
 
 func (s *GestureServer) ToPath4_3(ctx context.Context, req *pb.ToPath4_3Request) (*pb.ToPath4_3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1386,13 +1386,13 @@ func (s *GestureServer) ToPath4_3(ctx context.Context, req *pb.ToPath4_3Request)
 }
 
 func (s *GestureServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Gesture{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil

@@ -170,11 +170,15 @@ func arrayRegionValueError(
 // SetArrayRegion writes primitive elements into an array starting at start.
 //
 // Example: SetArrayRegion(ctx, &pb.SetArrayRegionRequest{ArrayHandle: h, ElementType: pb.JType_INT, Elements: vs}).
+//
+// TODO(C2-6): check the array's element type (IsInstanceOf, as
+// GetArrayRegion does) before writing; ART aborts the whole service on a
+// wrong-typed handle.
 func (s *Server) SetArrayRegion(
-	_ context.Context,
+	ctx context.Context,
 	req *pb.SetArrayRegionRequest,
 ) (*pb.SetArrayRegionResponse, error) {
-	obj, err := s.requireObject(req.GetArrayHandle())
+	obj, err := s.requireObject(ctx, req.GetArrayHandle())
 	if err != nil {
 		return nil, err
 	}
@@ -357,10 +361,10 @@ func checkArrayRegionBounds(
 // Example: GetArrayRegion(ctx, &pb.GetArrayRegionRequest{ArrayHandle: h, ElementType: pb.JType_FLOAT, Length: 3})
 // reads SensorEvent.values.
 func (s *Server) GetArrayRegion(
-	_ context.Context,
+	ctx context.Context,
 	req *pb.GetArrayRegionRequest,
 ) (*pb.GetArrayRegionResponse, error) {
-	obj, err := s.requireObject(req.GetArrayHandle())
+	obj, err := s.requireObject(ctx, req.GetArrayHandle())
 	if err != nil {
 		return nil, err
 	}

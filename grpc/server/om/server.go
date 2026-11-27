@@ -40,7 +40,7 @@ func (s *FabricatedOverlayServer) NewFabricatedOverlay(ctx context.Context, req 
 }
 
 func (s *FabricatedOverlayServer) GetIdentifier(ctx context.Context, req *pb.GetIdentifierRequest) (*pb.GetIdentifierResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -63,46 +63,46 @@ func (s *FabricatedOverlayServer) GetIdentifier(ctx context.Context, req *pb.Get
 }
 
 func (s *FabricatedOverlayServer) SetNinePatchResourceValue(ctx context.Context, req *pb.SetNinePatchResourceValueRequest) (*pb.SetNinePatchResourceValueResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.FabricatedOverlay{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetNinePatchResourceValue(req.GetArg0(), s.Handles.Get(req.GetArg1()), req.GetArg2()); err != nil {
+	if err := mgr.SetNinePatchResourceValue(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetNinePatchResourceValueResponse{}, nil
 }
 
 func (s *FabricatedOverlayServer) SetResourceValue3(ctx context.Context, req *pb.SetResourceValue3Request) (*pb.SetResourceValue3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.FabricatedOverlay{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetResourceValue3(req.GetArg0(), s.Handles.Get(req.GetArg1()), req.GetArg2()); err != nil {
+	if err := mgr.SetResourceValue3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetResourceValue3Response{}, nil
 }
 
 func (s *FabricatedOverlayServer) SetResourceValue3_1(ctx context.Context, req *pb.SetResourceValue3_1Request) (*pb.SetResourceValue3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.FabricatedOverlay{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetResourceValue3_1(req.GetArg0(), s.Handles.Get(req.GetArg1()), req.GetArg2()); err != nil {
+	if err := mgr.SetResourceValue3_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetResourceValue3_1Response{}, nil
 }
 
 func (s *FabricatedOverlayServer) SetResourceValue4_2(ctx context.Context, req *pb.SetResourceValue4_2Request) (*pb.SetResourceValue4_2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -115,7 +115,7 @@ func (s *FabricatedOverlayServer) SetResourceValue4_2(ctx context.Context, req *
 }
 
 func (s *FabricatedOverlayServer) SetResourceValue4_3(ctx context.Context, req *pb.SetResourceValue4_3Request) (*pb.SetResourceValue4_3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -128,7 +128,7 @@ func (s *FabricatedOverlayServer) SetResourceValue4_3(ctx context.Context, req *
 }
 
 func (s *FabricatedOverlayServer) SetTargetOverlayable(ctx context.Context, req *pb.SetTargetOverlayableRequest) (*pb.SetTargetOverlayableResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -154,7 +154,7 @@ func (s *OverlayManagerServer) Commit(ctx context.Context, req *pb.CommitRequest
 	}
 	defer mgr.Close()
 
-	if err := mgr.Commit(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.Commit(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CommitResponse{}, nil

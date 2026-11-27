@@ -25,7 +25,7 @@ type SettingsPreferenceServiceClientServer struct {
 }
 
 func (s *SettingsPreferenceServiceClientServer) NewSettingsPreferenceServiceClient(ctx context.Context, req *pb.NewSettingsPreferenceServiceClientRequest) (*pb.NewSettingsPreferenceServiceClientResponse, error) {
-	obj, err := jnipkg.NewSettingsPreferenceServiceClient(s.Ctx.VM, s.Ctx.Obj, req.GetArg1(), s.Handles.Get(req.GetArg2()), s.Handles.Get(req.GetArg3()))
+	obj, err := jnipkg.NewSettingsPreferenceServiceClient(s.Ctx.VM, s.Ctx.Obj, req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -40,7 +40,7 @@ func (s *SettingsPreferenceServiceClientServer) NewSettingsPreferenceServiceClie
 }
 
 func (s *SettingsPreferenceServiceClientServer) Close(ctx context.Context, req *pb.CloseRequest) (*pb.CloseResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}

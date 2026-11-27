@@ -40,7 +40,7 @@ func (s *MediaRecorderServer) NewMediaRecorder(ctx context.Context, req *pb.NewM
 }
 
 func (s *MediaRecorderServer) GetActiveMicrophones(ctx context.Context, req *pb.GetActiveMicrophonesRequest) (*pb.GetActiveMicrophonesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -63,7 +63,7 @@ func (s *MediaRecorderServer) GetActiveMicrophones(ctx context.Context, req *pb.
 }
 
 func (s *MediaRecorderServer) GetActiveRecordingConfiguration(ctx context.Context, req *pb.GetActiveRecordingConfigurationRequest) (*pb.GetActiveRecordingConfigurationResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -86,7 +86,7 @@ func (s *MediaRecorderServer) GetActiveRecordingConfiguration(ctx context.Contex
 }
 
 func (s *MediaRecorderServer) GetLogSessionId(ctx context.Context, req *pb.GetLogSessionIdRequest) (*pb.GetLogSessionIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -109,7 +109,7 @@ func (s *MediaRecorderServer) GetLogSessionId(ctx context.Context, req *pb.GetLo
 }
 
 func (s *MediaRecorderServer) GetMaxAmplitude(ctx context.Context, req *pb.GetMaxAmplitudeRequest) (*pb.GetMaxAmplitudeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -123,7 +123,7 @@ func (s *MediaRecorderServer) GetMaxAmplitude(ctx context.Context, req *pb.GetMa
 }
 
 func (s *MediaRecorderServer) GetMetrics(ctx context.Context, req *pb.GetMetricsRequest) (*pb.GetMetricsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -146,7 +146,7 @@ func (s *MediaRecorderServer) GetMetrics(ctx context.Context, req *pb.GetMetrics
 }
 
 func (s *MediaRecorderServer) GetPreferredDevice(ctx context.Context, req *pb.GetPreferredDeviceRequest) (*pb.GetPreferredDeviceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -169,7 +169,7 @@ func (s *MediaRecorderServer) GetPreferredDevice(ctx context.Context, req *pb.Ge
 }
 
 func (s *MediaRecorderServer) GetRoutedDevice(ctx context.Context, req *pb.GetRoutedDeviceRequest) (*pb.GetRoutedDeviceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -192,7 +192,7 @@ func (s *MediaRecorderServer) GetRoutedDevice(ctx context.Context, req *pb.GetRo
 }
 
 func (s *MediaRecorderServer) GetRoutedDevices(ctx context.Context, req *pb.GetRoutedDevicesRequest) (*pb.GetRoutedDevicesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -215,7 +215,7 @@ func (s *MediaRecorderServer) GetRoutedDevices(ctx context.Context, req *pb.GetR
 }
 
 func (s *MediaRecorderServer) GetSurface(ctx context.Context, req *pb.GetSurfaceRequest) (*pb.GetSurfaceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -238,7 +238,7 @@ func (s *MediaRecorderServer) GetSurface(ctx context.Context, req *pb.GetSurface
 }
 
 func (s *MediaRecorderServer) IsPrivacySensitive(ctx context.Context, req *pb.IsPrivacySensitiveRequest) (*pb.IsPrivacySensitiveResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -252,7 +252,7 @@ func (s *MediaRecorderServer) IsPrivacySensitive(ctx context.Context, req *pb.Is
 }
 
 func (s *MediaRecorderServer) Pause(ctx context.Context, req *pb.PauseRequest) (*pb.PauseResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -265,7 +265,7 @@ func (s *MediaRecorderServer) Pause(ctx context.Context, req *pb.PauseRequest) (
 }
 
 func (s *MediaRecorderServer) Prepare(ctx context.Context, req *pb.PrepareRequest) (*pb.PrepareResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -278,20 +278,20 @@ func (s *MediaRecorderServer) Prepare(ctx context.Context, req *pb.PrepareReques
 }
 
 func (s *MediaRecorderServer) RegisterAudioRecordingCallback(ctx context.Context, req *pb.RegisterAudioRecordingCallbackRequest) (*pb.RegisterAudioRecordingCallbackResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MediaRecorder{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.RegisterAudioRecordingCallback(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.RegisterAudioRecordingCallback(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterAudioRecordingCallbackResponse{}, nil
 }
 
 func (s *MediaRecorderServer) Release(ctx context.Context, req *pb.ReleaseRequest) (*pb.ReleaseResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -304,20 +304,20 @@ func (s *MediaRecorderServer) Release(ctx context.Context, req *pb.ReleaseReques
 }
 
 func (s *MediaRecorderServer) RemoveOnRoutingChangedListener(ctx context.Context, req *pb.RemoveOnRoutingChangedListenerRequest) (*pb.RemoveOnRoutingChangedListenerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MediaRecorder{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.RemoveOnRoutingChangedListener(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.RemoveOnRoutingChangedListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveOnRoutingChangedListenerResponse{}, nil
 }
 
 func (s *MediaRecorderServer) Reset(ctx context.Context, req *pb.ResetRequest) (*pb.ResetResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -330,7 +330,7 @@ func (s *MediaRecorderServer) Reset(ctx context.Context, req *pb.ResetRequest) (
 }
 
 func (s *MediaRecorderServer) Resume(ctx context.Context, req *pb.ResumeRequest) (*pb.ResumeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -343,7 +343,7 @@ func (s *MediaRecorderServer) Resume(ctx context.Context, req *pb.ResumeRequest)
 }
 
 func (s *MediaRecorderServer) SetAudioChannels(ctx context.Context, req *pb.SetAudioChannelsRequest) (*pb.SetAudioChannelsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -356,7 +356,7 @@ func (s *MediaRecorderServer) SetAudioChannels(ctx context.Context, req *pb.SetA
 }
 
 func (s *MediaRecorderServer) SetAudioEncoder(ctx context.Context, req *pb.SetAudioEncoderRequest) (*pb.SetAudioEncoderResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -369,7 +369,7 @@ func (s *MediaRecorderServer) SetAudioEncoder(ctx context.Context, req *pb.SetAu
 }
 
 func (s *MediaRecorderServer) SetAudioEncodingBitRate(ctx context.Context, req *pb.SetAudioEncodingBitRateRequest) (*pb.SetAudioEncodingBitRateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -382,20 +382,20 @@ func (s *MediaRecorderServer) SetAudioEncodingBitRate(ctx context.Context, req *
 }
 
 func (s *MediaRecorderServer) SetAudioProfile(ctx context.Context, req *pb.SetAudioProfileRequest) (*pb.SetAudioProfileResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MediaRecorder{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetAudioProfile(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetAudioProfile(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetAudioProfileResponse{}, nil
 }
 
 func (s *MediaRecorderServer) SetAudioSamplingRate(ctx context.Context, req *pb.SetAudioSamplingRateRequest) (*pb.SetAudioSamplingRateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -408,7 +408,7 @@ func (s *MediaRecorderServer) SetAudioSamplingRate(ctx context.Context, req *pb.
 }
 
 func (s *MediaRecorderServer) SetAudioSource(ctx context.Context, req *pb.SetAudioSourceRequest) (*pb.SetAudioSourceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -421,20 +421,20 @@ func (s *MediaRecorderServer) SetAudioSource(ctx context.Context, req *pb.SetAud
 }
 
 func (s *MediaRecorderServer) SetCamera(ctx context.Context, req *pb.SetCameraRequest) (*pb.SetCameraResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MediaRecorder{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetCamera(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetCamera(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCameraResponse{}, nil
 }
 
 func (s *MediaRecorderServer) SetCaptureRate(ctx context.Context, req *pb.SetCaptureRateRequest) (*pb.SetCaptureRateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -447,20 +447,20 @@ func (s *MediaRecorderServer) SetCaptureRate(ctx context.Context, req *pb.SetCap
 }
 
 func (s *MediaRecorderServer) SetInputSurface(ctx context.Context, req *pb.SetInputSurfaceRequest) (*pb.SetInputSurfaceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MediaRecorder{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetInputSurface(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetInputSurface(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetInputSurfaceResponse{}, nil
 }
 
 func (s *MediaRecorderServer) SetLocation(ctx context.Context, req *pb.SetLocationRequest) (*pb.SetLocationResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -473,20 +473,20 @@ func (s *MediaRecorderServer) SetLocation(ctx context.Context, req *pb.SetLocati
 }
 
 func (s *MediaRecorderServer) SetLogSessionId(ctx context.Context, req *pb.SetLogSessionIdRequest) (*pb.SetLogSessionIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MediaRecorder{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetLogSessionId(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetLogSessionId(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetLogSessionIdResponse{}, nil
 }
 
 func (s *MediaRecorderServer) SetMaxDuration(ctx context.Context, req *pb.SetMaxDurationRequest) (*pb.SetMaxDurationResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -499,7 +499,7 @@ func (s *MediaRecorderServer) SetMaxDuration(ctx context.Context, req *pb.SetMax
 }
 
 func (s *MediaRecorderServer) SetMaxFileSize(ctx context.Context, req *pb.SetMaxFileSizeRequest) (*pb.SetMaxFileSizeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -512,59 +512,59 @@ func (s *MediaRecorderServer) SetMaxFileSize(ctx context.Context, req *pb.SetMax
 }
 
 func (s *MediaRecorderServer) SetNextOutputFile1(ctx context.Context, req *pb.SetNextOutputFile1Request) (*pb.SetNextOutputFile1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MediaRecorder{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetNextOutputFile1(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetNextOutputFile1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetNextOutputFile1Response{}, nil
 }
 
 func (s *MediaRecorderServer) SetNextOutputFile1_1(ctx context.Context, req *pb.SetNextOutputFile1_1Request) (*pb.SetNextOutputFile1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MediaRecorder{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetNextOutputFile1_1(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetNextOutputFile1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetNextOutputFile1_1Response{}, nil
 }
 
 func (s *MediaRecorderServer) SetOnErrorListener(ctx context.Context, req *pb.SetOnErrorListenerRequest) (*pb.SetOnErrorListenerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MediaRecorder{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetOnErrorListener(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetOnErrorListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetOnErrorListenerResponse{}, nil
 }
 
 func (s *MediaRecorderServer) SetOnInfoListener(ctx context.Context, req *pb.SetOnInfoListenerRequest) (*pb.SetOnInfoListenerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MediaRecorder{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetOnInfoListener(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetOnInfoListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetOnInfoListenerResponse{}, nil
 }
 
 func (s *MediaRecorderServer) SetOrientationHint(ctx context.Context, req *pb.SetOrientationHintRequest) (*pb.SetOrientationHintResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -577,33 +577,33 @@ func (s *MediaRecorderServer) SetOrientationHint(ctx context.Context, req *pb.Se
 }
 
 func (s *MediaRecorderServer) SetOutputFile1(ctx context.Context, req *pb.SetOutputFile1Request) (*pb.SetOutputFile1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MediaRecorder{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetOutputFile1(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetOutputFile1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetOutputFile1Response{}, nil
 }
 
 func (s *MediaRecorderServer) SetOutputFile1_1(ctx context.Context, req *pb.SetOutputFile1_1Request) (*pb.SetOutputFile1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MediaRecorder{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetOutputFile1_1(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetOutputFile1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetOutputFile1_1Response{}, nil
 }
 
 func (s *MediaRecorderServer) SetOutputFile1_2(ctx context.Context, req *pb.SetOutputFile1_2Request) (*pb.SetOutputFile1_2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -616,7 +616,7 @@ func (s *MediaRecorderServer) SetOutputFile1_2(ctx context.Context, req *pb.SetO
 }
 
 func (s *MediaRecorderServer) SetOutputFormat(ctx context.Context, req *pb.SetOutputFormatRequest) (*pb.SetOutputFormatResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -629,13 +629,13 @@ func (s *MediaRecorderServer) SetOutputFormat(ctx context.Context, req *pb.SetOu
 }
 
 func (s *MediaRecorderServer) SetPreferredDevice(ctx context.Context, req *pb.SetPreferredDeviceRequest) (*pb.SetPreferredDeviceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MediaRecorder{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.SetPreferredDevice(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.SetPreferredDevice(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -643,7 +643,7 @@ func (s *MediaRecorderServer) SetPreferredDevice(ctx context.Context, req *pb.Se
 }
 
 func (s *MediaRecorderServer) SetPreferredMicrophoneDirection(ctx context.Context, req *pb.SetPreferredMicrophoneDirectionRequest) (*pb.SetPreferredMicrophoneDirectionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -657,7 +657,7 @@ func (s *MediaRecorderServer) SetPreferredMicrophoneDirection(ctx context.Contex
 }
 
 func (s *MediaRecorderServer) SetPreferredMicrophoneFieldDimension(ctx context.Context, req *pb.SetPreferredMicrophoneFieldDimensionRequest) (*pb.SetPreferredMicrophoneFieldDimensionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -671,20 +671,20 @@ func (s *MediaRecorderServer) SetPreferredMicrophoneFieldDimension(ctx context.C
 }
 
 func (s *MediaRecorderServer) SetPreviewDisplay(ctx context.Context, req *pb.SetPreviewDisplayRequest) (*pb.SetPreviewDisplayResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MediaRecorder{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetPreviewDisplay(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetPreviewDisplay(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPreviewDisplayResponse{}, nil
 }
 
 func (s *MediaRecorderServer) SetPrivacySensitive(ctx context.Context, req *pb.SetPrivacySensitiveRequest) (*pb.SetPrivacySensitiveResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -697,20 +697,20 @@ func (s *MediaRecorderServer) SetPrivacySensitive(ctx context.Context, req *pb.S
 }
 
 func (s *MediaRecorderServer) SetProfile(ctx context.Context, req *pb.SetProfileRequest) (*pb.SetProfileResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MediaRecorder{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetProfile(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetProfile(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetProfileResponse{}, nil
 }
 
 func (s *MediaRecorderServer) SetVideoEncoder(ctx context.Context, req *pb.SetVideoEncoderRequest) (*pb.SetVideoEncoderResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -723,7 +723,7 @@ func (s *MediaRecorderServer) SetVideoEncoder(ctx context.Context, req *pb.SetVi
 }
 
 func (s *MediaRecorderServer) SetVideoEncodingBitRate(ctx context.Context, req *pb.SetVideoEncodingBitRateRequest) (*pb.SetVideoEncodingBitRateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -736,7 +736,7 @@ func (s *MediaRecorderServer) SetVideoEncodingBitRate(ctx context.Context, req *
 }
 
 func (s *MediaRecorderServer) SetVideoEncodingProfileLevel(ctx context.Context, req *pb.SetVideoEncodingProfileLevelRequest) (*pb.SetVideoEncodingProfileLevelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -749,7 +749,7 @@ func (s *MediaRecorderServer) SetVideoEncodingProfileLevel(ctx context.Context, 
 }
 
 func (s *MediaRecorderServer) SetVideoFrameRate(ctx context.Context, req *pb.SetVideoFrameRateRequest) (*pb.SetVideoFrameRateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -762,20 +762,20 @@ func (s *MediaRecorderServer) SetVideoFrameRate(ctx context.Context, req *pb.Set
 }
 
 func (s *MediaRecorderServer) SetVideoProfile(ctx context.Context, req *pb.SetVideoProfileRequest) (*pb.SetVideoProfileResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MediaRecorder{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetVideoProfile(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetVideoProfile(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetVideoProfileResponse{}, nil
 }
 
 func (s *MediaRecorderServer) SetVideoSize(ctx context.Context, req *pb.SetVideoSizeRequest) (*pb.SetVideoSizeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -788,7 +788,7 @@ func (s *MediaRecorderServer) SetVideoSize(ctx context.Context, req *pb.SetVideo
 }
 
 func (s *MediaRecorderServer) SetVideoSource(ctx context.Context, req *pb.SetVideoSourceRequest) (*pb.SetVideoSourceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -801,7 +801,7 @@ func (s *MediaRecorderServer) SetVideoSource(ctx context.Context, req *pb.SetVid
 }
 
 func (s *MediaRecorderServer) Start(ctx context.Context, req *pb.StartRequest) (*pb.StartResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -814,7 +814,7 @@ func (s *MediaRecorderServer) Start(ctx context.Context, req *pb.StartRequest) (
 }
 
 func (s *MediaRecorderServer) Stop(ctx context.Context, req *pb.StopRequest) (*pb.StopResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -827,20 +827,20 @@ func (s *MediaRecorderServer) Stop(ctx context.Context, req *pb.StopRequest) (*p
 }
 
 func (s *MediaRecorderServer) UnregisterAudioRecordingCallback(ctx context.Context, req *pb.UnregisterAudioRecordingCallbackRequest) (*pb.UnregisterAudioRecordingCallbackResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MediaRecorder{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.UnregisterAudioRecordingCallback(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.UnregisterAudioRecordingCallback(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterAudioRecordingCallbackResponse{}, nil
 }
 
 func (s *MediaRecorderServer) GetAudioSourceMax(ctx context.Context, req *pb.GetAudioSourceMaxRequest) (*pb.GetAudioSourceMaxResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}

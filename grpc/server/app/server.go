@@ -40,7 +40,7 @@ func (s *TabActivityServer) NewTabActivity(ctx context.Context, req *pb.NewTabAc
 }
 
 func (s *TabActivityServer) GetTabHost(ctx context.Context, req *pb.GetTabHostRequest) (*pb.GetTabHostResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -63,7 +63,7 @@ func (s *TabActivityServer) GetTabHost(ctx context.Context, req *pb.GetTabHostRe
 }
 
 func (s *TabActivityServer) GetTabWidget(ctx context.Context, req *pb.GetTabWidgetRequest) (*pb.GetTabWidgetResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -86,7 +86,7 @@ func (s *TabActivityServer) GetTabWidget(ctx context.Context, req *pb.GetTabWidg
 }
 
 func (s *TabActivityServer) OnContentChanged(ctx context.Context, req *pb.OnContentChangedRequest) (*pb.OnContentChangedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -99,7 +99,7 @@ func (s *TabActivityServer) OnContentChanged(ctx context.Context, req *pb.OnCont
 }
 
 func (s *TabActivityServer) SetDefaultTab1(ctx context.Context, req *pb.SetDefaultTab1Request) (*pb.SetDefaultTab1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -112,7 +112,7 @@ func (s *TabActivityServer) SetDefaultTab1(ctx context.Context, req *pb.SetDefau
 }
 
 func (s *TabActivityServer) SetDefaultTab1_1(ctx context.Context, req *pb.SetDefaultTab1_1Request) (*pb.SetDefaultTab1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -147,7 +147,7 @@ func (s *ProgressDialogServer) NewProgressDialog(ctx context.Context, req *pb.Ne
 }
 
 func (s *ProgressDialogServer) GetMax(ctx context.Context, req *pb.GetMaxRequest) (*pb.GetMaxResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -161,7 +161,7 @@ func (s *ProgressDialogServer) GetMax(ctx context.Context, req *pb.GetMaxRequest
 }
 
 func (s *ProgressDialogServer) GetProgress(ctx context.Context, req *pb.GetProgressRequest) (*pb.GetProgressResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -175,7 +175,7 @@ func (s *ProgressDialogServer) GetProgress(ctx context.Context, req *pb.GetProgr
 }
 
 func (s *ProgressDialogServer) GetSecondaryProgress(ctx context.Context, req *pb.GetSecondaryProgressRequest) (*pb.GetSecondaryProgressResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -189,7 +189,7 @@ func (s *ProgressDialogServer) GetSecondaryProgress(ctx context.Context, req *pb
 }
 
 func (s *ProgressDialogServer) IncrementProgressBy(ctx context.Context, req *pb.IncrementProgressByRequest) (*pb.IncrementProgressByResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -202,7 +202,7 @@ func (s *ProgressDialogServer) IncrementProgressBy(ctx context.Context, req *pb.
 }
 
 func (s *ProgressDialogServer) IncrementSecondaryProgressBy(ctx context.Context, req *pb.IncrementSecondaryProgressByRequest) (*pb.IncrementSecondaryProgressByResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -215,7 +215,7 @@ func (s *ProgressDialogServer) IncrementSecondaryProgressBy(ctx context.Context,
 }
 
 func (s *ProgressDialogServer) IsIndeterminate(ctx context.Context, req *pb.IsIndeterminateRequest) (*pb.IsIndeterminateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -229,7 +229,7 @@ func (s *ProgressDialogServer) IsIndeterminate(ctx context.Context, req *pb.IsIn
 }
 
 func (s *ProgressDialogServer) OnStart(ctx context.Context, req *pb.OnStartRequest) (*pb.OnStartResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -242,7 +242,7 @@ func (s *ProgressDialogServer) OnStart(ctx context.Context, req *pb.OnStartReque
 }
 
 func (s *ProgressDialogServer) SetIndeterminate(ctx context.Context, req *pb.SetIndeterminateRequest) (*pb.SetIndeterminateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -255,20 +255,20 @@ func (s *ProgressDialogServer) SetIndeterminate(ctx context.Context, req *pb.Set
 }
 
 func (s *ProgressDialogServer) SetIndeterminateDrawable(ctx context.Context, req *pb.SetIndeterminateDrawableRequest) (*pb.SetIndeterminateDrawableResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ProgressDialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetIndeterminateDrawable(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetIndeterminateDrawable(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetIndeterminateDrawableResponse{}, nil
 }
 
 func (s *ProgressDialogServer) SetMax(ctx context.Context, req *pb.SetMaxRequest) (*pb.SetMaxResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -281,7 +281,7 @@ func (s *ProgressDialogServer) SetMax(ctx context.Context, req *pb.SetMaxRequest
 }
 
 func (s *ProgressDialogServer) SetMessage(ctx context.Context, req *pb.SetMessageRequest) (*pb.SetMessageResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -294,7 +294,7 @@ func (s *ProgressDialogServer) SetMessage(ctx context.Context, req *pb.SetMessag
 }
 
 func (s *ProgressDialogServer) SetProgress(ctx context.Context, req *pb.SetProgressRequest) (*pb.SetProgressResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -307,20 +307,20 @@ func (s *ProgressDialogServer) SetProgress(ctx context.Context, req *pb.SetProgr
 }
 
 func (s *ProgressDialogServer) SetProgressDrawable(ctx context.Context, req *pb.SetProgressDrawableRequest) (*pb.SetProgressDrawableResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ProgressDialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetProgressDrawable(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetProgressDrawable(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetProgressDrawableResponse{}, nil
 }
 
 func (s *ProgressDialogServer) SetProgressNumberFormat(ctx context.Context, req *pb.SetProgressNumberFormatRequest) (*pb.SetProgressNumberFormatResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -333,20 +333,20 @@ func (s *ProgressDialogServer) SetProgressNumberFormat(ctx context.Context, req 
 }
 
 func (s *ProgressDialogServer) SetProgressPercentFormat(ctx context.Context, req *pb.SetProgressPercentFormatRequest) (*pb.SetProgressPercentFormatResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ProgressDialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetProgressPercentFormat(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetProgressPercentFormat(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetProgressPercentFormatResponse{}, nil
 }
 
 func (s *ProgressDialogServer) SetProgressStyle(ctx context.Context, req *pb.SetProgressStyleRequest) (*pb.SetProgressStyleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -359,7 +359,7 @@ func (s *ProgressDialogServer) SetProgressStyle(ctx context.Context, req *pb.Set
 }
 
 func (s *ProgressDialogServer) SetSecondaryProgress(ctx context.Context, req *pb.SetSecondaryProgressRequest) (*pb.SetSecondaryProgressResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -372,7 +372,7 @@ func (s *ProgressDialogServer) SetSecondaryProgress(ctx context.Context, req *pb
 }
 
 func (s *ProgressDialogServer) Show3(ctx context.Context, req *pb.Show3Request) (*pb.Show3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -395,7 +395,7 @@ func (s *ProgressDialogServer) Show3(ctx context.Context, req *pb.Show3Request) 
 }
 
 func (s *ProgressDialogServer) Show4_1(ctx context.Context, req *pb.Show4_1Request) (*pb.Show4_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -418,7 +418,7 @@ func (s *ProgressDialogServer) Show4_1(ctx context.Context, req *pb.Show4_1Reque
 }
 
 func (s *ProgressDialogServer) Show5_2(ctx context.Context, req *pb.Show5_2Request) (*pb.Show5_2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -441,13 +441,13 @@ func (s *ProgressDialogServer) Show5_2(ctx context.Context, req *pb.Show5_2Reque
 }
 
 func (s *ProgressDialogServer) Show6_3(ctx context.Context, req *pb.Show6_3Request) (*pb.Show6_3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ProgressDialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Show6_3(s.Ctx.Obj, req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), s.Handles.Get(req.GetArg5()))
+	result, err := mgr.Show6_3(s.Ctx.Obj, req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), s.Handles.Get(req.GetArg5(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -471,7 +471,7 @@ type WallpaperColorsServer struct {
 }
 
 func (s *WallpaperColorsServer) NewWallpaperColors(ctx context.Context, req *pb.NewWallpaperColorsRequest) (*pb.NewWallpaperColorsResponse, error) {
-	obj, err := jnipkg.NewWallpaperColors(s.Ctx.VM, s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()))
+	obj, err := jnipkg.NewWallpaperColors(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -486,7 +486,7 @@ func (s *WallpaperColorsServer) NewWallpaperColors(ctx context.Context, req *pb.
 }
 
 func (s *WallpaperColorsServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -500,13 +500,13 @@ func (s *WallpaperColorsServer) DescribeContents(ctx context.Context, req *pb.De
 }
 
 func (s *WallpaperColorsServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.WallpaperColors{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -514,7 +514,7 @@ func (s *WallpaperColorsServer) Equals(ctx context.Context, req *pb.EqualsReques
 }
 
 func (s *WallpaperColorsServer) GetColorHints(ctx context.Context, req *pb.GetColorHintsRequest) (*pb.GetColorHintsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -528,7 +528,7 @@ func (s *WallpaperColorsServer) GetColorHints(ctx context.Context, req *pb.GetCo
 }
 
 func (s *WallpaperColorsServer) GetPrimaryColor(ctx context.Context, req *pb.GetPrimaryColorRequest) (*pb.GetPrimaryColorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -551,7 +551,7 @@ func (s *WallpaperColorsServer) GetPrimaryColor(ctx context.Context, req *pb.Get
 }
 
 func (s *WallpaperColorsServer) GetSecondaryColor(ctx context.Context, req *pb.GetSecondaryColorRequest) (*pb.GetSecondaryColorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -574,7 +574,7 @@ func (s *WallpaperColorsServer) GetSecondaryColor(ctx context.Context, req *pb.G
 }
 
 func (s *WallpaperColorsServer) GetTertiaryColor(ctx context.Context, req *pb.GetTertiaryColorRequest) (*pb.GetTertiaryColorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -597,7 +597,7 @@ func (s *WallpaperColorsServer) GetTertiaryColor(ctx context.Context, req *pb.Ge
 }
 
 func (s *WallpaperColorsServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -611,7 +611,7 @@ func (s *WallpaperColorsServer) HashCode(ctx context.Context, req *pb.HashCodeRe
 }
 
 func (s *WallpaperColorsServer) ToString(ctx context.Context, req *pb.WallpaperColorsToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -625,26 +625,26 @@ func (s *WallpaperColorsServer) ToString(ctx context.Context, req *pb.WallpaperC
 }
 
 func (s *WallpaperColorsServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.WallpaperColors{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
 
 func (s *WallpaperColorsServer) FromBitmap(ctx context.Context, req *pb.FromBitmapRequest) (*pb.FromBitmapResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.WallpaperColors{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.FromBitmap(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.FromBitmap(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -661,13 +661,13 @@ func (s *WallpaperColorsServer) FromBitmap(ctx context.Context, req *pb.FromBitm
 }
 
 func (s *WallpaperColorsServer) FromDrawable(ctx context.Context, req *pb.FromDrawableRequest) (*pb.FromDrawableResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.WallpaperColors{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.FromDrawable(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.FromDrawable(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -706,7 +706,7 @@ func (s *LocaleConfigServer) NewLocaleConfig(ctx context.Context, req *pb.NewLoc
 }
 
 func (s *LocaleConfigServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -720,7 +720,7 @@ func (s *LocaleConfigServer) DescribeContents(ctx context.Context, req *pb.Descr
 }
 
 func (s *LocaleConfigServer) GetDefaultLocale(ctx context.Context, req *pb.GetDefaultLocaleRequest) (*pb.GetDefaultLocaleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -743,7 +743,7 @@ func (s *LocaleConfigServer) GetDefaultLocale(ctx context.Context, req *pb.GetDe
 }
 
 func (s *LocaleConfigServer) GetStatus(ctx context.Context, req *pb.GetStatusRequest) (*pb.GetStatusResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -757,7 +757,7 @@ func (s *LocaleConfigServer) GetStatus(ctx context.Context, req *pb.GetStatusReq
 }
 
 func (s *LocaleConfigServer) GetSupportedLocales(ctx context.Context, req *pb.GetSupportedLocalesRequest) (*pb.GetSupportedLocalesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -780,20 +780,20 @@ func (s *LocaleConfigServer) GetSupportedLocales(ctx context.Context, req *pb.Ge
 }
 
 func (s *LocaleConfigServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.LocaleConfig{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
 
 func (s *LocaleConfigServer) FromContextIgnoringOverride(ctx context.Context, req *pb.FromContextIgnoringOverrideRequest) (*pb.FromContextIgnoringOverrideResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -838,7 +838,7 @@ func (s *ListFragmentServer) NewListFragment(ctx context.Context, req *pb.NewLis
 }
 
 func (s *ListFragmentServer) GetListAdapter(ctx context.Context, req *pb.GetListAdapterRequest) (*pb.GetListAdapterResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -861,7 +861,7 @@ func (s *ListFragmentServer) GetListAdapter(ctx context.Context, req *pb.GetList
 }
 
 func (s *ListFragmentServer) GetListView(ctx context.Context, req *pb.GetListViewRequest) (*pb.GetListViewResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -884,7 +884,7 @@ func (s *ListFragmentServer) GetListView(ctx context.Context, req *pb.GetListVie
 }
 
 func (s *ListFragmentServer) GetSelectedItemId(ctx context.Context, req *pb.GetSelectedItemIdRequest) (*pb.GetSelectedItemIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -898,7 +898,7 @@ func (s *ListFragmentServer) GetSelectedItemId(ctx context.Context, req *pb.GetS
 }
 
 func (s *ListFragmentServer) GetSelectedItemPosition(ctx context.Context, req *pb.GetSelectedItemPositionRequest) (*pb.GetSelectedItemPositionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -912,13 +912,13 @@ func (s *ListFragmentServer) GetSelectedItemPosition(ctx context.Context, req *p
 }
 
 func (s *ListFragmentServer) OnCreateView(ctx context.Context, req *pb.OnCreateViewRequest) (*pb.OnCreateViewResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ListFragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnCreateView(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()))
+	result, err := mgr.OnCreateView(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -935,7 +935,7 @@ func (s *ListFragmentServer) OnCreateView(ctx context.Context, req *pb.OnCreateV
 }
 
 func (s *ListFragmentServer) OnDestroyView(ctx context.Context, req *pb.OnDestroyViewRequest) (*pb.OnDestroyViewResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -948,33 +948,33 @@ func (s *ListFragmentServer) OnDestroyView(ctx context.Context, req *pb.OnDestro
 }
 
 func (s *ListFragmentServer) OnListItemClick(ctx context.Context, req *pb.OnListItemClickRequest) (*pb.OnListItemClickResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ListFragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnListItemClick(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2(), req.GetArg3()); err != nil {
+	if err := mgr.OnListItemClick(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnListItemClickResponse{}, nil
 }
 
 func (s *ListFragmentServer) OnViewCreated(ctx context.Context, req *pb.OnViewCreatedRequest) (*pb.OnViewCreatedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ListFragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnViewCreated(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.OnViewCreated(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnViewCreatedResponse{}, nil
 }
 
 func (s *ListFragmentServer) SetEmptyText(ctx context.Context, req *pb.SetEmptyTextRequest) (*pb.SetEmptyTextResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -987,20 +987,20 @@ func (s *ListFragmentServer) SetEmptyText(ctx context.Context, req *pb.SetEmptyT
 }
 
 func (s *ListFragmentServer) SetListAdapter(ctx context.Context, req *pb.SetListAdapterRequest) (*pb.SetListAdapterResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ListFragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetListAdapter(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetListAdapter(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetListAdapterResponse{}, nil
 }
 
 func (s *ListFragmentServer) SetListShown(ctx context.Context, req *pb.SetListShownRequest) (*pb.SetListShownResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1013,7 +1013,7 @@ func (s *ListFragmentServer) SetListShown(ctx context.Context, req *pb.SetListSh
 }
 
 func (s *ListFragmentServer) SetListShownNoAnimation(ctx context.Context, req *pb.SetListShownNoAnimationRequest) (*pb.SetListShownNoAnimationResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1026,7 +1026,7 @@ func (s *ListFragmentServer) SetListShownNoAnimation(ctx context.Context, req *p
 }
 
 func (s *ListFragmentServer) SetSelection(ctx context.Context, req *pb.SetSelectionRequest) (*pb.SetSelectionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1108,7 +1108,7 @@ func (s *MediaRouteActionProviderServer) NewMediaRouteActionProvider(ctx context
 }
 
 func (s *MediaRouteActionProviderServer) IsVisible(ctx context.Context, req *pb.MediaRouteActionProviderIsVisibleRequest) (*pb.IsVisibleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1122,7 +1122,7 @@ func (s *MediaRouteActionProviderServer) IsVisible(ctx context.Context, req *pb.
 }
 
 func (s *MediaRouteActionProviderServer) OnCreateActionView0(ctx context.Context, req *pb.OnCreateActionView0Request) (*pb.OnCreateActionView0Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1145,13 +1145,13 @@ func (s *MediaRouteActionProviderServer) OnCreateActionView0(ctx context.Context
 }
 
 func (s *MediaRouteActionProviderServer) OnCreateActionView1_1(ctx context.Context, req *pb.OnCreateActionView1_1Request) (*pb.OnCreateActionView1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MediaRouteActionProvider{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnCreateActionView1_1(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.OnCreateActionView1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1168,7 +1168,7 @@ func (s *MediaRouteActionProviderServer) OnCreateActionView1_1(ctx context.Conte
 }
 
 func (s *MediaRouteActionProviderServer) OnPerformDefaultAction(ctx context.Context, req *pb.OnPerformDefaultActionRequest) (*pb.OnPerformDefaultActionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1182,7 +1182,7 @@ func (s *MediaRouteActionProviderServer) OnPerformDefaultAction(ctx context.Cont
 }
 
 func (s *MediaRouteActionProviderServer) OverridesItemVisibility(ctx context.Context, req *pb.OverridesItemVisibilityRequest) (*pb.OverridesItemVisibilityResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1196,20 +1196,20 @@ func (s *MediaRouteActionProviderServer) OverridesItemVisibility(ctx context.Con
 }
 
 func (s *MediaRouteActionProviderServer) SetExtendedSettingsClickListener(ctx context.Context, req *pb.SetExtendedSettingsClickListenerRequest) (*pb.SetExtendedSettingsClickListenerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MediaRouteActionProvider{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetExtendedSettingsClickListener(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetExtendedSettingsClickListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetExtendedSettingsClickListenerResponse{}, nil
 }
 
 func (s *MediaRouteActionProviderServer) SetRouteTypes(ctx context.Context, req *pb.SetRouteTypesRequest) (*pb.SetRouteTypesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1244,7 +1244,7 @@ func (s *NotificationChannelGroupServer) NewNotificationChannelGroup(ctx context
 }
 
 func (s *NotificationChannelGroupServer) Clone0(ctx context.Context, req *pb.Clone0Request) (*pb.Clone0Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1267,7 +1267,7 @@ func (s *NotificationChannelGroupServer) Clone0(ctx context.Context, req *pb.Clo
 }
 
 func (s *NotificationChannelGroupServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1281,13 +1281,13 @@ func (s *NotificationChannelGroupServer) DescribeContents(ctx context.Context, r
 }
 
 func (s *NotificationChannelGroupServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.NotificationChannelGroup{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1295,7 +1295,7 @@ func (s *NotificationChannelGroupServer) Equals(ctx context.Context, req *pb.Equ
 }
 
 func (s *NotificationChannelGroupServer) GetChannels(ctx context.Context, req *pb.GetChannelsRequest) (*pb.GetChannelsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1318,7 +1318,7 @@ func (s *NotificationChannelGroupServer) GetChannels(ctx context.Context, req *p
 }
 
 func (s *NotificationChannelGroupServer) GetDescription(ctx context.Context, req *pb.NotificationChannelGroupGetDescriptionRequest) (*pb.GetDescriptionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1332,7 +1332,7 @@ func (s *NotificationChannelGroupServer) GetDescription(ctx context.Context, req
 }
 
 func (s *NotificationChannelGroupServer) GetId(ctx context.Context, req *pb.NotificationChannelGroupGetIdRequest) (*pb.NotificationChannelGroupGetIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1346,7 +1346,7 @@ func (s *NotificationChannelGroupServer) GetId(ctx context.Context, req *pb.Noti
 }
 
 func (s *NotificationChannelGroupServer) GetName(ctx context.Context, req *pb.NotificationChannelGroupGetNameRequest) (*pb.NotificationChannelGroupGetNameResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1369,7 +1369,7 @@ func (s *NotificationChannelGroupServer) GetName(ctx context.Context, req *pb.No
 }
 
 func (s *NotificationChannelGroupServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1383,7 +1383,7 @@ func (s *NotificationChannelGroupServer) HashCode(ctx context.Context, req *pb.H
 }
 
 func (s *NotificationChannelGroupServer) IsBlocked(ctx context.Context, req *pb.IsBlockedRequest) (*pb.IsBlockedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1397,7 +1397,7 @@ func (s *NotificationChannelGroupServer) IsBlocked(ctx context.Context, req *pb.
 }
 
 func (s *NotificationChannelGroupServer) SetDescription(ctx context.Context, req *pb.SetDescriptionRequest) (*pb.SetDescriptionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1410,7 +1410,7 @@ func (s *NotificationChannelGroupServer) SetDescription(ctx context.Context, req
 }
 
 func (s *NotificationChannelGroupServer) ToString(ctx context.Context, req *pb.NotificationChannelGroupToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1424,20 +1424,20 @@ func (s *NotificationChannelGroupServer) ToString(ctx context.Context, req *pb.N
 }
 
 func (s *NotificationChannelGroupServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.NotificationChannelGroup{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
 
 func (s *NotificationChannelGroupServer) Clone0_1(ctx context.Context, req *pb.Clone0_1Request) (*pb.Clone0_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1482,7 +1482,7 @@ func (s *SyncNotedAppOpServer) NewSyncNotedAppOp(ctx context.Context, req *pb.Ne
 }
 
 func (s *SyncNotedAppOpServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1496,13 +1496,13 @@ func (s *SyncNotedAppOpServer) DescribeContents(ctx context.Context, req *pb.Des
 }
 
 func (s *SyncNotedAppOpServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SyncNotedAppOp{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1510,7 +1510,7 @@ func (s *SyncNotedAppOpServer) Equals(ctx context.Context, req *pb.EqualsRequest
 }
 
 func (s *SyncNotedAppOpServer) GetAttributionTag(ctx context.Context, req *pb.GetAttributionTagRequest) (*pb.GetAttributionTagResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1524,7 +1524,7 @@ func (s *SyncNotedAppOpServer) GetAttributionTag(ctx context.Context, req *pb.Ge
 }
 
 func (s *SyncNotedAppOpServer) GetOp(ctx context.Context, req *pb.GetOpRequest) (*pb.GetOpResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1538,7 +1538,7 @@ func (s *SyncNotedAppOpServer) GetOp(ctx context.Context, req *pb.GetOpRequest) 
 }
 
 func (s *SyncNotedAppOpServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1552,7 +1552,7 @@ func (s *SyncNotedAppOpServer) HashCode(ctx context.Context, req *pb.HashCodeReq
 }
 
 func (s *SyncNotedAppOpServer) ToString(ctx context.Context, req *pb.SyncNotedAppOpToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1566,13 +1566,13 @@ func (s *SyncNotedAppOpServer) ToString(ctx context.Context, req *pb.SyncNotedAp
 }
 
 func (s *SyncNotedAppOpServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SyncNotedAppOp{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -1586,7 +1586,7 @@ type WallpaperInfoServer struct {
 }
 
 func (s *WallpaperInfoServer) NewWallpaperInfo(ctx context.Context, req *pb.NewWallpaperInfoRequest) (*pb.NewWallpaperInfoResponse, error) {
-	obj, err := jnipkg.NewWallpaperInfo(s.Ctx.VM, s.Ctx.Obj, s.Handles.Get(req.GetArg1()))
+	obj, err := jnipkg.NewWallpaperInfo(s.Ctx.VM, s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -1601,7 +1601,7 @@ func (s *WallpaperInfoServer) NewWallpaperInfo(ctx context.Context, req *pb.NewW
 }
 
 func (s *WallpaperInfoServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1615,20 +1615,20 @@ func (s *WallpaperInfoServer) DescribeContents(ctx context.Context, req *pb.Desc
 }
 
 func (s *WallpaperInfoServer) Dump(ctx context.Context, req *pb.WallpaperInfoDumpRequest) (*pb.DumpResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.WallpaperInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.Dump(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.Dump(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DumpResponse{}, nil
 }
 
 func (s *WallpaperInfoServer) GetComponent(ctx context.Context, req *pb.GetComponentRequest) (*pb.GetComponentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1651,7 +1651,7 @@ func (s *WallpaperInfoServer) GetComponent(ctx context.Context, req *pb.GetCompo
 }
 
 func (s *WallpaperInfoServer) GetPackageName(ctx context.Context, req *pb.GetPackageNameRequest) (*pb.GetPackageNameResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1665,7 +1665,7 @@ func (s *WallpaperInfoServer) GetPackageName(ctx context.Context, req *pb.GetPac
 }
 
 func (s *WallpaperInfoServer) GetServiceInfo(ctx context.Context, req *pb.GetServiceInfoRequest) (*pb.GetServiceInfoResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1688,7 +1688,7 @@ func (s *WallpaperInfoServer) GetServiceInfo(ctx context.Context, req *pb.GetSer
 }
 
 func (s *WallpaperInfoServer) GetServiceName(ctx context.Context, req *pb.GetServiceNameRequest) (*pb.GetServiceNameResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1702,7 +1702,7 @@ func (s *WallpaperInfoServer) GetServiceName(ctx context.Context, req *pb.GetSer
 }
 
 func (s *WallpaperInfoServer) GetSettingsActivity(ctx context.Context, req *pb.GetSettingsActivityRequest) (*pb.GetSettingsActivityResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1716,7 +1716,7 @@ func (s *WallpaperInfoServer) GetSettingsActivity(ctx context.Context, req *pb.G
 }
 
 func (s *WallpaperInfoServer) GetSettingsSliceUri(ctx context.Context, req *pb.GetSettingsSliceUriRequest) (*pb.GetSettingsSliceUriResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1739,7 +1739,7 @@ func (s *WallpaperInfoServer) GetSettingsSliceUri(ctx context.Context, req *pb.G
 }
 
 func (s *WallpaperInfoServer) GetShowMetadataInPreview(ctx context.Context, req *pb.GetShowMetadataInPreviewRequest) (*pb.GetShowMetadataInPreviewResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1753,13 +1753,13 @@ func (s *WallpaperInfoServer) GetShowMetadataInPreview(ctx context.Context, req 
 }
 
 func (s *WallpaperInfoServer) LoadAuthor(ctx context.Context, req *pb.LoadAuthorRequest) (*pb.LoadAuthorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.WallpaperInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.LoadAuthor(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.LoadAuthor(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1776,13 +1776,13 @@ func (s *WallpaperInfoServer) LoadAuthor(ctx context.Context, req *pb.LoadAuthor
 }
 
 func (s *WallpaperInfoServer) LoadContextDescription(ctx context.Context, req *pb.LoadContextDescriptionRequest) (*pb.LoadContextDescriptionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.WallpaperInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.LoadContextDescription(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.LoadContextDescription(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1799,13 +1799,13 @@ func (s *WallpaperInfoServer) LoadContextDescription(ctx context.Context, req *p
 }
 
 func (s *WallpaperInfoServer) LoadContextUri(ctx context.Context, req *pb.LoadContextUriRequest) (*pb.LoadContextUriResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.WallpaperInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.LoadContextUri(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.LoadContextUri(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1822,13 +1822,13 @@ func (s *WallpaperInfoServer) LoadContextUri(ctx context.Context, req *pb.LoadCo
 }
 
 func (s *WallpaperInfoServer) LoadDescription(ctx context.Context, req *pb.LoadDescriptionRequest) (*pb.LoadDescriptionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.WallpaperInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.LoadDescription(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.LoadDescription(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1845,13 +1845,13 @@ func (s *WallpaperInfoServer) LoadDescription(ctx context.Context, req *pb.LoadD
 }
 
 func (s *WallpaperInfoServer) LoadIcon(ctx context.Context, req *pb.LoadIconRequest) (*pb.LoadIconResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.WallpaperInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.LoadIcon(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.LoadIcon(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1868,13 +1868,13 @@ func (s *WallpaperInfoServer) LoadIcon(ctx context.Context, req *pb.LoadIconRequ
 }
 
 func (s *WallpaperInfoServer) LoadLabel(ctx context.Context, req *pb.LoadLabelRequest) (*pb.LoadLabelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.WallpaperInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.LoadLabel(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.LoadLabel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1891,13 +1891,13 @@ func (s *WallpaperInfoServer) LoadLabel(ctx context.Context, req *pb.LoadLabelRe
 }
 
 func (s *WallpaperInfoServer) LoadThumbnail(ctx context.Context, req *pb.LoadThumbnailRequest) (*pb.LoadThumbnailResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.WallpaperInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.LoadThumbnail(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.LoadThumbnail(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1914,7 +1914,7 @@ func (s *WallpaperInfoServer) LoadThumbnail(ctx context.Context, req *pb.LoadThu
 }
 
 func (s *WallpaperInfoServer) ShouldUseDefaultUnfoldTransition(ctx context.Context, req *pb.ShouldUseDefaultUnfoldTransitionRequest) (*pb.ShouldUseDefaultUnfoldTransitionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1928,7 +1928,7 @@ func (s *WallpaperInfoServer) ShouldUseDefaultUnfoldTransition(ctx context.Conte
 }
 
 func (s *WallpaperInfoServer) SupportsMultipleDisplays(ctx context.Context, req *pb.SupportsMultipleDisplaysRequest) (*pb.SupportsMultipleDisplaysResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1942,7 +1942,7 @@ func (s *WallpaperInfoServer) SupportsMultipleDisplays(ctx context.Context, req 
 }
 
 func (s *WallpaperInfoServer) ToString(ctx context.Context, req *pb.WallpaperInfoToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1956,13 +1956,13 @@ func (s *WallpaperInfoServer) ToString(ctx context.Context, req *pb.WallpaperInf
 }
 
 func (s *WallpaperInfoServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.WallpaperInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -2005,7 +2005,7 @@ func (s *SearchManagerServer) GetSearchableInfo(ctx context.Context, req *pb.Get
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetSearchableInfo(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetSearchableInfo(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2051,7 +2051,7 @@ func (s *SearchManagerServer) OnCancel(ctx context.Context, req *pb.OnCancelRequ
 	}
 	defer mgr.Close()
 
-	if err := mgr.OnCancel(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.OnCancel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnCancelResponse{}, nil
@@ -2064,7 +2064,7 @@ func (s *SearchManagerServer) OnDismiss(ctx context.Context, req *pb.OnDismissRe
 	}
 	defer mgr.Close()
 
-	if err := mgr.OnDismiss(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.OnDismiss(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnDismissResponse{}, nil
@@ -2077,7 +2077,7 @@ func (s *SearchManagerServer) SetOnCancelListener(ctx context.Context, req *pb.S
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetOnCancelListener(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetOnCancelListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetOnCancelListenerResponse{}, nil
@@ -2090,7 +2090,7 @@ func (s *SearchManagerServer) SetOnDismissListener(ctx context.Context, req *pb.
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetOnDismissListener(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetOnDismissListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetOnDismissListenerResponse{}, nil
@@ -2103,7 +2103,7 @@ func (s *SearchManagerServer) StartSearch(ctx context.Context, req *pb.StartSear
 	}
 	defer mgr.Close()
 
-	if err := mgr.StartSearch(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()), s.Handles.Get(req.GetArg3()), req.GetArg4()); err != nil {
+	if err := mgr.StartSearch(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartSearchResponse{}, nil
@@ -2129,7 +2129,7 @@ func (s *SearchManagerServer) TriggerSearch(ctx context.Context, req *pb.Trigger
 	}
 	defer mgr.Close()
 
-	if err := mgr.TriggerSearch(req.GetArg0(), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.TriggerSearch(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.TriggerSearchResponse{}, nil
@@ -2158,7 +2158,7 @@ func (s *ListActivityServer) NewListActivity(ctx context.Context, req *pb.NewLis
 }
 
 func (s *ListActivityServer) GetListAdapter(ctx context.Context, req *pb.GetListAdapterRequest) (*pb.GetListAdapterResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2181,7 +2181,7 @@ func (s *ListActivityServer) GetListAdapter(ctx context.Context, req *pb.GetList
 }
 
 func (s *ListActivityServer) GetListView(ctx context.Context, req *pb.GetListViewRequest) (*pb.GetListViewResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2204,7 +2204,7 @@ func (s *ListActivityServer) GetListView(ctx context.Context, req *pb.GetListVie
 }
 
 func (s *ListActivityServer) GetSelectedItemId(ctx context.Context, req *pb.GetSelectedItemIdRequest) (*pb.GetSelectedItemIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2218,7 +2218,7 @@ func (s *ListActivityServer) GetSelectedItemId(ctx context.Context, req *pb.GetS
 }
 
 func (s *ListActivityServer) GetSelectedItemPosition(ctx context.Context, req *pb.GetSelectedItemPositionRequest) (*pb.GetSelectedItemPositionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2232,7 +2232,7 @@ func (s *ListActivityServer) GetSelectedItemPosition(ctx context.Context, req *p
 }
 
 func (s *ListActivityServer) OnContentChanged(ctx context.Context, req *pb.OnContentChangedRequest) (*pb.OnContentChangedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2245,20 +2245,20 @@ func (s *ListActivityServer) OnContentChanged(ctx context.Context, req *pb.OnCon
 }
 
 func (s *ListActivityServer) SetListAdapter(ctx context.Context, req *pb.SetListAdapterRequest) (*pb.SetListAdapterResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ListActivity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetListAdapter(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetListAdapter(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetListAdapterResponse{}, nil
 }
 
 func (s *ListActivityServer) SetSelection(ctx context.Context, req *pb.SetSelectionRequest) (*pb.SetSelectionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2293,7 +2293,7 @@ func (s *StartForegroundCalledOnStoppedServiceExceptionServer) NewStartForegroun
 }
 
 func (s *StartForegroundCalledOnStoppedServiceExceptionServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2307,13 +2307,13 @@ func (s *StartForegroundCalledOnStoppedServiceExceptionServer) DescribeContents(
 }
 
 func (s *StartForegroundCalledOnStoppedServiceExceptionServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.StartForegroundCalledOnStoppedServiceException{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -2342,7 +2342,7 @@ func (s *DialogFragmentServer) NewDialogFragment(ctx context.Context, req *pb.Ne
 }
 
 func (s *DialogFragmentServer) Dismiss(ctx context.Context, req *pb.DismissRequest) (*pb.DismissResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2355,7 +2355,7 @@ func (s *DialogFragmentServer) Dismiss(ctx context.Context, req *pb.DismissReque
 }
 
 func (s *DialogFragmentServer) DismissAllowingStateLoss(ctx context.Context, req *pb.DismissAllowingStateLossRequest) (*pb.DismissAllowingStateLossResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2368,20 +2368,20 @@ func (s *DialogFragmentServer) DismissAllowingStateLoss(ctx context.Context, req
 }
 
 func (s *DialogFragmentServer) Dump(ctx context.Context, req *pb.DialogFragmentDumpRequest) (*pb.DumpResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DialogFragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.Dump(req.GetArg0(), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()), s.Handles.Get(req.GetArg3())); err != nil {
+	if err := mgr.Dump(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DumpResponse{}, nil
 }
 
 func (s *DialogFragmentServer) GetDialog(ctx context.Context, req *pb.GetDialogRequest) (*pb.GetDialogResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2404,7 +2404,7 @@ func (s *DialogFragmentServer) GetDialog(ctx context.Context, req *pb.GetDialogR
 }
 
 func (s *DialogFragmentServer) GetShowsDialog(ctx context.Context, req *pb.GetShowsDialogRequest) (*pb.GetShowsDialogResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2418,7 +2418,7 @@ func (s *DialogFragmentServer) GetShowsDialog(ctx context.Context, req *pb.GetSh
 }
 
 func (s *DialogFragmentServer) GetTheme(ctx context.Context, req *pb.GetThemeRequest) (*pb.GetThemeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2432,7 +2432,7 @@ func (s *DialogFragmentServer) GetTheme(ctx context.Context, req *pb.GetThemeReq
 }
 
 func (s *DialogFragmentServer) IsCancelable(ctx context.Context, req *pb.IsCancelableRequest) (*pb.IsCancelableResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2446,20 +2446,20 @@ func (s *DialogFragmentServer) IsCancelable(ctx context.Context, req *pb.IsCance
 }
 
 func (s *DialogFragmentServer) OnActivityCreated(ctx context.Context, req *pb.OnActivityCreatedRequest) (*pb.OnActivityCreatedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DialogFragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnActivityCreated(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.OnActivityCreated(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnActivityCreatedResponse{}, nil
 }
 
 func (s *DialogFragmentServer) OnAttach(ctx context.Context, req *pb.OnAttachRequest) (*pb.OnAttachResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2472,39 +2472,39 @@ func (s *DialogFragmentServer) OnAttach(ctx context.Context, req *pb.OnAttachReq
 }
 
 func (s *DialogFragmentServer) OnCancel(ctx context.Context, req *pb.DialogFragmentOnCancelRequest) (*pb.OnCancelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DialogFragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnCancel(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.OnCancel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnCancelResponse{}, nil
 }
 
 func (s *DialogFragmentServer) OnCreate(ctx context.Context, req *pb.DialogFragmentOnCreateRequest) (*pb.OnCreateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DialogFragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnCreate(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.OnCreate(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnCreateResponse{}, nil
 }
 
 func (s *DialogFragmentServer) OnCreateDialog(ctx context.Context, req *pb.OnCreateDialogRequest) (*pb.OnCreateDialogResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DialogFragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnCreateDialog(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.OnCreateDialog(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2521,7 +2521,7 @@ func (s *DialogFragmentServer) OnCreateDialog(ctx context.Context, req *pb.OnCre
 }
 
 func (s *DialogFragmentServer) OnDestroyView(ctx context.Context, req *pb.OnDestroyViewRequest) (*pb.OnDestroyViewResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2534,7 +2534,7 @@ func (s *DialogFragmentServer) OnDestroyView(ctx context.Context, req *pb.OnDest
 }
 
 func (s *DialogFragmentServer) OnDetach(ctx context.Context, req *pb.OnDetachRequest) (*pb.OnDetachResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2547,26 +2547,26 @@ func (s *DialogFragmentServer) OnDetach(ctx context.Context, req *pb.OnDetachReq
 }
 
 func (s *DialogFragmentServer) OnDismiss(ctx context.Context, req *pb.DialogFragmentOnDismissRequest) (*pb.OnDismissResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DialogFragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnDismiss(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.OnDismiss(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnDismissResponse{}, nil
 }
 
 func (s *DialogFragmentServer) OnGetLayoutInflater(ctx context.Context, req *pb.OnGetLayoutInflaterRequest) (*pb.OnGetLayoutInflaterResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DialogFragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnGetLayoutInflater(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.OnGetLayoutInflater(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2583,20 +2583,20 @@ func (s *DialogFragmentServer) OnGetLayoutInflater(ctx context.Context, req *pb.
 }
 
 func (s *DialogFragmentServer) OnSaveInstanceState(ctx context.Context, req *pb.OnSaveInstanceStateRequest) (*pb.OnSaveInstanceStateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DialogFragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnSaveInstanceState(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.OnSaveInstanceState(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnSaveInstanceStateResponse{}, nil
 }
 
 func (s *DialogFragmentServer) OnStart(ctx context.Context, req *pb.OnStartRequest) (*pb.OnStartResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2609,7 +2609,7 @@ func (s *DialogFragmentServer) OnStart(ctx context.Context, req *pb.OnStartReque
 }
 
 func (s *DialogFragmentServer) OnStop(ctx context.Context, req *pb.OnStopRequest) (*pb.OnStopResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2622,7 +2622,7 @@ func (s *DialogFragmentServer) OnStop(ctx context.Context, req *pb.OnStopRequest
 }
 
 func (s *DialogFragmentServer) SetCancelable(ctx context.Context, req *pb.SetCancelableRequest) (*pb.SetCancelableResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2635,7 +2635,7 @@ func (s *DialogFragmentServer) SetCancelable(ctx context.Context, req *pb.SetCan
 }
 
 func (s *DialogFragmentServer) SetShowsDialog(ctx context.Context, req *pb.SetShowsDialogRequest) (*pb.SetShowsDialogResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2648,7 +2648,7 @@ func (s *DialogFragmentServer) SetShowsDialog(ctx context.Context, req *pb.SetSh
 }
 
 func (s *DialogFragmentServer) SetStyle(ctx context.Context, req *pb.SetStyleRequest) (*pb.SetStyleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2661,26 +2661,26 @@ func (s *DialogFragmentServer) SetStyle(ctx context.Context, req *pb.SetStyleReq
 }
 
 func (s *DialogFragmentServer) Show2(ctx context.Context, req *pb.Show2Request) (*pb.Show2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DialogFragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.Show2(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.Show2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.Show2Response{}, nil
 }
 
 func (s *DialogFragmentServer) Show2_1(ctx context.Context, req *pb.Show2_1Request) (*pb.Show2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DialogFragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Show2_1(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.Show2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2695,7 +2695,7 @@ type IntentServer struct {
 }
 
 func (s *IntentServer) NewIntent(ctx context.Context, req *pb.NewIntentRequest) (*pb.NewIntentResponse, error) {
-	obj, err := jnipkg.NewIntent(s.Ctx.VM, s.Ctx.Obj, s.Handles.Get(req.GetArg1()))
+	obj, err := jnipkg.NewIntent(s.Ctx.VM, s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -2710,7 +2710,7 @@ func (s *IntentServer) NewIntent(ctx context.Context, req *pb.NewIntentRequest) 
 }
 
 func (s *IntentServer) AddCategory(ctx context.Context, req *pb.AddCategoryRequest) (*pb.AddCategoryResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2733,7 +2733,7 @@ func (s *IntentServer) AddCategory(ctx context.Context, req *pb.AddCategoryReque
 }
 
 func (s *IntentServer) AddFlags(ctx context.Context, req *pb.AddFlagsRequest) (*pb.AddFlagsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2756,7 +2756,7 @@ func (s *IntentServer) AddFlags(ctx context.Context, req *pb.AddFlagsRequest) (*
 }
 
 func (s *IntentServer) Clone(ctx context.Context, req *pb.CloneRequest) (*pb.CloneResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2779,7 +2779,7 @@ func (s *IntentServer) Clone(ctx context.Context, req *pb.CloneRequest) (*pb.Clo
 }
 
 func (s *IntentServer) CloneFilter(ctx context.Context, req *pb.CloneFilterRequest) (*pb.CloneFilterResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2802,7 +2802,7 @@ func (s *IntentServer) CloneFilter(ctx context.Context, req *pb.CloneFilterReque
 }
 
 func (s *IntentServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2816,13 +2816,13 @@ func (s *IntentServer) DescribeContents(ctx context.Context, req *pb.DescribeCon
 }
 
 func (s *IntentServer) FillIn(ctx context.Context, req *pb.FillInRequest) (*pb.FillInResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Intent{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.FillIn(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.FillIn(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2830,13 +2830,13 @@ func (s *IntentServer) FillIn(ctx context.Context, req *pb.FillInRequest) (*pb.F
 }
 
 func (s *IntentServer) FilterEquals(ctx context.Context, req *pb.FilterEqualsRequest) (*pb.FilterEqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Intent{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.FilterEquals(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.FilterEquals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2844,7 +2844,7 @@ func (s *IntentServer) FilterEquals(ctx context.Context, req *pb.FilterEqualsReq
 }
 
 func (s *IntentServer) FilterHashCode(ctx context.Context, req *pb.FilterHashCodeRequest) (*pb.FilterHashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2858,7 +2858,7 @@ func (s *IntentServer) FilterHashCode(ctx context.Context, req *pb.FilterHashCod
 }
 
 func (s *IntentServer) GetAction(ctx context.Context, req *pb.GetActionRequest) (*pb.GetActionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2872,7 +2872,7 @@ func (s *IntentServer) GetAction(ctx context.Context, req *pb.GetActionRequest) 
 }
 
 func (s *IntentServer) GetBooleanArrayExtra(ctx context.Context, req *pb.GetBooleanArrayExtraRequest) (*pb.GetBooleanArrayExtraResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2895,7 +2895,7 @@ func (s *IntentServer) GetBooleanArrayExtra(ctx context.Context, req *pb.GetBool
 }
 
 func (s *IntentServer) GetBooleanExtra(ctx context.Context, req *pb.GetBooleanExtraRequest) (*pb.GetBooleanExtraResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2909,7 +2909,7 @@ func (s *IntentServer) GetBooleanExtra(ctx context.Context, req *pb.GetBooleanEx
 }
 
 func (s *IntentServer) GetBundleExtra(ctx context.Context, req *pb.GetBundleExtraRequest) (*pb.GetBundleExtraResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2932,7 +2932,7 @@ func (s *IntentServer) GetBundleExtra(ctx context.Context, req *pb.GetBundleExtr
 }
 
 func (s *IntentServer) GetByteArrayExtra(ctx context.Context, req *pb.GetByteArrayExtraRequest) (*pb.GetByteArrayExtraResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2955,7 +2955,7 @@ func (s *IntentServer) GetByteArrayExtra(ctx context.Context, req *pb.GetByteArr
 }
 
 func (s *IntentServer) GetByteExtra(ctx context.Context, req *pb.GetByteExtraRequest) (*pb.GetByteExtraResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2969,7 +2969,7 @@ func (s *IntentServer) GetByteExtra(ctx context.Context, req *pb.GetByteExtraReq
 }
 
 func (s *IntentServer) GetCategories(ctx context.Context, req *pb.GetCategoriesRequest) (*pb.GetCategoriesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2992,7 +2992,7 @@ func (s *IntentServer) GetCategories(ctx context.Context, req *pb.GetCategoriesR
 }
 
 func (s *IntentServer) GetCharArrayExtra(ctx context.Context, req *pb.GetCharArrayExtraRequest) (*pb.GetCharArrayExtraResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3015,7 +3015,7 @@ func (s *IntentServer) GetCharArrayExtra(ctx context.Context, req *pb.GetCharArr
 }
 
 func (s *IntentServer) GetCharExtra(ctx context.Context, req *pb.GetCharExtraRequest) (*pb.GetCharExtraResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3029,7 +3029,7 @@ func (s *IntentServer) GetCharExtra(ctx context.Context, req *pb.GetCharExtraReq
 }
 
 func (s *IntentServer) GetCharSequenceArrayExtra(ctx context.Context, req *pb.GetCharSequenceArrayExtraRequest) (*pb.GetCharSequenceArrayExtraResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3052,7 +3052,7 @@ func (s *IntentServer) GetCharSequenceArrayExtra(ctx context.Context, req *pb.Ge
 }
 
 func (s *IntentServer) GetCharSequenceArrayListExtra(ctx context.Context, req *pb.GetCharSequenceArrayListExtraRequest) (*pb.GetCharSequenceArrayListExtraResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3075,7 +3075,7 @@ func (s *IntentServer) GetCharSequenceArrayListExtra(ctx context.Context, req *p
 }
 
 func (s *IntentServer) GetCharSequenceExtra(ctx context.Context, req *pb.GetCharSequenceExtraRequest) (*pb.GetCharSequenceExtraResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3098,7 +3098,7 @@ func (s *IntentServer) GetCharSequenceExtra(ctx context.Context, req *pb.GetChar
 }
 
 func (s *IntentServer) GetClipData(ctx context.Context, req *pb.GetClipDataRequest) (*pb.GetClipDataResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3121,7 +3121,7 @@ func (s *IntentServer) GetClipData(ctx context.Context, req *pb.GetClipDataReque
 }
 
 func (s *IntentServer) GetComponent(ctx context.Context, req *pb.GetComponentRequest) (*pb.GetComponentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3144,7 +3144,7 @@ func (s *IntentServer) GetComponent(ctx context.Context, req *pb.GetComponentReq
 }
 
 func (s *IntentServer) GetData(ctx context.Context, req *pb.GetDataRequest) (*pb.GetDataResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3167,7 +3167,7 @@ func (s *IntentServer) GetData(ctx context.Context, req *pb.GetDataRequest) (*pb
 }
 
 func (s *IntentServer) GetDataString(ctx context.Context, req *pb.GetDataStringRequest) (*pb.GetDataStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3181,7 +3181,7 @@ func (s *IntentServer) GetDataString(ctx context.Context, req *pb.GetDataStringR
 }
 
 func (s *IntentServer) GetDoubleArrayExtra(ctx context.Context, req *pb.GetDoubleArrayExtraRequest) (*pb.GetDoubleArrayExtraResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3204,7 +3204,7 @@ func (s *IntentServer) GetDoubleArrayExtra(ctx context.Context, req *pb.GetDoubl
 }
 
 func (s *IntentServer) GetDoubleExtra(ctx context.Context, req *pb.GetDoubleExtraRequest) (*pb.GetDoubleExtraResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3218,7 +3218,7 @@ func (s *IntentServer) GetDoubleExtra(ctx context.Context, req *pb.GetDoubleExtr
 }
 
 func (s *IntentServer) GetExtras(ctx context.Context, req *pb.IntentGetExtrasRequest) (*pb.GetExtrasResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3241,7 +3241,7 @@ func (s *IntentServer) GetExtras(ctx context.Context, req *pb.IntentGetExtrasReq
 }
 
 func (s *IntentServer) GetFlags(ctx context.Context, req *pb.GetFlagsRequest) (*pb.GetFlagsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3255,7 +3255,7 @@ func (s *IntentServer) GetFlags(ctx context.Context, req *pb.GetFlagsRequest) (*
 }
 
 func (s *IntentServer) GetFloatArrayExtra(ctx context.Context, req *pb.GetFloatArrayExtraRequest) (*pb.GetFloatArrayExtraResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3278,7 +3278,7 @@ func (s *IntentServer) GetFloatArrayExtra(ctx context.Context, req *pb.GetFloatA
 }
 
 func (s *IntentServer) GetFloatExtra(ctx context.Context, req *pb.GetFloatExtraRequest) (*pb.GetFloatExtraResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3292,7 +3292,7 @@ func (s *IntentServer) GetFloatExtra(ctx context.Context, req *pb.GetFloatExtraR
 }
 
 func (s *IntentServer) GetIdentifier(ctx context.Context, req *pb.GetIdentifierRequest) (*pb.GetIdentifierResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3306,7 +3306,7 @@ func (s *IntentServer) GetIdentifier(ctx context.Context, req *pb.GetIdentifierR
 }
 
 func (s *IntentServer) GetIntArrayExtra(ctx context.Context, req *pb.GetIntArrayExtraRequest) (*pb.GetIntArrayExtraResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3329,7 +3329,7 @@ func (s *IntentServer) GetIntArrayExtra(ctx context.Context, req *pb.GetIntArray
 }
 
 func (s *IntentServer) GetIntExtra(ctx context.Context, req *pb.GetIntExtraRequest) (*pb.GetIntExtraResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3343,7 +3343,7 @@ func (s *IntentServer) GetIntExtra(ctx context.Context, req *pb.GetIntExtraReque
 }
 
 func (s *IntentServer) GetIntegerArrayListExtra(ctx context.Context, req *pb.GetIntegerArrayListExtraRequest) (*pb.GetIntegerArrayListExtraResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3366,7 +3366,7 @@ func (s *IntentServer) GetIntegerArrayListExtra(ctx context.Context, req *pb.Get
 }
 
 func (s *IntentServer) GetLongArrayExtra(ctx context.Context, req *pb.GetLongArrayExtraRequest) (*pb.GetLongArrayExtraResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3389,7 +3389,7 @@ func (s *IntentServer) GetLongArrayExtra(ctx context.Context, req *pb.GetLongArr
 }
 
 func (s *IntentServer) GetLongExtra(ctx context.Context, req *pb.GetLongExtraRequest) (*pb.GetLongExtraResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3403,7 +3403,7 @@ func (s *IntentServer) GetLongExtra(ctx context.Context, req *pb.GetLongExtraReq
 }
 
 func (s *IntentServer) GetPackage(ctx context.Context, req *pb.GetPackageRequest) (*pb.GetPackageResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3417,7 +3417,7 @@ func (s *IntentServer) GetPackage(ctx context.Context, req *pb.GetPackageRequest
 }
 
 func (s *IntentServer) GetParcelableArrayExtra(ctx context.Context, req *pb.GetParcelableArrayExtraRequest) (*pb.GetParcelableArrayExtraResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3440,7 +3440,7 @@ func (s *IntentServer) GetParcelableArrayExtra(ctx context.Context, req *pb.GetP
 }
 
 func (s *IntentServer) GetScheme(ctx context.Context, req *pb.GetSchemeRequest) (*pb.GetSchemeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3454,7 +3454,7 @@ func (s *IntentServer) GetScheme(ctx context.Context, req *pb.GetSchemeRequest) 
 }
 
 func (s *IntentServer) GetSelector(ctx context.Context, req *pb.GetSelectorRequest) (*pb.GetSelectorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3477,7 +3477,7 @@ func (s *IntentServer) GetSelector(ctx context.Context, req *pb.GetSelectorReque
 }
 
 func (s *IntentServer) GetSerializableExtra(ctx context.Context, req *pb.GetSerializableExtraRequest) (*pb.GetSerializableExtraResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3500,7 +3500,7 @@ func (s *IntentServer) GetSerializableExtra(ctx context.Context, req *pb.GetSeri
 }
 
 func (s *IntentServer) GetShortArrayExtra(ctx context.Context, req *pb.GetShortArrayExtraRequest) (*pb.GetShortArrayExtraResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3523,7 +3523,7 @@ func (s *IntentServer) GetShortArrayExtra(ctx context.Context, req *pb.GetShortA
 }
 
 func (s *IntentServer) GetShortExtra(ctx context.Context, req *pb.GetShortExtraRequest) (*pb.GetShortExtraResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3537,7 +3537,7 @@ func (s *IntentServer) GetShortExtra(ctx context.Context, req *pb.GetShortExtraR
 }
 
 func (s *IntentServer) GetSourceBounds(ctx context.Context, req *pb.GetSourceBoundsRequest) (*pb.GetSourceBoundsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3560,7 +3560,7 @@ func (s *IntentServer) GetSourceBounds(ctx context.Context, req *pb.GetSourceBou
 }
 
 func (s *IntentServer) GetStringArrayExtra(ctx context.Context, req *pb.GetStringArrayExtraRequest) (*pb.GetStringArrayExtraResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3583,7 +3583,7 @@ func (s *IntentServer) GetStringArrayExtra(ctx context.Context, req *pb.GetStrin
 }
 
 func (s *IntentServer) GetStringArrayListExtra(ctx context.Context, req *pb.GetStringArrayListExtraRequest) (*pb.GetStringArrayListExtraResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3606,7 +3606,7 @@ func (s *IntentServer) GetStringArrayListExtra(ctx context.Context, req *pb.GetS
 }
 
 func (s *IntentServer) GetStringExtra(ctx context.Context, req *pb.GetStringExtraRequest) (*pb.GetStringExtraResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3620,7 +3620,7 @@ func (s *IntentServer) GetStringExtra(ctx context.Context, req *pb.GetStringExtr
 }
 
 func (s *IntentServer) GetType(ctx context.Context, req *pb.GetTypeRequest) (*pb.GetTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3634,7 +3634,7 @@ func (s *IntentServer) GetType(ctx context.Context, req *pb.GetTypeRequest) (*pb
 }
 
 func (s *IntentServer) HasCategory(ctx context.Context, req *pb.HasCategoryRequest) (*pb.HasCategoryResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3648,7 +3648,7 @@ func (s *IntentServer) HasCategory(ctx context.Context, req *pb.HasCategoryReque
 }
 
 func (s *IntentServer) HasExtra(ctx context.Context, req *pb.HasExtraRequest) (*pb.HasExtraResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3662,7 +3662,7 @@ func (s *IntentServer) HasExtra(ctx context.Context, req *pb.HasExtraRequest) (*
 }
 
 func (s *IntentServer) HasFileDescriptors(ctx context.Context, req *pb.HasFileDescriptorsRequest) (*pb.HasFileDescriptorsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3676,7 +3676,7 @@ func (s *IntentServer) HasFileDescriptors(ctx context.Context, req *pb.HasFileDe
 }
 
 func (s *IntentServer) IsMismatchingFilter(ctx context.Context, req *pb.IsMismatchingFilterRequest) (*pb.IsMismatchingFilterResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3690,13 +3690,13 @@ func (s *IntentServer) IsMismatchingFilter(ctx context.Context, req *pb.IsMismat
 }
 
 func (s *IntentServer) PutExtra2(ctx context.Context, req *pb.PutExtra2Request) (*pb.PutExtra2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Intent{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.PutExtra2(req.GetArg0(), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.PutExtra2(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3713,13 +3713,13 @@ func (s *IntentServer) PutExtra2(ctx context.Context, req *pb.PutExtra2Request) 
 }
 
 func (s *IntentServer) PutExtra2_1(ctx context.Context, req *pb.PutExtra2_1Request) (*pb.PutExtra2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Intent{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.PutExtra2_1(req.GetArg0(), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.PutExtra2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3736,13 +3736,13 @@ func (s *IntentServer) PutExtra2_1(ctx context.Context, req *pb.PutExtra2_1Reque
 }
 
 func (s *IntentServer) PutExtra2_2(ctx context.Context, req *pb.PutExtra2_2Request) (*pb.PutExtra2_2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Intent{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.PutExtra2_2(req.GetArg0(), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.PutExtra2_2(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3759,7 +3759,7 @@ func (s *IntentServer) PutExtra2_2(ctx context.Context, req *pb.PutExtra2_2Reque
 }
 
 func (s *IntentServer) PutExtra2_3(ctx context.Context, req *pb.PutExtra2_3Request) (*pb.PutExtra2_3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3782,13 +3782,13 @@ func (s *IntentServer) PutExtra2_3(ctx context.Context, req *pb.PutExtra2_3Reque
 }
 
 func (s *IntentServer) PutExtra2_4(ctx context.Context, req *pb.PutExtra2_4Request) (*pb.PutExtra2_4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Intent{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.PutExtra2_4(req.GetArg0(), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.PutExtra2_4(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3805,7 +3805,7 @@ func (s *IntentServer) PutExtra2_4(ctx context.Context, req *pb.PutExtra2_4Reque
 }
 
 func (s *IntentServer) PutExtra2_5(ctx context.Context, req *pb.PutExtra2_5Request) (*pb.PutExtra2_5Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3828,13 +3828,13 @@ func (s *IntentServer) PutExtra2_5(ctx context.Context, req *pb.PutExtra2_5Reque
 }
 
 func (s *IntentServer) PutExtra2_6(ctx context.Context, req *pb.PutExtra2_6Request) (*pb.PutExtra2_6Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Intent{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.PutExtra2_6(req.GetArg0(), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.PutExtra2_6(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3851,7 +3851,7 @@ func (s *IntentServer) PutExtra2_6(ctx context.Context, req *pb.PutExtra2_6Reque
 }
 
 func (s *IntentServer) PutExtra2_7(ctx context.Context, req *pb.PutExtra2_7Request) (*pb.PutExtra2_7Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3874,13 +3874,13 @@ func (s *IntentServer) PutExtra2_7(ctx context.Context, req *pb.PutExtra2_7Reque
 }
 
 func (s *IntentServer) PutExtra2_8(ctx context.Context, req *pb.PutExtra2_8Request) (*pb.PutExtra2_8Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Intent{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.PutExtra2_8(req.GetArg0(), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.PutExtra2_8(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3897,7 +3897,7 @@ func (s *IntentServer) PutExtra2_8(ctx context.Context, req *pb.PutExtra2_8Reque
 }
 
 func (s *IntentServer) PutExtra2_9(ctx context.Context, req *pb.PutExtra2_9Request) (*pb.PutExtra2_9Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3920,13 +3920,13 @@ func (s *IntentServer) PutExtra2_9(ctx context.Context, req *pb.PutExtra2_9Reque
 }
 
 func (s *IntentServer) PutExtra2_10(ctx context.Context, req *pb.PutExtra2_10Request) (*pb.PutExtra2_10Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Intent{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.PutExtra2_10(req.GetArg0(), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.PutExtra2_10(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3943,7 +3943,7 @@ func (s *IntentServer) PutExtra2_10(ctx context.Context, req *pb.PutExtra2_10Req
 }
 
 func (s *IntentServer) PutExtra2_11(ctx context.Context, req *pb.PutExtra2_11Request) (*pb.PutExtra2_11Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -3966,13 +3966,13 @@ func (s *IntentServer) PutExtra2_11(ctx context.Context, req *pb.PutExtra2_11Req
 }
 
 func (s *IntentServer) PutExtra2_12(ctx context.Context, req *pb.PutExtra2_12Request) (*pb.PutExtra2_12Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Intent{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.PutExtra2_12(req.GetArg0(), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.PutExtra2_12(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3989,7 +3989,7 @@ func (s *IntentServer) PutExtra2_12(ctx context.Context, req *pb.PutExtra2_12Req
 }
 
 func (s *IntentServer) PutExtra2_13(ctx context.Context, req *pb.PutExtra2_13Request) (*pb.PutExtra2_13Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4012,13 +4012,13 @@ func (s *IntentServer) PutExtra2_13(ctx context.Context, req *pb.PutExtra2_13Req
 }
 
 func (s *IntentServer) PutExtra2_14(ctx context.Context, req *pb.PutExtra2_14Request) (*pb.PutExtra2_14Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Intent{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.PutExtra2_14(req.GetArg0(), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.PutExtra2_14(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -4035,13 +4035,13 @@ func (s *IntentServer) PutExtra2_14(ctx context.Context, req *pb.PutExtra2_14Req
 }
 
 func (s *IntentServer) PutExtra2_15(ctx context.Context, req *pb.PutExtra2_15Request) (*pb.PutExtra2_15Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Intent{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.PutExtra2_15(req.GetArg0(), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.PutExtra2_15(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -4058,7 +4058,7 @@ func (s *IntentServer) PutExtra2_15(ctx context.Context, req *pb.PutExtra2_15Req
 }
 
 func (s *IntentServer) PutExtra2_16(ctx context.Context, req *pb.PutExtra2_16Request) (*pb.PutExtra2_16Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4081,13 +4081,13 @@ func (s *IntentServer) PutExtra2_16(ctx context.Context, req *pb.PutExtra2_16Req
 }
 
 func (s *IntentServer) PutExtra2_17(ctx context.Context, req *pb.PutExtra2_17Request) (*pb.PutExtra2_17Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Intent{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.PutExtra2_17(req.GetArg0(), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.PutExtra2_17(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -4104,7 +4104,7 @@ func (s *IntentServer) PutExtra2_17(ctx context.Context, req *pb.PutExtra2_17Req
 }
 
 func (s *IntentServer) PutExtra2_18(ctx context.Context, req *pb.PutExtra2_18Request) (*pb.PutExtra2_18Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4127,13 +4127,13 @@ func (s *IntentServer) PutExtra2_18(ctx context.Context, req *pb.PutExtra2_18Req
 }
 
 func (s *IntentServer) PutExtra2_19(ctx context.Context, req *pb.PutExtra2_19Request) (*pb.PutExtra2_19Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Intent{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.PutExtra2_19(req.GetArg0(), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.PutExtra2_19(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -4150,7 +4150,7 @@ func (s *IntentServer) PutExtra2_19(ctx context.Context, req *pb.PutExtra2_19Req
 }
 
 func (s *IntentServer) PutExtra2_20(ctx context.Context, req *pb.PutExtra2_20Request) (*pb.PutExtra2_20Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4173,13 +4173,13 @@ func (s *IntentServer) PutExtra2_20(ctx context.Context, req *pb.PutExtra2_20Req
 }
 
 func (s *IntentServer) PutExtra2_21(ctx context.Context, req *pb.PutExtra2_21Request) (*pb.PutExtra2_21Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Intent{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.PutExtra2_21(req.GetArg0(), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.PutExtra2_21(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -4196,7 +4196,7 @@ func (s *IntentServer) PutExtra2_21(ctx context.Context, req *pb.PutExtra2_21Req
 }
 
 func (s *IntentServer) PutExtra2_22(ctx context.Context, req *pb.PutExtra2_22Request) (*pb.PutExtra2_22Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4219,13 +4219,13 @@ func (s *IntentServer) PutExtra2_22(ctx context.Context, req *pb.PutExtra2_22Req
 }
 
 func (s *IntentServer) PutExtra2_23(ctx context.Context, req *pb.PutExtra2_23Request) (*pb.PutExtra2_23Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Intent{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.PutExtra2_23(req.GetArg0(), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.PutExtra2_23(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -4242,13 +4242,13 @@ func (s *IntentServer) PutExtra2_23(ctx context.Context, req *pb.PutExtra2_23Req
 }
 
 func (s *IntentServer) PutExtras1(ctx context.Context, req *pb.PutExtras1Request) (*pb.PutExtras1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Intent{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.PutExtras1(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.PutExtras1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -4265,13 +4265,13 @@ func (s *IntentServer) PutExtras1(ctx context.Context, req *pb.PutExtras1Request
 }
 
 func (s *IntentServer) PutExtras1_1(ctx context.Context, req *pb.PutExtras1_1Request) (*pb.PutExtras1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Intent{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.PutExtras1_1(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.PutExtras1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -4288,20 +4288,20 @@ func (s *IntentServer) PutExtras1_1(ctx context.Context, req *pb.PutExtras1_1Req
 }
 
 func (s *IntentServer) ReadFromParcel(ctx context.Context, req *pb.ReadFromParcelRequest) (*pb.ReadFromParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Intent{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.ReadFromParcel(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.ReadFromParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ReadFromParcelResponse{}, nil
 }
 
 func (s *IntentServer) RemoveCategory(ctx context.Context, req *pb.RemoveCategoryRequest) (*pb.RemoveCategoryResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4314,7 +4314,7 @@ func (s *IntentServer) RemoveCategory(ctx context.Context, req *pb.RemoveCategor
 }
 
 func (s *IntentServer) RemoveExtra(ctx context.Context, req *pb.RemoveExtraRequest) (*pb.RemoveExtraResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4327,7 +4327,7 @@ func (s *IntentServer) RemoveExtra(ctx context.Context, req *pb.RemoveExtraReque
 }
 
 func (s *IntentServer) RemoveFlags(ctx context.Context, req *pb.RemoveFlagsRequest) (*pb.RemoveFlagsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4340,7 +4340,7 @@ func (s *IntentServer) RemoveFlags(ctx context.Context, req *pb.RemoveFlagsReque
 }
 
 func (s *IntentServer) RemoveLaunchSecurityProtection(ctx context.Context, req *pb.RemoveLaunchSecurityProtectionRequest) (*pb.RemoveLaunchSecurityProtectionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4353,13 +4353,13 @@ func (s *IntentServer) RemoveLaunchSecurityProtection(ctx context.Context, req *
 }
 
 func (s *IntentServer) ReplaceExtras1(ctx context.Context, req *pb.ReplaceExtras1Request) (*pb.ReplaceExtras1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Intent{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.ReplaceExtras1(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.ReplaceExtras1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -4376,13 +4376,13 @@ func (s *IntentServer) ReplaceExtras1(ctx context.Context, req *pb.ReplaceExtras
 }
 
 func (s *IntentServer) ReplaceExtras1_1(ctx context.Context, req *pb.ReplaceExtras1_1Request) (*pb.ReplaceExtras1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Intent{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.ReplaceExtras1_1(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.ReplaceExtras1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -4399,13 +4399,13 @@ func (s *IntentServer) ReplaceExtras1_1(ctx context.Context, req *pb.ReplaceExtr
 }
 
 func (s *IntentServer) ResolveActivity(ctx context.Context, req *pb.ResolveActivityRequest) (*pb.ResolveActivityResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Intent{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.ResolveActivity(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.ResolveActivity(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -4422,13 +4422,13 @@ func (s *IntentServer) ResolveActivity(ctx context.Context, req *pb.ResolveActiv
 }
 
 func (s *IntentServer) ResolveActivityInfo(ctx context.Context, req *pb.ResolveActivityInfoRequest) (*pb.ResolveActivityInfoResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Intent{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.ResolveActivityInfo(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.ResolveActivityInfo(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -4445,13 +4445,13 @@ func (s *IntentServer) ResolveActivityInfo(ctx context.Context, req *pb.ResolveA
 }
 
 func (s *IntentServer) ResolveType1(ctx context.Context, req *pb.ResolveType1Request) (*pb.ResolveType1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Intent{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.ResolveType1(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.ResolveType1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -4459,7 +4459,7 @@ func (s *IntentServer) ResolveType1(ctx context.Context, req *pb.ResolveType1Req
 }
 
 func (s *IntentServer) ResolveType1_1(ctx context.Context, req *pb.ResolveType1_1Request) (*pb.ResolveType1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4473,13 +4473,13 @@ func (s *IntentServer) ResolveType1_1(ctx context.Context, req *pb.ResolveType1_
 }
 
 func (s *IntentServer) ResolveTypeIfNeeded(ctx context.Context, req *pb.ResolveTypeIfNeededRequest) (*pb.ResolveTypeIfNeededResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Intent{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.ResolveTypeIfNeeded(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.ResolveTypeIfNeeded(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -4487,7 +4487,7 @@ func (s *IntentServer) ResolveTypeIfNeeded(ctx context.Context, req *pb.ResolveT
 }
 
 func (s *IntentServer) SetAction(ctx context.Context, req *pb.SetActionRequest) (*pb.SetActionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4510,7 +4510,7 @@ func (s *IntentServer) SetAction(ctx context.Context, req *pb.SetActionRequest) 
 }
 
 func (s *IntentServer) SetClassName2(ctx context.Context, req *pb.SetClassName2Request) (*pb.SetClassName2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4533,7 +4533,7 @@ func (s *IntentServer) SetClassName2(ctx context.Context, req *pb.SetClassName2R
 }
 
 func (s *IntentServer) SetClassName2_1(ctx context.Context, req *pb.SetClassName2_1Request) (*pb.SetClassName2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4556,26 +4556,26 @@ func (s *IntentServer) SetClassName2_1(ctx context.Context, req *pb.SetClassName
 }
 
 func (s *IntentServer) SetClipData(ctx context.Context, req *pb.SetClipDataRequest) (*pb.SetClipDataResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Intent{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetClipData(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetClipData(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetClipDataResponse{}, nil
 }
 
 func (s *IntentServer) SetComponent(ctx context.Context, req *pb.SetComponentRequest) (*pb.SetComponentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Intent{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.SetComponent(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.SetComponent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -4592,13 +4592,13 @@ func (s *IntentServer) SetComponent(ctx context.Context, req *pb.SetComponentReq
 }
 
 func (s *IntentServer) SetData(ctx context.Context, req *pb.SetDataRequest) (*pb.SetDataResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Intent{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.SetData(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.SetData(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -4615,13 +4615,13 @@ func (s *IntentServer) SetData(ctx context.Context, req *pb.SetDataRequest) (*pb
 }
 
 func (s *IntentServer) SetDataAndNormalize(ctx context.Context, req *pb.SetDataAndNormalizeRequest) (*pb.SetDataAndNormalizeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Intent{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.SetDataAndNormalize(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.SetDataAndNormalize(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -4638,13 +4638,13 @@ func (s *IntentServer) SetDataAndNormalize(ctx context.Context, req *pb.SetDataA
 }
 
 func (s *IntentServer) SetDataAndType(ctx context.Context, req *pb.SetDataAndTypeRequest) (*pb.SetDataAndTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Intent{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.SetDataAndType(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.SetDataAndType(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -4661,13 +4661,13 @@ func (s *IntentServer) SetDataAndType(ctx context.Context, req *pb.SetDataAndTyp
 }
 
 func (s *IntentServer) SetDataAndTypeAndNormalize(ctx context.Context, req *pb.SetDataAndTypeAndNormalizeRequest) (*pb.SetDataAndTypeAndNormalizeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Intent{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.SetDataAndTypeAndNormalize(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.SetDataAndTypeAndNormalize(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -4684,20 +4684,20 @@ func (s *IntentServer) SetDataAndTypeAndNormalize(ctx context.Context, req *pb.S
 }
 
 func (s *IntentServer) SetExtrasClassLoader(ctx context.Context, req *pb.SetExtrasClassLoaderRequest) (*pb.SetExtrasClassLoaderResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Intent{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetExtrasClassLoader(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetExtrasClassLoader(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetExtrasClassLoaderResponse{}, nil
 }
 
 func (s *IntentServer) SetFlags(ctx context.Context, req *pb.SetFlagsRequest) (*pb.SetFlagsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4720,7 +4720,7 @@ func (s *IntentServer) SetFlags(ctx context.Context, req *pb.SetFlagsRequest) (*
 }
 
 func (s *IntentServer) SetIdentifier(ctx context.Context, req *pb.SetIdentifierRequest) (*pb.SetIdentifierResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4743,7 +4743,7 @@ func (s *IntentServer) SetIdentifier(ctx context.Context, req *pb.SetIdentifierR
 }
 
 func (s *IntentServer) SetPackage(ctx context.Context, req *pb.SetPackageRequest) (*pb.SetPackageResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4766,33 +4766,33 @@ func (s *IntentServer) SetPackage(ctx context.Context, req *pb.SetPackageRequest
 }
 
 func (s *IntentServer) SetSelector(ctx context.Context, req *pb.SetSelectorRequest) (*pb.SetSelectorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Intent{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetSelector(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetSelector(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetSelectorResponse{}, nil
 }
 
 func (s *IntentServer) SetSourceBounds(ctx context.Context, req *pb.SetSourceBoundsRequest) (*pb.SetSourceBoundsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Intent{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetSourceBounds(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetSourceBounds(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetSourceBoundsResponse{}, nil
 }
 
 func (s *IntentServer) SetType(ctx context.Context, req *pb.SetTypeRequest) (*pb.SetTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4815,7 +4815,7 @@ func (s *IntentServer) SetType(ctx context.Context, req *pb.SetTypeRequest) (*pb
 }
 
 func (s *IntentServer) SetTypeAndNormalize(ctx context.Context, req *pb.SetTypeAndNormalizeRequest) (*pb.SetTypeAndNormalizeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4838,7 +4838,7 @@ func (s *IntentServer) SetTypeAndNormalize(ctx context.Context, req *pb.SetTypeA
 }
 
 func (s *IntentServer) ToString(ctx context.Context, req *pb.IntentToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4852,7 +4852,7 @@ func (s *IntentServer) ToString(ctx context.Context, req *pb.IntentToStringReque
 }
 
 func (s *IntentServer) ToUri(ctx context.Context, req *pb.ToUriRequest) (*pb.ToUriResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4866,26 +4866,26 @@ func (s *IntentServer) ToUri(ctx context.Context, req *pb.ToUriRequest) (*pb.ToU
 }
 
 func (s *IntentServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Intent{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
 
 func (s *IntentServer) CreateChooser2(ctx context.Context, req *pb.CreateChooser2Request) (*pb.CreateChooser2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Intent{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.CreateChooser2(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.CreateChooser2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -4902,13 +4902,13 @@ func (s *IntentServer) CreateChooser2(ctx context.Context, req *pb.CreateChooser
 }
 
 func (s *IntentServer) CreateChooser3_1(ctx context.Context, req *pb.CreateChooser3_1Request) (*pb.CreateChooser3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Intent{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.CreateChooser3_1(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()))
+	result, err := mgr.CreateChooser3_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -4925,7 +4925,7 @@ func (s *IntentServer) CreateChooser3_1(ctx context.Context, req *pb.CreateChoos
 }
 
 func (s *IntentServer) GetIntent(ctx context.Context, req *pb.GetIntentRequest) (*pb.GetIntentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4948,7 +4948,7 @@ func (s *IntentServer) GetIntent(ctx context.Context, req *pb.GetIntentRequest) 
 }
 
 func (s *IntentServer) GetIntentOld(ctx context.Context, req *pb.GetIntentOldRequest) (*pb.GetIntentOldResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4971,13 +4971,13 @@ func (s *IntentServer) GetIntentOld(ctx context.Context, req *pb.GetIntentOldReq
 }
 
 func (s *IntentServer) MakeMainActivity(ctx context.Context, req *pb.MakeMainActivityRequest) (*pb.MakeMainActivityResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Intent{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.MakeMainActivity(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.MakeMainActivity(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -4994,7 +4994,7 @@ func (s *IntentServer) MakeMainActivity(ctx context.Context, req *pb.MakeMainAct
 }
 
 func (s *IntentServer) MakeMainSelectorActivity(ctx context.Context, req *pb.MakeMainSelectorActivityRequest) (*pb.MakeMainSelectorActivityResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5017,13 +5017,13 @@ func (s *IntentServer) MakeMainSelectorActivity(ctx context.Context, req *pb.Mak
 }
 
 func (s *IntentServer) MakeRestartActivityTask(ctx context.Context, req *pb.MakeRestartActivityTaskRequest) (*pb.MakeRestartActivityTaskResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Intent{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.MakeRestartActivityTask(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.MakeRestartActivityTask(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -5040,7 +5040,7 @@ func (s *IntentServer) MakeRestartActivityTask(ctx context.Context, req *pb.Make
 }
 
 func (s *IntentServer) NormalizeMimeType(ctx context.Context, req *pb.NormalizeMimeTypeRequest) (*pb.NormalizeMimeTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5054,13 +5054,13 @@ func (s *IntentServer) NormalizeMimeType(ctx context.Context, req *pb.NormalizeM
 }
 
 func (s *IntentServer) ParseIntent(ctx context.Context, req *pb.ParseIntentRequest) (*pb.ParseIntentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Intent{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.ParseIntent(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()))
+	result, err := mgr.ParseIntent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -5077,7 +5077,7 @@ func (s *IntentServer) ParseIntent(ctx context.Context, req *pb.ParseIntentReque
 }
 
 func (s *IntentServer) ParseUri(ctx context.Context, req *pb.ParseUriRequest) (*pb.ParseUriResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5205,7 +5205,7 @@ func (s *LocaleManagerServer) SetApplicationLocales(ctx context.Context, req *pb
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetApplicationLocales(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetApplicationLocales(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetApplicationLocalesResponse{}, nil
@@ -5218,7 +5218,7 @@ func (s *LocaleManagerServer) SetOverrideLocaleConfig(ctx context.Context, req *
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetOverrideLocaleConfig(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetOverrideLocaleConfig(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetOverrideLocaleConfigResponse{}, nil
@@ -5277,7 +5277,7 @@ func (s *WallpaperManagerServer) ClearWallpaperOffsets(ctx context.Context, req 
 	}
 	defer mgr.Close()
 
-	if err := mgr.ClearWallpaperOffsets(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.ClearWallpaperOffsets(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ClearWallpaperOffsetsResponse{}, nil
@@ -5395,7 +5395,7 @@ func (s *WallpaperManagerServer) GetCropAndSetWallpaperIntent(ctx context.Contex
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetCropAndSetWallpaperIntent(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetCropAndSetWallpaperIntent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -5778,7 +5778,7 @@ func (s *WallpaperManagerServer) RemoveOnColorsChangedListener(ctx context.Conte
 	}
 	defer mgr.Close()
 
-	if err := mgr.RemoveOnColorsChangedListener(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.RemoveOnColorsChangedListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveOnColorsChangedListenerResponse{}, nil
@@ -5791,7 +5791,7 @@ func (s *WallpaperManagerServer) SendWallpaperCommand(ctx context.Context, req *
 	}
 	defer mgr.Close()
 
-	if err := mgr.SendWallpaperCommand(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), s.Handles.Get(req.GetArg5())); err != nil {
+	if err := mgr.SendWallpaperCommand(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), s.Handles.Get(req.GetArg5(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SendWallpaperCommandResponse{}, nil
@@ -5804,7 +5804,7 @@ func (s *WallpaperManagerServer) SetBitmap1(ctx context.Context, req *pb.SetBitm
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetBitmap1(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetBitmap1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetBitmap1Response{}, nil
@@ -5817,7 +5817,7 @@ func (s *WallpaperManagerServer) SetBitmap3_1(ctx context.Context, req *pb.SetBi
 	}
 	defer mgr.Close()
 
-	result, err := mgr.SetBitmap3_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2())
+	result, err := mgr.SetBitmap3_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -5831,7 +5831,7 @@ func (s *WallpaperManagerServer) SetBitmap4_2(ctx context.Context, req *pb.SetBi
 	}
 	defer mgr.Close()
 
-	result, err := mgr.SetBitmap4_2(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2(), req.GetArg3())
+	result, err := mgr.SetBitmap4_2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), req.GetArg3())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -5845,7 +5845,7 @@ func (s *WallpaperManagerServer) SetDisplayPadding(ctx context.Context, req *pb.
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetDisplayPadding(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetDisplayPadding(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetDisplayPaddingResponse{}, nil
@@ -5885,7 +5885,7 @@ func (s *WallpaperManagerServer) SetStream1(ctx context.Context, req *pb.SetStre
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetStream1(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetStream1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetStream1Response{}, nil
@@ -5898,7 +5898,7 @@ func (s *WallpaperManagerServer) SetStream3_1(ctx context.Context, req *pb.SetSt
 	}
 	defer mgr.Close()
 
-	result, err := mgr.SetStream3_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2())
+	result, err := mgr.SetStream3_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -5912,7 +5912,7 @@ func (s *WallpaperManagerServer) SetStream4_2(ctx context.Context, req *pb.SetSt
 	}
 	defer mgr.Close()
 
-	result, err := mgr.SetStream4_2(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2(), req.GetArg3())
+	result, err := mgr.SetStream4_2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), req.GetArg3())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -5939,7 +5939,7 @@ func (s *WallpaperManagerServer) SetWallpaperOffsets(ctx context.Context, req *p
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetWallpaperOffsets(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2()); err != nil {
+	if err := mgr.SetWallpaperOffsets(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetWallpaperOffsetsResponse{}, nil
@@ -6004,7 +6004,7 @@ func (s *ExpandableListActivityServer) NewExpandableListActivity(ctx context.Con
 }
 
 func (s *ExpandableListActivityServer) GetExpandableListAdapter(ctx context.Context, req *pb.GetExpandableListAdapterRequest) (*pb.GetExpandableListAdapterResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6027,7 +6027,7 @@ func (s *ExpandableListActivityServer) GetExpandableListAdapter(ctx context.Cont
 }
 
 func (s *ExpandableListActivityServer) GetExpandableListView(ctx context.Context, req *pb.GetExpandableListViewRequest) (*pb.GetExpandableListViewResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6050,7 +6050,7 @@ func (s *ExpandableListActivityServer) GetExpandableListView(ctx context.Context
 }
 
 func (s *ExpandableListActivityServer) GetSelectedId(ctx context.Context, req *pb.GetSelectedIdRequest) (*pb.GetSelectedIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6064,7 +6064,7 @@ func (s *ExpandableListActivityServer) GetSelectedId(ctx context.Context, req *p
 }
 
 func (s *ExpandableListActivityServer) GetSelectedPosition(ctx context.Context, req *pb.GetSelectedPositionRequest) (*pb.GetSelectedPositionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6078,13 +6078,13 @@ func (s *ExpandableListActivityServer) GetSelectedPosition(ctx context.Context, 
 }
 
 func (s *ExpandableListActivityServer) OnChildClick(ctx context.Context, req *pb.OnChildClickRequest) (*pb.OnChildClickResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ExpandableListActivity{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnChildClick(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2(), req.GetArg3(), req.GetArg4())
+	result, err := mgr.OnChildClick(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), req.GetArg3(), req.GetArg4())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -6092,7 +6092,7 @@ func (s *ExpandableListActivityServer) OnChildClick(ctx context.Context, req *pb
 }
 
 func (s *ExpandableListActivityServer) OnContentChanged(ctx context.Context, req *pb.OnContentChangedRequest) (*pb.OnContentChangedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6105,20 +6105,20 @@ func (s *ExpandableListActivityServer) OnContentChanged(ctx context.Context, req
 }
 
 func (s *ExpandableListActivityServer) OnCreateContextMenu(ctx context.Context, req *pb.OnCreateContextMenuRequest) (*pb.OnCreateContextMenuResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ExpandableListActivity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnCreateContextMenu(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.OnCreateContextMenu(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnCreateContextMenuResponse{}, nil
 }
 
 func (s *ExpandableListActivityServer) OnGroupCollapse(ctx context.Context, req *pb.OnGroupCollapseRequest) (*pb.OnGroupCollapseResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6131,7 +6131,7 @@ func (s *ExpandableListActivityServer) OnGroupCollapse(ctx context.Context, req 
 }
 
 func (s *ExpandableListActivityServer) OnGroupExpand(ctx context.Context, req *pb.OnGroupExpandRequest) (*pb.OnGroupExpandResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6144,20 +6144,20 @@ func (s *ExpandableListActivityServer) OnGroupExpand(ctx context.Context, req *p
 }
 
 func (s *ExpandableListActivityServer) SetListAdapter(ctx context.Context, req *pb.SetListAdapterRequest) (*pb.SetListAdapterResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ExpandableListActivity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetListAdapter(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetListAdapter(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetListAdapterResponse{}, nil
 }
 
 func (s *ExpandableListActivityServer) SetSelectedChild(ctx context.Context, req *pb.SetSelectedChildRequest) (*pb.SetSelectedChildResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6171,7 +6171,7 @@ func (s *ExpandableListActivityServer) SetSelectedChild(ctx context.Context, req
 }
 
 func (s *ExpandableListActivityServer) SetSelectedGroup(ctx context.Context, req *pb.SetSelectedGroupRequest) (*pb.SetSelectedGroupResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6197,7 +6197,7 @@ func (s *StatusBarManagerServer) CanLaunchCaptureContentActivityForNote(ctx cont
 	}
 	defer mgr.Close()
 
-	result, err := mgr.CanLaunchCaptureContentActivityForNote(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.CanLaunchCaptureContentActivityForNote(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -6227,13 +6227,13 @@ func (s *ComponentFactoryServer) NewComponentFactory(ctx context.Context, req *p
 }
 
 func (s *ComponentFactoryServer) InstantiateActivity(ctx context.Context, req *pb.InstantiateActivityRequest) (*pb.InstantiateActivityResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ComponentFactory{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.InstantiateActivity(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()))
+	result, err := mgr.InstantiateActivity(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -6250,13 +6250,13 @@ func (s *ComponentFactoryServer) InstantiateActivity(ctx context.Context, req *p
 }
 
 func (s *ComponentFactoryServer) InstantiateApplication(ctx context.Context, req *pb.InstantiateApplicationRequest) (*pb.InstantiateApplicationResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ComponentFactory{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.InstantiateApplication(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.InstantiateApplication(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -6273,13 +6273,13 @@ func (s *ComponentFactoryServer) InstantiateApplication(ctx context.Context, req
 }
 
 func (s *ComponentFactoryServer) InstantiateClassLoader(ctx context.Context, req *pb.InstantiateClassLoaderRequest) (*pb.InstantiateClassLoaderResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ComponentFactory{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.InstantiateClassLoader(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.InstantiateClassLoader(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -6296,13 +6296,13 @@ func (s *ComponentFactoryServer) InstantiateClassLoader(ctx context.Context, req
 }
 
 func (s *ComponentFactoryServer) InstantiateProvider(ctx context.Context, req *pb.InstantiateProviderRequest) (*pb.InstantiateProviderResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ComponentFactory{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.InstantiateProvider(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.InstantiateProvider(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -6319,13 +6319,13 @@ func (s *ComponentFactoryServer) InstantiateProvider(ctx context.Context, req *p
 }
 
 func (s *ComponentFactoryServer) InstantiateReceiver(ctx context.Context, req *pb.InstantiateReceiverRequest) (*pb.InstantiateReceiverResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ComponentFactory{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.InstantiateReceiver(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()))
+	result, err := mgr.InstantiateReceiver(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -6342,13 +6342,13 @@ func (s *ComponentFactoryServer) InstantiateReceiver(ctx context.Context, req *p
 }
 
 func (s *ComponentFactoryServer) InstantiateService(ctx context.Context, req *pb.InstantiateServiceRequest) (*pb.InstantiateServiceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ComponentFactory{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.InstantiateService(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()))
+	result, err := mgr.InstantiateService(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -6387,7 +6387,7 @@ func (s *FragmentBreadCrumbsServer) NewFragmentBreadCrumbs(ctx context.Context, 
 }
 
 func (s *FragmentBreadCrumbsServer) OnBackStackChanged(ctx context.Context, req *pb.FragmentBreadCrumbsOnBackStackChangedRequest) (*pb.OnBackStackChangedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6400,20 +6400,20 @@ func (s *FragmentBreadCrumbsServer) OnBackStackChanged(ctx context.Context, req 
 }
 
 func (s *FragmentBreadCrumbsServer) SetActivity(ctx context.Context, req *pb.SetActivityRequest) (*pb.SetActivityResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.FragmentBreadCrumbs{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetActivity(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetActivity(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetActivityResponse{}, nil
 }
 
 func (s *FragmentBreadCrumbsServer) SetMaxVisible(ctx context.Context, req *pb.SetMaxVisibleRequest) (*pb.SetMaxVisibleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6426,33 +6426,33 @@ func (s *FragmentBreadCrumbsServer) SetMaxVisible(ctx context.Context, req *pb.S
 }
 
 func (s *FragmentBreadCrumbsServer) SetOnBreadCrumbClickListener(ctx context.Context, req *pb.SetOnBreadCrumbClickListenerRequest) (*pb.SetOnBreadCrumbClickListenerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.FragmentBreadCrumbs{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetOnBreadCrumbClickListener(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetOnBreadCrumbClickListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetOnBreadCrumbClickListenerResponse{}, nil
 }
 
 func (s *FragmentBreadCrumbsServer) SetParentTitle(ctx context.Context, req *pb.SetParentTitleRequest) (*pb.SetParentTitleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.FragmentBreadCrumbs{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetParentTitle(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.SetParentTitle(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetParentTitleResponse{}, nil
 }
 
 func (s *FragmentBreadCrumbsServer) SetTitle(ctx context.Context, req *pb.SetTitleRequest) (*pb.SetTitleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6472,7 +6472,7 @@ type RemoteActionServer struct {
 }
 
 func (s *RemoteActionServer) NewRemoteAction(ctx context.Context, req *pb.NewRemoteActionRequest) (*pb.NewRemoteActionResponse, error) {
-	obj, err := jnipkg.NewRemoteAction(s.Ctx.VM, s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3()))
+	obj, err := jnipkg.NewRemoteAction(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -6487,7 +6487,7 @@ func (s *RemoteActionServer) NewRemoteAction(ctx context.Context, req *pb.NewRem
 }
 
 func (s *RemoteActionServer) Clone0(ctx context.Context, req *pb.Clone0Request) (*pb.Clone0Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6510,7 +6510,7 @@ func (s *RemoteActionServer) Clone0(ctx context.Context, req *pb.Clone0Request) 
 }
 
 func (s *RemoteActionServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6524,26 +6524,26 @@ func (s *RemoteActionServer) DescribeContents(ctx context.Context, req *pb.Descr
 }
 
 func (s *RemoteActionServer) Dump(ctx context.Context, req *pb.RemoteActionDumpRequest) (*pb.DumpResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.RemoteAction{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.Dump(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.Dump(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DumpResponse{}, nil
 }
 
 func (s *RemoteActionServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.RemoteAction{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -6551,7 +6551,7 @@ func (s *RemoteActionServer) Equals(ctx context.Context, req *pb.EqualsRequest) 
 }
 
 func (s *RemoteActionServer) GetActionIntent(ctx context.Context, req *pb.GetActionIntentRequest) (*pb.GetActionIntentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6574,7 +6574,7 @@ func (s *RemoteActionServer) GetActionIntent(ctx context.Context, req *pb.GetAct
 }
 
 func (s *RemoteActionServer) GetContentDescription(ctx context.Context, req *pb.RemoteActionGetContentDescriptionRequest) (*pb.GetContentDescriptionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6597,7 +6597,7 @@ func (s *RemoteActionServer) GetContentDescription(ctx context.Context, req *pb.
 }
 
 func (s *RemoteActionServer) GetIcon(ctx context.Context, req *pb.RemoteActionGetIconRequest) (*pb.GetIconResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6620,7 +6620,7 @@ func (s *RemoteActionServer) GetIcon(ctx context.Context, req *pb.RemoteActionGe
 }
 
 func (s *RemoteActionServer) GetTitle(ctx context.Context, req *pb.RemoteActionGetTitleRequest) (*pb.GetTitleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6643,7 +6643,7 @@ func (s *RemoteActionServer) GetTitle(ctx context.Context, req *pb.RemoteActionG
 }
 
 func (s *RemoteActionServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6657,7 +6657,7 @@ func (s *RemoteActionServer) HashCode(ctx context.Context, req *pb.HashCodeReque
 }
 
 func (s *RemoteActionServer) IsEnabled(ctx context.Context, req *pb.IsEnabledRequest) (*pb.IsEnabledResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6671,7 +6671,7 @@ func (s *RemoteActionServer) IsEnabled(ctx context.Context, req *pb.IsEnabledReq
 }
 
 func (s *RemoteActionServer) SetEnabled(ctx context.Context, req *pb.SetEnabledRequest) (*pb.SetEnabledResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6684,7 +6684,7 @@ func (s *RemoteActionServer) SetEnabled(ctx context.Context, req *pb.SetEnabledR
 }
 
 func (s *RemoteActionServer) SetShouldShowIcon(ctx context.Context, req *pb.SetShouldShowIconRequest) (*pb.SetShouldShowIconResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6697,7 +6697,7 @@ func (s *RemoteActionServer) SetShouldShowIcon(ctx context.Context, req *pb.SetS
 }
 
 func (s *RemoteActionServer) ShouldShowIcon(ctx context.Context, req *pb.ShouldShowIconRequest) (*pb.ShouldShowIconResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6711,20 +6711,20 @@ func (s *RemoteActionServer) ShouldShowIcon(ctx context.Context, req *pb.ShouldS
 }
 
 func (s *RemoteActionServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.RemoteAction{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
 
 func (s *RemoteActionServer) Clone0_1(ctx context.Context, req *pb.Clone0_1Request) (*pb.Clone0_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6769,7 +6769,7 @@ func (s *ActivityGroupServer) NewActivityGroup(ctx context.Context, req *pb.NewA
 }
 
 func (s *ActivityGroupServer) GetCurrentActivity(ctx context.Context, req *pb.GetCurrentActivityRequest) (*pb.GetCurrentActivityResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6792,7 +6792,7 @@ func (s *ActivityGroupServer) GetCurrentActivity(ctx context.Context, req *pb.Ge
 }
 
 func (s *ActivityGroupServer) GetLocalActivityManager(ctx context.Context, req *pb.GetLocalActivityManagerRequest) (*pb.GetLocalActivityManagerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6837,7 +6837,7 @@ func (s *InvalidForegroundServiceTypeExceptionServer) NewInvalidForegroundServic
 }
 
 func (s *InvalidForegroundServiceTypeExceptionServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -6851,13 +6851,13 @@ func (s *InvalidForegroundServiceTypeExceptionServer) DescribeContents(ctx conte
 }
 
 func (s *InvalidForegroundServiceTypeExceptionServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.InvalidForegroundServiceTypeException{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -6891,7 +6891,7 @@ func (s *GameManagerServer) SetGameState(ctx context.Context, req *pb.SetGameSta
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetGameState(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetGameState(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetGameStateResponse{}, nil
@@ -6920,13 +6920,13 @@ func (s *InstrumentationServer) NewInstrumentation(ctx context.Context, req *pb.
 }
 
 func (s *InstrumentationServer) AcquireLooperManager(ctx context.Context, req *pb.AcquireLooperManagerRequest) (*pb.AcquireLooperManagerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Instrumentation{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.AcquireLooperManager(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.AcquireLooperManager(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -6943,26 +6943,26 @@ func (s *InstrumentationServer) AcquireLooperManager(ctx context.Context, req *p
 }
 
 func (s *InstrumentationServer) AddMonitor1(ctx context.Context, req *pb.AddMonitor1Request) (*pb.AddMonitor1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Instrumentation{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.AddMonitor1(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.AddMonitor1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddMonitor1Response{}, nil
 }
 
 func (s *InstrumentationServer) AddMonitor3_1(ctx context.Context, req *pb.AddMonitor3_1Request) (*pb.AddMonitor3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Instrumentation{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.AddMonitor3_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2())
+	result, err := mgr.AddMonitor3_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -6979,13 +6979,13 @@ func (s *InstrumentationServer) AddMonitor3_1(ctx context.Context, req *pb.AddMo
 }
 
 func (s *InstrumentationServer) AddMonitor3_2(ctx context.Context, req *pb.AddMonitor3_2Request) (*pb.AddMonitor3_2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Instrumentation{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.AddMonitor3_2(req.GetArg0(), s.Handles.Get(req.GetArg1()), req.GetArg2())
+	result, err := mgr.AddMonitor3_2(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -7002,273 +7002,273 @@ func (s *InstrumentationServer) AddMonitor3_2(ctx context.Context, req *pb.AddMo
 }
 
 func (s *InstrumentationServer) AddResults(ctx context.Context, req *pb.AddResultsRequest) (*pb.AddResultsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Instrumentation{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.AddResults(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.AddResults(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddResultsResponse{}, nil
 }
 
 func (s *InstrumentationServer) CallActivityOnCreate2(ctx context.Context, req *pb.CallActivityOnCreate2Request) (*pb.CallActivityOnCreate2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Instrumentation{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.CallActivityOnCreate2(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.CallActivityOnCreate2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CallActivityOnCreate2Response{}, nil
 }
 
 func (s *InstrumentationServer) CallActivityOnCreate3_1(ctx context.Context, req *pb.CallActivityOnCreate3_1Request) (*pb.CallActivityOnCreate3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Instrumentation{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.CallActivityOnCreate3_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.CallActivityOnCreate3_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CallActivityOnCreate3_1Response{}, nil
 }
 
 func (s *InstrumentationServer) CallActivityOnDestroy(ctx context.Context, req *pb.CallActivityOnDestroyRequest) (*pb.CallActivityOnDestroyResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Instrumentation{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.CallActivityOnDestroy(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.CallActivityOnDestroy(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CallActivityOnDestroyResponse{}, nil
 }
 
 func (s *InstrumentationServer) CallActivityOnNewIntent2(ctx context.Context, req *pb.CallActivityOnNewIntent2Request) (*pb.CallActivityOnNewIntent2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Instrumentation{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.CallActivityOnNewIntent2(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.CallActivityOnNewIntent2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CallActivityOnNewIntent2Response{}, nil
 }
 
 func (s *InstrumentationServer) CallActivityOnNewIntent3_1(ctx context.Context, req *pb.CallActivityOnNewIntent3_1Request) (*pb.CallActivityOnNewIntent3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Instrumentation{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.CallActivityOnNewIntent3_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.CallActivityOnNewIntent3_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CallActivityOnNewIntent3_1Response{}, nil
 }
 
 func (s *InstrumentationServer) CallActivityOnPause(ctx context.Context, req *pb.CallActivityOnPauseRequest) (*pb.CallActivityOnPauseResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Instrumentation{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.CallActivityOnPause(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.CallActivityOnPause(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CallActivityOnPauseResponse{}, nil
 }
 
 func (s *InstrumentationServer) CallActivityOnPictureInPictureRequested(ctx context.Context, req *pb.CallActivityOnPictureInPictureRequestedRequest) (*pb.CallActivityOnPictureInPictureRequestedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Instrumentation{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.CallActivityOnPictureInPictureRequested(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.CallActivityOnPictureInPictureRequested(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CallActivityOnPictureInPictureRequestedResponse{}, nil
 }
 
 func (s *InstrumentationServer) CallActivityOnPostCreate2(ctx context.Context, req *pb.CallActivityOnPostCreate2Request) (*pb.CallActivityOnPostCreate2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Instrumentation{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.CallActivityOnPostCreate2(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.CallActivityOnPostCreate2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CallActivityOnPostCreate2Response{}, nil
 }
 
 func (s *InstrumentationServer) CallActivityOnPostCreate3_1(ctx context.Context, req *pb.CallActivityOnPostCreate3_1Request) (*pb.CallActivityOnPostCreate3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Instrumentation{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.CallActivityOnPostCreate3_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.CallActivityOnPostCreate3_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CallActivityOnPostCreate3_1Response{}, nil
 }
 
 func (s *InstrumentationServer) CallActivityOnRestart(ctx context.Context, req *pb.CallActivityOnRestartRequest) (*pb.CallActivityOnRestartResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Instrumentation{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.CallActivityOnRestart(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.CallActivityOnRestart(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CallActivityOnRestartResponse{}, nil
 }
 
 func (s *InstrumentationServer) CallActivityOnRestoreInstanceState2(ctx context.Context, req *pb.CallActivityOnRestoreInstanceState2Request) (*pb.CallActivityOnRestoreInstanceState2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Instrumentation{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.CallActivityOnRestoreInstanceState2(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.CallActivityOnRestoreInstanceState2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CallActivityOnRestoreInstanceState2Response{}, nil
 }
 
 func (s *InstrumentationServer) CallActivityOnRestoreInstanceState3_1(ctx context.Context, req *pb.CallActivityOnRestoreInstanceState3_1Request) (*pb.CallActivityOnRestoreInstanceState3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Instrumentation{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.CallActivityOnRestoreInstanceState3_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.CallActivityOnRestoreInstanceState3_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CallActivityOnRestoreInstanceState3_1Response{}, nil
 }
 
 func (s *InstrumentationServer) CallActivityOnResume(ctx context.Context, req *pb.CallActivityOnResumeRequest) (*pb.CallActivityOnResumeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Instrumentation{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.CallActivityOnResume(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.CallActivityOnResume(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CallActivityOnResumeResponse{}, nil
 }
 
 func (s *InstrumentationServer) CallActivityOnSaveInstanceState2(ctx context.Context, req *pb.CallActivityOnSaveInstanceState2Request) (*pb.CallActivityOnSaveInstanceState2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Instrumentation{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.CallActivityOnSaveInstanceState2(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.CallActivityOnSaveInstanceState2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CallActivityOnSaveInstanceState2Response{}, nil
 }
 
 func (s *InstrumentationServer) CallActivityOnSaveInstanceState3_1(ctx context.Context, req *pb.CallActivityOnSaveInstanceState3_1Request) (*pb.CallActivityOnSaveInstanceState3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Instrumentation{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.CallActivityOnSaveInstanceState3_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.CallActivityOnSaveInstanceState3_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CallActivityOnSaveInstanceState3_1Response{}, nil
 }
 
 func (s *InstrumentationServer) CallActivityOnStart(ctx context.Context, req *pb.CallActivityOnStartRequest) (*pb.CallActivityOnStartResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Instrumentation{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.CallActivityOnStart(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.CallActivityOnStart(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CallActivityOnStartResponse{}, nil
 }
 
 func (s *InstrumentationServer) CallActivityOnStop(ctx context.Context, req *pb.CallActivityOnStopRequest) (*pb.CallActivityOnStopResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Instrumentation{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.CallActivityOnStop(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.CallActivityOnStop(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CallActivityOnStopResponse{}, nil
 }
 
 func (s *InstrumentationServer) CallActivityOnUserLeaving(ctx context.Context, req *pb.CallActivityOnUserLeavingRequest) (*pb.CallActivityOnUserLeavingResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Instrumentation{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.CallActivityOnUserLeaving(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.CallActivityOnUserLeaving(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CallActivityOnUserLeavingResponse{}, nil
 }
 
 func (s *InstrumentationServer) CallApplicationOnCreate(ctx context.Context, req *pb.CallApplicationOnCreateRequest) (*pb.CallApplicationOnCreateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Instrumentation{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.CallApplicationOnCreate(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.CallApplicationOnCreate(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CallApplicationOnCreateResponse{}, nil
 }
 
 func (s *InstrumentationServer) CheckMonitorHit(ctx context.Context, req *pb.CheckMonitorHitRequest) (*pb.CheckMonitorHitResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Instrumentation{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.CheckMonitorHit(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.CheckMonitorHit(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -7276,7 +7276,7 @@ func (s *InstrumentationServer) CheckMonitorHit(ctx context.Context, req *pb.Che
 }
 
 func (s *InstrumentationServer) EndPerformanceSnapshot(ctx context.Context, req *pb.EndPerformanceSnapshotRequest) (*pb.EndPerformanceSnapshotResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7289,20 +7289,20 @@ func (s *InstrumentationServer) EndPerformanceSnapshot(ctx context.Context, req 
 }
 
 func (s *InstrumentationServer) Finish(ctx context.Context, req *pb.FinishRequest) (*pb.FinishResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Instrumentation{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.Finish(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.Finish(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.FinishResponse{}, nil
 }
 
 func (s *InstrumentationServer) GetAllocCounts(ctx context.Context, req *pb.GetAllocCountsRequest) (*pb.GetAllocCountsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7325,7 +7325,7 @@ func (s *InstrumentationServer) GetAllocCounts(ctx context.Context, req *pb.GetA
 }
 
 func (s *InstrumentationServer) GetBinderCounts(ctx context.Context, req *pb.GetBinderCountsRequest) (*pb.GetBinderCountsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7348,7 +7348,7 @@ func (s *InstrumentationServer) GetBinderCounts(ctx context.Context, req *pb.Get
 }
 
 func (s *InstrumentationServer) GetComponentName(ctx context.Context, req *pb.GetComponentNameRequest) (*pb.GetComponentNameResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7371,7 +7371,7 @@ func (s *InstrumentationServer) GetComponentName(ctx context.Context, req *pb.Ge
 }
 
 func (s *InstrumentationServer) GetContext(ctx context.Context, req *pb.InstrumentationGetContextRequest) (*pb.GetContextResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7394,7 +7394,7 @@ func (s *InstrumentationServer) GetContext(ctx context.Context, req *pb.Instrume
 }
 
 func (s *InstrumentationServer) GetProcessName(ctx context.Context, req *pb.InstrumentationGetProcessNameRequest) (*pb.GetProcessNameResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7408,7 +7408,7 @@ func (s *InstrumentationServer) GetProcessName(ctx context.Context, req *pb.Inst
 }
 
 func (s *InstrumentationServer) GetTargetContext(ctx context.Context, req *pb.GetTargetContextRequest) (*pb.GetTargetContextResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7431,7 +7431,7 @@ func (s *InstrumentationServer) GetTargetContext(ctx context.Context, req *pb.Ge
 }
 
 func (s *InstrumentationServer) GetUiAutomation0(ctx context.Context, req *pb.GetUiAutomation0Request) (*pb.GetUiAutomation0Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7454,7 +7454,7 @@ func (s *InstrumentationServer) GetUiAutomation0(ctx context.Context, req *pb.Ge
 }
 
 func (s *InstrumentationServer) GetUiAutomation1_1(ctx context.Context, req *pb.GetUiAutomation1_1Request) (*pb.GetUiAutomation1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7477,13 +7477,13 @@ func (s *InstrumentationServer) GetUiAutomation1_1(ctx context.Context, req *pb.
 }
 
 func (s *InstrumentationServer) InvokeContextMenuAction(ctx context.Context, req *pb.InvokeContextMenuActionRequest) (*pb.InvokeContextMenuActionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Instrumentation{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.InvokeContextMenuAction(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2())
+	result, err := mgr.InvokeContextMenuAction(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -7491,13 +7491,13 @@ func (s *InstrumentationServer) InvokeContextMenuAction(ctx context.Context, req
 }
 
 func (s *InstrumentationServer) InvokeMenuActionSync(ctx context.Context, req *pb.InvokeMenuActionSyncRequest) (*pb.InvokeMenuActionSyncResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Instrumentation{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.InvokeMenuActionSync(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2())
+	result, err := mgr.InvokeMenuActionSync(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -7505,7 +7505,7 @@ func (s *InstrumentationServer) InvokeMenuActionSync(ctx context.Context, req *p
 }
 
 func (s *InstrumentationServer) IsProfiling(ctx context.Context, req *pb.IsProfilingRequest) (*pb.IsProfilingResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7519,13 +7519,13 @@ func (s *InstrumentationServer) IsProfiling(ctx context.Context, req *pb.IsProfi
 }
 
 func (s *InstrumentationServer) NewActivity(ctx context.Context, req *pb.NewActivityRequest) (*pb.NewActivityResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Instrumentation{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.NewActivity(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()))
+	result, err := mgr.NewActivity(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -7542,13 +7542,13 @@ func (s *InstrumentationServer) NewActivity(ctx context.Context, req *pb.NewActi
 }
 
 func (s *InstrumentationServer) NewApplication(ctx context.Context, req *pb.NewApplicationRequest) (*pb.NewApplicationResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Instrumentation{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.NewApplication(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Ctx.Obj)
+	result, err := mgr.NewApplication(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Ctx.Obj)
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -7565,20 +7565,20 @@ func (s *InstrumentationServer) NewApplication(ctx context.Context, req *pb.NewA
 }
 
 func (s *InstrumentationServer) OnCreate(ctx context.Context, req *pb.InstrumentationOnCreateRequest) (*pb.OnCreateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Instrumentation{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnCreate(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.OnCreate(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnCreateResponse{}, nil
 }
 
 func (s *InstrumentationServer) OnDestroy(ctx context.Context, req *pb.InstrumentationOnDestroyRequest) (*pb.OnDestroyResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7591,13 +7591,13 @@ func (s *InstrumentationServer) OnDestroy(ctx context.Context, req *pb.Instrumen
 }
 
 func (s *InstrumentationServer) OnException(ctx context.Context, req *pb.OnExceptionRequest) (*pb.OnExceptionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Instrumentation{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnException(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.OnException(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -7605,7 +7605,7 @@ func (s *InstrumentationServer) OnException(ctx context.Context, req *pb.OnExcep
 }
 
 func (s *InstrumentationServer) OnStart(ctx context.Context, req *pb.OnStartRequest) (*pb.OnStartResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7618,20 +7618,20 @@ func (s *InstrumentationServer) OnStart(ctx context.Context, req *pb.OnStartRequ
 }
 
 func (s *InstrumentationServer) RemoveMonitor(ctx context.Context, req *pb.RemoveMonitorRequest) (*pb.RemoveMonitorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Instrumentation{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.RemoveMonitor(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.RemoveMonitor(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveMonitorResponse{}, nil
 }
 
 func (s *InstrumentationServer) ResetInTouchMode(ctx context.Context, req *pb.ResetInTouchModeRequest) (*pb.ResetInTouchModeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7644,20 +7644,20 @@ func (s *InstrumentationServer) ResetInTouchMode(ctx context.Context, req *pb.Re
 }
 
 func (s *InstrumentationServer) RunOnMainSync(ctx context.Context, req *pb.RunOnMainSyncRequest) (*pb.RunOnMainSyncResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Instrumentation{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.RunOnMainSync(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.RunOnMainSync(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RunOnMainSyncResponse{}, nil
 }
 
 func (s *InstrumentationServer) SendCharacterSync(ctx context.Context, req *pb.SendCharacterSyncRequest) (*pb.SendCharacterSyncResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7670,7 +7670,7 @@ func (s *InstrumentationServer) SendCharacterSync(ctx context.Context, req *pb.S
 }
 
 func (s *InstrumentationServer) SendKeyDownUpSync(ctx context.Context, req *pb.SendKeyDownUpSyncRequest) (*pb.SendKeyDownUpSyncResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7683,46 +7683,46 @@ func (s *InstrumentationServer) SendKeyDownUpSync(ctx context.Context, req *pb.S
 }
 
 func (s *InstrumentationServer) SendKeySync(ctx context.Context, req *pb.SendKeySyncRequest) (*pb.SendKeySyncResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Instrumentation{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SendKeySync(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SendKeySync(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SendKeySyncResponse{}, nil
 }
 
 func (s *InstrumentationServer) SendPointerSync(ctx context.Context, req *pb.SendPointerSyncRequest) (*pb.SendPointerSyncResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Instrumentation{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SendPointerSync(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SendPointerSync(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SendPointerSyncResponse{}, nil
 }
 
 func (s *InstrumentationServer) SendStatus(ctx context.Context, req *pb.SendStatusRequest) (*pb.SendStatusResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Instrumentation{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SendStatus(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.SendStatus(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SendStatusResponse{}, nil
 }
 
 func (s *InstrumentationServer) SendStringSync(ctx context.Context, req *pb.SendStringSyncRequest) (*pb.SendStringSyncResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7735,20 +7735,20 @@ func (s *InstrumentationServer) SendStringSync(ctx context.Context, req *pb.Send
 }
 
 func (s *InstrumentationServer) SendTrackballEventSync(ctx context.Context, req *pb.SendTrackballEventSyncRequest) (*pb.SendTrackballEventSyncResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Instrumentation{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SendTrackballEventSync(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SendTrackballEventSync(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SendTrackballEventSyncResponse{}, nil
 }
 
 func (s *InstrumentationServer) SetAutomaticPerformanceSnapshots(ctx context.Context, req *pb.SetAutomaticPerformanceSnapshotsRequest) (*pb.SetAutomaticPerformanceSnapshotsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7761,7 +7761,7 @@ func (s *InstrumentationServer) SetAutomaticPerformanceSnapshots(ctx context.Con
 }
 
 func (s *InstrumentationServer) SetInTouchMode(ctx context.Context, req *pb.SetInTouchModeRequest) (*pb.SetInTouchModeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7774,7 +7774,7 @@ func (s *InstrumentationServer) SetInTouchMode(ctx context.Context, req *pb.SetI
 }
 
 func (s *InstrumentationServer) Start(ctx context.Context, req *pb.StartRequest) (*pb.StartResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7787,13 +7787,13 @@ func (s *InstrumentationServer) Start(ctx context.Context, req *pb.StartRequest)
 }
 
 func (s *InstrumentationServer) StartActivitySync1(ctx context.Context, req *pb.StartActivitySync1Request) (*pb.StartActivitySync1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Instrumentation{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.StartActivitySync1(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.StartActivitySync1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -7810,13 +7810,13 @@ func (s *InstrumentationServer) StartActivitySync1(ctx context.Context, req *pb.
 }
 
 func (s *InstrumentationServer) StartActivitySync2_1(ctx context.Context, req *pb.StartActivitySync2_1Request) (*pb.StartActivitySync2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Instrumentation{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.StartActivitySync2_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.StartActivitySync2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -7833,7 +7833,7 @@ func (s *InstrumentationServer) StartActivitySync2_1(ctx context.Context, req *p
 }
 
 func (s *InstrumentationServer) StartAllocCounting(ctx context.Context, req *pb.StartAllocCountingRequest) (*pb.StartAllocCountingResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7846,7 +7846,7 @@ func (s *InstrumentationServer) StartAllocCounting(ctx context.Context, req *pb.
 }
 
 func (s *InstrumentationServer) StartPerformanceSnapshot(ctx context.Context, req *pb.StartPerformanceSnapshotRequest) (*pb.StartPerformanceSnapshotResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7859,7 +7859,7 @@ func (s *InstrumentationServer) StartPerformanceSnapshot(ctx context.Context, re
 }
 
 func (s *InstrumentationServer) StartProfiling(ctx context.Context, req *pb.StartProfilingRequest) (*pb.StartProfilingResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7872,7 +7872,7 @@ func (s *InstrumentationServer) StartProfiling(ctx context.Context, req *pb.Star
 }
 
 func (s *InstrumentationServer) StopAllocCounting(ctx context.Context, req *pb.StopAllocCountingRequest) (*pb.StopAllocCountingResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7885,7 +7885,7 @@ func (s *InstrumentationServer) StopAllocCounting(ctx context.Context, req *pb.S
 }
 
 func (s *InstrumentationServer) StopProfiling(ctx context.Context, req *pb.StopProfilingRequest) (*pb.StopProfilingResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7898,20 +7898,20 @@ func (s *InstrumentationServer) StopProfiling(ctx context.Context, req *pb.StopP
 }
 
 func (s *InstrumentationServer) WaitForIdle(ctx context.Context, req *pb.WaitForIdleRequest) (*pb.WaitForIdleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Instrumentation{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WaitForIdle(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.WaitForIdle(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WaitForIdleResponse{}, nil
 }
 
 func (s *InstrumentationServer) WaitForIdleSync(ctx context.Context, req *pb.WaitForIdleSyncRequest) (*pb.WaitForIdleSyncResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -7924,13 +7924,13 @@ func (s *InstrumentationServer) WaitForIdleSync(ctx context.Context, req *pb.Wai
 }
 
 func (s *InstrumentationServer) WaitForMonitor(ctx context.Context, req *pb.WaitForMonitorRequest) (*pb.WaitForMonitorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Instrumentation{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.WaitForMonitor(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.WaitForMonitor(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -7947,13 +7947,13 @@ func (s *InstrumentationServer) WaitForMonitor(ctx context.Context, req *pb.Wait
 }
 
 func (s *InstrumentationServer) WaitForMonitorWithTimeout(ctx context.Context, req *pb.WaitForMonitorWithTimeoutRequest) (*pb.WaitForMonitorWithTimeoutResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Instrumentation{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.WaitForMonitorWithTimeout(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.WaitForMonitorWithTimeout(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -7992,7 +7992,7 @@ func (s *MissingForegroundServiceTypeExceptionServer) NewMissingForegroundServic
 }
 
 func (s *MissingForegroundServiceTypeExceptionServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8006,13 +8006,13 @@ func (s *MissingForegroundServiceTypeExceptionServer) DescribeContents(ctx conte
 }
 
 func (s *MissingForegroundServiceTypeExceptionServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MissingForegroundServiceTypeException{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -8041,7 +8041,7 @@ func (s *CancellationSignalServer) NewCancellationSignal(ctx context.Context, re
 }
 
 func (s *CancellationSignalServer) Cancel(ctx context.Context, req *pb.CancellationSignalCancelRequest) (*pb.CancelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8054,7 +8054,7 @@ func (s *CancellationSignalServer) Cancel(ctx context.Context, req *pb.Cancellat
 }
 
 func (s *CancellationSignalServer) IsCanceled(ctx context.Context, req *pb.IsCanceledRequest) (*pb.IsCanceledResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8068,20 +8068,20 @@ func (s *CancellationSignalServer) IsCanceled(ctx context.Context, req *pb.IsCan
 }
 
 func (s *CancellationSignalServer) SetOnCancelListener(ctx context.Context, req *pb.CancellationSignalSetOnCancelListenerRequest) (*pb.SetOnCancelListenerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.CancellationSignal{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetOnCancelListener(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetOnCancelListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetOnCancelListenerResponse{}, nil
 }
 
 func (s *CancellationSignalServer) ThrowIfCanceled(ctx context.Context, req *pb.ThrowIfCanceledRequest) (*pb.ThrowIfCanceledResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8369,7 +8369,7 @@ func (s *OpsManagerServer) SetOnOpNotedCallback2(ctx context.Context, req *pb.Se
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetOnOpNotedCallback2(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.SetOnOpNotedCallback2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetOnOpNotedCallback2Response{}, nil
@@ -8382,7 +8382,7 @@ func (s *OpsManagerServer) SetOnOpNotedCallback3_1(ctx context.Context, req *pb.
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetOnOpNotedCallback3_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2()); err != nil {
+	if err := mgr.SetOnOpNotedCallback3_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetOnOpNotedCallback3_1Response{}, nil
@@ -8479,7 +8479,7 @@ func (s *OpsManagerServer) StartWatchingActive(ctx context.Context, req *pb.Star
 	}
 	defer mgr.Close()
 
-	if err := mgr.StartWatchingActive(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.StartWatchingActive(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartWatchingActiveResponse{}, nil
@@ -8492,7 +8492,7 @@ func (s *OpsManagerServer) StartWatchingMode3(ctx context.Context, req *pb.Start
 	}
 	defer mgr.Close()
 
-	if err := mgr.StartWatchingMode3(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.StartWatchingMode3(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartWatchingMode3Response{}, nil
@@ -8505,7 +8505,7 @@ func (s *OpsManagerServer) StartWatchingMode4_1(ctx context.Context, req *pb.Sta
 	}
 	defer mgr.Close()
 
-	if err := mgr.StartWatchingMode4_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3())); err != nil {
+	if err := mgr.StartWatchingMode4_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartWatchingMode4_1Response{}, nil
@@ -8518,7 +8518,7 @@ func (s *OpsManagerServer) StopWatchingActive(ctx context.Context, req *pb.StopW
 	}
 	defer mgr.Close()
 
-	if err := mgr.StopWatchingActive(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.StopWatchingActive(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StopWatchingActiveResponse{}, nil
@@ -8531,7 +8531,7 @@ func (s *OpsManagerServer) StopWatchingMode(ctx context.Context, req *pb.StopWat
 	}
 	defer mgr.Close()
 
-	if err := mgr.StopWatchingMode(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.StopWatchingMode(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StopWatchingModeResponse{}, nil
@@ -8615,7 +8615,7 @@ type RecoverableSecurityExceptionServer struct {
 }
 
 func (s *RecoverableSecurityExceptionServer) NewRecoverableSecurityException(ctx context.Context, req *pb.NewRecoverableSecurityExceptionRequest) (*pb.NewRecoverableSecurityExceptionResponse, error) {
-	obj, err := jnipkg.NewRecoverableSecurityException(s.Ctx.VM, s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()))
+	obj, err := jnipkg.NewRecoverableSecurityException(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -8630,7 +8630,7 @@ func (s *RecoverableSecurityExceptionServer) NewRecoverableSecurityException(ctx
 }
 
 func (s *RecoverableSecurityExceptionServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8644,7 +8644,7 @@ func (s *RecoverableSecurityExceptionServer) DescribeContents(ctx context.Contex
 }
 
 func (s *RecoverableSecurityExceptionServer) GetUserAction(ctx context.Context, req *pb.GetUserActionRequest) (*pb.GetUserActionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8667,7 +8667,7 @@ func (s *RecoverableSecurityExceptionServer) GetUserAction(ctx context.Context, 
 }
 
 func (s *RecoverableSecurityExceptionServer) GetUserMessage(ctx context.Context, req *pb.GetUserMessageRequest) (*pb.GetUserMessageResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8690,13 +8690,13 @@ func (s *RecoverableSecurityExceptionServer) GetUserMessage(ctx context.Context,
 }
 
 func (s *RecoverableSecurityExceptionServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.RecoverableSecurityException{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -8725,7 +8725,7 @@ func (s *BundleServer) NewBundle(ctx context.Context, req *pb.NewBundleRequest) 
 }
 
 func (s *BundleServer) Clear(ctx context.Context, req *pb.ClearRequest) (*pb.ClearResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8738,7 +8738,7 @@ func (s *BundleServer) Clear(ctx context.Context, req *pb.ClearRequest) (*pb.Cle
 }
 
 func (s *BundleServer) Clone(ctx context.Context, req *pb.CloneRequest) (*pb.CloneResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8761,7 +8761,7 @@ func (s *BundleServer) Clone(ctx context.Context, req *pb.CloneRequest) (*pb.Clo
 }
 
 func (s *BundleServer) DeepCopy(ctx context.Context, req *pb.DeepCopyRequest) (*pb.DeepCopyResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8784,7 +8784,7 @@ func (s *BundleServer) DeepCopy(ctx context.Context, req *pb.DeepCopyRequest) (*
 }
 
 func (s *BundleServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8798,7 +8798,7 @@ func (s *BundleServer) DescribeContents(ctx context.Context, req *pb.DescribeCon
 }
 
 func (s *BundleServer) GetBinder(ctx context.Context, req *pb.GetBinderRequest) (*pb.GetBinderResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8821,7 +8821,7 @@ func (s *BundleServer) GetBinder(ctx context.Context, req *pb.GetBinderRequest) 
 }
 
 func (s *BundleServer) GetBundle(ctx context.Context, req *pb.GetBundleRequest) (*pb.GetBundleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8844,7 +8844,7 @@ func (s *BundleServer) GetBundle(ctx context.Context, req *pb.GetBundleRequest) 
 }
 
 func (s *BundleServer) GetByte1(ctx context.Context, req *pb.GetByte1Request) (*pb.GetByte1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8858,7 +8858,7 @@ func (s *BundleServer) GetByte1(ctx context.Context, req *pb.GetByte1Request) (*
 }
 
 func (s *BundleServer) GetByte2_1(ctx context.Context, req *pb.GetByte2_1Request) (*pb.GetByte2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8881,7 +8881,7 @@ func (s *BundleServer) GetByte2_1(ctx context.Context, req *pb.GetByte2_1Request
 }
 
 func (s *BundleServer) GetByteArray(ctx context.Context, req *pb.GetByteArrayRequest) (*pb.GetByteArrayResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8904,7 +8904,7 @@ func (s *BundleServer) GetByteArray(ctx context.Context, req *pb.GetByteArrayReq
 }
 
 func (s *BundleServer) GetChar1(ctx context.Context, req *pb.GetChar1Request) (*pb.GetChar1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8918,7 +8918,7 @@ func (s *BundleServer) GetChar1(ctx context.Context, req *pb.GetChar1Request) (*
 }
 
 func (s *BundleServer) GetChar2_1(ctx context.Context, req *pb.GetChar2_1Request) (*pb.GetChar2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8932,7 +8932,7 @@ func (s *BundleServer) GetChar2_1(ctx context.Context, req *pb.GetChar2_1Request
 }
 
 func (s *BundleServer) GetCharArray(ctx context.Context, req *pb.GetCharArrayRequest) (*pb.GetCharArrayResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8955,7 +8955,7 @@ func (s *BundleServer) GetCharArray(ctx context.Context, req *pb.GetCharArrayReq
 }
 
 func (s *BundleServer) GetCharSequence1(ctx context.Context, req *pb.GetCharSequence1Request) (*pb.GetCharSequence1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -8978,7 +8978,7 @@ func (s *BundleServer) GetCharSequence1(ctx context.Context, req *pb.GetCharSequ
 }
 
 func (s *BundleServer) GetCharSequence2_1(ctx context.Context, req *pb.GetCharSequence2_1Request) (*pb.GetCharSequence2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9001,7 +9001,7 @@ func (s *BundleServer) GetCharSequence2_1(ctx context.Context, req *pb.GetCharSe
 }
 
 func (s *BundleServer) GetCharSequenceArray(ctx context.Context, req *pb.GetCharSequenceArrayRequest) (*pb.GetCharSequenceArrayResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9024,7 +9024,7 @@ func (s *BundleServer) GetCharSequenceArray(ctx context.Context, req *pb.GetChar
 }
 
 func (s *BundleServer) GetCharSequenceArrayList(ctx context.Context, req *pb.GetCharSequenceArrayListRequest) (*pb.GetCharSequenceArrayListResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9047,7 +9047,7 @@ func (s *BundleServer) GetCharSequenceArrayList(ctx context.Context, req *pb.Get
 }
 
 func (s *BundleServer) GetClassLoader(ctx context.Context, req *pb.GetClassLoaderRequest) (*pb.GetClassLoaderResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9070,7 +9070,7 @@ func (s *BundleServer) GetClassLoader(ctx context.Context, req *pb.GetClassLoade
 }
 
 func (s *BundleServer) GetFloat1(ctx context.Context, req *pb.GetFloat1Request) (*pb.GetFloat1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9084,7 +9084,7 @@ func (s *BundleServer) GetFloat1(ctx context.Context, req *pb.GetFloat1Request) 
 }
 
 func (s *BundleServer) GetFloat2_1(ctx context.Context, req *pb.GetFloat2_1Request) (*pb.GetFloat2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9098,7 +9098,7 @@ func (s *BundleServer) GetFloat2_1(ctx context.Context, req *pb.GetFloat2_1Reque
 }
 
 func (s *BundleServer) GetFloatArray(ctx context.Context, req *pb.GetFloatArrayRequest) (*pb.GetFloatArrayResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9121,7 +9121,7 @@ func (s *BundleServer) GetFloatArray(ctx context.Context, req *pb.GetFloatArrayR
 }
 
 func (s *BundleServer) GetIntegerArrayList(ctx context.Context, req *pb.GetIntegerArrayListRequest) (*pb.GetIntegerArrayListResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9144,7 +9144,7 @@ func (s *BundleServer) GetIntegerArrayList(ctx context.Context, req *pb.GetInteg
 }
 
 func (s *BundleServer) GetParcelableArray(ctx context.Context, req *pb.GetParcelableArrayRequest) (*pb.GetParcelableArrayResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9167,7 +9167,7 @@ func (s *BundleServer) GetParcelableArray(ctx context.Context, req *pb.GetParcel
 }
 
 func (s *BundleServer) GetSerializable(ctx context.Context, req *pb.GetSerializableRequest) (*pb.GetSerializableResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9190,7 +9190,7 @@ func (s *BundleServer) GetSerializable(ctx context.Context, req *pb.GetSerializa
 }
 
 func (s *BundleServer) GetShort1(ctx context.Context, req *pb.GetShort1Request) (*pb.GetShort1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9204,7 +9204,7 @@ func (s *BundleServer) GetShort1(ctx context.Context, req *pb.GetShort1Request) 
 }
 
 func (s *BundleServer) GetShort2_1(ctx context.Context, req *pb.GetShort2_1Request) (*pb.GetShort2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9218,7 +9218,7 @@ func (s *BundleServer) GetShort2_1(ctx context.Context, req *pb.GetShort2_1Reque
 }
 
 func (s *BundleServer) GetShortArray(ctx context.Context, req *pb.GetShortArrayRequest) (*pb.GetShortArrayResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9241,7 +9241,7 @@ func (s *BundleServer) GetShortArray(ctx context.Context, req *pb.GetShortArrayR
 }
 
 func (s *BundleServer) GetSize(ctx context.Context, req *pb.GetSizeRequest) (*pb.GetSizeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9264,7 +9264,7 @@ func (s *BundleServer) GetSize(ctx context.Context, req *pb.GetSizeRequest) (*pb
 }
 
 func (s *BundleServer) GetSizeF(ctx context.Context, req *pb.GetSizeFRequest) (*pb.GetSizeFResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9287,7 +9287,7 @@ func (s *BundleServer) GetSizeF(ctx context.Context, req *pb.GetSizeFRequest) (*
 }
 
 func (s *BundleServer) GetStringArrayList(ctx context.Context, req *pb.GetStringArrayListRequest) (*pb.GetStringArrayListResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9310,7 +9310,7 @@ func (s *BundleServer) GetStringArrayList(ctx context.Context, req *pb.GetString
 }
 
 func (s *BundleServer) HasFileDescriptors(ctx context.Context, req *pb.HasFileDescriptorsRequest) (*pb.HasFileDescriptorsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9324,46 +9324,46 @@ func (s *BundleServer) HasFileDescriptors(ctx context.Context, req *pb.HasFileDe
 }
 
 func (s *BundleServer) PutAll(ctx context.Context, req *pb.PutAllRequest) (*pb.PutAllResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Bundle{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.PutAll(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.PutAll(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PutAllResponse{}, nil
 }
 
 func (s *BundleServer) PutBinder(ctx context.Context, req *pb.PutBinderRequest) (*pb.PutBinderResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Bundle{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.PutBinder(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.PutBinder(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PutBinderResponse{}, nil
 }
 
 func (s *BundleServer) PutBundle(ctx context.Context, req *pb.PutBundleRequest) (*pb.PutBundleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Bundle{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.PutBundle(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.PutBundle(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PutBundleResponse{}, nil
 }
 
 func (s *BundleServer) PutByte(ctx context.Context, req *pb.PutByteRequest) (*pb.PutByteResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9376,20 +9376,20 @@ func (s *BundleServer) PutByte(ctx context.Context, req *pb.PutByteRequest) (*pb
 }
 
 func (s *BundleServer) PutByteArray(ctx context.Context, req *pb.PutByteArrayRequest) (*pb.PutByteArrayResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Bundle{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.PutByteArray(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.PutByteArray(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PutByteArrayResponse{}, nil
 }
 
 func (s *BundleServer) PutChar(ctx context.Context, req *pb.PutCharRequest) (*pb.PutCharResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9402,20 +9402,20 @@ func (s *BundleServer) PutChar(ctx context.Context, req *pb.PutCharRequest) (*pb
 }
 
 func (s *BundleServer) PutCharArray(ctx context.Context, req *pb.PutCharArrayRequest) (*pb.PutCharArrayResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Bundle{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.PutCharArray(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.PutCharArray(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PutCharArrayResponse{}, nil
 }
 
 func (s *BundleServer) PutCharSequence(ctx context.Context, req *pb.PutCharSequenceRequest) (*pb.PutCharSequenceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9428,20 +9428,20 @@ func (s *BundleServer) PutCharSequence(ctx context.Context, req *pb.PutCharSeque
 }
 
 func (s *BundleServer) PutCharSequenceArray(ctx context.Context, req *pb.PutCharSequenceArrayRequest) (*pb.PutCharSequenceArrayResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Bundle{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.PutCharSequenceArray(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.PutCharSequenceArray(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PutCharSequenceArrayResponse{}, nil
 }
 
 func (s *BundleServer) PutFloat(ctx context.Context, req *pb.PutFloatRequest) (*pb.PutFloatResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9454,59 +9454,59 @@ func (s *BundleServer) PutFloat(ctx context.Context, req *pb.PutFloatRequest) (*
 }
 
 func (s *BundleServer) PutFloatArray(ctx context.Context, req *pb.PutFloatArrayRequest) (*pb.PutFloatArrayResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Bundle{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.PutFloatArray(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.PutFloatArray(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PutFloatArrayResponse{}, nil
 }
 
 func (s *BundleServer) PutParcelable(ctx context.Context, req *pb.PutParcelableRequest) (*pb.PutParcelableResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Bundle{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.PutParcelable(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.PutParcelable(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PutParcelableResponse{}, nil
 }
 
 func (s *BundleServer) PutParcelableArray(ctx context.Context, req *pb.PutParcelableArrayRequest) (*pb.PutParcelableArrayResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Bundle{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.PutParcelableArray(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.PutParcelableArray(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PutParcelableArrayResponse{}, nil
 }
 
 func (s *BundleServer) PutSerializable(ctx context.Context, req *pb.PutSerializableRequest) (*pb.PutSerializableResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Bundle{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.PutSerializable(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.PutSerializable(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PutSerializableResponse{}, nil
 }
 
 func (s *BundleServer) PutShort(ctx context.Context, req *pb.PutShortRequest) (*pb.PutShortResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9519,59 +9519,59 @@ func (s *BundleServer) PutShort(ctx context.Context, req *pb.PutShortRequest) (*
 }
 
 func (s *BundleServer) PutShortArray(ctx context.Context, req *pb.PutShortArrayRequest) (*pb.PutShortArrayResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Bundle{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.PutShortArray(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.PutShortArray(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PutShortArrayResponse{}, nil
 }
 
 func (s *BundleServer) PutSize(ctx context.Context, req *pb.PutSizeRequest) (*pb.PutSizeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Bundle{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.PutSize(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.PutSize(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PutSizeResponse{}, nil
 }
 
 func (s *BundleServer) PutSizeF(ctx context.Context, req *pb.PutSizeFRequest) (*pb.PutSizeFResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Bundle{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.PutSizeF(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.PutSizeF(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.PutSizeFResponse{}, nil
 }
 
 func (s *BundleServer) ReadFromParcel(ctx context.Context, req *pb.ReadFromParcelRequest) (*pb.ReadFromParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Bundle{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.ReadFromParcel(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.ReadFromParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ReadFromParcelResponse{}, nil
 }
 
 func (s *BundleServer) Remove(ctx context.Context, req *pb.BundleRemoveRequest) (*pb.BundleRemoveResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9584,26 +9584,26 @@ func (s *BundleServer) Remove(ctx context.Context, req *pb.BundleRemoveRequest) 
 }
 
 func (s *BundleServer) SetClassLoader(ctx context.Context, req *pb.SetClassLoaderRequest) (*pb.SetClassLoaderResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Bundle{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetClassLoader(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetClassLoader(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetClassLoaderResponse{}, nil
 }
 
 func (s *BundleServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Bundle{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -9632,7 +9632,7 @@ func (s *MediaRouteButtonServer) NewMediaRouteButton(ctx context.Context, req *p
 }
 
 func (s *MediaRouteButtonServer) GetRouteTypes(ctx context.Context, req *pb.GetRouteTypesRequest) (*pb.GetRouteTypesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9646,7 +9646,7 @@ func (s *MediaRouteButtonServer) GetRouteTypes(ctx context.Context, req *pb.GetR
 }
 
 func (s *MediaRouteButtonServer) JumpDrawablesToCurrentState(ctx context.Context, req *pb.JumpDrawablesToCurrentStateRequest) (*pb.JumpDrawablesToCurrentStateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9659,7 +9659,7 @@ func (s *MediaRouteButtonServer) JumpDrawablesToCurrentState(ctx context.Context
 }
 
 func (s *MediaRouteButtonServer) OnAttachedToWindow(ctx context.Context, req *pb.OnAttachedToWindowRequest) (*pb.OnAttachedToWindowResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9672,7 +9672,7 @@ func (s *MediaRouteButtonServer) OnAttachedToWindow(ctx context.Context, req *pb
 }
 
 func (s *MediaRouteButtonServer) OnDetachedFromWindow(ctx context.Context, req *pb.OnDetachedFromWindowRequest) (*pb.OnDetachedFromWindowResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9685,7 +9685,7 @@ func (s *MediaRouteButtonServer) OnDetachedFromWindow(ctx context.Context, req *
 }
 
 func (s *MediaRouteButtonServer) PerformClick(ctx context.Context, req *pb.PerformClickRequest) (*pb.PerformClickResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9699,7 +9699,7 @@ func (s *MediaRouteButtonServer) PerformClick(ctx context.Context, req *pb.Perfo
 }
 
 func (s *MediaRouteButtonServer) SetContentDescription(ctx context.Context, req *pb.SetContentDescriptionRequest) (*pb.SetContentDescriptionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9712,20 +9712,20 @@ func (s *MediaRouteButtonServer) SetContentDescription(ctx context.Context, req 
 }
 
 func (s *MediaRouteButtonServer) SetExtendedSettingsClickListener(ctx context.Context, req *pb.SetExtendedSettingsClickListenerRequest) (*pb.SetExtendedSettingsClickListenerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MediaRouteButton{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetExtendedSettingsClickListener(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetExtendedSettingsClickListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetExtendedSettingsClickListenerResponse{}, nil
 }
 
 func (s *MediaRouteButtonServer) SetRouteTypes(ctx context.Context, req *pb.SetRouteTypesRequest) (*pb.SetRouteTypesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9738,7 +9738,7 @@ func (s *MediaRouteButtonServer) SetRouteTypes(ctx context.Context, req *pb.SetR
 }
 
 func (s *MediaRouteButtonServer) SetVisibility(ctx context.Context, req *pb.SetVisibilityRequest) (*pb.SetVisibilityResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9751,7 +9751,7 @@ func (s *MediaRouteButtonServer) SetVisibility(ctx context.Context, req *pb.SetV
 }
 
 func (s *MediaRouteButtonServer) ShowDialog(ctx context.Context, req *pb.ShowDialogRequest) (*pb.ShowDialogResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9786,7 +9786,7 @@ func (s *ForegroundServiceStartNotAllowedExceptionServer) NewForegroundServiceSt
 }
 
 func (s *ForegroundServiceStartNotAllowedExceptionServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9800,13 +9800,13 @@ func (s *ForegroundServiceStartNotAllowedExceptionServer) DescribeContents(ctx c
 }
 
 func (s *ForegroundServiceStartNotAllowedExceptionServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ForegroundServiceStartNotAllowedException{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -9820,7 +9820,7 @@ type LocalActivityManagerServer struct {
 }
 
 func (s *LocalActivityManagerServer) NewLocalActivityManager(ctx context.Context, req *pb.NewLocalActivityManagerRequest) (*pb.NewLocalActivityManagerResponse, error) {
-	obj, err := jnipkg.NewLocalActivityManager(s.Ctx.VM, s.Handles.Get(req.GetArg0()), req.GetArg1())
+	obj, err := jnipkg.NewLocalActivityManager(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -9835,7 +9835,7 @@ func (s *LocalActivityManagerServer) NewLocalActivityManager(ctx context.Context
 }
 
 func (s *LocalActivityManagerServer) DestroyActivity(ctx context.Context, req *pb.DestroyActivityRequest) (*pb.DestroyActivityResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9858,20 +9858,20 @@ func (s *LocalActivityManagerServer) DestroyActivity(ctx context.Context, req *p
 }
 
 func (s *LocalActivityManagerServer) DispatchCreate(ctx context.Context, req *pb.LocalActivityManagerDispatchCreateRequest) (*pb.DispatchCreateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.LocalActivityManager{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.DispatchCreate(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.DispatchCreate(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DispatchCreateResponse{}, nil
 }
 
 func (s *LocalActivityManagerServer) DispatchDestroy(ctx context.Context, req *pb.LocalActivityManagerDispatchDestroyRequest) (*pb.DispatchDestroyResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9884,7 +9884,7 @@ func (s *LocalActivityManagerServer) DispatchDestroy(ctx context.Context, req *p
 }
 
 func (s *LocalActivityManagerServer) DispatchPause(ctx context.Context, req *pb.LocalActivityManagerDispatchPauseRequest) (*pb.DispatchPauseResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9897,7 +9897,7 @@ func (s *LocalActivityManagerServer) DispatchPause(ctx context.Context, req *pb.
 }
 
 func (s *LocalActivityManagerServer) DispatchResume(ctx context.Context, req *pb.LocalActivityManagerDispatchResumeRequest) (*pb.DispatchResumeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9910,7 +9910,7 @@ func (s *LocalActivityManagerServer) DispatchResume(ctx context.Context, req *pb
 }
 
 func (s *LocalActivityManagerServer) DispatchStop(ctx context.Context, req *pb.LocalActivityManagerDispatchStopRequest) (*pb.DispatchStopResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9923,7 +9923,7 @@ func (s *LocalActivityManagerServer) DispatchStop(ctx context.Context, req *pb.L
 }
 
 func (s *LocalActivityManagerServer) GetActivity(ctx context.Context, req *pb.LocalActivityManagerGetActivityRequest) (*pb.GetActivityResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9946,7 +9946,7 @@ func (s *LocalActivityManagerServer) GetActivity(ctx context.Context, req *pb.Lo
 }
 
 func (s *LocalActivityManagerServer) GetCurrentActivity(ctx context.Context, req *pb.GetCurrentActivityRequest) (*pb.GetCurrentActivityResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9969,7 +9969,7 @@ func (s *LocalActivityManagerServer) GetCurrentActivity(ctx context.Context, req
 }
 
 func (s *LocalActivityManagerServer) GetCurrentId(ctx context.Context, req *pb.GetCurrentIdRequest) (*pb.GetCurrentIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9983,7 +9983,7 @@ func (s *LocalActivityManagerServer) GetCurrentId(ctx context.Context, req *pb.G
 }
 
 func (s *LocalActivityManagerServer) RemoveAllActivities(ctx context.Context, req *pb.RemoveAllActivitiesRequest) (*pb.RemoveAllActivitiesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -9996,7 +9996,7 @@ func (s *LocalActivityManagerServer) RemoveAllActivities(ctx context.Context, re
 }
 
 func (s *LocalActivityManagerServer) SaveInstanceState(ctx context.Context, req *pb.SaveInstanceStateRequest) (*pb.SaveInstanceStateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10019,13 +10019,13 @@ func (s *LocalActivityManagerServer) SaveInstanceState(ctx context.Context, req 
 }
 
 func (s *LocalActivityManagerServer) StartActivity(ctx context.Context, req *pb.StartActivityRequest) (*pb.StartActivityResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.LocalActivityManager{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.StartActivity(req.GetArg0(), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.StartActivity(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -10064,20 +10064,20 @@ func (s *NativeActivityServer) NewNativeActivity(ctx context.Context, req *pb.Ne
 }
 
 func (s *NativeActivityServer) OnConfigurationChanged(ctx context.Context, req *pb.OnConfigurationChangedRequest) (*pb.OnConfigurationChangedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.NativeActivity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnConfigurationChanged(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.OnConfigurationChanged(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnConfigurationChangedResponse{}, nil
 }
 
 func (s *NativeActivityServer) OnGlobalLayout(ctx context.Context, req *pb.OnGlobalLayoutRequest) (*pb.OnGlobalLayoutResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10090,33 +10090,33 @@ func (s *NativeActivityServer) OnGlobalLayout(ctx context.Context, req *pb.OnGlo
 }
 
 func (s *NativeActivityServer) OnInputQueueCreated(ctx context.Context, req *pb.OnInputQueueCreatedRequest) (*pb.OnInputQueueCreatedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.NativeActivity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnInputQueueCreated(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.OnInputQueueCreated(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnInputQueueCreatedResponse{}, nil
 }
 
 func (s *NativeActivityServer) OnInputQueueDestroyed(ctx context.Context, req *pb.OnInputQueueDestroyedRequest) (*pb.OnInputQueueDestroyedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.NativeActivity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnInputQueueDestroyed(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.OnInputQueueDestroyed(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnInputQueueDestroyedResponse{}, nil
 }
 
 func (s *NativeActivityServer) OnLowMemory(ctx context.Context, req *pb.OnLowMemoryRequest) (*pb.OnLowMemoryResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10129,7 +10129,7 @@ func (s *NativeActivityServer) OnLowMemory(ctx context.Context, req *pb.OnLowMem
 }
 
 func (s *NativeActivityServer) OnWindowFocusChanged(ctx context.Context, req *pb.OnWindowFocusChangedRequest) (*pb.OnWindowFocusChangedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10142,52 +10142,52 @@ func (s *NativeActivityServer) OnWindowFocusChanged(ctx context.Context, req *pb
 }
 
 func (s *NativeActivityServer) SurfaceChanged(ctx context.Context, req *pb.SurfaceChangedRequest) (*pb.SurfaceChangedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.NativeActivity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SurfaceChanged(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2(), req.GetArg3()); err != nil {
+	if err := mgr.SurfaceChanged(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SurfaceChangedResponse{}, nil
 }
 
 func (s *NativeActivityServer) SurfaceCreated(ctx context.Context, req *pb.SurfaceCreatedRequest) (*pb.SurfaceCreatedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.NativeActivity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SurfaceCreated(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SurfaceCreated(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SurfaceCreatedResponse{}, nil
 }
 
 func (s *NativeActivityServer) SurfaceDestroyed(ctx context.Context, req *pb.SurfaceDestroyedRequest) (*pb.SurfaceDestroyedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.NativeActivity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SurfaceDestroyed(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SurfaceDestroyed(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SurfaceDestroyedResponse{}, nil
 }
 
 func (s *NativeActivityServer) SurfaceRedrawNeeded(ctx context.Context, req *pb.SurfaceRedrawNeededRequest) (*pb.SurfaceRedrawNeededResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.NativeActivity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SurfaceRedrawNeeded(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SurfaceRedrawNeeded(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SurfaceRedrawNeededResponse{}, nil
@@ -10201,7 +10201,7 @@ type PresentationServer struct {
 }
 
 func (s *PresentationServer) NewPresentation(ctx context.Context, req *pb.NewPresentationRequest) (*pb.NewPresentationResponse, error) {
-	obj, err := jnipkg.NewPresentation(s.Ctx.VM, s.Ctx.Obj, s.Handles.Get(req.GetArg1()))
+	obj, err := jnipkg.NewPresentation(s.Ctx.VM, s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -10216,7 +10216,7 @@ func (s *PresentationServer) NewPresentation(ctx context.Context, req *pb.NewPre
 }
 
 func (s *PresentationServer) GetDisplay(ctx context.Context, req *pb.GetDisplayRequest) (*pb.GetDisplayResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10239,7 +10239,7 @@ func (s *PresentationServer) GetDisplay(ctx context.Context, req *pb.GetDisplayR
 }
 
 func (s *PresentationServer) GetResources(ctx context.Context, req *pb.GetResourcesRequest) (*pb.GetResourcesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10262,7 +10262,7 @@ func (s *PresentationServer) GetResources(ctx context.Context, req *pb.GetResour
 }
 
 func (s *PresentationServer) OnDisplayChanged(ctx context.Context, req *pb.OnDisplayChangedRequest) (*pb.OnDisplayChangedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10275,7 +10275,7 @@ func (s *PresentationServer) OnDisplayChanged(ctx context.Context, req *pb.OnDis
 }
 
 func (s *PresentationServer) OnDisplayRemoved(ctx context.Context, req *pb.OnDisplayRemovedRequest) (*pb.OnDisplayRemovedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10288,7 +10288,7 @@ func (s *PresentationServer) OnDisplayRemoved(ctx context.Context, req *pb.OnDis
 }
 
 func (s *PresentationServer) Show(ctx context.Context, req *pb.PresentationShowRequest) (*pb.ShowResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10323,7 +10323,7 @@ func (s *GameStateServer) NewGameState(ctx context.Context, req *pb.NewGameState
 }
 
 func (s *GameStateServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10337,7 +10337,7 @@ func (s *GameStateServer) DescribeContents(ctx context.Context, req *pb.Describe
 }
 
 func (s *GameStateServer) GetLabel(ctx context.Context, req *pb.GetLabelRequest) (*pb.GetLabelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10351,7 +10351,7 @@ func (s *GameStateServer) GetLabel(ctx context.Context, req *pb.GetLabelRequest)
 }
 
 func (s *GameStateServer) GetMode(ctx context.Context, req *pb.GetModeRequest) (*pb.GetModeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10365,7 +10365,7 @@ func (s *GameStateServer) GetMode(ctx context.Context, req *pb.GetModeRequest) (
 }
 
 func (s *GameStateServer) GetQuality(ctx context.Context, req *pb.GetQualityRequest) (*pb.GetQualityResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10379,7 +10379,7 @@ func (s *GameStateServer) GetQuality(ctx context.Context, req *pb.GetQualityRequ
 }
 
 func (s *GameStateServer) IsLoading(ctx context.Context, req *pb.IsLoadingRequest) (*pb.IsLoadingResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10393,13 +10393,13 @@ func (s *GameStateServer) IsLoading(ctx context.Context, req *pb.IsLoadingReques
 }
 
 func (s *GameStateServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.GameState{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -10428,20 +10428,20 @@ func (s *ActivityServer) NewActivity(ctx context.Context, req *pb.ActivityNewAct
 }
 
 func (s *ActivityServer) AddContentView(ctx context.Context, req *pb.AddContentViewRequest) (*pb.AddContentViewResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.AddContentView(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.AddContentView(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddContentViewResponse{}, nil
 }
 
 func (s *ActivityServer) ClearOverrideActivityTransition(ctx context.Context, req *pb.ClearOverrideActivityTransitionRequest) (*pb.ClearOverrideActivityTransitionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10454,7 +10454,7 @@ func (s *ActivityServer) ClearOverrideActivityTransition(ctx context.Context, re
 }
 
 func (s *ActivityServer) CloseContextMenu(ctx context.Context, req *pb.CloseContextMenuRequest) (*pb.CloseContextMenuResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10467,7 +10467,7 @@ func (s *ActivityServer) CloseContextMenu(ctx context.Context, req *pb.CloseCont
 }
 
 func (s *ActivityServer) CloseOptionsMenu(ctx context.Context, req *pb.CloseOptionsMenuRequest) (*pb.CloseOptionsMenuResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10480,13 +10480,13 @@ func (s *ActivityServer) CloseOptionsMenu(ctx context.Context, req *pb.CloseOpti
 }
 
 func (s *ActivityServer) CreatePendingResult(ctx context.Context, req *pb.CreatePendingResultRequest) (*pb.CreatePendingResultResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.CreatePendingResult(req.GetArg0(), s.Handles.Get(req.GetArg1()), req.GetArg2())
+	result, err := mgr.CreatePendingResult(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -10503,7 +10503,7 @@ func (s *ActivityServer) CreatePendingResult(ctx context.Context, req *pb.Create
 }
 
 func (s *ActivityServer) DismissDialog(ctx context.Context, req *pb.DismissDialogRequest) (*pb.DismissDialogResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10516,7 +10516,7 @@ func (s *ActivityServer) DismissDialog(ctx context.Context, req *pb.DismissDialo
 }
 
 func (s *ActivityServer) DismissKeyboardShortcutsHelper(ctx context.Context, req *pb.DismissKeyboardShortcutsHelperRequest) (*pb.DismissKeyboardShortcutsHelperResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10529,13 +10529,13 @@ func (s *ActivityServer) DismissKeyboardShortcutsHelper(ctx context.Context, req
 }
 
 func (s *ActivityServer) DispatchGenericMotionEvent(ctx context.Context, req *pb.DispatchGenericMotionEventRequest) (*pb.DispatchGenericMotionEventResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.DispatchGenericMotionEvent(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.DispatchGenericMotionEvent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -10543,13 +10543,13 @@ func (s *ActivityServer) DispatchGenericMotionEvent(ctx context.Context, req *pb
 }
 
 func (s *ActivityServer) DispatchKeyEvent(ctx context.Context, req *pb.DispatchKeyEventRequest) (*pb.DispatchKeyEventResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.DispatchKeyEvent(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.DispatchKeyEvent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -10557,13 +10557,13 @@ func (s *ActivityServer) DispatchKeyEvent(ctx context.Context, req *pb.DispatchK
 }
 
 func (s *ActivityServer) DispatchKeyShortcutEvent(ctx context.Context, req *pb.DispatchKeyShortcutEventRequest) (*pb.DispatchKeyShortcutEventResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.DispatchKeyShortcutEvent(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.DispatchKeyShortcutEvent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -10571,13 +10571,13 @@ func (s *ActivityServer) DispatchKeyShortcutEvent(ctx context.Context, req *pb.D
 }
 
 func (s *ActivityServer) DispatchPopulateAccessibilityEvent(ctx context.Context, req *pb.DispatchPopulateAccessibilityEventRequest) (*pb.DispatchPopulateAccessibilityEventResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.DispatchPopulateAccessibilityEvent(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.DispatchPopulateAccessibilityEvent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -10585,13 +10585,13 @@ func (s *ActivityServer) DispatchPopulateAccessibilityEvent(ctx context.Context,
 }
 
 func (s *ActivityServer) DispatchTouchEvent(ctx context.Context, req *pb.DispatchTouchEventRequest) (*pb.DispatchTouchEventResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.DispatchTouchEvent(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.DispatchTouchEvent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -10599,13 +10599,13 @@ func (s *ActivityServer) DispatchTouchEvent(ctx context.Context, req *pb.Dispatc
 }
 
 func (s *ActivityServer) DispatchTrackballEvent(ctx context.Context, req *pb.DispatchTrackballEventRequest) (*pb.DispatchTrackballEventResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.DispatchTrackballEvent(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.DispatchTrackballEvent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -10613,20 +10613,20 @@ func (s *ActivityServer) DispatchTrackballEvent(ctx context.Context, req *pb.Dis
 }
 
 func (s *ActivityServer) Dump(ctx context.Context, req *pb.ActivityDumpRequest) (*pb.DumpResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.Dump(req.GetArg0(), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()), s.Handles.Get(req.GetArg3())); err != nil {
+	if err := mgr.Dump(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DumpResponse{}, nil
 }
 
 func (s *ActivityServer) EnterPictureInPictureMode0(ctx context.Context, req *pb.EnterPictureInPictureMode0Request) (*pb.EnterPictureInPictureMode0Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10639,13 +10639,13 @@ func (s *ActivityServer) EnterPictureInPictureMode0(ctx context.Context, req *pb
 }
 
 func (s *ActivityServer) EnterPictureInPictureMode1_1(ctx context.Context, req *pb.EnterPictureInPictureMode1_1Request) (*pb.EnterPictureInPictureMode1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.EnterPictureInPictureMode1_1(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.EnterPictureInPictureMode1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -10653,7 +10653,7 @@ func (s *ActivityServer) EnterPictureInPictureMode1_1(ctx context.Context, req *
 }
 
 func (s *ActivityServer) Finish(ctx context.Context, req *pb.ActivityFinishRequest) (*pb.FinishResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10666,7 +10666,7 @@ func (s *ActivityServer) Finish(ctx context.Context, req *pb.ActivityFinishReque
 }
 
 func (s *ActivityServer) FinishActivity(ctx context.Context, req *pb.FinishActivityRequest) (*pb.FinishActivityResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10679,20 +10679,20 @@ func (s *ActivityServer) FinishActivity(ctx context.Context, req *pb.FinishActiv
 }
 
 func (s *ActivityServer) FinishActivityFromChild(ctx context.Context, req *pb.FinishActivityFromChildRequest) (*pb.FinishActivityFromChildResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.FinishActivityFromChild(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.FinishActivityFromChild(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.FinishActivityFromChildResponse{}, nil
 }
 
 func (s *ActivityServer) FinishAffinity(ctx context.Context, req *pb.FinishAffinityRequest) (*pb.FinishAffinityResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10705,7 +10705,7 @@ func (s *ActivityServer) FinishAffinity(ctx context.Context, req *pb.FinishAffin
 }
 
 func (s *ActivityServer) FinishAfterTransition(ctx context.Context, req *pb.FinishAfterTransitionRequest) (*pb.FinishAfterTransitionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10718,7 +10718,7 @@ func (s *ActivityServer) FinishAfterTransition(ctx context.Context, req *pb.Fini
 }
 
 func (s *ActivityServer) FinishAndRemoveTask(ctx context.Context, req *pb.FinishAndRemoveTaskRequest) (*pb.FinishAndRemoveTaskResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10731,20 +10731,20 @@ func (s *ActivityServer) FinishAndRemoveTask(ctx context.Context, req *pb.Finish
 }
 
 func (s *ActivityServer) FinishFromChild(ctx context.Context, req *pb.FinishFromChildRequest) (*pb.FinishFromChildResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.FinishFromChild(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.FinishFromChild(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.FinishFromChildResponse{}, nil
 }
 
 func (s *ActivityServer) GetActionBar(ctx context.Context, req *pb.GetActionBarRequest) (*pb.GetActionBarResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10767,7 +10767,7 @@ func (s *ActivityServer) GetActionBar(ctx context.Context, req *pb.GetActionBarR
 }
 
 func (s *ActivityServer) GetApplication(ctx context.Context, req *pb.GetApplicationRequest) (*pb.GetApplicationResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10790,7 +10790,7 @@ func (s *ActivityServer) GetApplication(ctx context.Context, req *pb.GetApplicat
 }
 
 func (s *ActivityServer) GetCaller(ctx context.Context, req *pb.GetCallerRequest) (*pb.GetCallerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10813,7 +10813,7 @@ func (s *ActivityServer) GetCaller(ctx context.Context, req *pb.GetCallerRequest
 }
 
 func (s *ActivityServer) GetCallingActivity(ctx context.Context, req *pb.GetCallingActivityRequest) (*pb.GetCallingActivityResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10836,7 +10836,7 @@ func (s *ActivityServer) GetCallingActivity(ctx context.Context, req *pb.GetCall
 }
 
 func (s *ActivityServer) GetCallingPackage(ctx context.Context, req *pb.GetCallingPackageRequest) (*pb.GetCallingPackageResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10850,7 +10850,7 @@ func (s *ActivityServer) GetCallingPackage(ctx context.Context, req *pb.GetCalli
 }
 
 func (s *ActivityServer) GetChangingConfigurations(ctx context.Context, req *pb.GetChangingConfigurationsRequest) (*pb.GetChangingConfigurationsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10864,7 +10864,7 @@ func (s *ActivityServer) GetChangingConfigurations(ctx context.Context, req *pb.
 }
 
 func (s *ActivityServer) GetComponentName(ctx context.Context, req *pb.GetComponentNameRequest) (*pb.GetComponentNameResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10887,7 +10887,7 @@ func (s *ActivityServer) GetComponentName(ctx context.Context, req *pb.GetCompon
 }
 
 func (s *ActivityServer) GetContentScene(ctx context.Context, req *pb.GetContentSceneRequest) (*pb.GetContentSceneResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10910,7 +10910,7 @@ func (s *ActivityServer) GetContentScene(ctx context.Context, req *pb.GetContent
 }
 
 func (s *ActivityServer) GetContentTransitionManager(ctx context.Context, req *pb.GetContentTransitionManagerRequest) (*pb.GetContentTransitionManagerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10933,7 +10933,7 @@ func (s *ActivityServer) GetContentTransitionManager(ctx context.Context, req *p
 }
 
 func (s *ActivityServer) GetCurrentCaller(ctx context.Context, req *pb.GetCurrentCallerRequest) (*pb.GetCurrentCallerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10956,7 +10956,7 @@ func (s *ActivityServer) GetCurrentCaller(ctx context.Context, req *pb.GetCurren
 }
 
 func (s *ActivityServer) GetCurrentFocus(ctx context.Context, req *pb.GetCurrentFocusRequest) (*pb.GetCurrentFocusResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -10979,7 +10979,7 @@ func (s *ActivityServer) GetCurrentFocus(ctx context.Context, req *pb.GetCurrent
 }
 
 func (s *ActivityServer) GetFragmentManager(ctx context.Context, req *pb.ActivityGetFragmentManagerRequest) (*pb.GetFragmentManagerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11002,7 +11002,7 @@ func (s *ActivityServer) GetFragmentManager(ctx context.Context, req *pb.Activit
 }
 
 func (s *ActivityServer) GetInitialCaller(ctx context.Context, req *pb.GetInitialCallerRequest) (*pb.GetInitialCallerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11025,7 +11025,7 @@ func (s *ActivityServer) GetInitialCaller(ctx context.Context, req *pb.GetInitia
 }
 
 func (s *ActivityServer) GetIntent(ctx context.Context, req *pb.ActivityGetIntentRequest) (*pb.GetIntentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11048,7 +11048,7 @@ func (s *ActivityServer) GetIntent(ctx context.Context, req *pb.ActivityGetInten
 }
 
 func (s *ActivityServer) GetLastNonConfigurationInstance(ctx context.Context, req *pb.GetLastNonConfigurationInstanceRequest) (*pb.GetLastNonConfigurationInstanceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11071,7 +11071,7 @@ func (s *ActivityServer) GetLastNonConfigurationInstance(ctx context.Context, re
 }
 
 func (s *ActivityServer) GetLaunchedFromPackage(ctx context.Context, req *pb.GetLaunchedFromPackageRequest) (*pb.GetLaunchedFromPackageResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11085,7 +11085,7 @@ func (s *ActivityServer) GetLaunchedFromPackage(ctx context.Context, req *pb.Get
 }
 
 func (s *ActivityServer) GetLaunchedFromUid(ctx context.Context, req *pb.GetLaunchedFromUidRequest) (*pb.GetLaunchedFromUidResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11099,7 +11099,7 @@ func (s *ActivityServer) GetLaunchedFromUid(ctx context.Context, req *pb.GetLaun
 }
 
 func (s *ActivityServer) GetLayoutInflater(ctx context.Context, req *pb.GetLayoutInflaterRequest) (*pb.GetLayoutInflaterResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11122,7 +11122,7 @@ func (s *ActivityServer) GetLayoutInflater(ctx context.Context, req *pb.GetLayou
 }
 
 func (s *ActivityServer) GetLoaderManager(ctx context.Context, req *pb.ActivityGetLoaderManagerRequest) (*pb.GetLoaderManagerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11145,7 +11145,7 @@ func (s *ActivityServer) GetLoaderManager(ctx context.Context, req *pb.ActivityG
 }
 
 func (s *ActivityServer) GetLocalClassName(ctx context.Context, req *pb.GetLocalClassNameRequest) (*pb.GetLocalClassNameResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11159,7 +11159,7 @@ func (s *ActivityServer) GetLocalClassName(ctx context.Context, req *pb.GetLocal
 }
 
 func (s *ActivityServer) GetMaxNumPictureInPictureActions(ctx context.Context, req *pb.GetMaxNumPictureInPictureActionsRequest) (*pb.GetMaxNumPictureInPictureActionsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11173,7 +11173,7 @@ func (s *ActivityServer) GetMaxNumPictureInPictureActions(ctx context.Context, r
 }
 
 func (s *ActivityServer) GetMediaController(ctx context.Context, req *pb.GetMediaControllerRequest) (*pb.GetMediaControllerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11196,7 +11196,7 @@ func (s *ActivityServer) GetMediaController(ctx context.Context, req *pb.GetMedi
 }
 
 func (s *ActivityServer) GetMenuInflater(ctx context.Context, req *pb.GetMenuInflaterRequest) (*pb.GetMenuInflaterResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11219,7 +11219,7 @@ func (s *ActivityServer) GetMenuInflater(ctx context.Context, req *pb.GetMenuInf
 }
 
 func (s *ActivityServer) GetOnBackInvokedDispatcher(ctx context.Context, req *pb.GetOnBackInvokedDispatcherRequest) (*pb.GetOnBackInvokedDispatcherResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11242,7 +11242,7 @@ func (s *ActivityServer) GetOnBackInvokedDispatcher(ctx context.Context, req *pb
 }
 
 func (s *ActivityServer) GetParent(ctx context.Context, req *pb.GetParentRequest) (*pb.GetParentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11265,7 +11265,7 @@ func (s *ActivityServer) GetParent(ctx context.Context, req *pb.GetParentRequest
 }
 
 func (s *ActivityServer) GetParentActivityIntent(ctx context.Context, req *pb.GetParentActivityIntentRequest) (*pb.GetParentActivityIntentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11288,7 +11288,7 @@ func (s *ActivityServer) GetParentActivityIntent(ctx context.Context, req *pb.Ge
 }
 
 func (s *ActivityServer) GetPreferences(ctx context.Context, req *pb.GetPreferencesRequest) (*pb.GetPreferencesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11311,7 +11311,7 @@ func (s *ActivityServer) GetPreferences(ctx context.Context, req *pb.GetPreferen
 }
 
 func (s *ActivityServer) GetReferrer(ctx context.Context, req *pb.GetReferrerRequest) (*pb.GetReferrerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11334,7 +11334,7 @@ func (s *ActivityServer) GetReferrer(ctx context.Context, req *pb.GetReferrerReq
 }
 
 func (s *ActivityServer) GetRequestedOrientation(ctx context.Context, req *pb.GetRequestedOrientationRequest) (*pb.GetRequestedOrientationResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11348,7 +11348,7 @@ func (s *ActivityServer) GetRequestedOrientation(ctx context.Context, req *pb.Ge
 }
 
 func (s *ActivityServer) GetSearchEvent(ctx context.Context, req *pb.GetSearchEventRequest) (*pb.GetSearchEventResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11371,7 +11371,7 @@ func (s *ActivityServer) GetSearchEvent(ctx context.Context, req *pb.GetSearchEv
 }
 
 func (s *ActivityServer) GetSplashScreen(ctx context.Context, req *pb.GetSplashScreenRequest) (*pb.GetSplashScreenResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11394,7 +11394,7 @@ func (s *ActivityServer) GetSplashScreen(ctx context.Context, req *pb.GetSplashS
 }
 
 func (s *ActivityServer) GetSystemService(ctx context.Context, req *pb.GetSystemServiceRequest) (*pb.GetSystemServiceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11417,7 +11417,7 @@ func (s *ActivityServer) GetSystemService(ctx context.Context, req *pb.GetSystem
 }
 
 func (s *ActivityServer) GetTaskId(ctx context.Context, req *pb.GetTaskIdRequest) (*pb.GetTaskIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11431,7 +11431,7 @@ func (s *ActivityServer) GetTaskId(ctx context.Context, req *pb.GetTaskIdRequest
 }
 
 func (s *ActivityServer) GetTitle(ctx context.Context, req *pb.ActivityGetTitleRequest) (*pb.GetTitleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11454,7 +11454,7 @@ func (s *ActivityServer) GetTitle(ctx context.Context, req *pb.ActivityGetTitleR
 }
 
 func (s *ActivityServer) GetTitleColor(ctx context.Context, req *pb.GetTitleColorRequest) (*pb.GetTitleColorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11468,7 +11468,7 @@ func (s *ActivityServer) GetTitleColor(ctx context.Context, req *pb.GetTitleColo
 }
 
 func (s *ActivityServer) GetVoiceInteractor(ctx context.Context, req *pb.GetVoiceInteractorRequest) (*pb.GetVoiceInteractorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11491,7 +11491,7 @@ func (s *ActivityServer) GetVoiceInteractor(ctx context.Context, req *pb.GetVoic
 }
 
 func (s *ActivityServer) GetVolumeControlStream(ctx context.Context, req *pb.GetVolumeControlStreamRequest) (*pb.GetVolumeControlStreamResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11505,7 +11505,7 @@ func (s *ActivityServer) GetVolumeControlStream(ctx context.Context, req *pb.Get
 }
 
 func (s *ActivityServer) GetWindow(ctx context.Context, req *pb.GetWindowRequest) (*pb.GetWindowResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11528,7 +11528,7 @@ func (s *ActivityServer) GetWindow(ctx context.Context, req *pb.GetWindowRequest
 }
 
 func (s *ActivityServer) GetWindowManager(ctx context.Context, req *pb.GetWindowManagerRequest) (*pb.GetWindowManagerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11551,7 +11551,7 @@ func (s *ActivityServer) GetWindowManager(ctx context.Context, req *pb.GetWindow
 }
 
 func (s *ActivityServer) HasWindowFocus(ctx context.Context, req *pb.HasWindowFocusRequest) (*pb.HasWindowFocusResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11565,7 +11565,7 @@ func (s *ActivityServer) HasWindowFocus(ctx context.Context, req *pb.HasWindowFo
 }
 
 func (s *ActivityServer) InvalidateOptionsMenu(ctx context.Context, req *pb.ActivityInvalidateOptionsMenuRequest) (*pb.InvalidateOptionsMenuResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11578,7 +11578,7 @@ func (s *ActivityServer) InvalidateOptionsMenu(ctx context.Context, req *pb.Acti
 }
 
 func (s *ActivityServer) IsActivityTransitionRunning(ctx context.Context, req *pb.IsActivityTransitionRunningRequest) (*pb.IsActivityTransitionRunningResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11592,7 +11592,7 @@ func (s *ActivityServer) IsActivityTransitionRunning(ctx context.Context, req *p
 }
 
 func (s *ActivityServer) IsChangingConfigurations(ctx context.Context, req *pb.IsChangingConfigurationsRequest) (*pb.IsChangingConfigurationsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11606,7 +11606,7 @@ func (s *ActivityServer) IsChangingConfigurations(ctx context.Context, req *pb.I
 }
 
 func (s *ActivityServer) IsChild(ctx context.Context, req *pb.IsChildRequest) (*pb.IsChildResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11620,7 +11620,7 @@ func (s *ActivityServer) IsChild(ctx context.Context, req *pb.IsChildRequest) (*
 }
 
 func (s *ActivityServer) IsDestroyed(ctx context.Context, req *pb.ActivityIsDestroyedRequest) (*pb.IsDestroyedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11634,7 +11634,7 @@ func (s *ActivityServer) IsDestroyed(ctx context.Context, req *pb.ActivityIsDest
 }
 
 func (s *ActivityServer) IsFinishing(ctx context.Context, req *pb.IsFinishingRequest) (*pb.IsFinishingResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11648,7 +11648,7 @@ func (s *ActivityServer) IsFinishing(ctx context.Context, req *pb.IsFinishingReq
 }
 
 func (s *ActivityServer) IsImmersive(ctx context.Context, req *pb.IsImmersiveRequest) (*pb.IsImmersiveResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11662,7 +11662,7 @@ func (s *ActivityServer) IsImmersive(ctx context.Context, req *pb.IsImmersiveReq
 }
 
 func (s *ActivityServer) IsInMultiWindowMode(ctx context.Context, req *pb.IsInMultiWindowModeRequest) (*pb.IsInMultiWindowModeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11676,7 +11676,7 @@ func (s *ActivityServer) IsInMultiWindowMode(ctx context.Context, req *pb.IsInMu
 }
 
 func (s *ActivityServer) IsInPictureInPictureMode(ctx context.Context, req *pb.IsInPictureInPictureModeRequest) (*pb.IsInPictureInPictureModeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11690,7 +11690,7 @@ func (s *ActivityServer) IsInPictureInPictureMode(ctx context.Context, req *pb.I
 }
 
 func (s *ActivityServer) IsLaunchedFromBubble(ctx context.Context, req *pb.IsLaunchedFromBubbleRequest) (*pb.IsLaunchedFromBubbleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11704,7 +11704,7 @@ func (s *ActivityServer) IsLaunchedFromBubble(ctx context.Context, req *pb.IsLau
 }
 
 func (s *ActivityServer) IsLocalVoiceInteractionSupported(ctx context.Context, req *pb.IsLocalVoiceInteractionSupportedRequest) (*pb.IsLocalVoiceInteractionSupportedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11718,7 +11718,7 @@ func (s *ActivityServer) IsLocalVoiceInteractionSupported(ctx context.Context, r
 }
 
 func (s *ActivityServer) IsTaskRoot(ctx context.Context, req *pb.IsTaskRootRequest) (*pb.IsTaskRootResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11732,7 +11732,7 @@ func (s *ActivityServer) IsTaskRoot(ctx context.Context, req *pb.IsTaskRootReque
 }
 
 func (s *ActivityServer) IsVoiceInteraction(ctx context.Context, req *pb.IsVoiceInteractionRequest) (*pb.IsVoiceInteractionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11746,7 +11746,7 @@ func (s *ActivityServer) IsVoiceInteraction(ctx context.Context, req *pb.IsVoice
 }
 
 func (s *ActivityServer) IsVoiceInteractionRoot(ctx context.Context, req *pb.IsVoiceInteractionRootRequest) (*pb.IsVoiceInteractionRootResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11760,13 +11760,13 @@ func (s *ActivityServer) IsVoiceInteractionRoot(ctx context.Context, req *pb.IsV
 }
 
 func (s *ActivityServer) ManagedQuery(ctx context.Context, req *pb.ManagedQueryRequest) (*pb.ManagedQueryResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.ManagedQuery(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2(), s.Handles.Get(req.GetArg3()), req.GetArg4())
+	result, err := mgr.ManagedQuery(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -11783,7 +11783,7 @@ func (s *ActivityServer) ManagedQuery(ctx context.Context, req *pb.ManagedQueryR
 }
 
 func (s *ActivityServer) MoveTaskToBack(ctx context.Context, req *pb.MoveTaskToBackRequest) (*pb.MoveTaskToBackResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11797,13 +11797,13 @@ func (s *ActivityServer) MoveTaskToBack(ctx context.Context, req *pb.MoveTaskToB
 }
 
 func (s *ActivityServer) NavigateUpTo(ctx context.Context, req *pb.NavigateUpToRequest) (*pb.NavigateUpToResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.NavigateUpTo(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.NavigateUpTo(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -11811,13 +11811,13 @@ func (s *ActivityServer) NavigateUpTo(ctx context.Context, req *pb.NavigateUpToR
 }
 
 func (s *ActivityServer) NavigateUpToFromChild(ctx context.Context, req *pb.NavigateUpToFromChildRequest) (*pb.NavigateUpToFromChildResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.NavigateUpToFromChild(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.NavigateUpToFromChild(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -11825,72 +11825,72 @@ func (s *ActivityServer) NavigateUpToFromChild(ctx context.Context, req *pb.Navi
 }
 
 func (s *ActivityServer) OnActionModeFinished(ctx context.Context, req *pb.OnActionModeFinishedRequest) (*pb.OnActionModeFinishedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnActionModeFinished(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.OnActionModeFinished(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnActionModeFinishedResponse{}, nil
 }
 
 func (s *ActivityServer) OnActionModeStarted(ctx context.Context, req *pb.OnActionModeStartedRequest) (*pb.OnActionModeStartedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnActionModeStarted(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.OnActionModeStarted(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnActionModeStartedResponse{}, nil
 }
 
 func (s *ActivityServer) OnActivityReenter(ctx context.Context, req *pb.OnActivityReenterRequest) (*pb.OnActivityReenterResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnActivityReenter(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.OnActivityReenter(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnActivityReenterResponse{}, nil
 }
 
 func (s *ActivityServer) OnActivityResult(ctx context.Context, req *pb.OnActivityResultRequest) (*pb.OnActivityResultResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnActivityResult(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()), s.Handles.Get(req.GetArg3())); err != nil {
+	if err := mgr.OnActivityResult(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnActivityResultResponse{}, nil
 }
 
 func (s *ActivityServer) OnAttachFragment(ctx context.Context, req *pb.OnAttachFragmentRequest) (*pb.OnAttachFragmentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnAttachFragment(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.OnAttachFragment(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnAttachFragmentResponse{}, nil
 }
 
 func (s *ActivityServer) OnAttachedToWindow(ctx context.Context, req *pb.OnAttachedToWindowRequest) (*pb.OnAttachedToWindowResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11903,7 +11903,7 @@ func (s *ActivityServer) OnAttachedToWindow(ctx context.Context, req *pb.OnAttac
 }
 
 func (s *ActivityServer) OnBackPressed(ctx context.Context, req *pb.OnBackPressedRequest) (*pb.OnBackPressedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11916,20 +11916,20 @@ func (s *ActivityServer) OnBackPressed(ctx context.Context, req *pb.OnBackPresse
 }
 
 func (s *ActivityServer) OnConfigurationChanged(ctx context.Context, req *pb.OnConfigurationChangedRequest) (*pb.OnConfigurationChangedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnConfigurationChanged(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.OnConfigurationChanged(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnConfigurationChangedResponse{}, nil
 }
 
 func (s *ActivityServer) OnContentChanged(ctx context.Context, req *pb.OnContentChangedRequest) (*pb.OnContentChangedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -11942,13 +11942,13 @@ func (s *ActivityServer) OnContentChanged(ctx context.Context, req *pb.OnContent
 }
 
 func (s *ActivityServer) OnContextItemSelected(ctx context.Context, req *pb.OnContextItemSelectedRequest) (*pb.OnContextItemSelectedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnContextItemSelected(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.OnContextItemSelected(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -11956,46 +11956,46 @@ func (s *ActivityServer) OnContextItemSelected(ctx context.Context, req *pb.OnCo
 }
 
 func (s *ActivityServer) OnContextMenuClosed(ctx context.Context, req *pb.OnContextMenuClosedRequest) (*pb.OnContextMenuClosedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnContextMenuClosed(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.OnContextMenuClosed(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnContextMenuClosedResponse{}, nil
 }
 
 func (s *ActivityServer) OnCreate(ctx context.Context, req *pb.ActivityOnCreateRequest) (*pb.OnCreateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnCreate(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.OnCreate(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnCreateResponse{}, nil
 }
 
 func (s *ActivityServer) OnCreateContextMenu(ctx context.Context, req *pb.OnCreateContextMenuRequest) (*pb.OnCreateContextMenuResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnCreateContextMenu(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.OnCreateContextMenu(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnCreateContextMenuResponse{}, nil
 }
 
 func (s *ActivityServer) OnCreateDescription(ctx context.Context, req *pb.OnCreateDescriptionRequest) (*pb.OnCreateDescriptionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -12018,26 +12018,26 @@ func (s *ActivityServer) OnCreateDescription(ctx context.Context, req *pb.OnCrea
 }
 
 func (s *ActivityServer) OnCreateNavigateUpTaskStack(ctx context.Context, req *pb.OnCreateNavigateUpTaskStackRequest) (*pb.OnCreateNavigateUpTaskStackResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnCreateNavigateUpTaskStack(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.OnCreateNavigateUpTaskStack(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnCreateNavigateUpTaskStackResponse{}, nil
 }
 
 func (s *ActivityServer) OnCreateOptionsMenu(ctx context.Context, req *pb.OnCreateOptionsMenuRequest) (*pb.OnCreateOptionsMenuResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnCreateOptionsMenu(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.OnCreateOptionsMenu(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -12045,13 +12045,13 @@ func (s *ActivityServer) OnCreateOptionsMenu(ctx context.Context, req *pb.OnCrea
 }
 
 func (s *ActivityServer) OnCreatePanelMenu(ctx context.Context, req *pb.OnCreatePanelMenuRequest) (*pb.OnCreatePanelMenuResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnCreatePanelMenu(req.GetArg0(), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.OnCreatePanelMenu(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -12059,7 +12059,7 @@ func (s *ActivityServer) OnCreatePanelMenu(ctx context.Context, req *pb.OnCreate
 }
 
 func (s *ActivityServer) OnCreatePanelView(ctx context.Context, req *pb.OnCreatePanelViewRequest) (*pb.OnCreatePanelViewResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -12082,13 +12082,13 @@ func (s *ActivityServer) OnCreatePanelView(ctx context.Context, req *pb.OnCreate
 }
 
 func (s *ActivityServer) OnCreateThumbnail(ctx context.Context, req *pb.OnCreateThumbnailRequest) (*pb.OnCreateThumbnailResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnCreateThumbnail(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.OnCreateThumbnail(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -12096,13 +12096,13 @@ func (s *ActivityServer) OnCreateThumbnail(ctx context.Context, req *pb.OnCreate
 }
 
 func (s *ActivityServer) OnCreateView4(ctx context.Context, req *pb.OnCreateView4Request) (*pb.OnCreateView4Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnCreateView4(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Ctx.Obj, s.Handles.Get(req.GetArg3()))
+	result, err := mgr.OnCreateView4(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Ctx.Obj, s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -12119,13 +12119,13 @@ func (s *ActivityServer) OnCreateView4(ctx context.Context, req *pb.OnCreateView
 }
 
 func (s *ActivityServer) OnCreateView3_1(ctx context.Context, req *pb.OnCreateView3_1Request) (*pb.OnCreateView3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnCreateView3_1(req.GetArg0(), s.Ctx.Obj, s.Handles.Get(req.GetArg2()))
+	result, err := mgr.OnCreateView3_1(req.GetArg0(), s.Ctx.Obj, s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -12142,7 +12142,7 @@ func (s *ActivityServer) OnCreateView3_1(ctx context.Context, req *pb.OnCreateVi
 }
 
 func (s *ActivityServer) OnDetachedFromWindow(ctx context.Context, req *pb.OnDetachedFromWindowRequest) (*pb.OnDetachedFromWindowResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -12155,7 +12155,7 @@ func (s *ActivityServer) OnDetachedFromWindow(ctx context.Context, req *pb.OnDet
 }
 
 func (s *ActivityServer) OnEnterAnimationComplete(ctx context.Context, req *pb.OnEnterAnimationCompleteRequest) (*pb.OnEnterAnimationCompleteResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -12168,13 +12168,13 @@ func (s *ActivityServer) OnEnterAnimationComplete(ctx context.Context, req *pb.O
 }
 
 func (s *ActivityServer) OnGenericMotionEvent(ctx context.Context, req *pb.OnGenericMotionEventRequest) (*pb.OnGenericMotionEventResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnGenericMotionEvent(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.OnGenericMotionEvent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -12182,13 +12182,13 @@ func (s *ActivityServer) OnGenericMotionEvent(ctx context.Context, req *pb.OnGen
 }
 
 func (s *ActivityServer) OnKeyDown(ctx context.Context, req *pb.OnKeyDownRequest) (*pb.OnKeyDownResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnKeyDown(req.GetArg0(), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.OnKeyDown(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -12196,13 +12196,13 @@ func (s *ActivityServer) OnKeyDown(ctx context.Context, req *pb.OnKeyDownRequest
 }
 
 func (s *ActivityServer) OnKeyLongPress(ctx context.Context, req *pb.OnKeyLongPressRequest) (*pb.OnKeyLongPressResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnKeyLongPress(req.GetArg0(), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.OnKeyLongPress(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -12210,13 +12210,13 @@ func (s *ActivityServer) OnKeyLongPress(ctx context.Context, req *pb.OnKeyLongPr
 }
 
 func (s *ActivityServer) OnKeyMultiple(ctx context.Context, req *pb.OnKeyMultipleRequest) (*pb.OnKeyMultipleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnKeyMultiple(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()))
+	result, err := mgr.OnKeyMultiple(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -12224,13 +12224,13 @@ func (s *ActivityServer) OnKeyMultiple(ctx context.Context, req *pb.OnKeyMultipl
 }
 
 func (s *ActivityServer) OnKeyShortcut(ctx context.Context, req *pb.OnKeyShortcutRequest) (*pb.OnKeyShortcutResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnKeyShortcut(req.GetArg0(), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.OnKeyShortcut(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -12238,13 +12238,13 @@ func (s *ActivityServer) OnKeyShortcut(ctx context.Context, req *pb.OnKeyShortcu
 }
 
 func (s *ActivityServer) OnKeyUp(ctx context.Context, req *pb.OnKeyUpRequest) (*pb.OnKeyUpResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnKeyUp(req.GetArg0(), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.OnKeyUp(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -12252,7 +12252,7 @@ func (s *ActivityServer) OnKeyUp(ctx context.Context, req *pb.OnKeyUpRequest) (*
 }
 
 func (s *ActivityServer) OnLocalVoiceInteractionStarted(ctx context.Context, req *pb.OnLocalVoiceInteractionStartedRequest) (*pb.OnLocalVoiceInteractionStartedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -12265,7 +12265,7 @@ func (s *ActivityServer) OnLocalVoiceInteractionStarted(ctx context.Context, req
 }
 
 func (s *ActivityServer) OnLocalVoiceInteractionStopped(ctx context.Context, req *pb.OnLocalVoiceInteractionStoppedRequest) (*pb.OnLocalVoiceInteractionStoppedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -12278,7 +12278,7 @@ func (s *ActivityServer) OnLocalVoiceInteractionStopped(ctx context.Context, req
 }
 
 func (s *ActivityServer) OnLowMemory(ctx context.Context, req *pb.OnLowMemoryRequest) (*pb.OnLowMemoryResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -12291,13 +12291,13 @@ func (s *ActivityServer) OnLowMemory(ctx context.Context, req *pb.OnLowMemoryReq
 }
 
 func (s *ActivityServer) OnMenuItemSelected(ctx context.Context, req *pb.OnMenuItemSelectedRequest) (*pb.OnMenuItemSelectedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnMenuItemSelected(req.GetArg0(), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.OnMenuItemSelected(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -12305,13 +12305,13 @@ func (s *ActivityServer) OnMenuItemSelected(ctx context.Context, req *pb.OnMenuI
 }
 
 func (s *ActivityServer) OnMenuOpened(ctx context.Context, req *pb.OnMenuOpenedRequest) (*pb.OnMenuOpenedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnMenuOpened(req.GetArg0(), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.OnMenuOpened(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -12319,7 +12319,7 @@ func (s *ActivityServer) OnMenuOpened(ctx context.Context, req *pb.OnMenuOpenedR
 }
 
 func (s *ActivityServer) OnMultiWindowModeChanged1(ctx context.Context, req *pb.OnMultiWindowModeChanged1Request) (*pb.OnMultiWindowModeChanged1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -12332,20 +12332,20 @@ func (s *ActivityServer) OnMultiWindowModeChanged1(ctx context.Context, req *pb.
 }
 
 func (s *ActivityServer) OnMultiWindowModeChanged2_1(ctx context.Context, req *pb.OnMultiWindowModeChanged2_1Request) (*pb.OnMultiWindowModeChanged2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnMultiWindowModeChanged2_1(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.OnMultiWindowModeChanged2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnMultiWindowModeChanged2_1Response{}, nil
 }
 
 func (s *ActivityServer) OnNavigateUp(ctx context.Context, req *pb.OnNavigateUpRequest) (*pb.OnNavigateUpResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -12359,13 +12359,13 @@ func (s *ActivityServer) OnNavigateUp(ctx context.Context, req *pb.OnNavigateUpR
 }
 
 func (s *ActivityServer) OnNavigateUpFromChild(ctx context.Context, req *pb.OnNavigateUpFromChildRequest) (*pb.OnNavigateUpFromChildResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnNavigateUpFromChild(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.OnNavigateUpFromChild(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -12373,26 +12373,26 @@ func (s *ActivityServer) OnNavigateUpFromChild(ctx context.Context, req *pb.OnNa
 }
 
 func (s *ActivityServer) OnNewIntent(ctx context.Context, req *pb.OnNewIntentRequest) (*pb.OnNewIntentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnNewIntent(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.OnNewIntent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnNewIntentResponse{}, nil
 }
 
 func (s *ActivityServer) OnOptionsItemSelected(ctx context.Context, req *pb.OnOptionsItemSelectedRequest) (*pb.OnOptionsItemSelectedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnOptionsItemSelected(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.OnOptionsItemSelected(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -12400,33 +12400,33 @@ func (s *ActivityServer) OnOptionsItemSelected(ctx context.Context, req *pb.OnOp
 }
 
 func (s *ActivityServer) OnOptionsMenuClosed(ctx context.Context, req *pb.OnOptionsMenuClosedRequest) (*pb.OnOptionsMenuClosedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnOptionsMenuClosed(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.OnOptionsMenuClosed(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnOptionsMenuClosedResponse{}, nil
 }
 
 func (s *ActivityServer) OnPanelClosed(ctx context.Context, req *pb.OnPanelClosedRequest) (*pb.OnPanelClosedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnPanelClosed(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.OnPanelClosed(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnPanelClosedResponse{}, nil
 }
 
 func (s *ActivityServer) OnPictureInPictureModeChanged1(ctx context.Context, req *pb.OnPictureInPictureModeChanged1Request) (*pb.OnPictureInPictureModeChanged1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -12439,20 +12439,20 @@ func (s *ActivityServer) OnPictureInPictureModeChanged1(ctx context.Context, req
 }
 
 func (s *ActivityServer) OnPictureInPictureModeChanged2_1(ctx context.Context, req *pb.OnPictureInPictureModeChanged2_1Request) (*pb.OnPictureInPictureModeChanged2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnPictureInPictureModeChanged2_1(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.OnPictureInPictureModeChanged2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnPictureInPictureModeChanged2_1Response{}, nil
 }
 
 func (s *ActivityServer) OnPictureInPictureRequested(ctx context.Context, req *pb.OnPictureInPictureRequestedRequest) (*pb.OnPictureInPictureRequestedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -12466,52 +12466,52 @@ func (s *ActivityServer) OnPictureInPictureRequested(ctx context.Context, req *p
 }
 
 func (s *ActivityServer) OnPictureInPictureUiStateChanged(ctx context.Context, req *pb.OnPictureInPictureUiStateChangedRequest) (*pb.OnPictureInPictureUiStateChangedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnPictureInPictureUiStateChanged(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.OnPictureInPictureUiStateChanged(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnPictureInPictureUiStateChangedResponse{}, nil
 }
 
 func (s *ActivityServer) OnPostCreate(ctx context.Context, req *pb.OnPostCreateRequest) (*pb.OnPostCreateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnPostCreate(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.OnPostCreate(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnPostCreateResponse{}, nil
 }
 
 func (s *ActivityServer) OnPrepareNavigateUpTaskStack(ctx context.Context, req *pb.OnPrepareNavigateUpTaskStackRequest) (*pb.OnPrepareNavigateUpTaskStackResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnPrepareNavigateUpTaskStack(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.OnPrepareNavigateUpTaskStack(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnPrepareNavigateUpTaskStackResponse{}, nil
 }
 
 func (s *ActivityServer) OnPrepareOptionsMenu(ctx context.Context, req *pb.OnPrepareOptionsMenuRequest) (*pb.OnPrepareOptionsMenuResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnPrepareOptionsMenu(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.OnPrepareOptionsMenu(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -12519,13 +12519,13 @@ func (s *ActivityServer) OnPrepareOptionsMenu(ctx context.Context, req *pb.OnPre
 }
 
 func (s *ActivityServer) OnPreparePanel(ctx context.Context, req *pb.OnPreparePanelRequest) (*pb.OnPreparePanelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnPreparePanel(req.GetArg0(), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()))
+	result, err := mgr.OnPreparePanel(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -12533,33 +12533,33 @@ func (s *ActivityServer) OnPreparePanel(ctx context.Context, req *pb.OnPreparePa
 }
 
 func (s *ActivityServer) OnProvideAssistContent(ctx context.Context, req *pb.OnProvideAssistContentRequest) (*pb.OnProvideAssistContentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnProvideAssistContent(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.OnProvideAssistContent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnProvideAssistContentResponse{}, nil
 }
 
 func (s *ActivityServer) OnProvideAssistData(ctx context.Context, req *pb.ActivityOnProvideAssistDataRequest) (*pb.OnProvideAssistDataResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnProvideAssistData(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.OnProvideAssistData(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnProvideAssistDataResponse{}, nil
 }
 
 func (s *ActivityServer) OnProvideReferrer(ctx context.Context, req *pb.OnProvideReferrerRequest) (*pb.OnProvideReferrerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -12582,46 +12582,46 @@ func (s *ActivityServer) OnProvideReferrer(ctx context.Context, req *pb.OnProvid
 }
 
 func (s *ActivityServer) OnRequestPermissionsResult3(ctx context.Context, req *pb.OnRequestPermissionsResult3Request) (*pb.OnRequestPermissionsResult3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnRequestPermissionsResult3(req.GetArg0(), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.OnRequestPermissionsResult3(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnRequestPermissionsResult3Response{}, nil
 }
 
 func (s *ActivityServer) OnRequestPermissionsResult4_1(ctx context.Context, req *pb.OnRequestPermissionsResult4_1Request) (*pb.OnRequestPermissionsResult4_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnRequestPermissionsResult4_1(req.GetArg0(), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()), req.GetArg3()); err != nil {
+	if err := mgr.OnRequestPermissionsResult4_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnRequestPermissionsResult4_1Response{}, nil
 }
 
 func (s *ActivityServer) OnRestoreInstanceState(ctx context.Context, req *pb.OnRestoreInstanceStateRequest) (*pb.OnRestoreInstanceStateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnRestoreInstanceState(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.OnRestoreInstanceState(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnRestoreInstanceStateResponse{}, nil
 }
 
 func (s *ActivityServer) OnRetainNonConfigurationInstance(ctx context.Context, req *pb.OnRetainNonConfigurationInstanceRequest) (*pb.OnRetainNonConfigurationInstanceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -12644,20 +12644,20 @@ func (s *ActivityServer) OnRetainNonConfigurationInstance(ctx context.Context, r
 }
 
 func (s *ActivityServer) OnSaveInstanceState(ctx context.Context, req *pb.ActivityOnSaveInstanceStateRequest) (*pb.OnSaveInstanceStateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnSaveInstanceState(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.OnSaveInstanceState(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnSaveInstanceStateResponse{}, nil
 }
 
 func (s *ActivityServer) OnSearchRequested0(ctx context.Context, req *pb.OnSearchRequested0Request) (*pb.OnSearchRequested0Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -12671,13 +12671,13 @@ func (s *ActivityServer) OnSearchRequested0(ctx context.Context, req *pb.OnSearc
 }
 
 func (s *ActivityServer) OnSearchRequested1_1(ctx context.Context, req *pb.OnSearchRequested1_1Request) (*pb.OnSearchRequested1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnSearchRequested1_1(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.OnSearchRequested1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -12685,7 +12685,7 @@ func (s *ActivityServer) OnSearchRequested1_1(ctx context.Context, req *pb.OnSea
 }
 
 func (s *ActivityServer) OnStateNotSaved(ctx context.Context, req *pb.OnStateNotSavedRequest) (*pb.OnStateNotSavedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -12698,7 +12698,7 @@ func (s *ActivityServer) OnStateNotSaved(ctx context.Context, req *pb.OnStateNot
 }
 
 func (s *ActivityServer) OnTopResumedActivityChanged(ctx context.Context, req *pb.OnTopResumedActivityChangedRequest) (*pb.OnTopResumedActivityChangedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -12711,13 +12711,13 @@ func (s *ActivityServer) OnTopResumedActivityChanged(ctx context.Context, req *p
 }
 
 func (s *ActivityServer) OnTouchEvent(ctx context.Context, req *pb.OnTouchEventRequest) (*pb.OnTouchEventResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnTouchEvent(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.OnTouchEvent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -12725,13 +12725,13 @@ func (s *ActivityServer) OnTouchEvent(ctx context.Context, req *pb.OnTouchEventR
 }
 
 func (s *ActivityServer) OnTrackballEvent(ctx context.Context, req *pb.OnTrackballEventRequest) (*pb.OnTrackballEventResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnTrackballEvent(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.OnTrackballEvent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -12739,7 +12739,7 @@ func (s *ActivityServer) OnTrackballEvent(ctx context.Context, req *pb.OnTrackba
 }
 
 func (s *ActivityServer) OnTrimMemory(ctx context.Context, req *pb.OnTrimMemoryRequest) (*pb.OnTrimMemoryResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -12752,7 +12752,7 @@ func (s *ActivityServer) OnTrimMemory(ctx context.Context, req *pb.OnTrimMemoryR
 }
 
 func (s *ActivityServer) OnUserInteraction(ctx context.Context, req *pb.OnUserInteractionRequest) (*pb.OnUserInteractionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -12765,7 +12765,7 @@ func (s *ActivityServer) OnUserInteraction(ctx context.Context, req *pb.OnUserIn
 }
 
 func (s *ActivityServer) OnVisibleBehindCanceled(ctx context.Context, req *pb.OnVisibleBehindCanceledRequest) (*pb.OnVisibleBehindCanceledResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -12778,20 +12778,20 @@ func (s *ActivityServer) OnVisibleBehindCanceled(ctx context.Context, req *pb.On
 }
 
 func (s *ActivityServer) OnWindowAttributesChanged(ctx context.Context, req *pb.OnWindowAttributesChangedRequest) (*pb.OnWindowAttributesChangedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnWindowAttributesChanged(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.OnWindowAttributesChanged(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnWindowAttributesChangedResponse{}, nil
 }
 
 func (s *ActivityServer) OnWindowFocusChanged(ctx context.Context, req *pb.OnWindowFocusChangedRequest) (*pb.OnWindowFocusChangedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -12804,13 +12804,13 @@ func (s *ActivityServer) OnWindowFocusChanged(ctx context.Context, req *pb.OnWin
 }
 
 func (s *ActivityServer) OnWindowStartingActionMode1(ctx context.Context, req *pb.OnWindowStartingActionMode1Request) (*pb.OnWindowStartingActionMode1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnWindowStartingActionMode1(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.OnWindowStartingActionMode1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -12827,13 +12827,13 @@ func (s *ActivityServer) OnWindowStartingActionMode1(ctx context.Context, req *p
 }
 
 func (s *ActivityServer) OnWindowStartingActionMode2_1(ctx context.Context, req *pb.OnWindowStartingActionMode2_1Request) (*pb.OnWindowStartingActionMode2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnWindowStartingActionMode2_1(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.OnWindowStartingActionMode2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -12850,20 +12850,20 @@ func (s *ActivityServer) OnWindowStartingActionMode2_1(ctx context.Context, req 
 }
 
 func (s *ActivityServer) OpenContextMenu(ctx context.Context, req *pb.OpenContextMenuRequest) (*pb.OpenContextMenuResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OpenContextMenu(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.OpenContextMenu(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OpenContextMenuResponse{}, nil
 }
 
 func (s *ActivityServer) OpenOptionsMenu(ctx context.Context, req *pb.OpenOptionsMenuRequest) (*pb.OpenOptionsMenuResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -12876,7 +12876,7 @@ func (s *ActivityServer) OpenOptionsMenu(ctx context.Context, req *pb.OpenOption
 }
 
 func (s *ActivityServer) OverrideActivityTransition3(ctx context.Context, req *pb.OverrideActivityTransition3Request) (*pb.OverrideActivityTransition3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -12889,7 +12889,7 @@ func (s *ActivityServer) OverrideActivityTransition3(ctx context.Context, req *p
 }
 
 func (s *ActivityServer) OverrideActivityTransition4_1(ctx context.Context, req *pb.OverrideActivityTransition4_1Request) (*pb.OverrideActivityTransition4_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -12902,7 +12902,7 @@ func (s *ActivityServer) OverrideActivityTransition4_1(ctx context.Context, req 
 }
 
 func (s *ActivityServer) OverridePendingTransition2(ctx context.Context, req *pb.OverridePendingTransition2Request) (*pb.OverridePendingTransition2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -12915,7 +12915,7 @@ func (s *ActivityServer) OverridePendingTransition2(ctx context.Context, req *pb
 }
 
 func (s *ActivityServer) OverridePendingTransition3_1(ctx context.Context, req *pb.OverridePendingTransition3_1Request) (*pb.OverridePendingTransition3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -12928,7 +12928,7 @@ func (s *ActivityServer) OverridePendingTransition3_1(ctx context.Context, req *
 }
 
 func (s *ActivityServer) PostponeEnterTransition(ctx context.Context, req *pb.PostponeEnterTransitionRequest) (*pb.PostponeEnterTransitionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -12941,7 +12941,7 @@ func (s *ActivityServer) PostponeEnterTransition(ctx context.Context, req *pb.Po
 }
 
 func (s *ActivityServer) Recreate(ctx context.Context, req *pb.RecreateRequest) (*pb.RecreateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -12954,59 +12954,59 @@ func (s *ActivityServer) Recreate(ctx context.Context, req *pb.RecreateRequest) 
 }
 
 func (s *ActivityServer) RegisterActivityLifecycleCallbacks(ctx context.Context, req *pb.RegisterActivityLifecycleCallbacksRequest) (*pb.RegisterActivityLifecycleCallbacksResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.RegisterActivityLifecycleCallbacks(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.RegisterActivityLifecycleCallbacks(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterActivityLifecycleCallbacksResponse{}, nil
 }
 
 func (s *ActivityServer) RegisterComponentCallbacks(ctx context.Context, req *pb.RegisterComponentCallbacksRequest) (*pb.RegisterComponentCallbacksResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.RegisterComponentCallbacks(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.RegisterComponentCallbacks(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterComponentCallbacksResponse{}, nil
 }
 
 func (s *ActivityServer) RegisterForContextMenu(ctx context.Context, req *pb.RegisterForContextMenuRequest) (*pb.RegisterForContextMenuResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.RegisterForContextMenu(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.RegisterForContextMenu(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterForContextMenuResponse{}, nil
 }
 
 func (s *ActivityServer) RegisterScreenCaptureCallback(ctx context.Context, req *pb.RegisterScreenCaptureCallbackRequest) (*pb.RegisterScreenCaptureCallbackResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.RegisterScreenCaptureCallback(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.RegisterScreenCaptureCallback(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterScreenCaptureCallbackResponse{}, nil
 }
 
 func (s *ActivityServer) ReleaseInstance(ctx context.Context, req *pb.ReleaseInstanceRequest) (*pb.ReleaseInstanceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -13020,7 +13020,7 @@ func (s *ActivityServer) ReleaseInstance(ctx context.Context, req *pb.ReleaseIns
 }
 
 func (s *ActivityServer) RemoveDialog(ctx context.Context, req *pb.RemoveDialogRequest) (*pb.RemoveDialogResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -13033,7 +13033,7 @@ func (s *ActivityServer) RemoveDialog(ctx context.Context, req *pb.RemoveDialogR
 }
 
 func (s *ActivityServer) ReportFullyDrawn(ctx context.Context, req *pb.ReportFullyDrawnRequest) (*pb.ReportFullyDrawnResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -13046,13 +13046,13 @@ func (s *ActivityServer) ReportFullyDrawn(ctx context.Context, req *pb.ReportFul
 }
 
 func (s *ActivityServer) RequestDragAndDropPermissions(ctx context.Context, req *pb.RequestDragAndDropPermissionsRequest) (*pb.RequestDragAndDropPermissionsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.RequestDragAndDropPermissions(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.RequestDragAndDropPermissions(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -13069,7 +13069,7 @@ func (s *ActivityServer) RequestDragAndDropPermissions(ctx context.Context, req 
 }
 
 func (s *ActivityServer) RequestOpenInBrowserEducation(ctx context.Context, req *pb.RequestOpenInBrowserEducationRequest) (*pb.RequestOpenInBrowserEducationResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -13082,33 +13082,33 @@ func (s *ActivityServer) RequestOpenInBrowserEducation(ctx context.Context, req 
 }
 
 func (s *ActivityServer) RequestPermissions2(ctx context.Context, req *pb.RequestPermissions2Request) (*pb.RequestPermissions2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.RequestPermissions2(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.RequestPermissions2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestPermissions2Response{}, nil
 }
 
 func (s *ActivityServer) RequestPermissions3_1(ctx context.Context, req *pb.RequestPermissions3_1Request) (*pb.RequestPermissions3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.RequestPermissions3_1(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2()); err != nil {
+	if err := mgr.RequestPermissions3_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestPermissions3_1Response{}, nil
 }
 
 func (s *ActivityServer) RequestShowKeyboardShortcuts(ctx context.Context, req *pb.RequestShowKeyboardShortcutsRequest) (*pb.RequestShowKeyboardShortcutsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -13121,7 +13121,7 @@ func (s *ActivityServer) RequestShowKeyboardShortcuts(ctx context.Context, req *
 }
 
 func (s *ActivityServer) RequestVisibleBehind(ctx context.Context, req *pb.RequestVisibleBehindRequest) (*pb.RequestVisibleBehindResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -13135,7 +13135,7 @@ func (s *ActivityServer) RequestVisibleBehind(ctx context.Context, req *pb.Reque
 }
 
 func (s *ActivityServer) RequestWindowFeature(ctx context.Context, req *pb.RequestWindowFeatureRequest) (*pb.RequestWindowFeatureResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -13149,33 +13149,33 @@ func (s *ActivityServer) RequestWindowFeature(ctx context.Context, req *pb.Reque
 }
 
 func (s *ActivityServer) RunOnUiThread(ctx context.Context, req *pb.RunOnUiThreadRequest) (*pb.RunOnUiThreadResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.RunOnUiThread(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.RunOnUiThread(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RunOnUiThreadResponse{}, nil
 }
 
 func (s *ActivityServer) SetActionBar(ctx context.Context, req *pb.SetActionBarRequest) (*pb.SetActionBarResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetActionBar(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetActionBar(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetActionBarResponse{}, nil
 }
 
 func (s *ActivityServer) SetAllowCrossUidActivitySwitchFromBelow(ctx context.Context, req *pb.SetAllowCrossUidActivitySwitchFromBelowRequest) (*pb.SetAllowCrossUidActivitySwitchFromBelowResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -13188,46 +13188,46 @@ func (s *ActivityServer) SetAllowCrossUidActivitySwitchFromBelow(ctx context.Con
 }
 
 func (s *ActivityServer) SetContentTransitionManager(ctx context.Context, req *pb.SetContentTransitionManagerRequest) (*pb.SetContentTransitionManagerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetContentTransitionManager(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetContentTransitionManager(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetContentTransitionManagerResponse{}, nil
 }
 
 func (s *ActivityServer) SetContentView1(ctx context.Context, req *pb.SetContentView1Request) (*pb.SetContentView1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetContentView1(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetContentView1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetContentView1Response{}, nil
 }
 
 func (s *ActivityServer) SetContentView2_1(ctx context.Context, req *pb.SetContentView2_1Request) (*pb.SetContentView2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetContentView2_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.SetContentView2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetContentView2_1Response{}, nil
 }
 
 func (s *ActivityServer) SetContentView1_2(ctx context.Context, req *pb.SetContentView1_2Request) (*pb.SetContentView1_2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -13240,7 +13240,7 @@ func (s *ActivityServer) SetContentView1_2(ctx context.Context, req *pb.SetConte
 }
 
 func (s *ActivityServer) SetDefaultKeyMode(ctx context.Context, req *pb.SetDefaultKeyModeRequest) (*pb.SetDefaultKeyModeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -13253,46 +13253,46 @@ func (s *ActivityServer) SetDefaultKeyMode(ctx context.Context, req *pb.SetDefau
 }
 
 func (s *ActivityServer) SetEnterSharedElementCallback(ctx context.Context, req *pb.SetEnterSharedElementCallbackRequest) (*pb.SetEnterSharedElementCallbackResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetEnterSharedElementCallback(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetEnterSharedElementCallback(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetEnterSharedElementCallbackResponse{}, nil
 }
 
 func (s *ActivityServer) SetExitSharedElementCallback(ctx context.Context, req *pb.SetExitSharedElementCallbackRequest) (*pb.SetExitSharedElementCallbackResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetExitSharedElementCallback(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetExitSharedElementCallback(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetExitSharedElementCallbackResponse{}, nil
 }
 
 func (s *ActivityServer) SetFeatureDrawable(ctx context.Context, req *pb.SetFeatureDrawableRequest) (*pb.SetFeatureDrawableResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetFeatureDrawable(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.SetFeatureDrawable(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetFeatureDrawableResponse{}, nil
 }
 
 func (s *ActivityServer) SetFeatureDrawableAlpha(ctx context.Context, req *pb.SetFeatureDrawableAlphaRequest) (*pb.SetFeatureDrawableAlphaResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -13305,7 +13305,7 @@ func (s *ActivityServer) SetFeatureDrawableAlpha(ctx context.Context, req *pb.Se
 }
 
 func (s *ActivityServer) SetFeatureDrawableResource(ctx context.Context, req *pb.SetFeatureDrawableResourceRequest) (*pb.SetFeatureDrawableResourceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -13318,20 +13318,20 @@ func (s *ActivityServer) SetFeatureDrawableResource(ctx context.Context, req *pb
 }
 
 func (s *ActivityServer) SetFeatureDrawableUri(ctx context.Context, req *pb.SetFeatureDrawableUriRequest) (*pb.SetFeatureDrawableUriResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetFeatureDrawableUri(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.SetFeatureDrawableUri(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetFeatureDrawableUriResponse{}, nil
 }
 
 func (s *ActivityServer) SetFinishOnTouchOutside(ctx context.Context, req *pb.SetFinishOnTouchOutsideRequest) (*pb.SetFinishOnTouchOutsideResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -13344,7 +13344,7 @@ func (s *ActivityServer) SetFinishOnTouchOutside(ctx context.Context, req *pb.Se
 }
 
 func (s *ActivityServer) SetImmersive(ctx context.Context, req *pb.SetImmersiveRequest) (*pb.SetImmersiveResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -13357,7 +13357,7 @@ func (s *ActivityServer) SetImmersive(ctx context.Context, req *pb.SetImmersiveR
 }
 
 func (s *ActivityServer) SetInheritShowWhenLocked(ctx context.Context, req *pb.SetInheritShowWhenLockedRequest) (*pb.SetInheritShowWhenLockedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -13370,72 +13370,72 @@ func (s *ActivityServer) SetInheritShowWhenLocked(ctx context.Context, req *pb.S
 }
 
 func (s *ActivityServer) SetIntent1(ctx context.Context, req *pb.SetIntent1Request) (*pb.SetIntent1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetIntent1(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetIntent1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetIntent1Response{}, nil
 }
 
 func (s *ActivityServer) SetIntent2_1(ctx context.Context, req *pb.SetIntent2_1Request) (*pb.SetIntent2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetIntent2_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.SetIntent2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetIntent2_1Response{}, nil
 }
 
 func (s *ActivityServer) SetLocusContext(ctx context.Context, req *pb.SetLocusContextRequest) (*pb.SetLocusContextResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetLocusContext(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.SetLocusContext(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetLocusContextResponse{}, nil
 }
 
 func (s *ActivityServer) SetMediaController(ctx context.Context, req *pb.SetMediaControllerRequest) (*pb.SetMediaControllerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetMediaController(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetMediaController(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetMediaControllerResponse{}, nil
 }
 
 func (s *ActivityServer) SetPictureInPictureParams(ctx context.Context, req *pb.SetPictureInPictureParamsRequest) (*pb.SetPictureInPictureParamsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetPictureInPictureParams(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetPictureInPictureParams(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPictureInPictureParamsResponse{}, nil
 }
 
 func (s *ActivityServer) SetProgress(ctx context.Context, req *pb.SetProgressRequest) (*pb.SetProgressResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -13448,7 +13448,7 @@ func (s *ActivityServer) SetProgress(ctx context.Context, req *pb.SetProgressReq
 }
 
 func (s *ActivityServer) SetProgressBarIndeterminate(ctx context.Context, req *pb.SetProgressBarIndeterminateRequest) (*pb.SetProgressBarIndeterminateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -13461,7 +13461,7 @@ func (s *ActivityServer) SetProgressBarIndeterminate(ctx context.Context, req *p
 }
 
 func (s *ActivityServer) SetProgressBarIndeterminateVisibility(ctx context.Context, req *pb.SetProgressBarIndeterminateVisibilityRequest) (*pb.SetProgressBarIndeterminateVisibilityResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -13474,7 +13474,7 @@ func (s *ActivityServer) SetProgressBarIndeterminateVisibility(ctx context.Conte
 }
 
 func (s *ActivityServer) SetProgressBarVisibility(ctx context.Context, req *pb.SetProgressBarVisibilityRequest) (*pb.SetProgressBarVisibilityResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -13487,7 +13487,7 @@ func (s *ActivityServer) SetProgressBarVisibility(ctx context.Context, req *pb.S
 }
 
 func (s *ActivityServer) SetRecentsScreenshotEnabled(ctx context.Context, req *pb.SetRecentsScreenshotEnabledRequest) (*pb.SetRecentsScreenshotEnabledResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -13500,7 +13500,7 @@ func (s *ActivityServer) SetRecentsScreenshotEnabled(ctx context.Context, req *p
 }
 
 func (s *ActivityServer) SetRequestedOrientation(ctx context.Context, req *pb.SetRequestedOrientationRequest) (*pb.SetRequestedOrientationResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -13513,7 +13513,7 @@ func (s *ActivityServer) SetRequestedOrientation(ctx context.Context, req *pb.Se
 }
 
 func (s *ActivityServer) SetResult1(ctx context.Context, req *pb.SetResult1Request) (*pb.SetResult1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -13526,20 +13526,20 @@ func (s *ActivityServer) SetResult1(ctx context.Context, req *pb.SetResult1Reque
 }
 
 func (s *ActivityServer) SetResult2_1(ctx context.Context, req *pb.SetResult2_1Request) (*pb.SetResult2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetResult2_1(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.SetResult2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetResult2_1Response{}, nil
 }
 
 func (s *ActivityServer) SetSecondaryProgress(ctx context.Context, req *pb.SetSecondaryProgressRequest) (*pb.SetSecondaryProgressResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -13552,7 +13552,7 @@ func (s *ActivityServer) SetSecondaryProgress(ctx context.Context, req *pb.SetSe
 }
 
 func (s *ActivityServer) SetShouldDockBigOverlays(ctx context.Context, req *pb.SetShouldDockBigOverlaysRequest) (*pb.SetShouldDockBigOverlaysResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -13565,7 +13565,7 @@ func (s *ActivityServer) SetShouldDockBigOverlays(ctx context.Context, req *pb.S
 }
 
 func (s *ActivityServer) SetShowWhenLocked(ctx context.Context, req *pb.SetShowWhenLockedRequest) (*pb.SetShowWhenLockedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -13578,20 +13578,20 @@ func (s *ActivityServer) SetShowWhenLocked(ctx context.Context, req *pb.SetShowW
 }
 
 func (s *ActivityServer) SetTaskDescription(ctx context.Context, req *pb.SetTaskDescriptionRequest) (*pb.SetTaskDescriptionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetTaskDescription(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetTaskDescription(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetTaskDescriptionResponse{}, nil
 }
 
 func (s *ActivityServer) SetTheme(ctx context.Context, req *pb.SetThemeRequest) (*pb.SetThemeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -13604,7 +13604,7 @@ func (s *ActivityServer) SetTheme(ctx context.Context, req *pb.SetThemeRequest) 
 }
 
 func (s *ActivityServer) SetTitle1(ctx context.Context, req *pb.ActivitySetTitle1Request) (*pb.SetTitle1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -13617,7 +13617,7 @@ func (s *ActivityServer) SetTitle1(ctx context.Context, req *pb.ActivitySetTitle
 }
 
 func (s *ActivityServer) SetTitle1_1(ctx context.Context, req *pb.ActivitySetTitle1_1Request) (*pb.SetTitle1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -13630,7 +13630,7 @@ func (s *ActivityServer) SetTitle1_1(ctx context.Context, req *pb.ActivitySetTit
 }
 
 func (s *ActivityServer) SetTitleColor(ctx context.Context, req *pb.SetTitleColorRequest) (*pb.SetTitleColorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -13643,7 +13643,7 @@ func (s *ActivityServer) SetTitleColor(ctx context.Context, req *pb.SetTitleColo
 }
 
 func (s *ActivityServer) SetTranslucent(ctx context.Context, req *pb.SetTranslucentRequest) (*pb.SetTranslucentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -13657,7 +13657,7 @@ func (s *ActivityServer) SetTranslucent(ctx context.Context, req *pb.SetTransluc
 }
 
 func (s *ActivityServer) SetTurnScreenOn(ctx context.Context, req *pb.SetTurnScreenOnRequest) (*pb.SetTurnScreenOnResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -13670,7 +13670,7 @@ func (s *ActivityServer) SetTurnScreenOn(ctx context.Context, req *pb.SetTurnScr
 }
 
 func (s *ActivityServer) SetVisible(ctx context.Context, req *pb.SetVisibleRequest) (*pb.SetVisibleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -13683,7 +13683,7 @@ func (s *ActivityServer) SetVisible(ctx context.Context, req *pb.SetVisibleReque
 }
 
 func (s *ActivityServer) SetVolumeControlStream(ctx context.Context, req *pb.SetVolumeControlStreamRequest) (*pb.SetVolumeControlStreamResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -13696,20 +13696,20 @@ func (s *ActivityServer) SetVolumeControlStream(ctx context.Context, req *pb.Set
 }
 
 func (s *ActivityServer) SetVrModeEnabled(ctx context.Context, req *pb.SetVrModeEnabledRequest) (*pb.SetVrModeEnabledResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetVrModeEnabled(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.SetVrModeEnabled(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetVrModeEnabledResponse{}, nil
 }
 
 func (s *ActivityServer) ShouldDockBigOverlays(ctx context.Context, req *pb.ShouldDockBigOverlaysRequest) (*pb.ShouldDockBigOverlaysResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -13723,7 +13723,7 @@ func (s *ActivityServer) ShouldDockBigOverlays(ctx context.Context, req *pb.Shou
 }
 
 func (s *ActivityServer) ShouldShowRequestPermissionRationale1(ctx context.Context, req *pb.ShouldShowRequestPermissionRationale1Request) (*pb.ShouldShowRequestPermissionRationale1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -13737,7 +13737,7 @@ func (s *ActivityServer) ShouldShowRequestPermissionRationale1(ctx context.Conte
 }
 
 func (s *ActivityServer) ShouldShowRequestPermissionRationale2_1(ctx context.Context, req *pb.ShouldShowRequestPermissionRationale2_1Request) (*pb.ShouldShowRequestPermissionRationale2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -13751,13 +13751,13 @@ func (s *ActivityServer) ShouldShowRequestPermissionRationale2_1(ctx context.Con
 }
 
 func (s *ActivityServer) ShouldUpRecreateTask(ctx context.Context, req *pb.ShouldUpRecreateTaskRequest) (*pb.ShouldUpRecreateTaskResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.ShouldUpRecreateTask(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.ShouldUpRecreateTask(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -13765,13 +13765,13 @@ func (s *ActivityServer) ShouldUpRecreateTask(ctx context.Context, req *pb.Shoul
 }
 
 func (s *ActivityServer) ShowAssist(ctx context.Context, req *pb.ShowAssistRequest) (*pb.ShowAssistResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.ShowAssist(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.ShowAssist(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -13779,7 +13779,7 @@ func (s *ActivityServer) ShowAssist(ctx context.Context, req *pb.ShowAssistReque
 }
 
 func (s *ActivityServer) ShowDialog1(ctx context.Context, req *pb.ShowDialog1Request) (*pb.ShowDialog1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -13792,13 +13792,13 @@ func (s *ActivityServer) ShowDialog1(ctx context.Context, req *pb.ShowDialog1Req
 }
 
 func (s *ActivityServer) ShowDialog2_1(ctx context.Context, req *pb.ShowDialog2_1Request) (*pb.ShowDialog2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.ShowDialog2_1(req.GetArg0(), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.ShowDialog2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -13806,7 +13806,7 @@ func (s *ActivityServer) ShowDialog2_1(ctx context.Context, req *pb.ShowDialog2_
 }
 
 func (s *ActivityServer) ShowLockTaskEscapeMessage(ctx context.Context, req *pb.ShowLockTaskEscapeMessageRequest) (*pb.ShowLockTaskEscapeMessageResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -13819,13 +13819,13 @@ func (s *ActivityServer) ShowLockTaskEscapeMessage(ctx context.Context, req *pb.
 }
 
 func (s *ActivityServer) StartActionMode1(ctx context.Context, req *pb.StartActionMode1Request) (*pb.StartActionMode1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.StartActionMode1(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.StartActionMode1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -13842,13 +13842,13 @@ func (s *ActivityServer) StartActionMode1(ctx context.Context, req *pb.StartActi
 }
 
 func (s *ActivityServer) StartActionMode2_1(ctx context.Context, req *pb.StartActionMode2_1Request) (*pb.StartActionMode2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.StartActionMode2_1(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.StartActionMode2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -13865,143 +13865,143 @@ func (s *ActivityServer) StartActionMode2_1(ctx context.Context, req *pb.StartAc
 }
 
 func (s *ActivityServer) StartActivities1(ctx context.Context, req *pb.StartActivities1Request) (*pb.StartActivities1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.StartActivities1(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.StartActivities1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartActivities1Response{}, nil
 }
 
 func (s *ActivityServer) StartActivities2_1(ctx context.Context, req *pb.StartActivities2_1Request) (*pb.StartActivities2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.StartActivities2_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.StartActivities2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartActivities2_1Response{}, nil
 }
 
 func (s *ActivityServer) StartActivity1(ctx context.Context, req *pb.StartActivity1Request) (*pb.StartActivity1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.StartActivity1(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.StartActivity1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartActivity1Response{}, nil
 }
 
 func (s *ActivityServer) StartActivity2_1(ctx context.Context, req *pb.StartActivity2_1Request) (*pb.StartActivity2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.StartActivity2_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.StartActivity2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartActivity2_1Response{}, nil
 }
 
 func (s *ActivityServer) StartActivityForResult2(ctx context.Context, req *pb.StartActivityForResult2Request) (*pb.StartActivityForResult2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.StartActivityForResult2(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.StartActivityForResult2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartActivityForResult2Response{}, nil
 }
 
 func (s *ActivityServer) StartActivityForResult3_1(ctx context.Context, req *pb.StartActivityForResult3_1Request) (*pb.StartActivityForResult3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.StartActivityForResult3_1(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.StartActivityForResult3_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartActivityForResult3_1Response{}, nil
 }
 
 func (s *ActivityServer) StartActivityFromChild3(ctx context.Context, req *pb.StartActivityFromChild3Request) (*pb.StartActivityFromChild3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.StartActivityFromChild3(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2()); err != nil {
+	if err := mgr.StartActivityFromChild3(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartActivityFromChild3Response{}, nil
 }
 
 func (s *ActivityServer) StartActivityFromChild4_1(ctx context.Context, req *pb.StartActivityFromChild4_1Request) (*pb.StartActivityFromChild4_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.StartActivityFromChild4_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2(), s.Handles.Get(req.GetArg3())); err != nil {
+	if err := mgr.StartActivityFromChild4_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartActivityFromChild4_1Response{}, nil
 }
 
 func (s *ActivityServer) StartActivityFromFragment3(ctx context.Context, req *pb.StartActivityFromFragment3Request) (*pb.StartActivityFromFragment3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.StartActivityFromFragment3(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2()); err != nil {
+	if err := mgr.StartActivityFromFragment3(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartActivityFromFragment3Response{}, nil
 }
 
 func (s *ActivityServer) StartActivityFromFragment4_1(ctx context.Context, req *pb.StartActivityFromFragment4_1Request) (*pb.StartActivityFromFragment4_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.StartActivityFromFragment4_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2(), s.Handles.Get(req.GetArg3())); err != nil {
+	if err := mgr.StartActivityFromFragment4_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartActivityFromFragment4_1Response{}, nil
 }
 
 func (s *ActivityServer) StartActivityIfNeeded2(ctx context.Context, req *pb.StartActivityIfNeeded2Request) (*pb.StartActivityIfNeeded2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.StartActivityIfNeeded2(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.StartActivityIfNeeded2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -14009,13 +14009,13 @@ func (s *ActivityServer) StartActivityIfNeeded2(ctx context.Context, req *pb.Sta
 }
 
 func (s *ActivityServer) StartActivityIfNeeded3_1(ctx context.Context, req *pb.StartActivityIfNeeded3_1Request) (*pb.StartActivityIfNeeded3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.StartActivityIfNeeded3_1(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()))
+	result, err := mgr.StartActivityIfNeeded3_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -14023,98 +14023,98 @@ func (s *ActivityServer) StartActivityIfNeeded3_1(ctx context.Context, req *pb.S
 }
 
 func (s *ActivityServer) StartIntentSender5(ctx context.Context, req *pb.StartIntentSender5Request) (*pb.StartIntentSender5Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.StartIntentSender5(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2(), req.GetArg3(), req.GetArg4()); err != nil {
+	if err := mgr.StartIntentSender5(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), req.GetArg3(), req.GetArg4()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartIntentSender5Response{}, nil
 }
 
 func (s *ActivityServer) StartIntentSender6_1(ctx context.Context, req *pb.StartIntentSender6_1Request) (*pb.StartIntentSender6_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.StartIntentSender6_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2(), req.GetArg3(), req.GetArg4(), s.Handles.Get(req.GetArg5())); err != nil {
+	if err := mgr.StartIntentSender6_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), req.GetArg3(), req.GetArg4(), s.Handles.Get(req.GetArg5(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartIntentSender6_1Response{}, nil
 }
 
 func (s *ActivityServer) StartIntentSenderForResult6(ctx context.Context, req *pb.StartIntentSenderForResult6Request) (*pb.StartIntentSenderForResult6Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.StartIntentSenderForResult6(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()), req.GetArg3(), req.GetArg4(), req.GetArg5()); err != nil {
+	if err := mgr.StartIntentSenderForResult6(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), req.GetArg4(), req.GetArg5()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartIntentSenderForResult6Response{}, nil
 }
 
 func (s *ActivityServer) StartIntentSenderForResult7_1(ctx context.Context, req *pb.StartIntentSenderForResult7_1Request) (*pb.StartIntentSenderForResult7_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.StartIntentSenderForResult7_1(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()), req.GetArg3(), req.GetArg4(), req.GetArg5(), s.Handles.Get(req.GetArg6())); err != nil {
+	if err := mgr.StartIntentSenderForResult7_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), req.GetArg4(), req.GetArg5(), s.Handles.Get(req.GetArg6(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartIntentSenderForResult7_1Response{}, nil
 }
 
 func (s *ActivityServer) StartIntentSenderFromChild7(ctx context.Context, req *pb.StartIntentSenderFromChild7Request) (*pb.StartIntentSenderFromChild7Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.StartIntentSenderFromChild7(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2(), s.Handles.Get(req.GetArg3()), req.GetArg4(), req.GetArg5(), req.GetArg6()); err != nil {
+	if err := mgr.StartIntentSenderFromChild7(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4(), req.GetArg5(), req.GetArg6()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartIntentSenderFromChild7Response{}, nil
 }
 
 func (s *ActivityServer) StartIntentSenderFromChild8_1(ctx context.Context, req *pb.StartIntentSenderFromChild8_1Request) (*pb.StartIntentSenderFromChild8_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.StartIntentSenderFromChild8_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2(), s.Handles.Get(req.GetArg3()), req.GetArg4(), req.GetArg5(), req.GetArg6(), s.Handles.Get(req.GetArg7())); err != nil {
+	if err := mgr.StartIntentSenderFromChild8_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4(), req.GetArg5(), req.GetArg6(), s.Handles.Get(req.GetArg7(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartIntentSenderFromChild8_1Response{}, nil
 }
 
 func (s *ActivityServer) StartLocalVoiceInteraction(ctx context.Context, req *pb.StartLocalVoiceInteractionRequest) (*pb.StartLocalVoiceInteractionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.StartLocalVoiceInteraction(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.StartLocalVoiceInteraction(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartLocalVoiceInteractionResponse{}, nil
 }
 
 func (s *ActivityServer) StartLockTask(ctx context.Context, req *pb.StartLockTaskRequest) (*pb.StartLockTaskResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -14127,26 +14127,26 @@ func (s *ActivityServer) StartLockTask(ctx context.Context, req *pb.StartLockTas
 }
 
 func (s *ActivityServer) StartManagingCursor(ctx context.Context, req *pb.StartManagingCursorRequest) (*pb.StartManagingCursorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.StartManagingCursor(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.StartManagingCursor(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartManagingCursorResponse{}, nil
 }
 
 func (s *ActivityServer) StartNextMatchingActivity1(ctx context.Context, req *pb.StartNextMatchingActivity1Request) (*pb.StartNextMatchingActivity1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.StartNextMatchingActivity1(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.StartNextMatchingActivity1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -14154,13 +14154,13 @@ func (s *ActivityServer) StartNextMatchingActivity1(ctx context.Context, req *pb
 }
 
 func (s *ActivityServer) StartNextMatchingActivity2_1(ctx context.Context, req *pb.StartNextMatchingActivity2_1Request) (*pb.StartNextMatchingActivity2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.StartNextMatchingActivity2_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.StartNextMatchingActivity2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -14168,7 +14168,7 @@ func (s *ActivityServer) StartNextMatchingActivity2_1(ctx context.Context, req *
 }
 
 func (s *ActivityServer) StartPostponedEnterTransition(ctx context.Context, req *pb.StartPostponedEnterTransitionRequest) (*pb.StartPostponedEnterTransitionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -14181,20 +14181,20 @@ func (s *ActivityServer) StartPostponedEnterTransition(ctx context.Context, req 
 }
 
 func (s *ActivityServer) StartSearch(ctx context.Context, req *pb.ActivityStartSearchRequest) (*pb.StartSearchResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.StartSearch(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()), req.GetArg3()); err != nil {
+	if err := mgr.StartSearch(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartSearchResponse{}, nil
 }
 
 func (s *ActivityServer) StopLocalVoiceInteraction(ctx context.Context, req *pb.StopLocalVoiceInteractionRequest) (*pb.StopLocalVoiceInteractionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -14207,7 +14207,7 @@ func (s *ActivityServer) StopLocalVoiceInteraction(ctx context.Context, req *pb.
 }
 
 func (s *ActivityServer) StopLockTask(ctx context.Context, req *pb.StopLockTaskRequest) (*pb.StopLockTaskResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -14220,20 +14220,20 @@ func (s *ActivityServer) StopLockTask(ctx context.Context, req *pb.StopLockTaskR
 }
 
 func (s *ActivityServer) StopManagingCursor(ctx context.Context, req *pb.StopManagingCursorRequest) (*pb.StopManagingCursorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.StopManagingCursor(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.StopManagingCursor(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StopManagingCursorResponse{}, nil
 }
 
 func (s *ActivityServer) TakeKeyEvents(ctx context.Context, req *pb.TakeKeyEventsRequest) (*pb.TakeKeyEventsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -14246,65 +14246,65 @@ func (s *ActivityServer) TakeKeyEvents(ctx context.Context, req *pb.TakeKeyEvent
 }
 
 func (s *ActivityServer) TriggerSearch(ctx context.Context, req *pb.ActivityTriggerSearchRequest) (*pb.TriggerSearchResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.TriggerSearch(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.TriggerSearch(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.TriggerSearchResponse{}, nil
 }
 
 func (s *ActivityServer) UnregisterActivityLifecycleCallbacks(ctx context.Context, req *pb.UnregisterActivityLifecycleCallbacksRequest) (*pb.UnregisterActivityLifecycleCallbacksResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.UnregisterActivityLifecycleCallbacks(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.UnregisterActivityLifecycleCallbacks(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterActivityLifecycleCallbacksResponse{}, nil
 }
 
 func (s *ActivityServer) UnregisterComponentCallbacks(ctx context.Context, req *pb.UnregisterComponentCallbacksRequest) (*pb.UnregisterComponentCallbacksResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.UnregisterComponentCallbacks(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.UnregisterComponentCallbacks(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterComponentCallbacksResponse{}, nil
 }
 
 func (s *ActivityServer) UnregisterForContextMenu(ctx context.Context, req *pb.UnregisterForContextMenuRequest) (*pb.UnregisterForContextMenuResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.UnregisterForContextMenu(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.UnregisterForContextMenu(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterForContextMenuResponse{}, nil
 }
 
 func (s *ActivityServer) UnregisterScreenCaptureCallback(ctx context.Context, req *pb.UnregisterScreenCaptureCallbackRequest) (*pb.UnregisterScreenCaptureCallbackResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Activity{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.UnregisterScreenCaptureCallback(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.UnregisterScreenCaptureCallback(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterScreenCaptureCallbackResponse{}, nil
@@ -14318,7 +14318,7 @@ type AutomaticZenRuleServer struct {
 }
 
 func (s *AutomaticZenRuleServer) NewAutomaticZenRule(ctx context.Context, req *pb.NewAutomaticZenRuleRequest) (*pb.NewAutomaticZenRuleResponse, error) {
-	obj, err := jnipkg.NewAutomaticZenRule(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
+	obj, err := jnipkg.NewAutomaticZenRule(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -14333,7 +14333,7 @@ func (s *AutomaticZenRuleServer) NewAutomaticZenRule(ctx context.Context, req *p
 }
 
 func (s *AutomaticZenRuleServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -14347,13 +14347,13 @@ func (s *AutomaticZenRuleServer) DescribeContents(ctx context.Context, req *pb.D
 }
 
 func (s *AutomaticZenRuleServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AutomaticZenRule{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -14361,7 +14361,7 @@ func (s *AutomaticZenRuleServer) Equals(ctx context.Context, req *pb.EqualsReque
 }
 
 func (s *AutomaticZenRuleServer) GetConditionId(ctx context.Context, req *pb.GetConditionIdRequest) (*pb.GetConditionIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -14384,7 +14384,7 @@ func (s *AutomaticZenRuleServer) GetConditionId(ctx context.Context, req *pb.Get
 }
 
 func (s *AutomaticZenRuleServer) GetConfigurationActivity(ctx context.Context, req *pb.GetConfigurationActivityRequest) (*pb.GetConfigurationActivityResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -14407,7 +14407,7 @@ func (s *AutomaticZenRuleServer) GetConfigurationActivity(ctx context.Context, r
 }
 
 func (s *AutomaticZenRuleServer) GetCreationTime(ctx context.Context, req *pb.GetCreationTimeRequest) (*pb.GetCreationTimeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -14421,7 +14421,7 @@ func (s *AutomaticZenRuleServer) GetCreationTime(ctx context.Context, req *pb.Ge
 }
 
 func (s *AutomaticZenRuleServer) GetDeviceEffects(ctx context.Context, req *pb.GetDeviceEffectsRequest) (*pb.GetDeviceEffectsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -14444,7 +14444,7 @@ func (s *AutomaticZenRuleServer) GetDeviceEffects(ctx context.Context, req *pb.G
 }
 
 func (s *AutomaticZenRuleServer) GetIconResId(ctx context.Context, req *pb.GetIconResIdRequest) (*pb.GetIconResIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -14458,7 +14458,7 @@ func (s *AutomaticZenRuleServer) GetIconResId(ctx context.Context, req *pb.GetIc
 }
 
 func (s *AutomaticZenRuleServer) GetInterruptionFilter(ctx context.Context, req *pb.GetInterruptionFilterRequest) (*pb.GetInterruptionFilterResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -14472,7 +14472,7 @@ func (s *AutomaticZenRuleServer) GetInterruptionFilter(ctx context.Context, req 
 }
 
 func (s *AutomaticZenRuleServer) GetName(ctx context.Context, req *pb.AutomaticZenRuleGetNameRequest) (*pb.GetNameResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -14486,7 +14486,7 @@ func (s *AutomaticZenRuleServer) GetName(ctx context.Context, req *pb.AutomaticZ
 }
 
 func (s *AutomaticZenRuleServer) GetOwner(ctx context.Context, req *pb.GetOwnerRequest) (*pb.GetOwnerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -14509,7 +14509,7 @@ func (s *AutomaticZenRuleServer) GetOwner(ctx context.Context, req *pb.GetOwnerR
 }
 
 func (s *AutomaticZenRuleServer) GetTriggerDescription(ctx context.Context, req *pb.GetTriggerDescriptionRequest) (*pb.GetTriggerDescriptionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -14523,7 +14523,7 @@ func (s *AutomaticZenRuleServer) GetTriggerDescription(ctx context.Context, req 
 }
 
 func (s *AutomaticZenRuleServer) GetType(ctx context.Context, req *pb.GetTypeRequest) (*pb.AutomaticZenRuleGetTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -14537,7 +14537,7 @@ func (s *AutomaticZenRuleServer) GetType(ctx context.Context, req *pb.GetTypeReq
 }
 
 func (s *AutomaticZenRuleServer) GetZenPolicy(ctx context.Context, req *pb.GetZenPolicyRequest) (*pb.GetZenPolicyResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -14560,7 +14560,7 @@ func (s *AutomaticZenRuleServer) GetZenPolicy(ctx context.Context, req *pb.GetZe
 }
 
 func (s *AutomaticZenRuleServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -14574,7 +14574,7 @@ func (s *AutomaticZenRuleServer) HashCode(ctx context.Context, req *pb.HashCodeR
 }
 
 func (s *AutomaticZenRuleServer) IsEnabled(ctx context.Context, req *pb.IsEnabledRequest) (*pb.IsEnabledResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -14588,7 +14588,7 @@ func (s *AutomaticZenRuleServer) IsEnabled(ctx context.Context, req *pb.IsEnable
 }
 
 func (s *AutomaticZenRuleServer) IsManualInvocationAllowed(ctx context.Context, req *pb.IsManualInvocationAllowedRequest) (*pb.IsManualInvocationAllowedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -14602,46 +14602,46 @@ func (s *AutomaticZenRuleServer) IsManualInvocationAllowed(ctx context.Context, 
 }
 
 func (s *AutomaticZenRuleServer) SetConditionId(ctx context.Context, req *pb.SetConditionIdRequest) (*pb.SetConditionIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AutomaticZenRule{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetConditionId(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetConditionId(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetConditionIdResponse{}, nil
 }
 
 func (s *AutomaticZenRuleServer) SetConfigurationActivity(ctx context.Context, req *pb.SetConfigurationActivityRequest) (*pb.SetConfigurationActivityResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AutomaticZenRule{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetConfigurationActivity(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetConfigurationActivity(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetConfigurationActivityResponse{}, nil
 }
 
 func (s *AutomaticZenRuleServer) SetDeviceEffects(ctx context.Context, req *pb.SetDeviceEffectsRequest) (*pb.SetDeviceEffectsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AutomaticZenRule{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetDeviceEffects(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetDeviceEffects(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetDeviceEffectsResponse{}, nil
 }
 
 func (s *AutomaticZenRuleServer) SetEnabled(ctx context.Context, req *pb.SetEnabledRequest) (*pb.SetEnabledResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -14654,7 +14654,7 @@ func (s *AutomaticZenRuleServer) SetEnabled(ctx context.Context, req *pb.SetEnab
 }
 
 func (s *AutomaticZenRuleServer) SetInterruptionFilter(ctx context.Context, req *pb.SetInterruptionFilterRequest) (*pb.SetInterruptionFilterResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -14667,7 +14667,7 @@ func (s *AutomaticZenRuleServer) SetInterruptionFilter(ctx context.Context, req 
 }
 
 func (s *AutomaticZenRuleServer) SetName(ctx context.Context, req *pb.AutomaticZenRuleSetNameRequest) (*pb.AutomaticZenRuleSetNameResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -14680,20 +14680,20 @@ func (s *AutomaticZenRuleServer) SetName(ctx context.Context, req *pb.AutomaticZ
 }
 
 func (s *AutomaticZenRuleServer) SetZenPolicy(ctx context.Context, req *pb.SetZenPolicyRequest) (*pb.SetZenPolicyResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AutomaticZenRule{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetZenPolicy(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetZenPolicy(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetZenPolicyResponse{}, nil
 }
 
 func (s *AutomaticZenRuleServer) ToString(ctx context.Context, req *pb.AutomaticZenRuleToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -14707,13 +14707,13 @@ func (s *AutomaticZenRuleServer) ToString(ctx context.Context, req *pb.Automatic
 }
 
 func (s *AutomaticZenRuleServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AutomaticZenRule{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -14742,7 +14742,7 @@ func (s *DatePickerDialogServer) NewDatePickerDialog(ctx context.Context, req *p
 }
 
 func (s *DatePickerDialogServer) GetDatePicker(ctx context.Context, req *pb.GetDatePickerRequest) (*pb.GetDatePickerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -14765,46 +14765,46 @@ func (s *DatePickerDialogServer) GetDatePicker(ctx context.Context, req *pb.GetD
 }
 
 func (s *DatePickerDialogServer) OnClick(ctx context.Context, req *pb.OnClickRequest) (*pb.OnClickResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DatePickerDialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnClick(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.OnClick(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnClickResponse{}, nil
 }
 
 func (s *DatePickerDialogServer) OnDateChanged(ctx context.Context, req *pb.OnDateChangedRequest) (*pb.OnDateChangedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DatePickerDialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnDateChanged(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2(), req.GetArg3()); err != nil {
+	if err := mgr.OnDateChanged(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnDateChangedResponse{}, nil
 }
 
 func (s *DatePickerDialogServer) OnRestoreInstanceState(ctx context.Context, req *pb.DatePickerDialogOnRestoreInstanceStateRequest) (*pb.OnRestoreInstanceStateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DatePickerDialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnRestoreInstanceState(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.OnRestoreInstanceState(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnRestoreInstanceStateResponse{}, nil
 }
 
 func (s *DatePickerDialogServer) OnSaveInstanceState(ctx context.Context, req *pb.DatePickerDialogOnSaveInstanceStateRequest) (*pb.DatePickerDialogOnSaveInstanceStateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -14827,20 +14827,20 @@ func (s *DatePickerDialogServer) OnSaveInstanceState(ctx context.Context, req *p
 }
 
 func (s *DatePickerDialogServer) SetOnDateSetListener(ctx context.Context, req *pb.SetOnDateSetListenerRequest) (*pb.SetOnDateSetListenerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DatePickerDialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetOnDateSetListener(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetOnDateSetListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetOnDateSetListenerResponse{}, nil
 }
 
 func (s *DatePickerDialogServer) UpdateDate(ctx context.Context, req *pb.UpdateDateRequest) (*pb.UpdateDateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -14875,7 +14875,7 @@ func (s *BackgroundServiceStartNotAllowedExceptionServer) NewBackgroundServiceSt
 }
 
 func (s *BackgroundServiceStartNotAllowedExceptionServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -14889,13 +14889,13 @@ func (s *BackgroundServiceStartNotAllowedExceptionServer) DescribeContents(ctx c
 }
 
 func (s *BackgroundServiceStartNotAllowedExceptionServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.BackgroundServiceStartNotAllowedException{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -14924,26 +14924,26 @@ func (s *FragmentServer) NewFragment(ctx context.Context, req *pb.NewFragmentReq
 }
 
 func (s *FragmentServer) Dump(ctx context.Context, req *pb.FragmentDumpRequest) (*pb.DumpResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.Dump(req.GetArg0(), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()), s.Handles.Get(req.GetArg3())); err != nil {
+	if err := mgr.Dump(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DumpResponse{}, nil
 }
 
 func (s *FragmentServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -14951,7 +14951,7 @@ func (s *FragmentServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb
 }
 
 func (s *FragmentServer) GetActivity(ctx context.Context, req *pb.FragmentGetActivityRequest) (*pb.GetActivityResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -14974,7 +14974,7 @@ func (s *FragmentServer) GetActivity(ctx context.Context, req *pb.FragmentGetAct
 }
 
 func (s *FragmentServer) GetAllowEnterTransitionOverlap(ctx context.Context, req *pb.GetAllowEnterTransitionOverlapRequest) (*pb.GetAllowEnterTransitionOverlapResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -14988,7 +14988,7 @@ func (s *FragmentServer) GetAllowEnterTransitionOverlap(ctx context.Context, req
 }
 
 func (s *FragmentServer) GetAllowReturnTransitionOverlap(ctx context.Context, req *pb.GetAllowReturnTransitionOverlapRequest) (*pb.GetAllowReturnTransitionOverlapResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -15002,7 +15002,7 @@ func (s *FragmentServer) GetAllowReturnTransitionOverlap(ctx context.Context, re
 }
 
 func (s *FragmentServer) GetArguments(ctx context.Context, req *pb.GetArgumentsRequest) (*pb.GetArgumentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -15025,7 +15025,7 @@ func (s *FragmentServer) GetArguments(ctx context.Context, req *pb.GetArgumentsR
 }
 
 func (s *FragmentServer) GetChildFragmentManager(ctx context.Context, req *pb.GetChildFragmentManagerRequest) (*pb.GetChildFragmentManagerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -15048,7 +15048,7 @@ func (s *FragmentServer) GetChildFragmentManager(ctx context.Context, req *pb.Ge
 }
 
 func (s *FragmentServer) GetContext(ctx context.Context, req *pb.FragmentGetContextRequest) (*pb.GetContextResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -15071,7 +15071,7 @@ func (s *FragmentServer) GetContext(ctx context.Context, req *pb.FragmentGetCont
 }
 
 func (s *FragmentServer) GetEnterTransition(ctx context.Context, req *pb.GetEnterTransitionRequest) (*pb.GetEnterTransitionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -15094,7 +15094,7 @@ func (s *FragmentServer) GetEnterTransition(ctx context.Context, req *pb.GetEnte
 }
 
 func (s *FragmentServer) GetExitTransition(ctx context.Context, req *pb.GetExitTransitionRequest) (*pb.GetExitTransitionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -15117,7 +15117,7 @@ func (s *FragmentServer) GetExitTransition(ctx context.Context, req *pb.GetExitT
 }
 
 func (s *FragmentServer) GetFragmentManager(ctx context.Context, req *pb.FragmentGetFragmentManagerRequest) (*pb.GetFragmentManagerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -15140,7 +15140,7 @@ func (s *FragmentServer) GetFragmentManager(ctx context.Context, req *pb.Fragmen
 }
 
 func (s *FragmentServer) GetHost(ctx context.Context, req *pb.GetHostRequest) (*pb.GetHostResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -15163,7 +15163,7 @@ func (s *FragmentServer) GetHost(ctx context.Context, req *pb.GetHostRequest) (*
 }
 
 func (s *FragmentServer) GetId(ctx context.Context, req *pb.FragmentGetIdRequest) (*pb.GetIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -15177,7 +15177,7 @@ func (s *FragmentServer) GetId(ctx context.Context, req *pb.FragmentGetIdRequest
 }
 
 func (s *FragmentServer) GetLayoutInflater(ctx context.Context, req *pb.GetLayoutInflaterRequest) (*pb.GetLayoutInflaterResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -15200,7 +15200,7 @@ func (s *FragmentServer) GetLayoutInflater(ctx context.Context, req *pb.GetLayou
 }
 
 func (s *FragmentServer) GetLoaderManager(ctx context.Context, req *pb.FragmentGetLoaderManagerRequest) (*pb.GetLoaderManagerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -15223,7 +15223,7 @@ func (s *FragmentServer) GetLoaderManager(ctx context.Context, req *pb.FragmentG
 }
 
 func (s *FragmentServer) GetParentFragment(ctx context.Context, req *pb.GetParentFragmentRequest) (*pb.GetParentFragmentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -15246,7 +15246,7 @@ func (s *FragmentServer) GetParentFragment(ctx context.Context, req *pb.GetParen
 }
 
 func (s *FragmentServer) GetReenterTransition(ctx context.Context, req *pb.GetReenterTransitionRequest) (*pb.GetReenterTransitionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -15269,7 +15269,7 @@ func (s *FragmentServer) GetReenterTransition(ctx context.Context, req *pb.GetRe
 }
 
 func (s *FragmentServer) GetResources(ctx context.Context, req *pb.GetResourcesRequest) (*pb.GetResourcesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -15292,7 +15292,7 @@ func (s *FragmentServer) GetResources(ctx context.Context, req *pb.GetResourcesR
 }
 
 func (s *FragmentServer) GetRetainInstance(ctx context.Context, req *pb.GetRetainInstanceRequest) (*pb.GetRetainInstanceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -15306,7 +15306,7 @@ func (s *FragmentServer) GetRetainInstance(ctx context.Context, req *pb.GetRetai
 }
 
 func (s *FragmentServer) GetReturnTransition(ctx context.Context, req *pb.GetReturnTransitionRequest) (*pb.GetReturnTransitionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -15329,7 +15329,7 @@ func (s *FragmentServer) GetReturnTransition(ctx context.Context, req *pb.GetRet
 }
 
 func (s *FragmentServer) GetSharedElementEnterTransition(ctx context.Context, req *pb.GetSharedElementEnterTransitionRequest) (*pb.GetSharedElementEnterTransitionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -15352,7 +15352,7 @@ func (s *FragmentServer) GetSharedElementEnterTransition(ctx context.Context, re
 }
 
 func (s *FragmentServer) GetSharedElementReturnTransition(ctx context.Context, req *pb.GetSharedElementReturnTransitionRequest) (*pb.GetSharedElementReturnTransitionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -15375,7 +15375,7 @@ func (s *FragmentServer) GetSharedElementReturnTransition(ctx context.Context, r
 }
 
 func (s *FragmentServer) GetString1(ctx context.Context, req *pb.FragmentGetString1Request) (*pb.GetString1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -15389,13 +15389,13 @@ func (s *FragmentServer) GetString1(ctx context.Context, req *pb.FragmentGetStri
 }
 
 func (s *FragmentServer) GetString2_1(ctx context.Context, req *pb.FragmentGetString2_1Request) (*pb.GetString2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.GetString2_1(req.GetArg0(), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.GetString2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -15403,7 +15403,7 @@ func (s *FragmentServer) GetString2_1(ctx context.Context, req *pb.FragmentGetSt
 }
 
 func (s *FragmentServer) GetTag(ctx context.Context, req *pb.FragmentGetTagRequest) (*pb.FragmentGetTagResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -15417,7 +15417,7 @@ func (s *FragmentServer) GetTag(ctx context.Context, req *pb.FragmentGetTagReque
 }
 
 func (s *FragmentServer) GetTargetFragment(ctx context.Context, req *pb.GetTargetFragmentRequest) (*pb.GetTargetFragmentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -15440,7 +15440,7 @@ func (s *FragmentServer) GetTargetFragment(ctx context.Context, req *pb.GetTarge
 }
 
 func (s *FragmentServer) GetTargetRequestCode(ctx context.Context, req *pb.GetTargetRequestCodeRequest) (*pb.GetTargetRequestCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -15454,7 +15454,7 @@ func (s *FragmentServer) GetTargetRequestCode(ctx context.Context, req *pb.GetTa
 }
 
 func (s *FragmentServer) GetText(ctx context.Context, req *pb.FragmentGetTextRequest) (*pb.GetTextResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -15477,7 +15477,7 @@ func (s *FragmentServer) GetText(ctx context.Context, req *pb.FragmentGetTextReq
 }
 
 func (s *FragmentServer) GetUserVisibleHint(ctx context.Context, req *pb.GetUserVisibleHintRequest) (*pb.GetUserVisibleHintResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -15491,7 +15491,7 @@ func (s *FragmentServer) GetUserVisibleHint(ctx context.Context, req *pb.GetUser
 }
 
 func (s *FragmentServer) GetView(ctx context.Context, req *pb.GetViewRequest) (*pb.GetViewResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -15514,7 +15514,7 @@ func (s *FragmentServer) GetView(ctx context.Context, req *pb.GetViewRequest) (*
 }
 
 func (s *FragmentServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -15528,7 +15528,7 @@ func (s *FragmentServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) 
 }
 
 func (s *FragmentServer) IsAdded(ctx context.Context, req *pb.IsAddedRequest) (*pb.IsAddedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -15542,7 +15542,7 @@ func (s *FragmentServer) IsAdded(ctx context.Context, req *pb.IsAddedRequest) (*
 }
 
 func (s *FragmentServer) IsDetached(ctx context.Context, req *pb.IsDetachedRequest) (*pb.IsDetachedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -15556,7 +15556,7 @@ func (s *FragmentServer) IsDetached(ctx context.Context, req *pb.IsDetachedReque
 }
 
 func (s *FragmentServer) IsHidden(ctx context.Context, req *pb.IsHiddenRequest) (*pb.IsHiddenResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -15570,7 +15570,7 @@ func (s *FragmentServer) IsHidden(ctx context.Context, req *pb.IsHiddenRequest) 
 }
 
 func (s *FragmentServer) IsInLayout(ctx context.Context, req *pb.IsInLayoutRequest) (*pb.IsInLayoutResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -15584,7 +15584,7 @@ func (s *FragmentServer) IsInLayout(ctx context.Context, req *pb.IsInLayoutReque
 }
 
 func (s *FragmentServer) IsRemoving(ctx context.Context, req *pb.IsRemovingRequest) (*pb.IsRemovingResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -15598,7 +15598,7 @@ func (s *FragmentServer) IsRemoving(ctx context.Context, req *pb.IsRemovingReque
 }
 
 func (s *FragmentServer) IsResumed(ctx context.Context, req *pb.IsResumedRequest) (*pb.IsResumedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -15612,7 +15612,7 @@ func (s *FragmentServer) IsResumed(ctx context.Context, req *pb.IsResumedRequest
 }
 
 func (s *FragmentServer) IsStateSaved(ctx context.Context, req *pb.FragmentIsStateSavedRequest) (*pb.IsStateSavedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -15626,7 +15626,7 @@ func (s *FragmentServer) IsStateSaved(ctx context.Context, req *pb.FragmentIsSta
 }
 
 func (s *FragmentServer) IsVisible(ctx context.Context, req *pb.FragmentIsVisibleRequest) (*pb.IsVisibleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -15640,46 +15640,46 @@ func (s *FragmentServer) IsVisible(ctx context.Context, req *pb.FragmentIsVisibl
 }
 
 func (s *FragmentServer) OnActivityCreated(ctx context.Context, req *pb.OnActivityCreatedRequest) (*pb.OnActivityCreatedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnActivityCreated(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.OnActivityCreated(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnActivityCreatedResponse{}, nil
 }
 
 func (s *FragmentServer) OnActivityResult(ctx context.Context, req *pb.FragmentOnActivityResultRequest) (*pb.OnActivityResultResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnActivityResult(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.OnActivityResult(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnActivityResultResponse{}, nil
 }
 
 func (s *FragmentServer) OnAttach1(ctx context.Context, req *pb.OnAttach1Request) (*pb.OnAttach1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnAttach1(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.OnAttach1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnAttach1Response{}, nil
 }
 
 func (s *FragmentServer) OnAttach1_1(ctx context.Context, req *pb.OnAttach1_1Request) (*pb.OnAttach1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -15692,39 +15692,39 @@ func (s *FragmentServer) OnAttach1_1(ctx context.Context, req *pb.OnAttach1_1Req
 }
 
 func (s *FragmentServer) OnAttachFragment(ctx context.Context, req *pb.OnAttachFragmentRequest) (*pb.OnAttachFragmentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnAttachFragment(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.OnAttachFragment(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnAttachFragmentResponse{}, nil
 }
 
 func (s *FragmentServer) OnConfigurationChanged(ctx context.Context, req *pb.OnConfigurationChangedRequest) (*pb.OnConfigurationChangedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnConfigurationChanged(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.OnConfigurationChanged(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnConfigurationChangedResponse{}, nil
 }
 
 func (s *FragmentServer) OnContextItemSelected(ctx context.Context, req *pb.OnContextItemSelectedRequest) (*pb.OnContextItemSelectedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnContextItemSelected(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.OnContextItemSelected(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -15732,20 +15732,20 @@ func (s *FragmentServer) OnContextItemSelected(ctx context.Context, req *pb.OnCo
 }
 
 func (s *FragmentServer) OnCreate(ctx context.Context, req *pb.FragmentOnCreateRequest) (*pb.OnCreateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnCreate(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.OnCreate(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnCreateResponse{}, nil
 }
 
 func (s *FragmentServer) OnCreateAnimator(ctx context.Context, req *pb.OnCreateAnimatorRequest) (*pb.OnCreateAnimatorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -15768,39 +15768,39 @@ func (s *FragmentServer) OnCreateAnimator(ctx context.Context, req *pb.OnCreateA
 }
 
 func (s *FragmentServer) OnCreateContextMenu(ctx context.Context, req *pb.OnCreateContextMenuRequest) (*pb.OnCreateContextMenuResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnCreateContextMenu(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.OnCreateContextMenu(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnCreateContextMenuResponse{}, nil
 }
 
 func (s *FragmentServer) OnCreateOptionsMenu(ctx context.Context, req *pb.FragmentOnCreateOptionsMenuRequest) (*pb.FragmentOnCreateOptionsMenuResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnCreateOptionsMenu(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.OnCreateOptionsMenu(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.FragmentOnCreateOptionsMenuResponse{}, nil
 }
 
 func (s *FragmentServer) OnCreateView(ctx context.Context, req *pb.OnCreateViewRequest) (*pb.OnCreateViewResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnCreateView(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()))
+	result, err := mgr.OnCreateView(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -15817,7 +15817,7 @@ func (s *FragmentServer) OnCreateView(ctx context.Context, req *pb.OnCreateViewR
 }
 
 func (s *FragmentServer) OnDestroy(ctx context.Context, req *pb.FragmentOnDestroyRequest) (*pb.OnDestroyResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -15830,7 +15830,7 @@ func (s *FragmentServer) OnDestroy(ctx context.Context, req *pb.FragmentOnDestro
 }
 
 func (s *FragmentServer) OnDestroyOptionsMenu(ctx context.Context, req *pb.OnDestroyOptionsMenuRequest) (*pb.OnDestroyOptionsMenuResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -15843,7 +15843,7 @@ func (s *FragmentServer) OnDestroyOptionsMenu(ctx context.Context, req *pb.OnDes
 }
 
 func (s *FragmentServer) OnDestroyView(ctx context.Context, req *pb.OnDestroyViewRequest) (*pb.OnDestroyViewResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -15856,7 +15856,7 @@ func (s *FragmentServer) OnDestroyView(ctx context.Context, req *pb.OnDestroyVie
 }
 
 func (s *FragmentServer) OnDetach(ctx context.Context, req *pb.OnDetachRequest) (*pb.OnDetachResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -15869,13 +15869,13 @@ func (s *FragmentServer) OnDetach(ctx context.Context, req *pb.OnDetachRequest) 
 }
 
 func (s *FragmentServer) OnGetLayoutInflater(ctx context.Context, req *pb.OnGetLayoutInflaterRequest) (*pb.OnGetLayoutInflaterResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnGetLayoutInflater(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.OnGetLayoutInflater(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -15892,7 +15892,7 @@ func (s *FragmentServer) OnGetLayoutInflater(ctx context.Context, req *pb.OnGetL
 }
 
 func (s *FragmentServer) OnHiddenChanged(ctx context.Context, req *pb.OnHiddenChangedRequest) (*pb.OnHiddenChangedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -15905,46 +15905,46 @@ func (s *FragmentServer) OnHiddenChanged(ctx context.Context, req *pb.OnHiddenCh
 }
 
 func (s *FragmentServer) OnInflate3(ctx context.Context, req *pb.OnInflate3Request) (*pb.OnInflate3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnInflate3(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.OnInflate3(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnInflate3Response{}, nil
 }
 
 func (s *FragmentServer) OnInflate3_1(ctx context.Context, req *pb.OnInflate3_1Request) (*pb.OnInflate3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnInflate3_1(s.Ctx.Obj, s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.OnInflate3_1(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnInflate3_1Response{}, nil
 }
 
 func (s *FragmentServer) OnInflate2_2(ctx context.Context, req *pb.OnInflate2_2Request) (*pb.OnInflate2_2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnInflate2_2(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.OnInflate2_2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnInflate2_2Response{}, nil
 }
 
 func (s *FragmentServer) OnLowMemory(ctx context.Context, req *pb.OnLowMemoryRequest) (*pb.OnLowMemoryResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -15957,7 +15957,7 @@ func (s *FragmentServer) OnLowMemory(ctx context.Context, req *pb.OnLowMemoryReq
 }
 
 func (s *FragmentServer) OnMultiWindowModeChanged1(ctx context.Context, req *pb.OnMultiWindowModeChanged1Request) (*pb.OnMultiWindowModeChanged1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -15970,26 +15970,26 @@ func (s *FragmentServer) OnMultiWindowModeChanged1(ctx context.Context, req *pb.
 }
 
 func (s *FragmentServer) OnMultiWindowModeChanged2_1(ctx context.Context, req *pb.OnMultiWindowModeChanged2_1Request) (*pb.OnMultiWindowModeChanged2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnMultiWindowModeChanged2_1(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.OnMultiWindowModeChanged2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnMultiWindowModeChanged2_1Response{}, nil
 }
 
 func (s *FragmentServer) OnOptionsItemSelected(ctx context.Context, req *pb.OnOptionsItemSelectedRequest) (*pb.OnOptionsItemSelectedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnOptionsItemSelected(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.OnOptionsItemSelected(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -15997,20 +15997,20 @@ func (s *FragmentServer) OnOptionsItemSelected(ctx context.Context, req *pb.OnOp
 }
 
 func (s *FragmentServer) OnOptionsMenuClosed(ctx context.Context, req *pb.OnOptionsMenuClosedRequest) (*pb.OnOptionsMenuClosedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnOptionsMenuClosed(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.OnOptionsMenuClosed(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnOptionsMenuClosedResponse{}, nil
 }
 
 func (s *FragmentServer) OnPause(ctx context.Context, req *pb.OnPauseRequest) (*pb.OnPauseResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -16023,7 +16023,7 @@ func (s *FragmentServer) OnPause(ctx context.Context, req *pb.OnPauseRequest) (*
 }
 
 func (s *FragmentServer) OnPictureInPictureModeChanged1(ctx context.Context, req *pb.OnPictureInPictureModeChanged1Request) (*pb.OnPictureInPictureModeChanged1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -16036,46 +16036,46 @@ func (s *FragmentServer) OnPictureInPictureModeChanged1(ctx context.Context, req
 }
 
 func (s *FragmentServer) OnPictureInPictureModeChanged2_1(ctx context.Context, req *pb.OnPictureInPictureModeChanged2_1Request) (*pb.OnPictureInPictureModeChanged2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnPictureInPictureModeChanged2_1(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.OnPictureInPictureModeChanged2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnPictureInPictureModeChanged2_1Response{}, nil
 }
 
 func (s *FragmentServer) OnPrepareOptionsMenu(ctx context.Context, req *pb.OnPrepareOptionsMenuRequest) (*pb.FragmentOnPrepareOptionsMenuResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnPrepareOptionsMenu(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.OnPrepareOptionsMenu(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.FragmentOnPrepareOptionsMenuResponse{}, nil
 }
 
 func (s *FragmentServer) OnRequestPermissionsResult(ctx context.Context, req *pb.OnRequestPermissionsResultRequest) (*pb.OnRequestPermissionsResultResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnRequestPermissionsResult(req.GetArg0(), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.OnRequestPermissionsResult(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnRequestPermissionsResultResponse{}, nil
 }
 
 func (s *FragmentServer) OnResume(ctx context.Context, req *pb.OnResumeRequest) (*pb.OnResumeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -16088,20 +16088,20 @@ func (s *FragmentServer) OnResume(ctx context.Context, req *pb.OnResumeRequest) 
 }
 
 func (s *FragmentServer) OnSaveInstanceState(ctx context.Context, req *pb.OnSaveInstanceStateRequest) (*pb.OnSaveInstanceStateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnSaveInstanceState(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.OnSaveInstanceState(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnSaveInstanceStateResponse{}, nil
 }
 
 func (s *FragmentServer) OnStart(ctx context.Context, req *pb.OnStartRequest) (*pb.OnStartResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -16114,7 +16114,7 @@ func (s *FragmentServer) OnStart(ctx context.Context, req *pb.OnStartRequest) (*
 }
 
 func (s *FragmentServer) OnStop(ctx context.Context, req *pb.OnStopRequest) (*pb.OnStopResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -16127,7 +16127,7 @@ func (s *FragmentServer) OnStop(ctx context.Context, req *pb.OnStopRequest) (*pb
 }
 
 func (s *FragmentServer) OnTrimMemory(ctx context.Context, req *pb.OnTrimMemoryRequest) (*pb.OnTrimMemoryResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -16140,33 +16140,33 @@ func (s *FragmentServer) OnTrimMemory(ctx context.Context, req *pb.OnTrimMemoryR
 }
 
 func (s *FragmentServer) OnViewCreated(ctx context.Context, req *pb.OnViewCreatedRequest) (*pb.OnViewCreatedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnViewCreated(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.OnViewCreated(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnViewCreatedResponse{}, nil
 }
 
 func (s *FragmentServer) OnViewStateRestored(ctx context.Context, req *pb.OnViewStateRestoredRequest) (*pb.OnViewStateRestoredResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnViewStateRestored(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.OnViewStateRestored(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnViewStateRestoredResponse{}, nil
 }
 
 func (s *FragmentServer) PostponeEnterTransition(ctx context.Context, req *pb.PostponeEnterTransitionRequest) (*pb.PostponeEnterTransitionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -16179,33 +16179,33 @@ func (s *FragmentServer) PostponeEnterTransition(ctx context.Context, req *pb.Po
 }
 
 func (s *FragmentServer) RegisterForContextMenu(ctx context.Context, req *pb.RegisterForContextMenuRequest) (*pb.RegisterForContextMenuResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.RegisterForContextMenu(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.RegisterForContextMenu(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterForContextMenuResponse{}, nil
 }
 
 func (s *FragmentServer) RequestPermissions(ctx context.Context, req *pb.RequestPermissionsRequest) (*pb.RequestPermissionsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.RequestPermissions(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.RequestPermissions(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RequestPermissionsResponse{}, nil
 }
 
 func (s *FragmentServer) SetAllowEnterTransitionOverlap(ctx context.Context, req *pb.SetAllowEnterTransitionOverlapRequest) (*pb.SetAllowEnterTransitionOverlapResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -16218,7 +16218,7 @@ func (s *FragmentServer) SetAllowEnterTransitionOverlap(ctx context.Context, req
 }
 
 func (s *FragmentServer) SetAllowReturnTransitionOverlap(ctx context.Context, req *pb.SetAllowReturnTransitionOverlapRequest) (*pb.SetAllowReturnTransitionOverlapResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -16231,72 +16231,72 @@ func (s *FragmentServer) SetAllowReturnTransitionOverlap(ctx context.Context, re
 }
 
 func (s *FragmentServer) SetArguments(ctx context.Context, req *pb.SetArgumentsRequest) (*pb.SetArgumentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetArguments(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetArguments(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetArgumentsResponse{}, nil
 }
 
 func (s *FragmentServer) SetEnterSharedElementCallback(ctx context.Context, req *pb.SetEnterSharedElementCallbackRequest) (*pb.SetEnterSharedElementCallbackResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetEnterSharedElementCallback(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetEnterSharedElementCallback(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetEnterSharedElementCallbackResponse{}, nil
 }
 
 func (s *FragmentServer) SetEnterTransition(ctx context.Context, req *pb.SetEnterTransitionRequest) (*pb.SetEnterTransitionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetEnterTransition(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetEnterTransition(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetEnterTransitionResponse{}, nil
 }
 
 func (s *FragmentServer) SetExitSharedElementCallback(ctx context.Context, req *pb.SetExitSharedElementCallbackRequest) (*pb.SetExitSharedElementCallbackResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetExitSharedElementCallback(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetExitSharedElementCallback(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetExitSharedElementCallbackResponse{}, nil
 }
 
 func (s *FragmentServer) SetExitTransition(ctx context.Context, req *pb.SetExitTransitionRequest) (*pb.SetExitTransitionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetExitTransition(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetExitTransition(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetExitTransitionResponse{}, nil
 }
 
 func (s *FragmentServer) SetHasOptionsMenu(ctx context.Context, req *pb.SetHasOptionsMenuRequest) (*pb.SetHasOptionsMenuResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -16309,20 +16309,20 @@ func (s *FragmentServer) SetHasOptionsMenu(ctx context.Context, req *pb.SetHasOp
 }
 
 func (s *FragmentServer) SetInitialSavedState(ctx context.Context, req *pb.SetInitialSavedStateRequest) (*pb.SetInitialSavedStateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetInitialSavedState(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetInitialSavedState(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetInitialSavedStateResponse{}, nil
 }
 
 func (s *FragmentServer) SetMenuVisibility(ctx context.Context, req *pb.SetMenuVisibilityRequest) (*pb.SetMenuVisibilityResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -16335,20 +16335,20 @@ func (s *FragmentServer) SetMenuVisibility(ctx context.Context, req *pb.SetMenuV
 }
 
 func (s *FragmentServer) SetReenterTransition(ctx context.Context, req *pb.SetReenterTransitionRequest) (*pb.SetReenterTransitionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetReenterTransition(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetReenterTransition(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetReenterTransitionResponse{}, nil
 }
 
 func (s *FragmentServer) SetRetainInstance(ctx context.Context, req *pb.SetRetainInstanceRequest) (*pb.SetRetainInstanceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -16361,59 +16361,59 @@ func (s *FragmentServer) SetRetainInstance(ctx context.Context, req *pb.SetRetai
 }
 
 func (s *FragmentServer) SetReturnTransition(ctx context.Context, req *pb.SetReturnTransitionRequest) (*pb.SetReturnTransitionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetReturnTransition(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetReturnTransition(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetReturnTransitionResponse{}, nil
 }
 
 func (s *FragmentServer) SetSharedElementEnterTransition(ctx context.Context, req *pb.SetSharedElementEnterTransitionRequest) (*pb.SetSharedElementEnterTransitionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetSharedElementEnterTransition(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetSharedElementEnterTransition(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetSharedElementEnterTransitionResponse{}, nil
 }
 
 func (s *FragmentServer) SetSharedElementReturnTransition(ctx context.Context, req *pb.SetSharedElementReturnTransitionRequest) (*pb.SetSharedElementReturnTransitionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetSharedElementReturnTransition(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetSharedElementReturnTransition(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetSharedElementReturnTransitionResponse{}, nil
 }
 
 func (s *FragmentServer) SetTargetFragment(ctx context.Context, req *pb.SetTargetFragmentRequest) (*pb.SetTargetFragmentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetTargetFragment(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetTargetFragment(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetTargetFragmentResponse{}, nil
 }
 
 func (s *FragmentServer) SetUserVisibleHint(ctx context.Context, req *pb.SetUserVisibleHintRequest) (*pb.SetUserVisibleHintResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -16426,7 +16426,7 @@ func (s *FragmentServer) SetUserVisibleHint(ctx context.Context, req *pb.SetUser
 }
 
 func (s *FragmentServer) ShouldShowRequestPermissionRationale(ctx context.Context, req *pb.ShouldShowRequestPermissionRationaleRequest) (*pb.ShouldShowRequestPermissionRationaleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -16440,72 +16440,72 @@ func (s *FragmentServer) ShouldShowRequestPermissionRationale(ctx context.Contex
 }
 
 func (s *FragmentServer) StartActivity1(ctx context.Context, req *pb.StartActivity1Request) (*pb.StartActivity1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.StartActivity1(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.StartActivity1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartActivity1Response{}, nil
 }
 
 func (s *FragmentServer) StartActivity2_1(ctx context.Context, req *pb.StartActivity2_1Request) (*pb.StartActivity2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.StartActivity2_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.StartActivity2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartActivity2_1Response{}, nil
 }
 
 func (s *FragmentServer) StartActivityForResult2(ctx context.Context, req *pb.StartActivityForResult2Request) (*pb.StartActivityForResult2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.StartActivityForResult2(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.StartActivityForResult2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartActivityForResult2Response{}, nil
 }
 
 func (s *FragmentServer) StartActivityForResult3_1(ctx context.Context, req *pb.StartActivityForResult3_1Request) (*pb.StartActivityForResult3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.StartActivityForResult3_1(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.StartActivityForResult3_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartActivityForResult3_1Response{}, nil
 }
 
 func (s *FragmentServer) StartIntentSenderForResult(ctx context.Context, req *pb.StartIntentSenderForResultRequest) (*pb.StartIntentSenderForResultResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.StartIntentSenderForResult(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()), req.GetArg3(), req.GetArg4(), req.GetArg5(), s.Handles.Get(req.GetArg6())); err != nil {
+	if err := mgr.StartIntentSenderForResult(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), req.GetArg4(), req.GetArg5(), s.Handles.Get(req.GetArg6(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.StartIntentSenderForResultResponse{}, nil
 }
 
 func (s *FragmentServer) StartPostponedEnterTransition(ctx context.Context, req *pb.StartPostponedEnterTransitionRequest) (*pb.StartPostponedEnterTransitionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -16518,7 +16518,7 @@ func (s *FragmentServer) StartPostponedEnterTransition(ctx context.Context, req 
 }
 
 func (s *FragmentServer) ToString(ctx context.Context, req *pb.FragmentToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -16532,20 +16532,20 @@ func (s *FragmentServer) ToString(ctx context.Context, req *pb.FragmentToStringR
 }
 
 func (s *FragmentServer) UnregisterForContextMenu(ctx context.Context, req *pb.UnregisterForContextMenuRequest) (*pb.UnregisterForContextMenuResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.UnregisterForContextMenu(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.UnregisterForContextMenu(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterForContextMenuResponse{}, nil
 }
 
 func (s *FragmentServer) Instantiate2(ctx context.Context, req *pb.Instantiate2Request) (*pb.Instantiate2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -16568,13 +16568,13 @@ func (s *FragmentServer) Instantiate2(ctx context.Context, req *pb.Instantiate2R
 }
 
 func (s *FragmentServer) Instantiate3_1(ctx context.Context, req *pb.Instantiate3_1Request) (*pb.Instantiate3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Fragment{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Instantiate3_1(s.Ctx.Obj, req.GetArg1(), s.Handles.Get(req.GetArg2()))
+	result, err := mgr.Instantiate3_1(s.Ctx.Obj, req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -16598,7 +16598,7 @@ type TimePickerDialogServer struct {
 }
 
 func (s *TimePickerDialogServer) NewTimePickerDialog(ctx context.Context, req *pb.NewTimePickerDialogRequest) (*pb.NewTimePickerDialogResponse, error) {
-	obj, err := jnipkg.NewTimePickerDialog(s.Ctx.VM, s.Ctx.Obj, s.Handles.Get(req.GetArg1()), req.GetArg2(), req.GetArg3(), req.GetArg4())
+	obj, err := jnipkg.NewTimePickerDialog(s.Ctx.VM, s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), req.GetArg3(), req.GetArg4())
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -16613,33 +16613,33 @@ func (s *TimePickerDialogServer) NewTimePickerDialog(ctx context.Context, req *p
 }
 
 func (s *TimePickerDialogServer) OnClick(ctx context.Context, req *pb.OnClickRequest) (*pb.OnClickResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.TimePickerDialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnClick(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.OnClick(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnClickResponse{}, nil
 }
 
 func (s *TimePickerDialogServer) OnRestoreInstanceState(ctx context.Context, req *pb.TimePickerDialogOnRestoreInstanceStateRequest) (*pb.OnRestoreInstanceStateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.TimePickerDialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnRestoreInstanceState(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.OnRestoreInstanceState(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnRestoreInstanceStateResponse{}, nil
 }
 
 func (s *TimePickerDialogServer) OnSaveInstanceState(ctx context.Context, req *pb.TimePickerDialogOnSaveInstanceStateRequest) (*pb.TimePickerDialogOnSaveInstanceStateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -16662,20 +16662,20 @@ func (s *TimePickerDialogServer) OnSaveInstanceState(ctx context.Context, req *p
 }
 
 func (s *TimePickerDialogServer) OnTimeChanged(ctx context.Context, req *pb.OnTimeChangedRequest) (*pb.OnTimeChangedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.TimePickerDialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnTimeChanged(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2()); err != nil {
+	if err := mgr.OnTimeChanged(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnTimeChangedResponse{}, nil
 }
 
 func (s *TimePickerDialogServer) Show(ctx context.Context, req *pb.TimePickerDialogShowRequest) (*pb.ShowResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -16688,7 +16688,7 @@ func (s *TimePickerDialogServer) Show(ctx context.Context, req *pb.TimePickerDia
 }
 
 func (s *TimePickerDialogServer) UpdateTime(ctx context.Context, req *pb.UpdateTimeRequest) (*pb.UpdateTimeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -16723,20 +16723,20 @@ func (s *DialogServer) NewDialog(ctx context.Context, req *pb.NewDialogRequest) 
 }
 
 func (s *DialogServer) AddContentView(ctx context.Context, req *pb.AddContentViewRequest) (*pb.AddContentViewResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.AddContentView(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.AddContentView(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddContentViewResponse{}, nil
 }
 
 func (s *DialogServer) Cancel(ctx context.Context, req *pb.DialogCancelRequest) (*pb.CancelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -16749,7 +16749,7 @@ func (s *DialogServer) Cancel(ctx context.Context, req *pb.DialogCancelRequest) 
 }
 
 func (s *DialogServer) CloseOptionsMenu(ctx context.Context, req *pb.CloseOptionsMenuRequest) (*pb.CloseOptionsMenuResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -16762,7 +16762,7 @@ func (s *DialogServer) CloseOptionsMenu(ctx context.Context, req *pb.CloseOption
 }
 
 func (s *DialogServer) Create(ctx context.Context, req *pb.DialogCreateRequest) (*pb.DialogCreateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -16775,7 +16775,7 @@ func (s *DialogServer) Create(ctx context.Context, req *pb.DialogCreateRequest) 
 }
 
 func (s *DialogServer) Dismiss(ctx context.Context, req *pb.DismissRequest) (*pb.DismissResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -16788,13 +16788,13 @@ func (s *DialogServer) Dismiss(ctx context.Context, req *pb.DismissRequest) (*pb
 }
 
 func (s *DialogServer) DispatchGenericMotionEvent(ctx context.Context, req *pb.DispatchGenericMotionEventRequest) (*pb.DispatchGenericMotionEventResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.DispatchGenericMotionEvent(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.DispatchGenericMotionEvent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -16802,13 +16802,13 @@ func (s *DialogServer) DispatchGenericMotionEvent(ctx context.Context, req *pb.D
 }
 
 func (s *DialogServer) DispatchKeyEvent(ctx context.Context, req *pb.DispatchKeyEventRequest) (*pb.DispatchKeyEventResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.DispatchKeyEvent(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.DispatchKeyEvent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -16816,13 +16816,13 @@ func (s *DialogServer) DispatchKeyEvent(ctx context.Context, req *pb.DispatchKey
 }
 
 func (s *DialogServer) DispatchKeyShortcutEvent(ctx context.Context, req *pb.DispatchKeyShortcutEventRequest) (*pb.DispatchKeyShortcutEventResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.DispatchKeyShortcutEvent(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.DispatchKeyShortcutEvent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -16830,13 +16830,13 @@ func (s *DialogServer) DispatchKeyShortcutEvent(ctx context.Context, req *pb.Dis
 }
 
 func (s *DialogServer) DispatchPopulateAccessibilityEvent(ctx context.Context, req *pb.DispatchPopulateAccessibilityEventRequest) (*pb.DispatchPopulateAccessibilityEventResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.DispatchPopulateAccessibilityEvent(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.DispatchPopulateAccessibilityEvent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -16844,13 +16844,13 @@ func (s *DialogServer) DispatchPopulateAccessibilityEvent(ctx context.Context, r
 }
 
 func (s *DialogServer) DispatchTouchEvent(ctx context.Context, req *pb.DispatchTouchEventRequest) (*pb.DispatchTouchEventResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.DispatchTouchEvent(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.DispatchTouchEvent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -16858,13 +16858,13 @@ func (s *DialogServer) DispatchTouchEvent(ctx context.Context, req *pb.DispatchT
 }
 
 func (s *DialogServer) DispatchTrackballEvent(ctx context.Context, req *pb.DispatchTrackballEventRequest) (*pb.DispatchTrackballEventResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.DispatchTrackballEvent(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.DispatchTrackballEvent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -16872,7 +16872,7 @@ func (s *DialogServer) DispatchTrackballEvent(ctx context.Context, req *pb.Dispa
 }
 
 func (s *DialogServer) GetActionBar(ctx context.Context, req *pb.GetActionBarRequest) (*pb.GetActionBarResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -16895,7 +16895,7 @@ func (s *DialogServer) GetActionBar(ctx context.Context, req *pb.GetActionBarReq
 }
 
 func (s *DialogServer) GetContext(ctx context.Context, req *pb.DialogGetContextRequest) (*pb.GetContextResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -16918,7 +16918,7 @@ func (s *DialogServer) GetContext(ctx context.Context, req *pb.DialogGetContextR
 }
 
 func (s *DialogServer) GetCurrentFocus(ctx context.Context, req *pb.GetCurrentFocusRequest) (*pb.GetCurrentFocusResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -16941,7 +16941,7 @@ func (s *DialogServer) GetCurrentFocus(ctx context.Context, req *pb.GetCurrentFo
 }
 
 func (s *DialogServer) GetLayoutInflater(ctx context.Context, req *pb.GetLayoutInflaterRequest) (*pb.GetLayoutInflaterResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -16964,7 +16964,7 @@ func (s *DialogServer) GetLayoutInflater(ctx context.Context, req *pb.GetLayoutI
 }
 
 func (s *DialogServer) GetOnBackInvokedDispatcher(ctx context.Context, req *pb.GetOnBackInvokedDispatcherRequest) (*pb.GetOnBackInvokedDispatcherResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -16987,7 +16987,7 @@ func (s *DialogServer) GetOnBackInvokedDispatcher(ctx context.Context, req *pb.G
 }
 
 func (s *DialogServer) GetOwnerActivity(ctx context.Context, req *pb.GetOwnerActivityRequest) (*pb.GetOwnerActivityResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -17010,7 +17010,7 @@ func (s *DialogServer) GetOwnerActivity(ctx context.Context, req *pb.GetOwnerAct
 }
 
 func (s *DialogServer) GetSearchEvent(ctx context.Context, req *pb.GetSearchEventRequest) (*pb.GetSearchEventResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -17033,7 +17033,7 @@ func (s *DialogServer) GetSearchEvent(ctx context.Context, req *pb.GetSearchEven
 }
 
 func (s *DialogServer) GetVolumeControlStream(ctx context.Context, req *pb.GetVolumeControlStreamRequest) (*pb.GetVolumeControlStreamResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -17047,7 +17047,7 @@ func (s *DialogServer) GetVolumeControlStream(ctx context.Context, req *pb.GetVo
 }
 
 func (s *DialogServer) GetWindow(ctx context.Context, req *pb.GetWindowRequest) (*pb.GetWindowResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -17070,7 +17070,7 @@ func (s *DialogServer) GetWindow(ctx context.Context, req *pb.GetWindowRequest) 
 }
 
 func (s *DialogServer) Hide(ctx context.Context, req *pb.DialogHideRequest) (*pb.HideResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -17083,7 +17083,7 @@ func (s *DialogServer) Hide(ctx context.Context, req *pb.DialogHideRequest) (*pb
 }
 
 func (s *DialogServer) InvalidateOptionsMenu(ctx context.Context, req *pb.DialogInvalidateOptionsMenuRequest) (*pb.InvalidateOptionsMenuResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -17096,7 +17096,7 @@ func (s *DialogServer) InvalidateOptionsMenu(ctx context.Context, req *pb.Dialog
 }
 
 func (s *DialogServer) IsShowing(ctx context.Context, req *pb.DialogIsShowingRequest) (*pb.IsShowingResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -17110,33 +17110,33 @@ func (s *DialogServer) IsShowing(ctx context.Context, req *pb.DialogIsShowingReq
 }
 
 func (s *DialogServer) OnActionModeFinished(ctx context.Context, req *pb.OnActionModeFinishedRequest) (*pb.OnActionModeFinishedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnActionModeFinished(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.OnActionModeFinished(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnActionModeFinishedResponse{}, nil
 }
 
 func (s *DialogServer) OnActionModeStarted(ctx context.Context, req *pb.OnActionModeStartedRequest) (*pb.OnActionModeStartedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnActionModeStarted(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.OnActionModeStarted(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnActionModeStartedResponse{}, nil
 }
 
 func (s *DialogServer) OnAttachedToWindow(ctx context.Context, req *pb.OnAttachedToWindowRequest) (*pb.OnAttachedToWindowResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -17149,7 +17149,7 @@ func (s *DialogServer) OnAttachedToWindow(ctx context.Context, req *pb.OnAttache
 }
 
 func (s *DialogServer) OnBackPressed(ctx context.Context, req *pb.OnBackPressedRequest) (*pb.OnBackPressedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -17162,7 +17162,7 @@ func (s *DialogServer) OnBackPressed(ctx context.Context, req *pb.OnBackPressedR
 }
 
 func (s *DialogServer) OnContentChanged(ctx context.Context, req *pb.OnContentChangedRequest) (*pb.OnContentChangedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -17175,13 +17175,13 @@ func (s *DialogServer) OnContentChanged(ctx context.Context, req *pb.OnContentCh
 }
 
 func (s *DialogServer) OnContextItemSelected(ctx context.Context, req *pb.OnContextItemSelectedRequest) (*pb.OnContextItemSelectedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnContextItemSelected(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.OnContextItemSelected(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -17189,39 +17189,39 @@ func (s *DialogServer) OnContextItemSelected(ctx context.Context, req *pb.OnCont
 }
 
 func (s *DialogServer) OnContextMenuClosed(ctx context.Context, req *pb.OnContextMenuClosedRequest) (*pb.OnContextMenuClosedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnContextMenuClosed(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.OnContextMenuClosed(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnContextMenuClosedResponse{}, nil
 }
 
 func (s *DialogServer) OnCreateContextMenu(ctx context.Context, req *pb.OnCreateContextMenuRequest) (*pb.OnCreateContextMenuResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnCreateContextMenu(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.OnCreateContextMenu(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnCreateContextMenuResponse{}, nil
 }
 
 func (s *DialogServer) OnCreateOptionsMenu(ctx context.Context, req *pb.OnCreateOptionsMenuRequest) (*pb.OnCreateOptionsMenuResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnCreateOptionsMenu(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.OnCreateOptionsMenu(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -17229,13 +17229,13 @@ func (s *DialogServer) OnCreateOptionsMenu(ctx context.Context, req *pb.OnCreate
 }
 
 func (s *DialogServer) OnCreatePanelMenu(ctx context.Context, req *pb.OnCreatePanelMenuRequest) (*pb.OnCreatePanelMenuResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnCreatePanelMenu(req.GetArg0(), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.OnCreatePanelMenu(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -17243,7 +17243,7 @@ func (s *DialogServer) OnCreatePanelMenu(ctx context.Context, req *pb.OnCreatePa
 }
 
 func (s *DialogServer) OnCreatePanelView(ctx context.Context, req *pb.OnCreatePanelViewRequest) (*pb.OnCreatePanelViewResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -17266,7 +17266,7 @@ func (s *DialogServer) OnCreatePanelView(ctx context.Context, req *pb.OnCreatePa
 }
 
 func (s *DialogServer) OnDetachedFromWindow(ctx context.Context, req *pb.OnDetachedFromWindowRequest) (*pb.OnDetachedFromWindowResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -17279,13 +17279,13 @@ func (s *DialogServer) OnDetachedFromWindow(ctx context.Context, req *pb.OnDetac
 }
 
 func (s *DialogServer) OnGenericMotionEvent(ctx context.Context, req *pb.OnGenericMotionEventRequest) (*pb.OnGenericMotionEventResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnGenericMotionEvent(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.OnGenericMotionEvent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -17293,13 +17293,13 @@ func (s *DialogServer) OnGenericMotionEvent(ctx context.Context, req *pb.OnGener
 }
 
 func (s *DialogServer) OnKeyDown(ctx context.Context, req *pb.OnKeyDownRequest) (*pb.OnKeyDownResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnKeyDown(req.GetArg0(), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.OnKeyDown(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -17307,13 +17307,13 @@ func (s *DialogServer) OnKeyDown(ctx context.Context, req *pb.OnKeyDownRequest) 
 }
 
 func (s *DialogServer) OnKeyLongPress(ctx context.Context, req *pb.OnKeyLongPressRequest) (*pb.OnKeyLongPressResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnKeyLongPress(req.GetArg0(), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.OnKeyLongPress(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -17321,13 +17321,13 @@ func (s *DialogServer) OnKeyLongPress(ctx context.Context, req *pb.OnKeyLongPres
 }
 
 func (s *DialogServer) OnKeyMultiple(ctx context.Context, req *pb.OnKeyMultipleRequest) (*pb.OnKeyMultipleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnKeyMultiple(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()))
+	result, err := mgr.OnKeyMultiple(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -17335,13 +17335,13 @@ func (s *DialogServer) OnKeyMultiple(ctx context.Context, req *pb.OnKeyMultipleR
 }
 
 func (s *DialogServer) OnKeyShortcut(ctx context.Context, req *pb.OnKeyShortcutRequest) (*pb.OnKeyShortcutResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnKeyShortcut(req.GetArg0(), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.OnKeyShortcut(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -17349,13 +17349,13 @@ func (s *DialogServer) OnKeyShortcut(ctx context.Context, req *pb.OnKeyShortcutR
 }
 
 func (s *DialogServer) OnKeyUp(ctx context.Context, req *pb.OnKeyUpRequest) (*pb.OnKeyUpResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnKeyUp(req.GetArg0(), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.OnKeyUp(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -17363,13 +17363,13 @@ func (s *DialogServer) OnKeyUp(ctx context.Context, req *pb.OnKeyUpRequest) (*pb
 }
 
 func (s *DialogServer) OnMenuItemSelected(ctx context.Context, req *pb.OnMenuItemSelectedRequest) (*pb.OnMenuItemSelectedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnMenuItemSelected(req.GetArg0(), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.OnMenuItemSelected(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -17377,13 +17377,13 @@ func (s *DialogServer) OnMenuItemSelected(ctx context.Context, req *pb.OnMenuIte
 }
 
 func (s *DialogServer) OnMenuOpened(ctx context.Context, req *pb.OnMenuOpenedRequest) (*pb.OnMenuOpenedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnMenuOpened(req.GetArg0(), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.OnMenuOpened(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -17391,13 +17391,13 @@ func (s *DialogServer) OnMenuOpened(ctx context.Context, req *pb.OnMenuOpenedReq
 }
 
 func (s *DialogServer) OnOptionsItemSelected(ctx context.Context, req *pb.OnOptionsItemSelectedRequest) (*pb.OnOptionsItemSelectedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnOptionsItemSelected(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.OnOptionsItemSelected(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -17405,39 +17405,39 @@ func (s *DialogServer) OnOptionsItemSelected(ctx context.Context, req *pb.OnOpti
 }
 
 func (s *DialogServer) OnOptionsMenuClosed(ctx context.Context, req *pb.OnOptionsMenuClosedRequest) (*pb.OnOptionsMenuClosedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnOptionsMenuClosed(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.OnOptionsMenuClosed(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnOptionsMenuClosedResponse{}, nil
 }
 
 func (s *DialogServer) OnPanelClosed(ctx context.Context, req *pb.OnPanelClosedRequest) (*pb.OnPanelClosedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnPanelClosed(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.OnPanelClosed(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnPanelClosedResponse{}, nil
 }
 
 func (s *DialogServer) OnPrepareOptionsMenu(ctx context.Context, req *pb.OnPrepareOptionsMenuRequest) (*pb.OnPrepareOptionsMenuResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnPrepareOptionsMenu(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.OnPrepareOptionsMenu(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -17445,13 +17445,13 @@ func (s *DialogServer) OnPrepareOptionsMenu(ctx context.Context, req *pb.OnPrepa
 }
 
 func (s *DialogServer) OnPreparePanel(ctx context.Context, req *pb.OnPreparePanelRequest) (*pb.OnPreparePanelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnPreparePanel(req.GetArg0(), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()))
+	result, err := mgr.OnPreparePanel(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -17459,20 +17459,20 @@ func (s *DialogServer) OnPreparePanel(ctx context.Context, req *pb.OnPreparePane
 }
 
 func (s *DialogServer) OnRestoreInstanceState(ctx context.Context, req *pb.DialogOnRestoreInstanceStateRequest) (*pb.OnRestoreInstanceStateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnRestoreInstanceState(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.OnRestoreInstanceState(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnRestoreInstanceStateResponse{}, nil
 }
 
 func (s *DialogServer) OnSaveInstanceState(ctx context.Context, req *pb.DialogOnSaveInstanceStateRequest) (*pb.DialogOnSaveInstanceStateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -17495,7 +17495,7 @@ func (s *DialogServer) OnSaveInstanceState(ctx context.Context, req *pb.DialogOn
 }
 
 func (s *DialogServer) OnSearchRequested0(ctx context.Context, req *pb.OnSearchRequested0Request) (*pb.OnSearchRequested0Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -17509,13 +17509,13 @@ func (s *DialogServer) OnSearchRequested0(ctx context.Context, req *pb.OnSearchR
 }
 
 func (s *DialogServer) OnSearchRequested1_1(ctx context.Context, req *pb.OnSearchRequested1_1Request) (*pb.OnSearchRequested1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnSearchRequested1_1(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.OnSearchRequested1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -17523,13 +17523,13 @@ func (s *DialogServer) OnSearchRequested1_1(ctx context.Context, req *pb.OnSearc
 }
 
 func (s *DialogServer) OnTouchEvent(ctx context.Context, req *pb.OnTouchEventRequest) (*pb.OnTouchEventResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnTouchEvent(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.OnTouchEvent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -17537,13 +17537,13 @@ func (s *DialogServer) OnTouchEvent(ctx context.Context, req *pb.OnTouchEventReq
 }
 
 func (s *DialogServer) OnTrackballEvent(ctx context.Context, req *pb.OnTrackballEventRequest) (*pb.OnTrackballEventResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnTrackballEvent(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.OnTrackballEvent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -17551,20 +17551,20 @@ func (s *DialogServer) OnTrackballEvent(ctx context.Context, req *pb.OnTrackball
 }
 
 func (s *DialogServer) OnWindowAttributesChanged(ctx context.Context, req *pb.OnWindowAttributesChangedRequest) (*pb.OnWindowAttributesChangedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnWindowAttributesChanged(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.OnWindowAttributesChanged(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnWindowAttributesChangedResponse{}, nil
 }
 
 func (s *DialogServer) OnWindowFocusChanged(ctx context.Context, req *pb.OnWindowFocusChangedRequest) (*pb.OnWindowFocusChangedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -17577,13 +17577,13 @@ func (s *DialogServer) OnWindowFocusChanged(ctx context.Context, req *pb.OnWindo
 }
 
 func (s *DialogServer) OnWindowStartingActionMode1(ctx context.Context, req *pb.OnWindowStartingActionMode1Request) (*pb.OnWindowStartingActionMode1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnWindowStartingActionMode1(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.OnWindowStartingActionMode1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -17600,13 +17600,13 @@ func (s *DialogServer) OnWindowStartingActionMode1(ctx context.Context, req *pb.
 }
 
 func (s *DialogServer) OnWindowStartingActionMode2_1(ctx context.Context, req *pb.OnWindowStartingActionMode2_1Request) (*pb.OnWindowStartingActionMode2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnWindowStartingActionMode2_1(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.OnWindowStartingActionMode2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -17623,20 +17623,20 @@ func (s *DialogServer) OnWindowStartingActionMode2_1(ctx context.Context, req *p
 }
 
 func (s *DialogServer) OpenContextMenu(ctx context.Context, req *pb.OpenContextMenuRequest) (*pb.OpenContextMenuResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OpenContextMenu(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.OpenContextMenu(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OpenContextMenuResponse{}, nil
 }
 
 func (s *DialogServer) OpenOptionsMenu(ctx context.Context, req *pb.OpenOptionsMenuRequest) (*pb.OpenOptionsMenuResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -17649,20 +17649,20 @@ func (s *DialogServer) OpenOptionsMenu(ctx context.Context, req *pb.OpenOptionsM
 }
 
 func (s *DialogServer) RegisterForContextMenu(ctx context.Context, req *pb.RegisterForContextMenuRequest) (*pb.RegisterForContextMenuResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.RegisterForContextMenu(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.RegisterForContextMenu(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterForContextMenuResponse{}, nil
 }
 
 func (s *DialogServer) RequestWindowFeature(ctx context.Context, req *pb.RequestWindowFeatureRequest) (*pb.RequestWindowFeatureResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -17676,20 +17676,20 @@ func (s *DialogServer) RequestWindowFeature(ctx context.Context, req *pb.Request
 }
 
 func (s *DialogServer) SetCancelMessage(ctx context.Context, req *pb.SetCancelMessageRequest) (*pb.SetCancelMessageResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetCancelMessage(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetCancelMessage(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCancelMessageResponse{}, nil
 }
 
 func (s *DialogServer) SetCancelable(ctx context.Context, req *pb.SetCancelableRequest) (*pb.SetCancelableResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -17702,7 +17702,7 @@ func (s *DialogServer) SetCancelable(ctx context.Context, req *pb.SetCancelableR
 }
 
 func (s *DialogServer) SetCanceledOnTouchOutside(ctx context.Context, req *pb.SetCanceledOnTouchOutsideRequest) (*pb.SetCanceledOnTouchOutsideResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -17715,33 +17715,33 @@ func (s *DialogServer) SetCanceledOnTouchOutside(ctx context.Context, req *pb.Se
 }
 
 func (s *DialogServer) SetContentView1(ctx context.Context, req *pb.SetContentView1Request) (*pb.SetContentView1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetContentView1(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetContentView1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetContentView1Response{}, nil
 }
 
 func (s *DialogServer) SetContentView2_1(ctx context.Context, req *pb.SetContentView2_1Request) (*pb.SetContentView2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetContentView2_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.SetContentView2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetContentView2_1Response{}, nil
 }
 
 func (s *DialogServer) SetContentView1_2(ctx context.Context, req *pb.SetContentView1_2Request) (*pb.SetContentView1_2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -17754,33 +17754,33 @@ func (s *DialogServer) SetContentView1_2(ctx context.Context, req *pb.SetContent
 }
 
 func (s *DialogServer) SetDismissMessage(ctx context.Context, req *pb.SetDismissMessageRequest) (*pb.SetDismissMessageResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetDismissMessage(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetDismissMessage(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetDismissMessageResponse{}, nil
 }
 
 func (s *DialogServer) SetFeatureDrawable(ctx context.Context, req *pb.SetFeatureDrawableRequest) (*pb.SetFeatureDrawableResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetFeatureDrawable(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.SetFeatureDrawable(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetFeatureDrawableResponse{}, nil
 }
 
 func (s *DialogServer) SetFeatureDrawableAlpha(ctx context.Context, req *pb.SetFeatureDrawableAlphaRequest) (*pb.SetFeatureDrawableAlphaResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -17793,7 +17793,7 @@ func (s *DialogServer) SetFeatureDrawableAlpha(ctx context.Context, req *pb.SetF
 }
 
 func (s *DialogServer) SetFeatureDrawableResource(ctx context.Context, req *pb.SetFeatureDrawableResourceRequest) (*pb.SetFeatureDrawableResourceResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -17806,85 +17806,85 @@ func (s *DialogServer) SetFeatureDrawableResource(ctx context.Context, req *pb.S
 }
 
 func (s *DialogServer) SetFeatureDrawableUri(ctx context.Context, req *pb.SetFeatureDrawableUriRequest) (*pb.SetFeatureDrawableUriResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetFeatureDrawableUri(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.SetFeatureDrawableUri(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetFeatureDrawableUriResponse{}, nil
 }
 
 func (s *DialogServer) SetOnCancelListener(ctx context.Context, req *pb.DialogSetOnCancelListenerRequest) (*pb.SetOnCancelListenerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetOnCancelListener(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetOnCancelListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetOnCancelListenerResponse{}, nil
 }
 
 func (s *DialogServer) SetOnDismissListener(ctx context.Context, req *pb.DialogSetOnDismissListenerRequest) (*pb.SetOnDismissListenerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetOnDismissListener(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetOnDismissListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetOnDismissListenerResponse{}, nil
 }
 
 func (s *DialogServer) SetOnKeyListener(ctx context.Context, req *pb.DialogSetOnKeyListenerRequest) (*pb.DialogSetOnKeyListenerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetOnKeyListener(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetOnKeyListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DialogSetOnKeyListenerResponse{}, nil
 }
 
 func (s *DialogServer) SetOnShowListener(ctx context.Context, req *pb.SetOnShowListenerRequest) (*pb.SetOnShowListenerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetOnShowListener(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetOnShowListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetOnShowListenerResponse{}, nil
 }
 
 func (s *DialogServer) SetOwnerActivity(ctx context.Context, req *pb.SetOwnerActivityRequest) (*pb.SetOwnerActivityResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetOwnerActivity(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetOwnerActivity(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetOwnerActivityResponse{}, nil
 }
 
 func (s *DialogServer) SetTitle1(ctx context.Context, req *pb.DialogSetTitle1Request) (*pb.SetTitle1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -17897,7 +17897,7 @@ func (s *DialogServer) SetTitle1(ctx context.Context, req *pb.DialogSetTitle1Req
 }
 
 func (s *DialogServer) SetTitle1_1(ctx context.Context, req *pb.DialogSetTitle1_1Request) (*pb.SetTitle1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -17910,7 +17910,7 @@ func (s *DialogServer) SetTitle1_1(ctx context.Context, req *pb.DialogSetTitle1_
 }
 
 func (s *DialogServer) SetVolumeControlStream(ctx context.Context, req *pb.SetVolumeControlStreamRequest) (*pb.SetVolumeControlStreamResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -17923,7 +17923,7 @@ func (s *DialogServer) SetVolumeControlStream(ctx context.Context, req *pb.SetVo
 }
 
 func (s *DialogServer) Show(ctx context.Context, req *pb.DialogShowRequest) (*pb.ShowResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -17936,7 +17936,7 @@ func (s *DialogServer) Show(ctx context.Context, req *pb.DialogShowRequest) (*pb
 }
 
 func (s *DialogServer) TakeKeyEvents(ctx context.Context, req *pb.TakeKeyEventsRequest) (*pb.TakeKeyEventsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -17949,13 +17949,13 @@ func (s *DialogServer) TakeKeyEvents(ctx context.Context, req *pb.TakeKeyEventsR
 }
 
 func (s *DialogServer) UnregisterForContextMenu(ctx context.Context, req *pb.UnregisterForContextMenuRequest) (*pb.UnregisterForContextMenuResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Dialog{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.UnregisterForContextMenu(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.UnregisterForContextMenu(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterForContextMenuResponse{}, nil
@@ -17975,7 +17975,7 @@ func (s *ActivityManagerServer) AddAppTask(ctx context.Context, req *pb.AddAppTa
 	}
 	defer mgr.Close()
 
-	result, err := mgr.AddAppTask(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()), s.Handles.Get(req.GetArg3()))
+	result, err := mgr.AddAppTask(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -18042,7 +18042,7 @@ func (s *ActivityManagerServer) DumpPackageState(ctx context.Context, req *pb.Du
 	}
 	defer mgr.Close()
 
-	if err := mgr.DumpPackageState(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.DumpPackageState(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DumpPackageStateResponse{}, nil
@@ -18240,7 +18240,7 @@ func (s *ActivityManagerServer) GetMemoryInfo(ctx context.Context, req *pb.GetMe
 	}
 	defer mgr.Close()
 
-	if err := mgr.GetMemoryInfo(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.GetMemoryInfo(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetMemoryInfoResponse{}, nil
@@ -18253,7 +18253,7 @@ func (s *ActivityManagerServer) GetProcessMemoryInfo(ctx context.Context, req *p
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetProcessMemoryInfo(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetProcessMemoryInfo(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -18345,7 +18345,7 @@ func (s *ActivityManagerServer) GetRunningServiceControlPanel(ctx context.Contex
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetRunningServiceControlPanel(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetRunningServiceControlPanel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -18414,7 +18414,7 @@ func (s *ActivityManagerServer) IsActivityStartAllowedOnDisplay(ctx context.Cont
 	}
 	defer mgr.Close()
 
-	result, err := mgr.IsActivityStartAllowedOnDisplay(s.Ctx.Obj, req.GetArg1(), s.Handles.Get(req.GetArg2()))
+	result, err := mgr.IsActivityStartAllowedOnDisplay(s.Ctx.Obj, req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -18496,7 +18496,7 @@ func (s *ActivityManagerServer) MoveTaskToFront3_1(ctx context.Context, req *pb.
 	}
 	defer mgr.Close()
 
-	if err := mgr.MoveTaskToFront3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.MoveTaskToFront3_1(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.MoveTaskToFront3_1Response{}, nil
@@ -18522,7 +18522,7 @@ func (s *ActivityManagerServer) SetProcessStateSummary(ctx context.Context, req 
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetProcessStateSummary(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetProcessStateSummary(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetProcessStateSummaryResponse{}, nil
@@ -18548,7 +18548,7 @@ func (s *ActivityManagerServer) GetMyMemoryState(ctx context.Context, req *pb.Ge
 	}
 	defer mgr.Close()
 
-	if err := mgr.GetMyMemoryState(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.GetMyMemoryState(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.GetMyMemoryStateResponse{}, nil
@@ -18637,7 +18637,7 @@ func (s *UiModeManagerServer) AddContrastChangeListener(ctx context.Context, req
 	}
 	defer mgr.Close()
 
-	if err := mgr.AddContrastChangeListener(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.AddContrastChangeListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddContrastChangeListenerResponse{}, nil
@@ -18764,7 +18764,7 @@ func (s *UiModeManagerServer) RemoveContrastChangeListener(ctx context.Context, 
 	}
 	defer mgr.Close()
 
-	if err := mgr.RemoveContrastChangeListener(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.RemoveContrastChangeListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveContrastChangeListenerResponse{}, nil
@@ -18790,7 +18790,7 @@ func (s *UiModeManagerServer) SetCustomNightModeEnd(ctx context.Context, req *pb
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetCustomNightModeEnd(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetCustomNightModeEnd(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCustomNightModeEndResponse{}, nil
@@ -18803,7 +18803,7 @@ func (s *UiModeManagerServer) SetCustomNightModeStart(ctx context.Context, req *
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetCustomNightModeStart(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetCustomNightModeStart(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCustomNightModeStartResponse{}, nil
@@ -18830,7 +18830,7 @@ type AuthenticationRequiredExceptionServer struct {
 }
 
 func (s *AuthenticationRequiredExceptionServer) NewAuthenticationRequiredException(ctx context.Context, req *pb.NewAuthenticationRequiredExceptionRequest) (*pb.NewAuthenticationRequiredExceptionResponse, error) {
-	obj, err := jnipkg.NewAuthenticationRequiredException(s.Ctx.VM, s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
+	obj, err := jnipkg.NewAuthenticationRequiredException(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -18845,7 +18845,7 @@ func (s *AuthenticationRequiredExceptionServer) NewAuthenticationRequiredExcepti
 }
 
 func (s *AuthenticationRequiredExceptionServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -18859,7 +18859,7 @@ func (s *AuthenticationRequiredExceptionServer) DescribeContents(ctx context.Con
 }
 
 func (s *AuthenticationRequiredExceptionServer) GetUserAction(ctx context.Context, req *pb.GetUserActionRequest) (*pb.GetUserActionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -18882,13 +18882,13 @@ func (s *AuthenticationRequiredExceptionServer) GetUserAction(ctx context.Contex
 }
 
 func (s *AuthenticationRequiredExceptionServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AuthenticationRequiredException{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil

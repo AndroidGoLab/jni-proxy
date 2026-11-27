@@ -40,13 +40,13 @@ func (s *CellLocationServer) NewCellLocation(ctx context.Context, req *pb.NewCel
 }
 
 func (s *CellLocationServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.CellLocation{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -54,20 +54,20 @@ func (s *CellLocationServer) Equals(ctx context.Context, req *pb.EqualsRequest) 
 }
 
 func (s *CellLocationServer) FillInNotifierBundle(ctx context.Context, req *pb.FillInNotifierBundleRequest) (*pb.FillInNotifierBundleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.CellLocation{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.FillInNotifierBundle(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.FillInNotifierBundle(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.FillInNotifierBundleResponse{}, nil
 }
 
 func (s *CellLocationServer) GetBaseStationId(ctx context.Context, req *pb.GetBaseStationIdRequest) (*pb.GetBaseStationIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -81,7 +81,7 @@ func (s *CellLocationServer) GetBaseStationId(ctx context.Context, req *pb.GetBa
 }
 
 func (s *CellLocationServer) GetBaseStationLatitude(ctx context.Context, req *pb.GetBaseStationLatitudeRequest) (*pb.GetBaseStationLatitudeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -95,7 +95,7 @@ func (s *CellLocationServer) GetBaseStationLatitude(ctx context.Context, req *pb
 }
 
 func (s *CellLocationServer) GetBaseStationLongitude(ctx context.Context, req *pb.GetBaseStationLongitudeRequest) (*pb.GetBaseStationLongitudeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -109,7 +109,7 @@ func (s *CellLocationServer) GetBaseStationLongitude(ctx context.Context, req *p
 }
 
 func (s *CellLocationServer) GetNetworkId(ctx context.Context, req *pb.GetNetworkIdRequest) (*pb.GetNetworkIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -123,7 +123,7 @@ func (s *CellLocationServer) GetNetworkId(ctx context.Context, req *pb.GetNetwor
 }
 
 func (s *CellLocationServer) GetSystemId(ctx context.Context, req *pb.GetSystemIdRequest) (*pb.GetSystemIdResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -137,7 +137,7 @@ func (s *CellLocationServer) GetSystemId(ctx context.Context, req *pb.GetSystemI
 }
 
 func (s *CellLocationServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -151,7 +151,7 @@ func (s *CellLocationServer) HashCode(ctx context.Context, req *pb.HashCodeReque
 }
 
 func (s *CellLocationServer) SetCellLocationData3(ctx context.Context, req *pb.SetCellLocationData3Request) (*pb.SetCellLocationData3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -164,7 +164,7 @@ func (s *CellLocationServer) SetCellLocationData3(ctx context.Context, req *pb.S
 }
 
 func (s *CellLocationServer) SetCellLocationData5_1(ctx context.Context, req *pb.SetCellLocationData5_1Request) (*pb.SetCellLocationData5_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -177,7 +177,7 @@ func (s *CellLocationServer) SetCellLocationData5_1(ctx context.Context, req *pb
 }
 
 func (s *CellLocationServer) SetStateInvalid(ctx context.Context, req *pb.SetStateInvalidRequest) (*pb.SetStateInvalidResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -190,7 +190,7 @@ func (s *CellLocationServer) SetStateInvalid(ctx context.Context, req *pb.SetSta
 }
 
 func (s *CellLocationServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -204,7 +204,7 @@ func (s *CellLocationServer) ToString(ctx context.Context, req *pb.ToStringReque
 }
 
 func (s *CellLocationServer) ConvertQuartSecToDecDegrees(ctx context.Context, req *pb.ConvertQuartSecToDecDegreesRequest) (*pb.ConvertQuartSecToDecDegreesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}

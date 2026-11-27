@@ -75,7 +75,7 @@ func (s *DeviceManagerServer) RegisterVirtualDeviceListener(ctx context.Context,
 	}
 	defer mgr.Close()
 
-	if err := mgr.RegisterVirtualDeviceListener(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.RegisterVirtualDeviceListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterVirtualDeviceListenerResponse{}, nil
@@ -88,7 +88,7 @@ func (s *DeviceManagerServer) UnregisterVirtualDeviceListener(ctx context.Contex
 	}
 	defer mgr.Close()
 
-	if err := mgr.UnregisterVirtualDeviceListener(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.UnregisterVirtualDeviceListener(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterVirtualDeviceListenerResponse{}, nil

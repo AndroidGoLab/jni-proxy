@@ -6,6 +6,8 @@ import (
 	"go/format"
 	"os"
 	"text/template"
+
+	"golang.org/x/tools/imports"
 )
 
 // serverTemplate is the Go text/template for rendering a gRPC server file.
@@ -20,15 +22,10 @@ package {{.Package}}
 import (
 	"context"
 	"fmt"
-{{- if .NeedsJNI}}
 
 	"{{.JniModule}}"
-{{- end}}
-
 	"{{.JniModule}}/app"
-{{- if .NeedsHandles}}
 	"{{.GoModule}}/handlestore"
-{{- end}}
 	"{{.GoModule}}/jnistatus"
 {{- range uniqueImports .Services}}
 	{{.Alias}} "{{.Path}}"
@@ -62,7 +59,7 @@ func (s *{{export $svc.GoType}}Server) {{$m.GoName}}(ctx context.Context, req *p
 	}
 	return &pb.{{$m.ResponseType}}{Result: handle}, nil
 {{- else if and (not $m.IsConstructor) (eq $svc.InstantiationKind "constructor")}}
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -265,18 +262,24 @@ func lower(s string) string {
 }
 
 // renderServer renders a ServerData to Go source code written to outputPath.
-// The template imports every package any method shape may use; imports a
-// particular file leaves unused are pruned before formatting.
+// The template imports every package any method shape may use;
+// golang.org/x/tools/imports then removes the ones a particular file
+// leaves unused and formats the result.
+//
+// Example: renderServer(data, "grpc/server/battery/server.go").
 func renderServer(data *ServerData, outputPath string) error {
 	src, err := renderServerToString(data)
 	if err != nil {
 		return err
 	}
-	pruned, err := pruneUnusedImports([]byte(src))
+	out, err := imports.Process(outputPath, []byte(src), &imports.Options{Comments: true, TabIndent: true, TabWidth: 8})
 	if err != nil {
-		return fmt.Errorf("prune imports of %s: %w", outputPath, err)
+		return fmt.Errorf("process imports of %s: %w", outputPath, err)
 	}
-	return writeFormattedGo(outputPath, pruned)
+	if err := os.WriteFile(outputPath, out, 0o644); err != nil {
+		return fmt.Errorf("write %s: %w", outputPath, err)
+	}
+	return nil
 }
 
 // renderServerToString renders a ServerData to Go source code as a string.

@@ -25,7 +25,7 @@ type SQLiteCursorServer struct {
 }
 
 func (s *SQLiteCursorServer) NewSQLiteCursor(ctx context.Context, req *pb.NewSQLiteCursorRequest) (*pb.NewSQLiteCursorResponse, error) {
-	obj, err := jnipkg.NewSQLiteCursor(s.Ctx.VM, s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()))
+	obj, err := jnipkg.NewSQLiteCursor(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -40,7 +40,7 @@ func (s *SQLiteCursorServer) NewSQLiteCursor(ctx context.Context, req *pb.NewSQL
 }
 
 func (s *SQLiteCursorServer) Close(ctx context.Context, req *pb.SQLiteCursorCloseRequest) (*pb.CloseResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -53,7 +53,7 @@ func (s *SQLiteCursorServer) Close(ctx context.Context, req *pb.SQLiteCursorClos
 }
 
 func (s *SQLiteCursorServer) Deactivate(ctx context.Context, req *pb.DeactivateRequest) (*pb.DeactivateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -66,7 +66,7 @@ func (s *SQLiteCursorServer) Deactivate(ctx context.Context, req *pb.DeactivateR
 }
 
 func (s *SQLiteCursorServer) GetColumnIndex(ctx context.Context, req *pb.GetColumnIndexRequest) (*pb.GetColumnIndexResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -80,7 +80,7 @@ func (s *SQLiteCursorServer) GetColumnIndex(ctx context.Context, req *pb.GetColu
 }
 
 func (s *SQLiteCursorServer) GetColumnNames(ctx context.Context, req *pb.GetColumnNamesRequest) (*pb.GetColumnNamesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -103,7 +103,7 @@ func (s *SQLiteCursorServer) GetColumnNames(ctx context.Context, req *pb.GetColu
 }
 
 func (s *SQLiteCursorServer) GetCount(ctx context.Context, req *pb.GetCountRequest) (*pb.GetCountResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -117,7 +117,7 @@ func (s *SQLiteCursorServer) GetCount(ctx context.Context, req *pb.GetCountReque
 }
 
 func (s *SQLiteCursorServer) GetDatabase(ctx context.Context, req *pb.GetDatabaseRequest) (*pb.GetDatabaseResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -140,7 +140,7 @@ func (s *SQLiteCursorServer) GetDatabase(ctx context.Context, req *pb.GetDatabas
 }
 
 func (s *SQLiteCursorServer) OnMove(ctx context.Context, req *pb.OnMoveRequest) (*pb.OnMoveResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -154,7 +154,7 @@ func (s *SQLiteCursorServer) OnMove(ctx context.Context, req *pb.OnMoveRequest) 
 }
 
 func (s *SQLiteCursorServer) Requery(ctx context.Context, req *pb.RequeryRequest) (*pb.RequeryResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -168,7 +168,7 @@ func (s *SQLiteCursorServer) Requery(ctx context.Context, req *pb.RequeryRequest
 }
 
 func (s *SQLiteCursorServer) SetFillWindowForwardOnly(ctx context.Context, req *pb.SetFillWindowForwardOnlyRequest) (*pb.SetFillWindowForwardOnlyResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -181,26 +181,26 @@ func (s *SQLiteCursorServer) SetFillWindowForwardOnly(ctx context.Context, req *
 }
 
 func (s *SQLiteCursorServer) SetSelectionArguments(ctx context.Context, req *pb.SetSelectionArgumentsRequest) (*pb.SetSelectionArgumentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SQLiteCursor{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetSelectionArguments(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetSelectionArguments(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetSelectionArgumentsResponse{}, nil
 }
 
 func (s *SQLiteCursorServer) SetWindow(ctx context.Context, req *pb.SetWindowRequest) (*pb.SetWindowResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SQLiteCursor{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetWindow(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetWindow(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetWindowResponse{}, nil
@@ -229,7 +229,7 @@ func (s *SQLiteQueryBuilderServer) NewSQLiteQueryBuilder(ctx context.Context, re
 }
 
 func (s *SQLiteQueryBuilderServer) AppendWhere(ctx context.Context, req *pb.AppendWhereRequest) (*pb.AppendWhereResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -242,7 +242,7 @@ func (s *SQLiteQueryBuilderServer) AppendWhere(ctx context.Context, req *pb.Appe
 }
 
 func (s *SQLiteQueryBuilderServer) AppendWhereEscapeString(ctx context.Context, req *pb.AppendWhereEscapeStringRequest) (*pb.AppendWhereEscapeStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -255,7 +255,7 @@ func (s *SQLiteQueryBuilderServer) AppendWhereEscapeString(ctx context.Context, 
 }
 
 func (s *SQLiteQueryBuilderServer) AppendWhereStandalone(ctx context.Context, req *pb.AppendWhereStandaloneRequest) (*pb.AppendWhereStandaloneResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -268,13 +268,13 @@ func (s *SQLiteQueryBuilderServer) AppendWhereStandalone(ctx context.Context, re
 }
 
 func (s *SQLiteQueryBuilderServer) BuildQuery6(ctx context.Context, req *pb.BuildQuery6Request) (*pb.BuildQuery6Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SQLiteQueryBuilder{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.BuildQuery6(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5())
+	result, err := mgr.BuildQuery6(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -282,13 +282,13 @@ func (s *SQLiteQueryBuilderServer) BuildQuery6(ctx context.Context, req *pb.Buil
 }
 
 func (s *SQLiteQueryBuilderServer) BuildQuery7_1(ctx context.Context, req *pb.BuildQuery7_1Request) (*pb.BuildQuery7_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SQLiteQueryBuilder{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.BuildQuery7_1(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6())
+	result, err := mgr.BuildQuery7_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -296,13 +296,13 @@ func (s *SQLiteQueryBuilderServer) BuildQuery7_1(ctx context.Context, req *pb.Bu
 }
 
 func (s *SQLiteQueryBuilderServer) BuildUnionQuery(ctx context.Context, req *pb.BuildUnionQueryRequest) (*pb.BuildUnionQueryResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SQLiteQueryBuilder{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.BuildUnionQuery(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2())
+	result, err := mgr.BuildUnionQuery(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -310,13 +310,13 @@ func (s *SQLiteQueryBuilderServer) BuildUnionQuery(ctx context.Context, req *pb.
 }
 
 func (s *SQLiteQueryBuilderServer) Delete(ctx context.Context, req *pb.SQLiteQueryBuilderDeleteRequest) (*pb.DeleteResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SQLiteQueryBuilder{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Delete(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()))
+	result, err := mgr.Delete(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -324,7 +324,7 @@ func (s *SQLiteQueryBuilderServer) Delete(ctx context.Context, req *pb.SQLiteQue
 }
 
 func (s *SQLiteQueryBuilderServer) GetCursorFactory(ctx context.Context, req *pb.SQLiteQueryBuilderGetCursorFactoryRequest) (*pb.GetCursorFactoryResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -347,7 +347,7 @@ func (s *SQLiteQueryBuilderServer) GetCursorFactory(ctx context.Context, req *pb
 }
 
 func (s *SQLiteQueryBuilderServer) GetProjectionGreylist(ctx context.Context, req *pb.GetProjectionGreylistRequest) (*pb.GetProjectionGreylistResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -370,7 +370,7 @@ func (s *SQLiteQueryBuilderServer) GetProjectionGreylist(ctx context.Context, re
 }
 
 func (s *SQLiteQueryBuilderServer) GetTables(ctx context.Context, req *pb.GetTablesRequest) (*pb.GetTablesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -384,13 +384,13 @@ func (s *SQLiteQueryBuilderServer) GetTables(ctx context.Context, req *pb.GetTab
 }
 
 func (s *SQLiteQueryBuilderServer) Insert(ctx context.Context, req *pb.SQLiteQueryBuilderInsertRequest) (*pb.InsertResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SQLiteQueryBuilder{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Insert(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.Insert(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -398,7 +398,7 @@ func (s *SQLiteQueryBuilderServer) Insert(ctx context.Context, req *pb.SQLiteQue
 }
 
 func (s *SQLiteQueryBuilderServer) IsDistinct(ctx context.Context, req *pb.IsDistinctRequest) (*pb.IsDistinctResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -412,7 +412,7 @@ func (s *SQLiteQueryBuilderServer) IsDistinct(ctx context.Context, req *pb.IsDis
 }
 
 func (s *SQLiteQueryBuilderServer) IsStrict(ctx context.Context, req *pb.IsStrictRequest) (*pb.IsStrictResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -426,7 +426,7 @@ func (s *SQLiteQueryBuilderServer) IsStrict(ctx context.Context, req *pb.IsStric
 }
 
 func (s *SQLiteQueryBuilderServer) IsStrictColumns(ctx context.Context, req *pb.IsStrictColumnsRequest) (*pb.IsStrictColumnsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -440,7 +440,7 @@ func (s *SQLiteQueryBuilderServer) IsStrictColumns(ctx context.Context, req *pb.
 }
 
 func (s *SQLiteQueryBuilderServer) IsStrictGrammar(ctx context.Context, req *pb.IsStrictGrammarRequest) (*pb.IsStrictGrammarResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -454,13 +454,13 @@ func (s *SQLiteQueryBuilderServer) IsStrictGrammar(ctx context.Context, req *pb.
 }
 
 func (s *SQLiteQueryBuilderServer) Query7(ctx context.Context, req *pb.Query7Request) (*pb.Query7Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SQLiteQueryBuilder{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Query7(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2(), s.Handles.Get(req.GetArg3()), req.GetArg4(), req.GetArg5(), req.GetArg6())
+	result, err := mgr.Query7(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4(), req.GetArg5(), req.GetArg6())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -477,13 +477,13 @@ func (s *SQLiteQueryBuilderServer) Query7(ctx context.Context, req *pb.Query7Req
 }
 
 func (s *SQLiteQueryBuilderServer) Query8_1(ctx context.Context, req *pb.Query8_1Request) (*pb.Query8_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SQLiteQueryBuilder{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Query8_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2(), s.Handles.Get(req.GetArg3()), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7())
+	result, err := mgr.Query8_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -500,13 +500,13 @@ func (s *SQLiteQueryBuilderServer) Query8_1(ctx context.Context, req *pb.Query8_
 }
 
 func (s *SQLiteQueryBuilderServer) Query9_2(ctx context.Context, req *pb.Query9_2Request) (*pb.Query9_2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SQLiteQueryBuilder{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Query9_2(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2(), s.Handles.Get(req.GetArg3()), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7(), s.Handles.Get(req.GetArg8()))
+	result, err := mgr.Query9_2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7(), s.Handles.Get(req.GetArg8(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -523,20 +523,20 @@ func (s *SQLiteQueryBuilderServer) Query9_2(ctx context.Context, req *pb.Query9_
 }
 
 func (s *SQLiteQueryBuilderServer) SetCursorFactory(ctx context.Context, req *pb.SetCursorFactoryRequest) (*pb.SetCursorFactoryResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SQLiteQueryBuilder{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetCursorFactory(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetCursorFactory(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCursorFactoryResponse{}, nil
 }
 
 func (s *SQLiteQueryBuilderServer) SetDistinct(ctx context.Context, req *pb.SetDistinctRequest) (*pb.SetDistinctResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -549,7 +549,7 @@ func (s *SQLiteQueryBuilderServer) SetDistinct(ctx context.Context, req *pb.SetD
 }
 
 func (s *SQLiteQueryBuilderServer) SetStrict(ctx context.Context, req *pb.SetStrictRequest) (*pb.SetStrictResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -562,7 +562,7 @@ func (s *SQLiteQueryBuilderServer) SetStrict(ctx context.Context, req *pb.SetStr
 }
 
 func (s *SQLiteQueryBuilderServer) SetStrictColumns(ctx context.Context, req *pb.SetStrictColumnsRequest) (*pb.SetStrictColumnsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -575,7 +575,7 @@ func (s *SQLiteQueryBuilderServer) SetStrictColumns(ctx context.Context, req *pb
 }
 
 func (s *SQLiteQueryBuilderServer) SetStrictGrammar(ctx context.Context, req *pb.SetStrictGrammarRequest) (*pb.SetStrictGrammarResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -588,7 +588,7 @@ func (s *SQLiteQueryBuilderServer) SetStrictGrammar(ctx context.Context, req *pb
 }
 
 func (s *SQLiteQueryBuilderServer) SetTables(ctx context.Context, req *pb.SetTablesRequest) (*pb.SetTablesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -601,13 +601,13 @@ func (s *SQLiteQueryBuilderServer) SetTables(ctx context.Context, req *pb.SetTab
 }
 
 func (s *SQLiteQueryBuilderServer) Update(ctx context.Context, req *pb.SQLiteQueryBuilderUpdateRequest) (*pb.UpdateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SQLiteQueryBuilder{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Update(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2(), s.Handles.Get(req.GetArg3()))
+	result, err := mgr.Update(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -615,26 +615,26 @@ func (s *SQLiteQueryBuilderServer) Update(ctx context.Context, req *pb.SQLiteQue
 }
 
 func (s *SQLiteQueryBuilderServer) AppendColumns(ctx context.Context, req *pb.AppendColumnsRequest) (*pb.AppendColumnsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SQLiteQueryBuilder{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.AppendColumns(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.AppendColumns(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AppendColumnsResponse{}, nil
 }
 
 func (s *SQLiteQueryBuilderServer) BuildQueryString(ctx context.Context, req *pb.BuildQueryStringRequest) (*pb.BuildQueryStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.SQLiteQueryBuilder{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.BuildQueryString(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2()), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7())
+	result, err := mgr.BuildQueryString(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}

@@ -40,7 +40,7 @@ func (s *AudioGroupServer) NewAudioGroup(ctx context.Context, req *pb.NewAudioGr
 }
 
 func (s *AudioGroupServer) Clear(ctx context.Context, req *pb.ClearRequest) (*pb.ClearResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -53,7 +53,7 @@ func (s *AudioGroupServer) Clear(ctx context.Context, req *pb.ClearRequest) (*pb
 }
 
 func (s *AudioGroupServer) GetMode(ctx context.Context, req *pb.GetModeRequest) (*pb.GetModeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -67,7 +67,7 @@ func (s *AudioGroupServer) GetMode(ctx context.Context, req *pb.GetModeRequest) 
 }
 
 func (s *AudioGroupServer) GetStreams(ctx context.Context, req *pb.GetStreamsRequest) (*pb.GetStreamsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -90,7 +90,7 @@ func (s *AudioGroupServer) GetStreams(ctx context.Context, req *pb.GetStreamsReq
 }
 
 func (s *AudioGroupServer) SendDtmf(ctx context.Context, req *pb.SendDtmfRequest) (*pb.SendDtmfResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -103,7 +103,7 @@ func (s *AudioGroupServer) SendDtmf(ctx context.Context, req *pb.SendDtmfRequest
 }
 
 func (s *AudioGroupServer) SetMode(ctx context.Context, req *pb.SetModeRequest) (*pb.SetModeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -123,7 +123,7 @@ type AudioStreamServer struct {
 }
 
 func (s *AudioStreamServer) NewAudioStream(ctx context.Context, req *pb.NewAudioStreamRequest) (*pb.NewAudioStreamResponse, error) {
-	obj, err := jnipkg.NewAudioStream(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
+	obj, err := jnipkg.NewAudioStream(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -138,7 +138,7 @@ func (s *AudioStreamServer) NewAudioStream(ctx context.Context, req *pb.NewAudio
 }
 
 func (s *AudioStreamServer) GetCodec(ctx context.Context, req *pb.AudioStreamGetCodecRequest) (*pb.GetCodecResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -161,7 +161,7 @@ func (s *AudioStreamServer) GetCodec(ctx context.Context, req *pb.AudioStreamGet
 }
 
 func (s *AudioStreamServer) GetDtmfType(ctx context.Context, req *pb.GetDtmfTypeRequest) (*pb.GetDtmfTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -175,7 +175,7 @@ func (s *AudioStreamServer) GetDtmfType(ctx context.Context, req *pb.GetDtmfType
 }
 
 func (s *AudioStreamServer) GetGroup(ctx context.Context, req *pb.GetGroupRequest) (*pb.GetGroupResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -198,7 +198,7 @@ func (s *AudioStreamServer) GetGroup(ctx context.Context, req *pb.GetGroupReques
 }
 
 func (s *AudioStreamServer) IsBusy(ctx context.Context, req *pb.IsBusyRequest) (*pb.IsBusyResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -212,33 +212,33 @@ func (s *AudioStreamServer) IsBusy(ctx context.Context, req *pb.IsBusyRequest) (
 }
 
 func (s *AudioStreamServer) Join(ctx context.Context, req *pb.JoinRequest) (*pb.JoinResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AudioStream{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.Join(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.Join(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.JoinResponse{}, nil
 }
 
 func (s *AudioStreamServer) SetCodec(ctx context.Context, req *pb.SetCodecRequest) (*pb.SetCodecResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.AudioStream{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetCodec(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetCodec(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCodecResponse{}, nil
 }
 
 func (s *AudioStreamServer) SetDtmfType(ctx context.Context, req *pb.SetDtmfTypeRequest) (*pb.SetDtmfTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}

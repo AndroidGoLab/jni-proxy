@@ -25,7 +25,7 @@ type PageMatchBoundsServer struct {
 }
 
 func (s *PageMatchBoundsServer) NewPageMatchBounds(ctx context.Context, req *pb.NewPageMatchBoundsRequest) (*pb.NewPageMatchBoundsResponse, error) {
-	obj, err := jnipkg.NewPageMatchBounds(s.Ctx.VM, s.Handles.Get(req.GetArg0()), req.GetArg1())
+	obj, err := jnipkg.NewPageMatchBounds(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -40,7 +40,7 @@ func (s *PageMatchBoundsServer) NewPageMatchBounds(ctx context.Context, req *pb.
 }
 
 func (s *PageMatchBoundsServer) DescribeContents(ctx context.Context, req *pb.PageMatchBoundsDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -54,7 +54,7 @@ func (s *PageMatchBoundsServer) DescribeContents(ctx context.Context, req *pb.Pa
 }
 
 func (s *PageMatchBoundsServer) GetBounds(ctx context.Context, req *pb.GetBoundsRequest) (*pb.GetBoundsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -77,7 +77,7 @@ func (s *PageMatchBoundsServer) GetBounds(ctx context.Context, req *pb.GetBounds
 }
 
 func (s *PageMatchBoundsServer) GetTextStartIndex(ctx context.Context, req *pb.GetTextStartIndexRequest) (*pb.GetTextStartIndexResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -91,13 +91,13 @@ func (s *PageMatchBoundsServer) GetTextStartIndex(ctx context.Context, req *pb.G
 }
 
 func (s *PageMatchBoundsServer) WriteToParcel(ctx context.Context, req *pb.PageMatchBoundsWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.PageMatchBounds{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -126,7 +126,7 @@ func (s *ListItemServer) NewListItem(ctx context.Context, req *pb.NewListItemReq
 }
 
 func (s *ListItemServer) DescribeContents(ctx context.Context, req *pb.ListItemDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -140,13 +140,13 @@ func (s *ListItemServer) DescribeContents(ctx context.Context, req *pb.ListItemD
 }
 
 func (s *ListItemServer) Equals(ctx context.Context, req *pb.ListItemEqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ListItem{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -154,7 +154,7 @@ func (s *ListItemServer) Equals(ctx context.Context, req *pb.ListItemEqualsReque
 }
 
 func (s *ListItemServer) GetLabel(ctx context.Context, req *pb.GetLabelRequest) (*pb.GetLabelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -168,7 +168,7 @@ func (s *ListItemServer) GetLabel(ctx context.Context, req *pb.GetLabelRequest) 
 }
 
 func (s *ListItemServer) HashCode(ctx context.Context, req *pb.ListItemHashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -182,7 +182,7 @@ func (s *ListItemServer) HashCode(ctx context.Context, req *pb.ListItemHashCodeR
 }
 
 func (s *ListItemServer) IsSelected(ctx context.Context, req *pb.IsSelectedRequest) (*pb.IsSelectedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -196,7 +196,7 @@ func (s *ListItemServer) IsSelected(ctx context.Context, req *pb.IsSelectedReque
 }
 
 func (s *ListItemServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -210,13 +210,13 @@ func (s *ListItemServer) ToString(ctx context.Context, req *pb.ToStringRequest) 
 }
 
 func (s *ListItemServer) WriteToParcel(ctx context.Context, req *pb.ListItemWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ListItem{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil

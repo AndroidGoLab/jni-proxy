@@ -40,7 +40,7 @@ func (s *ErrnoExceptionServer) NewErrnoException(ctx context.Context, req *pb.Ne
 }
 
 func (s *ErrnoExceptionServer) GetMessage(ctx context.Context, req *pb.GetMessageRequest) (*pb.GetMessageResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -54,7 +54,7 @@ func (s *ErrnoExceptionServer) GetMessage(ctx context.Context, req *pb.GetMessag
 }
 
 func (s *ErrnoExceptionServer) RethrowAsIOException(ctx context.Context, req *pb.RethrowAsIOExceptionRequest) (*pb.RethrowAsIOExceptionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -77,7 +77,7 @@ func (s *ErrnoExceptionServer) RethrowAsIOException(ctx context.Context, req *pb
 }
 
 func (s *ErrnoExceptionServer) RethrowAsSocketException(ctx context.Context, req *pb.RethrowAsSocketExceptionRequest) (*pb.RethrowAsSocketExceptionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -122,7 +122,7 @@ func (s *StructPollfdServer) NewStructPollfd(ctx context.Context, req *pb.NewStr
 }
 
 func (s *StructPollfdServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -158,7 +158,7 @@ func (s *Int64RefServer) NewInt64Ref(ctx context.Context, req *pb.NewInt64RefReq
 }
 
 func (s *Int64RefServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -194,7 +194,7 @@ func (s *StructUtsnameServer) NewStructUtsname(ctx context.Context, req *pb.NewS
 }
 
 func (s *StructUtsnameServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -230,13 +230,13 @@ func (s *StructTimespecServer) NewStructTimespec(ctx context.Context, req *pb.Ne
 }
 
 func (s *StructTimespecServer) CompareTo1(ctx context.Context, req *pb.CompareTo1Request) (*pb.CompareTo1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.StructTimespec{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.CompareTo1(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.CompareTo1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -244,13 +244,13 @@ func (s *StructTimespecServer) CompareTo1(ctx context.Context, req *pb.CompareTo
 }
 
 func (s *StructTimespecServer) Equals(ctx context.Context, req *pb.StructTimespecEqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.StructTimespec{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -258,7 +258,7 @@ func (s *StructTimespecServer) Equals(ctx context.Context, req *pb.StructTimespe
 }
 
 func (s *StructTimespecServer) HashCode(ctx context.Context, req *pb.StructTimespecHashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -272,7 +272,7 @@ func (s *StructTimespecServer) HashCode(ctx context.Context, req *pb.StructTimes
 }
 
 func (s *StructTimespecServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -286,13 +286,13 @@ func (s *StructTimespecServer) ToString(ctx context.Context, req *pb.ToStringReq
 }
 
 func (s *StructTimespecServer) CompareTo1_1(ctx context.Context, req *pb.CompareTo1_1Request) (*pb.CompareTo1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.StructTimespec{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.CompareTo1_1(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.CompareTo1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -322,7 +322,7 @@ func (s *VmSocketAddressServer) NewVmSocketAddress(ctx context.Context, req *pb.
 }
 
 func (s *VmSocketAddressServer) GetSvmCid(ctx context.Context, req *pb.GetSvmCidRequest) (*pb.GetSvmCidResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -336,7 +336,7 @@ func (s *VmSocketAddressServer) GetSvmCid(ctx context.Context, req *pb.GetSvmCid
 }
 
 func (s *VmSocketAddressServer) GetSvmPort(ctx context.Context, req *pb.GetSvmPortRequest) (*pb.GetSvmPortResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -372,7 +372,7 @@ func (s *StructStatVfsServer) NewStructStatVfs(ctx context.Context, req *pb.NewS
 }
 
 func (s *StructStatVfsServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -393,7 +393,7 @@ type StructStatServer struct {
 }
 
 func (s *StructStatServer) NewStructStat(ctx context.Context, req *pb.NewStructStatRequest) (*pb.NewStructStatResponse, error) {
-	obj, err := jnipkg.NewStructStat(s.Ctx.VM, req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7(), s.Handles.Get(req.GetArg8()), s.Handles.Get(req.GetArg9()), s.Handles.Get(req.GetArg10()), req.GetArg11(), req.GetArg12())
+	obj, err := jnipkg.NewStructStat(s.Ctx.VM, req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), req.GetArg7(), s.Handles.Get(req.GetArg8(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg9(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg10(), handlestore.ScopeFrom(ctx)), req.GetArg11(), req.GetArg12())
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -408,7 +408,7 @@ func (s *StructStatServer) NewStructStat(ctx context.Context, req *pb.NewStructS
 }
 
 func (s *StructStatServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}

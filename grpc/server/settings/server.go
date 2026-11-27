@@ -40,7 +40,7 @@ func (s *SettingsServer) NewSettings(ctx context.Context, req *pb.NewSettingsReq
 }
 
 func (s *SettingsServer) CanDrawOverlays(ctx context.Context, req *pb.CanDrawOverlaysRequest) (*pb.CanDrawOverlaysResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}

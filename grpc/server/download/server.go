@@ -43,7 +43,7 @@ func (s *ManagerServer) AddCompletedDownload9_1(ctx context.Context, req *pb.Add
 	}
 	defer mgr.Close()
 
-	result, err := mgr.AddCompletedDownload9_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), s.Handles.Get(req.GetArg7()), s.Handles.Get(req.GetArg8()))
+	result, err := mgr.AddCompletedDownload9_1(req.GetArg0(), req.GetArg1(), req.GetArg2(), req.GetArg3(), req.GetArg4(), req.GetArg5(), req.GetArg6(), s.Handles.Get(req.GetArg7(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg8(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -57,7 +57,7 @@ func (s *ManagerServer) Enqueue(ctx context.Context, req *pb.EnqueueRequest) (*p
 	}
 	defer mgr.Close()
 
-	result, err := mgr.Enqueue(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.Enqueue(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -131,7 +131,7 @@ func (s *ManagerServer) Query(ctx context.Context, req *pb.QueryRequest) (*pb.Qu
 	}
 	defer mgr.Close()
 
-	result, err := mgr.Query(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.Query(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -154,7 +154,7 @@ func (s *ManagerServer) Remove(ctx context.Context, req *pb.RemoveRequest) (*pb.
 	}
 	defer mgr.Close()
 
-	result, err := mgr.Remove(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.Remove(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}

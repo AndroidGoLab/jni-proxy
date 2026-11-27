@@ -30,6 +30,14 @@ func (s scopedHandleStore) Put(
 	return s.HandleStore.Put(env, obj, s.scope)
 }
 
+// Get looks up handle on behalf of the fixed scope, borrowing it until
+// that scope ends.
+//
+// Example: callbackResultFromResponse resolves a client's result handle.
+func (s scopedHandleStore) Get(handle int64) *jni.Object {
+	return s.HandleStore.Get(handle, s.scope)
+}
+
 // cleanupHandleStore resolves client handles and pins objects with
 // references owned by the stream.
 //
@@ -160,6 +168,7 @@ func runStreamCleanups(
 				return caller.callCleanup(ctx, env, c)
 			},
 		); err != nil {
+			// TODO(go-belt): use go-belt's context logger with the repo-wide move.
 			slog.WarnContext(ctx, "jni_raw: proxy stream cleanup failed", "index", i, "error", err)
 		}
 	}

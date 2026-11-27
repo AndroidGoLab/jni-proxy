@@ -25,7 +25,7 @@ type StatsServer struct {
 }
 
 func (s *StatsServer) NewStats(ctx context.Context, req *pb.NewStatsRequest) (*pb.NewStatsResponse, error) {
-	obj, err := jnipkg.NewStats(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
+	obj, err := jnipkg.NewStats(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -40,20 +40,20 @@ func (s *StatsServer) NewStats(ctx context.Context, req *pb.NewStatsRequest) (*p
 }
 
 func (s *StatsServer) Add(ctx context.Context, req *pb.AddRequest) (*pb.AddResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Stats{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.Add(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.Add(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddResponse{}, nil
 }
 
 func (s *StatsServer) DescribeContents(ctx context.Context, req *pb.StatsDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -67,7 +67,7 @@ func (s *StatsServer) DescribeContents(ctx context.Context, req *pb.StatsDescrib
 }
 
 func (s *StatsServer) GetFirstTimeStamp(ctx context.Context, req *pb.GetFirstTimeStampRequest) (*pb.GetFirstTimeStampResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -81,7 +81,7 @@ func (s *StatsServer) GetFirstTimeStamp(ctx context.Context, req *pb.GetFirstTim
 }
 
 func (s *StatsServer) GetLastTimeForegroundServiceUsed(ctx context.Context, req *pb.GetLastTimeForegroundServiceUsedRequest) (*pb.GetLastTimeForegroundServiceUsedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -95,7 +95,7 @@ func (s *StatsServer) GetLastTimeForegroundServiceUsed(ctx context.Context, req 
 }
 
 func (s *StatsServer) GetLastTimeStamp(ctx context.Context, req *pb.GetLastTimeStampRequest) (*pb.GetLastTimeStampResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -109,7 +109,7 @@ func (s *StatsServer) GetLastTimeStamp(ctx context.Context, req *pb.GetLastTimeS
 }
 
 func (s *StatsServer) GetLastTimeUsed(ctx context.Context, req *pb.GetLastTimeUsedRequest) (*pb.GetLastTimeUsedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -123,7 +123,7 @@ func (s *StatsServer) GetLastTimeUsed(ctx context.Context, req *pb.GetLastTimeUs
 }
 
 func (s *StatsServer) GetLastTimeVisible(ctx context.Context, req *pb.GetLastTimeVisibleRequest) (*pb.GetLastTimeVisibleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -137,7 +137,7 @@ func (s *StatsServer) GetLastTimeVisible(ctx context.Context, req *pb.GetLastTim
 }
 
 func (s *StatsServer) GetPackageName(ctx context.Context, req *pb.GetPackageNameRequest) (*pb.GetPackageNameResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -151,7 +151,7 @@ func (s *StatsServer) GetPackageName(ctx context.Context, req *pb.GetPackageName
 }
 
 func (s *StatsServer) GetTotalTimeForegroundServiceUsed(ctx context.Context, req *pb.GetTotalTimeForegroundServiceUsedRequest) (*pb.GetTotalTimeForegroundServiceUsedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -165,7 +165,7 @@ func (s *StatsServer) GetTotalTimeForegroundServiceUsed(ctx context.Context, req
 }
 
 func (s *StatsServer) GetTotalTimeInForeground(ctx context.Context, req *pb.GetTotalTimeInForegroundRequest) (*pb.GetTotalTimeInForegroundResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -179,7 +179,7 @@ func (s *StatsServer) GetTotalTimeInForeground(ctx context.Context, req *pb.GetT
 }
 
 func (s *StatsServer) GetTotalTimeVisible(ctx context.Context, req *pb.GetTotalTimeVisibleRequest) (*pb.GetTotalTimeVisibleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -193,13 +193,13 @@ func (s *StatsServer) GetTotalTimeVisible(ctx context.Context, req *pb.GetTotalT
 }
 
 func (s *StatsServer) WriteToParcel(ctx context.Context, req *pb.StatsWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Stats{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -380,7 +380,7 @@ func (s *NetworkStatsManagerServer) RegisterUsageCallback(ctx context.Context, r
 	}
 	defer mgr.Close()
 
-	if err := mgr.RegisterUsageCallback(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3())); err != nil {
+	if err := mgr.RegisterUsageCallback(req.GetArg0(), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterUsageCallbackResponse{}, nil
@@ -393,7 +393,7 @@ func (s *NetworkStatsManagerServer) UnregisterUsageCallback(ctx context.Context,
 	}
 	defer mgr.Close()
 
-	if err := mgr.UnregisterUsageCallback(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.UnregisterUsageCallback(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterUsageCallbackResponse{}, nil
@@ -407,7 +407,7 @@ type EventStatsServer struct {
 }
 
 func (s *EventStatsServer) NewEventStats(ctx context.Context, req *pb.NewEventStatsRequest) (*pb.NewEventStatsResponse, error) {
-	obj, err := jnipkg.NewEventStats(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
+	obj, err := jnipkg.NewEventStats(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -422,20 +422,20 @@ func (s *EventStatsServer) NewEventStats(ctx context.Context, req *pb.NewEventSt
 }
 
 func (s *EventStatsServer) Add(ctx context.Context, req *pb.AddRequest) (*pb.AddResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.EventStats{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.Add(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.Add(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddResponse{}, nil
 }
 
 func (s *EventStatsServer) DescribeContents(ctx context.Context, req *pb.EventStatsDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -449,7 +449,7 @@ func (s *EventStatsServer) DescribeContents(ctx context.Context, req *pb.EventSt
 }
 
 func (s *EventStatsServer) GetCount(ctx context.Context, req *pb.GetCountRequest) (*pb.GetCountResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -463,7 +463,7 @@ func (s *EventStatsServer) GetCount(ctx context.Context, req *pb.GetCountRequest
 }
 
 func (s *EventStatsServer) GetEventType(ctx context.Context, req *pb.GetEventTypeRequest) (*pb.GetEventTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -477,7 +477,7 @@ func (s *EventStatsServer) GetEventType(ctx context.Context, req *pb.GetEventTyp
 }
 
 func (s *EventStatsServer) GetFirstTimeStamp(ctx context.Context, req *pb.GetFirstTimeStampRequest) (*pb.GetFirstTimeStampResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -491,7 +491,7 @@ func (s *EventStatsServer) GetFirstTimeStamp(ctx context.Context, req *pb.GetFir
 }
 
 func (s *EventStatsServer) GetLastEventTime(ctx context.Context, req *pb.GetLastEventTimeRequest) (*pb.GetLastEventTimeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -505,7 +505,7 @@ func (s *EventStatsServer) GetLastEventTime(ctx context.Context, req *pb.GetLast
 }
 
 func (s *EventStatsServer) GetLastTimeStamp(ctx context.Context, req *pb.GetLastTimeStampRequest) (*pb.GetLastTimeStampResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -519,7 +519,7 @@ func (s *EventStatsServer) GetLastTimeStamp(ctx context.Context, req *pb.GetLast
 }
 
 func (s *EventStatsServer) GetTotalTime(ctx context.Context, req *pb.GetTotalTimeRequest) (*pb.GetTotalTimeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -533,13 +533,13 @@ func (s *EventStatsServer) GetTotalTime(ctx context.Context, req *pb.GetTotalTim
 }
 
 func (s *EventStatsServer) WriteToParcel(ctx context.Context, req *pb.EventStatsWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.EventStats{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -559,7 +559,7 @@ func (s *StorageStatsManagerServer) GetFreeBytes(ctx context.Context, req *pb.Ge
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetFreeBytes(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetFreeBytes(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -573,7 +573,7 @@ func (s *StorageStatsManagerServer) GetTotalBytes(ctx context.Context, req *pb.G
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetTotalBytes(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetTotalBytes(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -587,7 +587,7 @@ func (s *StorageStatsManagerServer) QueryExternalStatsForUser(ctx context.Contex
 	}
 	defer mgr.Close()
 
-	result, err := mgr.QueryExternalStatsForUser(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.QueryExternalStatsForUser(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -610,7 +610,7 @@ func (s *StorageStatsManagerServer) QueryStatsForPackage(ctx context.Context, re
 	}
 	defer mgr.Close()
 
-	result, err := mgr.QueryStatsForPackage(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()))
+	result, err := mgr.QueryStatsForPackage(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -633,7 +633,7 @@ func (s *StorageStatsManagerServer) QueryStatsForUid(ctx context.Context, req *p
 	}
 	defer mgr.Close()
 
-	result, err := mgr.QueryStatsForUid(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.QueryStatsForUid(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -656,7 +656,7 @@ func (s *StorageStatsManagerServer) QueryStatsForUser(ctx context.Context, req *
 	}
 	defer mgr.Close()
 
-	result, err := mgr.QueryStatsForUser(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.QueryStatsForUser(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -680,7 +680,7 @@ type ConfigurationStatsServer struct {
 }
 
 func (s *ConfigurationStatsServer) NewConfigurationStats(ctx context.Context, req *pb.NewConfigurationStatsRequest) (*pb.NewConfigurationStatsResponse, error) {
-	obj, err := jnipkg.NewConfigurationStats(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
+	obj, err := jnipkg.NewConfigurationStats(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -695,7 +695,7 @@ func (s *ConfigurationStatsServer) NewConfigurationStats(ctx context.Context, re
 }
 
 func (s *ConfigurationStatsServer) DescribeContents(ctx context.Context, req *pb.ConfigurationStatsDescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -709,7 +709,7 @@ func (s *ConfigurationStatsServer) DescribeContents(ctx context.Context, req *pb
 }
 
 func (s *ConfigurationStatsServer) GetActivationCount(ctx context.Context, req *pb.GetActivationCountRequest) (*pb.GetActivationCountResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -723,7 +723,7 @@ func (s *ConfigurationStatsServer) GetActivationCount(ctx context.Context, req *
 }
 
 func (s *ConfigurationStatsServer) GetConfiguration(ctx context.Context, req *pb.ConfigurationStatsGetConfigurationRequest) (*pb.GetConfigurationResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -746,7 +746,7 @@ func (s *ConfigurationStatsServer) GetConfiguration(ctx context.Context, req *pb
 }
 
 func (s *ConfigurationStatsServer) GetFirstTimeStamp(ctx context.Context, req *pb.GetFirstTimeStampRequest) (*pb.GetFirstTimeStampResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -760,7 +760,7 @@ func (s *ConfigurationStatsServer) GetFirstTimeStamp(ctx context.Context, req *p
 }
 
 func (s *ConfigurationStatsServer) GetLastTimeActive(ctx context.Context, req *pb.GetLastTimeActiveRequest) (*pb.GetLastTimeActiveResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -774,7 +774,7 @@ func (s *ConfigurationStatsServer) GetLastTimeActive(ctx context.Context, req *p
 }
 
 func (s *ConfigurationStatsServer) GetLastTimeStamp(ctx context.Context, req *pb.GetLastTimeStampRequest) (*pb.GetLastTimeStampResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -788,7 +788,7 @@ func (s *ConfigurationStatsServer) GetLastTimeStamp(ctx context.Context, req *pb
 }
 
 func (s *ConfigurationStatsServer) GetTotalTimeActive(ctx context.Context, req *pb.GetTotalTimeActiveRequest) (*pb.GetTotalTimeActiveResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -802,13 +802,13 @@ func (s *ConfigurationStatsServer) GetTotalTimeActive(ctx context.Context, req *
 }
 
 func (s *ConfigurationStatsServer) WriteToParcel(ctx context.Context, req *pb.ConfigurationStatsWriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ConfigurationStats{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -902,7 +902,7 @@ func (s *StatsManagerServer) QueryEvents1(ctx context.Context, req *pb.QueryEven
 	}
 	defer mgr.Close()
 
-	result, err := mgr.QueryEvents1(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.QueryEvents1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}

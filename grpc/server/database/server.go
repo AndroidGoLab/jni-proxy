@@ -25,7 +25,7 @@ type MatrixCursorServer struct {
 }
 
 func (s *MatrixCursorServer) NewMatrixCursor(ctx context.Context, req *pb.NewMatrixCursorRequest) (*pb.NewMatrixCursorResponse, error) {
-	obj, err := jnipkg.NewMatrixCursor(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
+	obj, err := jnipkg.NewMatrixCursor(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -40,20 +40,20 @@ func (s *MatrixCursorServer) NewMatrixCursor(ctx context.Context, req *pb.NewMat
 }
 
 func (s *MatrixCursorServer) AddRow(ctx context.Context, req *pb.AddRowRequest) (*pb.AddRowResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MatrixCursor{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.AddRow(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.AddRow(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddRowResponse{}, nil
 }
 
 func (s *MatrixCursorServer) GetBlob(ctx context.Context, req *pb.GetBlobRequest) (*pb.GetBlobResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -76,7 +76,7 @@ func (s *MatrixCursorServer) GetBlob(ctx context.Context, req *pb.GetBlobRequest
 }
 
 func (s *MatrixCursorServer) GetColumnNames(ctx context.Context, req *pb.GetColumnNamesRequest) (*pb.GetColumnNamesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -99,7 +99,7 @@ func (s *MatrixCursorServer) GetColumnNames(ctx context.Context, req *pb.GetColu
 }
 
 func (s *MatrixCursorServer) GetCount(ctx context.Context, req *pb.GetCountRequest) (*pb.GetCountResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -113,7 +113,7 @@ func (s *MatrixCursorServer) GetCount(ctx context.Context, req *pb.GetCountReque
 }
 
 func (s *MatrixCursorServer) GetDouble(ctx context.Context, req *pb.GetDoubleRequest) (*pb.GetDoubleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -127,7 +127,7 @@ func (s *MatrixCursorServer) GetDouble(ctx context.Context, req *pb.GetDoubleReq
 }
 
 func (s *MatrixCursorServer) GetFloat(ctx context.Context, req *pb.GetFloatRequest) (*pb.GetFloatResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -141,7 +141,7 @@ func (s *MatrixCursorServer) GetFloat(ctx context.Context, req *pb.GetFloatReque
 }
 
 func (s *MatrixCursorServer) GetInt(ctx context.Context, req *pb.GetIntRequest) (*pb.GetIntResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -155,7 +155,7 @@ func (s *MatrixCursorServer) GetInt(ctx context.Context, req *pb.GetIntRequest) 
 }
 
 func (s *MatrixCursorServer) GetLong(ctx context.Context, req *pb.GetLongRequest) (*pb.GetLongResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -169,7 +169,7 @@ func (s *MatrixCursorServer) GetLong(ctx context.Context, req *pb.GetLongRequest
 }
 
 func (s *MatrixCursorServer) GetShort(ctx context.Context, req *pb.GetShortRequest) (*pb.GetShortResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -183,7 +183,7 @@ func (s *MatrixCursorServer) GetShort(ctx context.Context, req *pb.GetShortReque
 }
 
 func (s *MatrixCursorServer) GetString(ctx context.Context, req *pb.GetStringRequest) (*pb.GetStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -197,7 +197,7 @@ func (s *MatrixCursorServer) GetString(ctx context.Context, req *pb.GetStringReq
 }
 
 func (s *MatrixCursorServer) GetType(ctx context.Context, req *pb.GetTypeRequest) (*pb.GetTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -211,7 +211,7 @@ func (s *MatrixCursorServer) GetType(ctx context.Context, req *pb.GetTypeRequest
 }
 
 func (s *MatrixCursorServer) IsNull(ctx context.Context, req *pb.IsNullRequest) (*pb.IsNullResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -225,7 +225,7 @@ func (s *MatrixCursorServer) IsNull(ctx context.Context, req *pb.IsNullRequest) 
 }
 
 func (s *MatrixCursorServer) NewRow(ctx context.Context, req *pb.NewRowRequest) (*pb.NewRowResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -270,26 +270,26 @@ func (s *UtilsServer) NewUtils(ctx context.Context, req *pb.NewUtilsRequest) (*p
 }
 
 func (s *UtilsServer) AppendEscapedSQLString(ctx context.Context, req *pb.AppendEscapedSQLStringRequest) (*pb.AppendEscapedSQLStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Utils{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.AppendEscapedSQLString(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.AppendEscapedSQLString(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AppendEscapedSQLStringResponse{}, nil
 }
 
 func (s *UtilsServer) AppendSelectionArgs(ctx context.Context, req *pb.AppendSelectionArgsRequest) (*pb.AppendSelectionArgsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Utils{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.AppendSelectionArgs(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.AppendSelectionArgs(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -306,39 +306,39 @@ func (s *UtilsServer) AppendSelectionArgs(ctx context.Context, req *pb.AppendSel
 }
 
 func (s *UtilsServer) AppendValueToSql(ctx context.Context, req *pb.AppendValueToSqlRequest) (*pb.AppendValueToSqlResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Utils{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.AppendValueToSql(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.AppendValueToSql(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AppendValueToSqlResponse{}, nil
 }
 
 func (s *UtilsServer) BindObjectToProgram(ctx context.Context, req *pb.BindObjectToProgramRequest) (*pb.BindObjectToProgramResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Utils{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.BindObjectToProgram(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.BindObjectToProgram(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.BindObjectToProgramResponse{}, nil
 }
 
 func (s *UtilsServer) BlobFileDescriptorForQuery3(ctx context.Context, req *pb.BlobFileDescriptorForQuery3Request) (*pb.BlobFileDescriptorForQuery3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Utils{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.BlobFileDescriptorForQuery3(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()))
+	result, err := mgr.BlobFileDescriptorForQuery3(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -355,13 +355,13 @@ func (s *UtilsServer) BlobFileDescriptorForQuery3(ctx context.Context, req *pb.B
 }
 
 func (s *UtilsServer) BlobFileDescriptorForQuery2_1(ctx context.Context, req *pb.BlobFileDescriptorForQuery2_1Request) (*pb.BlobFileDescriptorForQuery2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Utils{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.BlobFileDescriptorForQuery2_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.BlobFileDescriptorForQuery2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -378,7 +378,7 @@ func (s *UtilsServer) BlobFileDescriptorForQuery2_1(ctx context.Context, req *pb
 }
 
 func (s *UtilsServer) ConcatenateWhere(ctx context.Context, req *pb.ConcatenateWhereRequest) (*pb.ConcatenateWhereResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -392,7 +392,7 @@ func (s *UtilsServer) ConcatenateWhere(ctx context.Context, req *pb.ConcatenateW
 }
 
 func (s *UtilsServer) CreateDbFromSqlStatements(ctx context.Context, req *pb.CreateDbFromSqlStatementsRequest) (*pb.CreateDbFromSqlStatementsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -405,260 +405,260 @@ func (s *UtilsServer) CreateDbFromSqlStatements(ctx context.Context, req *pb.Cre
 }
 
 func (s *UtilsServer) CursorDoubleToContentValues(ctx context.Context, req *pb.CursorDoubleToContentValuesRequest) (*pb.CursorDoubleToContentValuesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Utils{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.CursorDoubleToContentValues(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()), req.GetArg3()); err != nil {
+	if err := mgr.CursorDoubleToContentValues(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CursorDoubleToContentValuesResponse{}, nil
 }
 
 func (s *UtilsServer) CursorDoubleToContentValuesIfPresent(ctx context.Context, req *pb.CursorDoubleToContentValuesIfPresentRequest) (*pb.CursorDoubleToContentValuesIfPresentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Utils{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.CursorDoubleToContentValuesIfPresent(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2()); err != nil {
+	if err := mgr.CursorDoubleToContentValuesIfPresent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CursorDoubleToContentValuesIfPresentResponse{}, nil
 }
 
 func (s *UtilsServer) CursorDoubleToCursorValues(ctx context.Context, req *pb.CursorDoubleToCursorValuesRequest) (*pb.CursorDoubleToCursorValuesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Utils{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.CursorDoubleToCursorValues(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.CursorDoubleToCursorValues(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CursorDoubleToCursorValuesResponse{}, nil
 }
 
 func (s *UtilsServer) CursorFloatToContentValuesIfPresent(ctx context.Context, req *pb.CursorFloatToContentValuesIfPresentRequest) (*pb.CursorFloatToContentValuesIfPresentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Utils{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.CursorFloatToContentValuesIfPresent(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2()); err != nil {
+	if err := mgr.CursorFloatToContentValuesIfPresent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CursorFloatToContentValuesIfPresentResponse{}, nil
 }
 
 func (s *UtilsServer) CursorIntToContentValues3(ctx context.Context, req *pb.CursorIntToContentValues3Request) (*pb.CursorIntToContentValues3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Utils{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.CursorIntToContentValues3(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.CursorIntToContentValues3(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CursorIntToContentValues3Response{}, nil
 }
 
 func (s *UtilsServer) CursorIntToContentValues4_1(ctx context.Context, req *pb.CursorIntToContentValues4_1Request) (*pb.CursorIntToContentValues4_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Utils{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.CursorIntToContentValues4_1(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()), req.GetArg3()); err != nil {
+	if err := mgr.CursorIntToContentValues4_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CursorIntToContentValues4_1Response{}, nil
 }
 
 func (s *UtilsServer) CursorIntToContentValuesIfPresent(ctx context.Context, req *pb.CursorIntToContentValuesIfPresentRequest) (*pb.CursorIntToContentValuesIfPresentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Utils{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.CursorIntToContentValuesIfPresent(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2()); err != nil {
+	if err := mgr.CursorIntToContentValuesIfPresent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CursorIntToContentValuesIfPresentResponse{}, nil
 }
 
 func (s *UtilsServer) CursorLongToContentValues3(ctx context.Context, req *pb.CursorLongToContentValues3Request) (*pb.CursorLongToContentValues3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Utils{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.CursorLongToContentValues3(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.CursorLongToContentValues3(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CursorLongToContentValues3Response{}, nil
 }
 
 func (s *UtilsServer) CursorLongToContentValues4_1(ctx context.Context, req *pb.CursorLongToContentValues4_1Request) (*pb.CursorLongToContentValues4_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Utils{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.CursorLongToContentValues4_1(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()), req.GetArg3()); err != nil {
+	if err := mgr.CursorLongToContentValues4_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CursorLongToContentValues4_1Response{}, nil
 }
 
 func (s *UtilsServer) CursorLongToContentValuesIfPresent(ctx context.Context, req *pb.CursorLongToContentValuesIfPresentRequest) (*pb.CursorLongToContentValuesIfPresentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Utils{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.CursorLongToContentValuesIfPresent(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2()); err != nil {
+	if err := mgr.CursorLongToContentValuesIfPresent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CursorLongToContentValuesIfPresentResponse{}, nil
 }
 
 func (s *UtilsServer) CursorRowToContentValues(ctx context.Context, req *pb.CursorRowToContentValuesRequest) (*pb.CursorRowToContentValuesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Utils{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.CursorRowToContentValues(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.CursorRowToContentValues(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CursorRowToContentValuesResponse{}, nil
 }
 
 func (s *UtilsServer) CursorShortToContentValuesIfPresent(ctx context.Context, req *pb.CursorShortToContentValuesIfPresentRequest) (*pb.CursorShortToContentValuesIfPresentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Utils{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.CursorShortToContentValuesIfPresent(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2()); err != nil {
+	if err := mgr.CursorShortToContentValuesIfPresent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CursorShortToContentValuesIfPresentResponse{}, nil
 }
 
 func (s *UtilsServer) CursorStringToContentValues3(ctx context.Context, req *pb.CursorStringToContentValues3Request) (*pb.CursorStringToContentValues3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Utils{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.CursorStringToContentValues3(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.CursorStringToContentValues3(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CursorStringToContentValues3Response{}, nil
 }
 
 func (s *UtilsServer) CursorStringToContentValues4_1(ctx context.Context, req *pb.CursorStringToContentValues4_1Request) (*pb.CursorStringToContentValues4_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Utils{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.CursorStringToContentValues4_1(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()), req.GetArg3()); err != nil {
+	if err := mgr.CursorStringToContentValues4_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CursorStringToContentValues4_1Response{}, nil
 }
 
 func (s *UtilsServer) CursorStringToContentValuesIfPresent(ctx context.Context, req *pb.CursorStringToContentValuesIfPresentRequest) (*pb.CursorStringToContentValuesIfPresentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Utils{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.CursorStringToContentValuesIfPresent(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2()); err != nil {
+	if err := mgr.CursorStringToContentValuesIfPresent(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CursorStringToContentValuesIfPresentResponse{}, nil
 }
 
 func (s *UtilsServer) CursorStringToInsertHelper(ctx context.Context, req *pb.CursorStringToInsertHelperRequest) (*pb.CursorStringToInsertHelperResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Utils{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.CursorStringToInsertHelper(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()), req.GetArg3()); err != nil {
+	if err := mgr.CursorStringToInsertHelper(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CursorStringToInsertHelperResponse{}, nil
 }
 
 func (s *UtilsServer) DumpCurrentRow1(ctx context.Context, req *pb.DumpCurrentRow1Request) (*pb.DumpCurrentRow1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Utils{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.DumpCurrentRow1(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.DumpCurrentRow1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DumpCurrentRow1Response{}, nil
 }
 
 func (s *UtilsServer) DumpCurrentRow2_1(ctx context.Context, req *pb.DumpCurrentRow2_1Request) (*pb.DumpCurrentRow2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Utils{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.DumpCurrentRow2_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.DumpCurrentRow2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DumpCurrentRow2_1Response{}, nil
 }
 
 func (s *UtilsServer) DumpCurrentRow2_2(ctx context.Context, req *pb.DumpCurrentRow2_2Request) (*pb.DumpCurrentRow2_2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Utils{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.DumpCurrentRow2_2(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.DumpCurrentRow2_2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DumpCurrentRow2_2Response{}, nil
 }
 
 func (s *UtilsServer) DumpCurrentRowToString(ctx context.Context, req *pb.DumpCurrentRowToStringRequest) (*pb.DumpCurrentRowToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Utils{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.DumpCurrentRowToString(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.DumpCurrentRowToString(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -666,52 +666,52 @@ func (s *UtilsServer) DumpCurrentRowToString(ctx context.Context, req *pb.DumpCu
 }
 
 func (s *UtilsServer) DumpCursor1(ctx context.Context, req *pb.DumpCursor1Request) (*pb.DumpCursor1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Utils{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.DumpCursor1(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.DumpCursor1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DumpCursor1Response{}, nil
 }
 
 func (s *UtilsServer) DumpCursor2_1(ctx context.Context, req *pb.DumpCursor2_1Request) (*pb.DumpCursor2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Utils{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.DumpCursor2_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.DumpCursor2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DumpCursor2_1Response{}, nil
 }
 
 func (s *UtilsServer) DumpCursor2_2(ctx context.Context, req *pb.DumpCursor2_2Request) (*pb.DumpCursor2_2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Utils{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.DumpCursor2_2(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.DumpCursor2_2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DumpCursor2_2Response{}, nil
 }
 
 func (s *UtilsServer) DumpCursorToString(ctx context.Context, req *pb.DumpCursorToStringRequest) (*pb.DumpCursorToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Utils{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.DumpCursorToString(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.DumpCursorToString(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -719,7 +719,7 @@ func (s *UtilsServer) DumpCursorToString(ctx context.Context, req *pb.DumpCursor
 }
 
 func (s *UtilsServer) GetCollationKey(ctx context.Context, req *pb.GetCollationKeyRequest) (*pb.GetCollationKeyResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -733,7 +733,7 @@ func (s *UtilsServer) GetCollationKey(ctx context.Context, req *pb.GetCollationK
 }
 
 func (s *UtilsServer) GetHexCollationKey(ctx context.Context, req *pb.GetHexCollationKeyRequest) (*pb.GetHexCollationKeyResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -747,7 +747,7 @@ func (s *UtilsServer) GetHexCollationKey(ctx context.Context, req *pb.GetHexColl
 }
 
 func (s *UtilsServer) GetSqlStatementType(ctx context.Context, req *pb.GetSqlStatementTypeRequest) (*pb.GetSqlStatementTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -761,13 +761,13 @@ func (s *UtilsServer) GetSqlStatementType(ctx context.Context, req *pb.GetSqlSta
 }
 
 func (s *UtilsServer) LongForQuery3(ctx context.Context, req *pb.LongForQuery3Request) (*pb.LongForQuery3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Utils{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.LongForQuery3(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()))
+	result, err := mgr.LongForQuery3(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -775,13 +775,13 @@ func (s *UtilsServer) LongForQuery3(ctx context.Context, req *pb.LongForQuery3Re
 }
 
 func (s *UtilsServer) LongForQuery2_1(ctx context.Context, req *pb.LongForQuery2_1Request) (*pb.LongForQuery2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Utils{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.LongForQuery2_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.LongForQuery2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -789,13 +789,13 @@ func (s *UtilsServer) LongForQuery2_1(ctx context.Context, req *pb.LongForQuery2
 }
 
 func (s *UtilsServer) QueryNumEntries2(ctx context.Context, req *pb.QueryNumEntries2Request) (*pb.QueryNumEntries2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Utils{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.QueryNumEntries2(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.QueryNumEntries2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -803,13 +803,13 @@ func (s *UtilsServer) QueryNumEntries2(ctx context.Context, req *pb.QueryNumEntr
 }
 
 func (s *UtilsServer) QueryNumEntries3_1(ctx context.Context, req *pb.QueryNumEntries3_1Request) (*pb.QueryNumEntries3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Utils{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.QueryNumEntries3_1(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2())
+	result, err := mgr.QueryNumEntries3_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -817,13 +817,13 @@ func (s *UtilsServer) QueryNumEntries3_1(ctx context.Context, req *pb.QueryNumEn
 }
 
 func (s *UtilsServer) QueryNumEntries4_2(ctx context.Context, req *pb.QueryNumEntries4_2Request) (*pb.QueryNumEntries4_2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Utils{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.QueryNumEntries4_2(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3()))
+	result, err := mgr.QueryNumEntries4_2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -831,46 +831,46 @@ func (s *UtilsServer) QueryNumEntries4_2(ctx context.Context, req *pb.QueryNumEn
 }
 
 func (s *UtilsServer) ReadExceptionFromParcel(ctx context.Context, req *pb.ReadExceptionFromParcelRequest) (*pb.ReadExceptionFromParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Utils{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.ReadExceptionFromParcel(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.ReadExceptionFromParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ReadExceptionFromParcelResponse{}, nil
 }
 
 func (s *UtilsServer) ReadExceptionWithFileNotFoundExceptionFromParcel(ctx context.Context, req *pb.ReadExceptionWithFileNotFoundExceptionFromParcelRequest) (*pb.ReadExceptionWithFileNotFoundExceptionFromParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Utils{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.ReadExceptionWithFileNotFoundExceptionFromParcel(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.ReadExceptionWithFileNotFoundExceptionFromParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ReadExceptionWithFileNotFoundExceptionFromParcelResponse{}, nil
 }
 
 func (s *UtilsServer) ReadExceptionWithOperationApplicationExceptionFromParcel(ctx context.Context, req *pb.ReadExceptionWithOperationApplicationExceptionFromParcelRequest) (*pb.ReadExceptionWithOperationApplicationExceptionFromParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Utils{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.ReadExceptionWithOperationApplicationExceptionFromParcel(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.ReadExceptionWithOperationApplicationExceptionFromParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ReadExceptionWithOperationApplicationExceptionFromParcelResponse{}, nil
 }
 
 func (s *UtilsServer) SqlEscapeString(ctx context.Context, req *pb.SqlEscapeStringRequest) (*pb.SqlEscapeStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -884,13 +884,13 @@ func (s *UtilsServer) SqlEscapeString(ctx context.Context, req *pb.SqlEscapeStri
 }
 
 func (s *UtilsServer) StringForQuery3(ctx context.Context, req *pb.StringForQuery3Request) (*pb.StringForQuery3Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Utils{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.StringForQuery3(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()))
+	result, err := mgr.StringForQuery3(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -898,13 +898,13 @@ func (s *UtilsServer) StringForQuery3(ctx context.Context, req *pb.StringForQuer
 }
 
 func (s *UtilsServer) StringForQuery2_1(ctx context.Context, req *pb.StringForQuery2_1Request) (*pb.StringForQuery2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Utils{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.StringForQuery2_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.StringForQuery2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -912,13 +912,13 @@ func (s *UtilsServer) StringForQuery2_1(ctx context.Context, req *pb.StringForQu
 }
 
 func (s *UtilsServer) WriteExceptionToParcel(ctx context.Context, req *pb.WriteExceptionToParcelRequest) (*pb.WriteExceptionToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.Utils{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteExceptionToParcel(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.WriteExceptionToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteExceptionToParcelResponse{}, nil
@@ -932,7 +932,7 @@ type CrossProcessCursorWrapperServer struct {
 }
 
 func (s *CrossProcessCursorWrapperServer) NewCrossProcessCursorWrapper(ctx context.Context, req *pb.NewCrossProcessCursorWrapperRequest) (*pb.NewCrossProcessCursorWrapperResponse, error) {
-	obj, err := jnipkg.NewCrossProcessCursorWrapper(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
+	obj, err := jnipkg.NewCrossProcessCursorWrapper(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -947,20 +947,20 @@ func (s *CrossProcessCursorWrapperServer) NewCrossProcessCursorWrapper(ctx conte
 }
 
 func (s *CrossProcessCursorWrapperServer) FillWindow(ctx context.Context, req *pb.CrossProcessCursorWrapperFillWindowRequest) (*pb.FillWindowResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.CrossProcessCursorWrapper{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.FillWindow(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.FillWindow(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.FillWindowResponse{}, nil
 }
 
 func (s *CrossProcessCursorWrapperServer) GetWindow(ctx context.Context, req *pb.CrossProcessCursorWrapperGetWindowRequest) (*pb.GetWindowResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -983,7 +983,7 @@ func (s *CrossProcessCursorWrapperServer) GetWindow(ctx context.Context, req *pb
 }
 
 func (s *CrossProcessCursorWrapperServer) OnMove(ctx context.Context, req *pb.CrossProcessCursorWrapperOnMoveRequest) (*pb.OnMoveResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1019,13 +1019,13 @@ func (s *DefaultDatabaseErrorHandlerServer) NewDefaultDatabaseErrorHandler(ctx c
 }
 
 func (s *DefaultDatabaseErrorHandlerServer) OnCorruption(ctx context.Context, req *pb.OnCorruptionRequest) (*pb.OnCorruptionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DefaultDatabaseErrorHandler{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnCorruption(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.OnCorruption(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnCorruptionResponse{}, nil
@@ -1054,7 +1054,7 @@ func (s *ContentObservableServer) NewContentObservable(ctx context.Context, req 
 }
 
 func (s *ContentObservableServer) DispatchChange1(ctx context.Context, req *pb.ContentObservableDispatchChange1Request) (*pb.DispatchChange1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1067,20 +1067,20 @@ func (s *ContentObservableServer) DispatchChange1(ctx context.Context, req *pb.C
 }
 
 func (s *ContentObservableServer) DispatchChange2_1(ctx context.Context, req *pb.ContentObservableDispatchChange2_1Request) (*pb.DispatchChange2_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ContentObservable{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.DispatchChange2_1(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.DispatchChange2_1(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DispatchChange2_1Response{}, nil
 }
 
 func (s *ContentObservableServer) NotifyChange(ctx context.Context, req *pb.NotifyChangeRequest) (*pb.NotifyChangeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1093,26 +1093,26 @@ func (s *ContentObservableServer) NotifyChange(ctx context.Context, req *pb.Noti
 }
 
 func (s *ContentObservableServer) RegisterObserver1(ctx context.Context, req *pb.RegisterObserver1Request) (*pb.RegisterObserver1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ContentObservable{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.RegisterObserver1(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.RegisterObserver1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterObserver1Response{}, nil
 }
 
 func (s *ContentObservableServer) RegisterObserver1_1(ctx context.Context, req *pb.RegisterObserver1_1Request) (*pb.RegisterObserver1_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ContentObservable{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.RegisterObserver1_1(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.RegisterObserver1_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterObserver1_1Response{}, nil
@@ -1141,7 +1141,7 @@ func (s *CursorWindowServer) NewCursorWindow(ctx context.Context, req *pb.NewCur
 }
 
 func (s *CursorWindowServer) AllocRow(ctx context.Context, req *pb.AllocRowRequest) (*pb.AllocRowResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1155,7 +1155,7 @@ func (s *CursorWindowServer) AllocRow(ctx context.Context, req *pb.AllocRowReque
 }
 
 func (s *CursorWindowServer) Clear(ctx context.Context, req *pb.ClearRequest) (*pb.ClearResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1168,20 +1168,20 @@ func (s *CursorWindowServer) Clear(ctx context.Context, req *pb.ClearRequest) (*
 }
 
 func (s *CursorWindowServer) CopyStringToBuffer(ctx context.Context, req *pb.CursorWindowCopyStringToBufferRequest) (*pb.CopyStringToBufferResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.CursorWindow{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.CopyStringToBuffer(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.CopyStringToBuffer(req.GetArg0(), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CopyStringToBufferResponse{}, nil
 }
 
 func (s *CursorWindowServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1195,7 +1195,7 @@ func (s *CursorWindowServer) DescribeContents(ctx context.Context, req *pb.Descr
 }
 
 func (s *CursorWindowServer) FreeLastRow(ctx context.Context, req *pb.FreeLastRowRequest) (*pb.FreeLastRowResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1208,7 +1208,7 @@ func (s *CursorWindowServer) FreeLastRow(ctx context.Context, req *pb.FreeLastRo
 }
 
 func (s *CursorWindowServer) GetBlob(ctx context.Context, req *pb.CursorWindowGetBlobRequest) (*pb.GetBlobResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1231,7 +1231,7 @@ func (s *CursorWindowServer) GetBlob(ctx context.Context, req *pb.CursorWindowGe
 }
 
 func (s *CursorWindowServer) GetDouble(ctx context.Context, req *pb.CursorWindowGetDoubleRequest) (*pb.GetDoubleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1245,7 +1245,7 @@ func (s *CursorWindowServer) GetDouble(ctx context.Context, req *pb.CursorWindow
 }
 
 func (s *CursorWindowServer) GetFloat(ctx context.Context, req *pb.CursorWindowGetFloatRequest) (*pb.GetFloatResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1259,7 +1259,7 @@ func (s *CursorWindowServer) GetFloat(ctx context.Context, req *pb.CursorWindowG
 }
 
 func (s *CursorWindowServer) GetInt(ctx context.Context, req *pb.CursorWindowGetIntRequest) (*pb.GetIntResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1273,7 +1273,7 @@ func (s *CursorWindowServer) GetInt(ctx context.Context, req *pb.CursorWindowGet
 }
 
 func (s *CursorWindowServer) GetLong(ctx context.Context, req *pb.CursorWindowGetLongRequest) (*pb.GetLongResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1287,7 +1287,7 @@ func (s *CursorWindowServer) GetLong(ctx context.Context, req *pb.CursorWindowGe
 }
 
 func (s *CursorWindowServer) GetNumRows(ctx context.Context, req *pb.GetNumRowsRequest) (*pb.GetNumRowsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1301,7 +1301,7 @@ func (s *CursorWindowServer) GetNumRows(ctx context.Context, req *pb.GetNumRowsR
 }
 
 func (s *CursorWindowServer) GetShort(ctx context.Context, req *pb.CursorWindowGetShortRequest) (*pb.GetShortResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1315,7 +1315,7 @@ func (s *CursorWindowServer) GetShort(ctx context.Context, req *pb.CursorWindowG
 }
 
 func (s *CursorWindowServer) GetStartPosition(ctx context.Context, req *pb.GetStartPositionRequest) (*pb.GetStartPositionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1329,7 +1329,7 @@ func (s *CursorWindowServer) GetStartPosition(ctx context.Context, req *pb.GetSt
 }
 
 func (s *CursorWindowServer) GetString(ctx context.Context, req *pb.CursorWindowGetStringRequest) (*pb.GetStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1343,7 +1343,7 @@ func (s *CursorWindowServer) GetString(ctx context.Context, req *pb.CursorWindow
 }
 
 func (s *CursorWindowServer) GetType(ctx context.Context, req *pb.CursorWindowGetTypeRequest) (*pb.GetTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1357,7 +1357,7 @@ func (s *CursorWindowServer) GetType(ctx context.Context, req *pb.CursorWindowGe
 }
 
 func (s *CursorWindowServer) IsBlob(ctx context.Context, req *pb.CursorWindowIsBlobRequest) (*pb.IsBlobResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1371,7 +1371,7 @@ func (s *CursorWindowServer) IsBlob(ctx context.Context, req *pb.CursorWindowIsB
 }
 
 func (s *CursorWindowServer) IsFloat(ctx context.Context, req *pb.CursorWindowIsFloatRequest) (*pb.IsFloatResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1385,7 +1385,7 @@ func (s *CursorWindowServer) IsFloat(ctx context.Context, req *pb.CursorWindowIs
 }
 
 func (s *CursorWindowServer) IsLong(ctx context.Context, req *pb.CursorWindowIsLongRequest) (*pb.IsLongResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1399,7 +1399,7 @@ func (s *CursorWindowServer) IsLong(ctx context.Context, req *pb.CursorWindowIsL
 }
 
 func (s *CursorWindowServer) IsNull(ctx context.Context, req *pb.CursorWindowIsNullRequest) (*pb.IsNullResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1413,7 +1413,7 @@ func (s *CursorWindowServer) IsNull(ctx context.Context, req *pb.CursorWindowIsN
 }
 
 func (s *CursorWindowServer) IsString(ctx context.Context, req *pb.CursorWindowIsStringRequest) (*pb.IsStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1427,13 +1427,13 @@ func (s *CursorWindowServer) IsString(ctx context.Context, req *pb.CursorWindowI
 }
 
 func (s *CursorWindowServer) PutBlob(ctx context.Context, req *pb.PutBlobRequest) (*pb.PutBlobResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.CursorWindow{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.PutBlob(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2())
+	result, err := mgr.PutBlob(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1441,7 +1441,7 @@ func (s *CursorWindowServer) PutBlob(ctx context.Context, req *pb.PutBlobRequest
 }
 
 func (s *CursorWindowServer) PutDouble(ctx context.Context, req *pb.PutDoubleRequest) (*pb.PutDoubleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1455,7 +1455,7 @@ func (s *CursorWindowServer) PutDouble(ctx context.Context, req *pb.PutDoubleReq
 }
 
 func (s *CursorWindowServer) PutLong(ctx context.Context, req *pb.PutLongRequest) (*pb.PutLongResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1469,7 +1469,7 @@ func (s *CursorWindowServer) PutLong(ctx context.Context, req *pb.PutLongRequest
 }
 
 func (s *CursorWindowServer) PutNull(ctx context.Context, req *pb.PutNullRequest) (*pb.PutNullResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1483,7 +1483,7 @@ func (s *CursorWindowServer) PutNull(ctx context.Context, req *pb.PutNullRequest
 }
 
 func (s *CursorWindowServer) PutString(ctx context.Context, req *pb.PutStringRequest) (*pb.PutStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1497,7 +1497,7 @@ func (s *CursorWindowServer) PutString(ctx context.Context, req *pb.PutStringReq
 }
 
 func (s *CursorWindowServer) SetNumColumns(ctx context.Context, req *pb.SetNumColumnsRequest) (*pb.SetNumColumnsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1511,7 +1511,7 @@ func (s *CursorWindowServer) SetNumColumns(ctx context.Context, req *pb.SetNumCo
 }
 
 func (s *CursorWindowServer) SetStartPosition(ctx context.Context, req *pb.SetStartPositionRequest) (*pb.SetStartPositionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1524,7 +1524,7 @@ func (s *CursorWindowServer) SetStartPosition(ctx context.Context, req *pb.SetSt
 }
 
 func (s *CursorWindowServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1538,26 +1538,26 @@ func (s *CursorWindowServer) ToString(ctx context.Context, req *pb.ToStringReque
 }
 
 func (s *CursorWindowServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.CursorWindow{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
 }
 
 func (s *CursorWindowServer) NewFromParcel(ctx context.Context, req *pb.NewFromParcelRequest) (*pb.NewFromParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.CursorWindow{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.NewFromParcel(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.NewFromParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1581,7 +1581,7 @@ type MergeCursorServer struct {
 }
 
 func (s *MergeCursorServer) NewMergeCursor(ctx context.Context, req *pb.NewMergeCursorRequest) (*pb.NewMergeCursorResponse, error) {
-	obj, err := jnipkg.NewMergeCursor(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
+	obj, err := jnipkg.NewMergeCursor(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -1596,7 +1596,7 @@ func (s *MergeCursorServer) NewMergeCursor(ctx context.Context, req *pb.NewMerge
 }
 
 func (s *MergeCursorServer) Close(ctx context.Context, req *pb.MergeCursorCloseRequest) (*pb.CloseResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1609,7 +1609,7 @@ func (s *MergeCursorServer) Close(ctx context.Context, req *pb.MergeCursorCloseR
 }
 
 func (s *MergeCursorServer) Deactivate(ctx context.Context, req *pb.DeactivateRequest) (*pb.DeactivateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1622,7 +1622,7 @@ func (s *MergeCursorServer) Deactivate(ctx context.Context, req *pb.DeactivateRe
 }
 
 func (s *MergeCursorServer) GetBlob(ctx context.Context, req *pb.GetBlobRequest) (*pb.GetBlobResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1645,7 +1645,7 @@ func (s *MergeCursorServer) GetBlob(ctx context.Context, req *pb.GetBlobRequest)
 }
 
 func (s *MergeCursorServer) GetColumnNames(ctx context.Context, req *pb.GetColumnNamesRequest) (*pb.GetColumnNamesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1668,7 +1668,7 @@ func (s *MergeCursorServer) GetColumnNames(ctx context.Context, req *pb.GetColum
 }
 
 func (s *MergeCursorServer) GetCount(ctx context.Context, req *pb.GetCountRequest) (*pb.GetCountResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1682,7 +1682,7 @@ func (s *MergeCursorServer) GetCount(ctx context.Context, req *pb.GetCountReques
 }
 
 func (s *MergeCursorServer) GetDouble(ctx context.Context, req *pb.GetDoubleRequest) (*pb.GetDoubleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1696,7 +1696,7 @@ func (s *MergeCursorServer) GetDouble(ctx context.Context, req *pb.GetDoubleRequ
 }
 
 func (s *MergeCursorServer) GetFloat(ctx context.Context, req *pb.GetFloatRequest) (*pb.GetFloatResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1710,7 +1710,7 @@ func (s *MergeCursorServer) GetFloat(ctx context.Context, req *pb.GetFloatReques
 }
 
 func (s *MergeCursorServer) GetInt(ctx context.Context, req *pb.GetIntRequest) (*pb.GetIntResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1724,7 +1724,7 @@ func (s *MergeCursorServer) GetInt(ctx context.Context, req *pb.GetIntRequest) (
 }
 
 func (s *MergeCursorServer) GetLong(ctx context.Context, req *pb.GetLongRequest) (*pb.GetLongResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1738,7 +1738,7 @@ func (s *MergeCursorServer) GetLong(ctx context.Context, req *pb.GetLongRequest)
 }
 
 func (s *MergeCursorServer) GetShort(ctx context.Context, req *pb.GetShortRequest) (*pb.GetShortResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1752,7 +1752,7 @@ func (s *MergeCursorServer) GetShort(ctx context.Context, req *pb.GetShortReques
 }
 
 func (s *MergeCursorServer) GetString(ctx context.Context, req *pb.GetStringRequest) (*pb.GetStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1766,7 +1766,7 @@ func (s *MergeCursorServer) GetString(ctx context.Context, req *pb.GetStringRequ
 }
 
 func (s *MergeCursorServer) GetType(ctx context.Context, req *pb.GetTypeRequest) (*pb.GetTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1780,7 +1780,7 @@ func (s *MergeCursorServer) GetType(ctx context.Context, req *pb.GetTypeRequest)
 }
 
 func (s *MergeCursorServer) IsNull(ctx context.Context, req *pb.IsNullRequest) (*pb.IsNullResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1794,7 +1794,7 @@ func (s *MergeCursorServer) IsNull(ctx context.Context, req *pb.IsNullRequest) (
 }
 
 func (s *MergeCursorServer) OnMove(ctx context.Context, req *pb.MergeCursorOnMoveRequest) (*pb.OnMoveResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1808,33 +1808,33 @@ func (s *MergeCursorServer) OnMove(ctx context.Context, req *pb.MergeCursorOnMov
 }
 
 func (s *MergeCursorServer) RegisterContentObserver(ctx context.Context, req *pb.RegisterContentObserverRequest) (*pb.RegisterContentObserverResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MergeCursor{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.RegisterContentObserver(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.RegisterContentObserver(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterContentObserverResponse{}, nil
 }
 
 func (s *MergeCursorServer) RegisterDataSetObserver(ctx context.Context, req *pb.RegisterDataSetObserverRequest) (*pb.RegisterDataSetObserverResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MergeCursor{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.RegisterDataSetObserver(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.RegisterDataSetObserver(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterDataSetObserverResponse{}, nil
 }
 
 func (s *MergeCursorServer) Requery(ctx context.Context, req *pb.RequeryRequest) (*pb.RequeryResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1848,26 +1848,26 @@ func (s *MergeCursorServer) Requery(ctx context.Context, req *pb.RequeryRequest)
 }
 
 func (s *MergeCursorServer) UnregisterContentObserver(ctx context.Context, req *pb.UnregisterContentObserverRequest) (*pb.UnregisterContentObserverResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MergeCursor{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.UnregisterContentObserver(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.UnregisterContentObserver(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterContentObserverResponse{}, nil
 }
 
 func (s *MergeCursorServer) UnregisterDataSetObserver(ctx context.Context, req *pb.UnregisterDataSetObserverRequest) (*pb.UnregisterDataSetObserverResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.MergeCursor{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.UnregisterDataSetObserver(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.UnregisterDataSetObserver(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterDataSetObserverResponse{}, nil
@@ -1881,7 +1881,7 @@ type CursorJoinerServer struct {
 }
 
 func (s *CursorJoinerServer) NewCursorJoiner(ctx context.Context, req *pb.NewCursorJoinerRequest) (*pb.NewCursorJoinerResponse, error) {
-	obj, err := jnipkg.NewCursorJoiner(s.Ctx.VM, s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()), s.Handles.Get(req.GetArg3()))
+	obj, err := jnipkg.NewCursorJoiner(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -1896,7 +1896,7 @@ func (s *CursorJoinerServer) NewCursorJoiner(ctx context.Context, req *pb.NewCur
 }
 
 func (s *CursorJoinerServer) HasNext(ctx context.Context, req *pb.HasNextRequest) (*pb.HasNextResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1910,7 +1910,7 @@ func (s *CursorJoinerServer) HasNext(ctx context.Context, req *pb.HasNextRequest
 }
 
 func (s *CursorJoinerServer) Iterator(ctx context.Context, req *pb.IteratorRequest) (*pb.IteratorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1933,7 +1933,7 @@ func (s *CursorJoinerServer) Iterator(ctx context.Context, req *pb.IteratorReque
 }
 
 func (s *CursorJoinerServer) Next0(ctx context.Context, req *pb.Next0Request) (*pb.Next0Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1956,7 +1956,7 @@ func (s *CursorJoinerServer) Next0(ctx context.Context, req *pb.Next0Request) (*
 }
 
 func (s *CursorJoinerServer) Remove(ctx context.Context, req *pb.RemoveRequest) (*pb.RemoveResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1969,7 +1969,7 @@ func (s *CursorJoinerServer) Remove(ctx context.Context, req *pb.RemoveRequest) 
 }
 
 func (s *CursorJoinerServer) Next0_1(ctx context.Context, req *pb.Next0_1Request) (*pb.Next0_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -1999,7 +1999,7 @@ type CursorWrapperServer struct {
 }
 
 func (s *CursorWrapperServer) NewCursorWrapper(ctx context.Context, req *pb.NewCursorWrapperRequest) (*pb.NewCursorWrapperResponse, error) {
-	obj, err := jnipkg.NewCursorWrapper(s.Ctx.VM, s.Handles.Get(req.GetArg0()))
+	obj, err := jnipkg.NewCursorWrapper(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -2014,7 +2014,7 @@ func (s *CursorWrapperServer) NewCursorWrapper(ctx context.Context, req *pb.NewC
 }
 
 func (s *CursorWrapperServer) Close(ctx context.Context, req *pb.CursorWrapperCloseRequest) (*pb.CloseResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2027,20 +2027,20 @@ func (s *CursorWrapperServer) Close(ctx context.Context, req *pb.CursorWrapperCl
 }
 
 func (s *CursorWrapperServer) CopyStringToBuffer(ctx context.Context, req *pb.CursorWrapperCopyStringToBufferRequest) (*pb.CopyStringToBufferResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.CursorWrapper{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.CopyStringToBuffer(req.GetArg0(), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.CopyStringToBuffer(req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.CopyStringToBufferResponse{}, nil
 }
 
 func (s *CursorWrapperServer) Deactivate(ctx context.Context, req *pb.DeactivateRequest) (*pb.DeactivateResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2053,7 +2053,7 @@ func (s *CursorWrapperServer) Deactivate(ctx context.Context, req *pb.Deactivate
 }
 
 func (s *CursorWrapperServer) GetBlob(ctx context.Context, req *pb.GetBlobRequest) (*pb.GetBlobResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2076,7 +2076,7 @@ func (s *CursorWrapperServer) GetBlob(ctx context.Context, req *pb.GetBlobReques
 }
 
 func (s *CursorWrapperServer) GetColumnCount(ctx context.Context, req *pb.CursorWrapperGetColumnCountRequest) (*pb.GetColumnCountResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2090,7 +2090,7 @@ func (s *CursorWrapperServer) GetColumnCount(ctx context.Context, req *pb.Cursor
 }
 
 func (s *CursorWrapperServer) GetColumnIndex(ctx context.Context, req *pb.CursorWrapperGetColumnIndexRequest) (*pb.GetColumnIndexResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2104,7 +2104,7 @@ func (s *CursorWrapperServer) GetColumnIndex(ctx context.Context, req *pb.Cursor
 }
 
 func (s *CursorWrapperServer) GetColumnIndexOrThrow(ctx context.Context, req *pb.CursorWrapperGetColumnIndexOrThrowRequest) (*pb.GetColumnIndexOrThrowResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2118,7 +2118,7 @@ func (s *CursorWrapperServer) GetColumnIndexOrThrow(ctx context.Context, req *pb
 }
 
 func (s *CursorWrapperServer) GetColumnName(ctx context.Context, req *pb.CursorWrapperGetColumnNameRequest) (*pb.GetColumnNameResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2132,7 +2132,7 @@ func (s *CursorWrapperServer) GetColumnName(ctx context.Context, req *pb.CursorW
 }
 
 func (s *CursorWrapperServer) GetColumnNames(ctx context.Context, req *pb.GetColumnNamesRequest) (*pb.GetColumnNamesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2155,7 +2155,7 @@ func (s *CursorWrapperServer) GetColumnNames(ctx context.Context, req *pb.GetCol
 }
 
 func (s *CursorWrapperServer) GetCount(ctx context.Context, req *pb.GetCountRequest) (*pb.GetCountResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2169,7 +2169,7 @@ func (s *CursorWrapperServer) GetCount(ctx context.Context, req *pb.GetCountRequ
 }
 
 func (s *CursorWrapperServer) GetDouble(ctx context.Context, req *pb.GetDoubleRequest) (*pb.GetDoubleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2183,7 +2183,7 @@ func (s *CursorWrapperServer) GetDouble(ctx context.Context, req *pb.GetDoubleRe
 }
 
 func (s *CursorWrapperServer) GetExtras(ctx context.Context, req *pb.CursorWrapperGetExtrasRequest) (*pb.GetExtrasResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2206,7 +2206,7 @@ func (s *CursorWrapperServer) GetExtras(ctx context.Context, req *pb.CursorWrapp
 }
 
 func (s *CursorWrapperServer) GetFloat(ctx context.Context, req *pb.GetFloatRequest) (*pb.GetFloatResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2220,7 +2220,7 @@ func (s *CursorWrapperServer) GetFloat(ctx context.Context, req *pb.GetFloatRequ
 }
 
 func (s *CursorWrapperServer) GetInt(ctx context.Context, req *pb.GetIntRequest) (*pb.GetIntResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2234,7 +2234,7 @@ func (s *CursorWrapperServer) GetInt(ctx context.Context, req *pb.GetIntRequest)
 }
 
 func (s *CursorWrapperServer) GetLong(ctx context.Context, req *pb.GetLongRequest) (*pb.GetLongResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2248,7 +2248,7 @@ func (s *CursorWrapperServer) GetLong(ctx context.Context, req *pb.GetLongReques
 }
 
 func (s *CursorWrapperServer) GetNotificationUri(ctx context.Context, req *pb.CursorWrapperGetNotificationUriRequest) (*pb.GetNotificationUriResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2271,7 +2271,7 @@ func (s *CursorWrapperServer) GetNotificationUri(ctx context.Context, req *pb.Cu
 }
 
 func (s *CursorWrapperServer) GetNotificationUris(ctx context.Context, req *pb.CursorWrapperGetNotificationUrisRequest) (*pb.GetNotificationUrisResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2294,7 +2294,7 @@ func (s *CursorWrapperServer) GetNotificationUris(ctx context.Context, req *pb.C
 }
 
 func (s *CursorWrapperServer) GetPosition(ctx context.Context, req *pb.CursorWrapperGetPositionRequest) (*pb.GetPositionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2308,7 +2308,7 @@ func (s *CursorWrapperServer) GetPosition(ctx context.Context, req *pb.CursorWra
 }
 
 func (s *CursorWrapperServer) GetShort(ctx context.Context, req *pb.GetShortRequest) (*pb.GetShortResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2322,7 +2322,7 @@ func (s *CursorWrapperServer) GetShort(ctx context.Context, req *pb.GetShortRequ
 }
 
 func (s *CursorWrapperServer) GetString(ctx context.Context, req *pb.GetStringRequest) (*pb.GetStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2336,7 +2336,7 @@ func (s *CursorWrapperServer) GetString(ctx context.Context, req *pb.GetStringRe
 }
 
 func (s *CursorWrapperServer) GetType(ctx context.Context, req *pb.GetTypeRequest) (*pb.GetTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2350,7 +2350,7 @@ func (s *CursorWrapperServer) GetType(ctx context.Context, req *pb.GetTypeReques
 }
 
 func (s *CursorWrapperServer) GetWantsAllOnMoveCalls(ctx context.Context, req *pb.CursorWrapperGetWantsAllOnMoveCallsRequest) (*pb.GetWantsAllOnMoveCallsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2364,7 +2364,7 @@ func (s *CursorWrapperServer) GetWantsAllOnMoveCalls(ctx context.Context, req *p
 }
 
 func (s *CursorWrapperServer) GetWrappedCursor(ctx context.Context, req *pb.GetWrappedCursorRequest) (*pb.GetWrappedCursorResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2387,7 +2387,7 @@ func (s *CursorWrapperServer) GetWrappedCursor(ctx context.Context, req *pb.GetW
 }
 
 func (s *CursorWrapperServer) IsAfterLast(ctx context.Context, req *pb.CursorWrapperIsAfterLastRequest) (*pb.IsAfterLastResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2401,7 +2401,7 @@ func (s *CursorWrapperServer) IsAfterLast(ctx context.Context, req *pb.CursorWra
 }
 
 func (s *CursorWrapperServer) IsBeforeFirst(ctx context.Context, req *pb.CursorWrapperIsBeforeFirstRequest) (*pb.IsBeforeFirstResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2415,7 +2415,7 @@ func (s *CursorWrapperServer) IsBeforeFirst(ctx context.Context, req *pb.CursorW
 }
 
 func (s *CursorWrapperServer) IsClosed(ctx context.Context, req *pb.CursorWrapperIsClosedRequest) (*pb.IsClosedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2429,7 +2429,7 @@ func (s *CursorWrapperServer) IsClosed(ctx context.Context, req *pb.CursorWrappe
 }
 
 func (s *CursorWrapperServer) IsFirst(ctx context.Context, req *pb.CursorWrapperIsFirstRequest) (*pb.IsFirstResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2443,7 +2443,7 @@ func (s *CursorWrapperServer) IsFirst(ctx context.Context, req *pb.CursorWrapper
 }
 
 func (s *CursorWrapperServer) IsLast(ctx context.Context, req *pb.CursorWrapperIsLastRequest) (*pb.IsLastResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2457,7 +2457,7 @@ func (s *CursorWrapperServer) IsLast(ctx context.Context, req *pb.CursorWrapperI
 }
 
 func (s *CursorWrapperServer) IsNull(ctx context.Context, req *pb.IsNullRequest) (*pb.IsNullResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2471,7 +2471,7 @@ func (s *CursorWrapperServer) IsNull(ctx context.Context, req *pb.IsNullRequest)
 }
 
 func (s *CursorWrapperServer) Move(ctx context.Context, req *pb.CursorWrapperMoveRequest) (*pb.MoveResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2485,7 +2485,7 @@ func (s *CursorWrapperServer) Move(ctx context.Context, req *pb.CursorWrapperMov
 }
 
 func (s *CursorWrapperServer) MoveToFirst(ctx context.Context, req *pb.CursorWrapperMoveToFirstRequest) (*pb.MoveToFirstResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2499,7 +2499,7 @@ func (s *CursorWrapperServer) MoveToFirst(ctx context.Context, req *pb.CursorWra
 }
 
 func (s *CursorWrapperServer) MoveToLast(ctx context.Context, req *pb.CursorWrapperMoveToLastRequest) (*pb.MoveToLastResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2513,7 +2513,7 @@ func (s *CursorWrapperServer) MoveToLast(ctx context.Context, req *pb.CursorWrap
 }
 
 func (s *CursorWrapperServer) MoveToNext(ctx context.Context, req *pb.CursorWrapperMoveToNextRequest) (*pb.MoveToNextResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2527,7 +2527,7 @@ func (s *CursorWrapperServer) MoveToNext(ctx context.Context, req *pb.CursorWrap
 }
 
 func (s *CursorWrapperServer) MoveToPosition(ctx context.Context, req *pb.CursorWrapperMoveToPositionRequest) (*pb.MoveToPositionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2541,7 +2541,7 @@ func (s *CursorWrapperServer) MoveToPosition(ctx context.Context, req *pb.Cursor
 }
 
 func (s *CursorWrapperServer) MoveToPrevious(ctx context.Context, req *pb.CursorWrapperMoveToPreviousRequest) (*pb.MoveToPreviousResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2555,33 +2555,33 @@ func (s *CursorWrapperServer) MoveToPrevious(ctx context.Context, req *pb.Cursor
 }
 
 func (s *CursorWrapperServer) RegisterContentObserver(ctx context.Context, req *pb.RegisterContentObserverRequest) (*pb.RegisterContentObserverResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.CursorWrapper{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.RegisterContentObserver(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.RegisterContentObserver(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterContentObserverResponse{}, nil
 }
 
 func (s *CursorWrapperServer) RegisterDataSetObserver(ctx context.Context, req *pb.RegisterDataSetObserverRequest) (*pb.RegisterDataSetObserverResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.CursorWrapper{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.RegisterDataSetObserver(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.RegisterDataSetObserver(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RegisterDataSetObserverResponse{}, nil
 }
 
 func (s *CursorWrapperServer) Requery(ctx context.Context, req *pb.RequeryRequest) (*pb.RequeryResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2595,13 +2595,13 @@ func (s *CursorWrapperServer) Requery(ctx context.Context, req *pb.RequeryReques
 }
 
 func (s *CursorWrapperServer) Respond(ctx context.Context, req *pb.CursorWrapperRespondRequest) (*pb.RespondResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.CursorWrapper{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Respond(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.Respond(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2618,52 +2618,52 @@ func (s *CursorWrapperServer) Respond(ctx context.Context, req *pb.CursorWrapper
 }
 
 func (s *CursorWrapperServer) SetExtras(ctx context.Context, req *pb.CursorWrapperSetExtrasRequest) (*pb.SetExtrasResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.CursorWrapper{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetExtras(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetExtras(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetExtrasResponse{}, nil
 }
 
 func (s *CursorWrapperServer) SetNotificationUri(ctx context.Context, req *pb.CursorWrapperSetNotificationUriRequest) (*pb.SetNotificationUriResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.CursorWrapper{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.SetNotificationUri(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.SetNotificationUri(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetNotificationUriResponse{}, nil
 }
 
 func (s *CursorWrapperServer) UnregisterContentObserver(ctx context.Context, req *pb.UnregisterContentObserverRequest) (*pb.UnregisterContentObserverResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.CursorWrapper{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.UnregisterContentObserver(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.UnregisterContentObserver(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterContentObserverResponse{}, nil
 }
 
 func (s *CursorWrapperServer) UnregisterDataSetObserver(ctx context.Context, req *pb.UnregisterDataSetObserverRequest) (*pb.UnregisterDataSetObserverResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.CursorWrapper{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.UnregisterDataSetObserver(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.UnregisterDataSetObserver(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UnregisterDataSetObserverResponse{}, nil
@@ -2692,7 +2692,7 @@ func (s *DataSetObservableServer) NewDataSetObservable(ctx context.Context, req 
 }
 
 func (s *DataSetObservableServer) NotifyChanged(ctx context.Context, req *pb.NotifyChangedRequest) (*pb.NotifyChangedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -2705,7 +2705,7 @@ func (s *DataSetObservableServer) NotifyChanged(ctx context.Context, req *pb.Not
 }
 
 func (s *DataSetObservableServer) NotifyInvalidated(ctx context.Context, req *pb.NotifyInvalidatedRequest) (*pb.NotifyInvalidatedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}

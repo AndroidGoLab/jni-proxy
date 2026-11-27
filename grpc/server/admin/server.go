@@ -40,13 +40,13 @@ func (s *DeviceAdminServiceServer) NewDeviceAdminService(ctx context.Context, re
 }
 
 func (s *DeviceAdminServiceServer) OnBind(ctx context.Context, req *pb.OnBindRequest) (*pb.OnBindResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DeviceAdminService{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnBind(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.OnBind(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -70,7 +70,7 @@ type FreezePeriodServer struct {
 }
 
 func (s *FreezePeriodServer) NewFreezePeriod(ctx context.Context, req *pb.NewFreezePeriodRequest) (*pb.NewFreezePeriodResponse, error) {
-	obj, err := jnipkg.NewFreezePeriod(s.Ctx.VM, s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
+	obj, err := jnipkg.NewFreezePeriod(s.Ctx.VM, s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -85,7 +85,7 @@ func (s *FreezePeriodServer) NewFreezePeriod(ctx context.Context, req *pb.NewFre
 }
 
 func (s *FreezePeriodServer) GetEnd(ctx context.Context, req *pb.GetEndRequest) (*pb.GetEndResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -108,7 +108,7 @@ func (s *FreezePeriodServer) GetEnd(ctx context.Context, req *pb.GetEndRequest) 
 }
 
 func (s *FreezePeriodServer) GetStart(ctx context.Context, req *pb.GetStartRequest) (*pb.GetStartResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -131,7 +131,7 @@ func (s *FreezePeriodServer) GetStart(ctx context.Context, req *pb.GetStartReque
 }
 
 func (s *FreezePeriodServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -167,7 +167,7 @@ func (s *PackagePolicyServer) NewPackagePolicy(ctx context.Context, req *pb.NewP
 }
 
 func (s *PackagePolicyServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -181,13 +181,13 @@ func (s *PackagePolicyServer) DescribeContents(ctx context.Context, req *pb.Desc
 }
 
 func (s *PackagePolicyServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.PackagePolicy{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -195,7 +195,7 @@ func (s *PackagePolicyServer) Equals(ctx context.Context, req *pb.EqualsRequest)
 }
 
 func (s *PackagePolicyServer) GetPackageNames(ctx context.Context, req *pb.GetPackageNamesRequest) (*pb.GetPackageNamesResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -218,7 +218,7 @@ func (s *PackagePolicyServer) GetPackageNames(ctx context.Context, req *pb.GetPa
 }
 
 func (s *PackagePolicyServer) GetPolicyType(ctx context.Context, req *pb.GetPolicyTypeRequest) (*pb.GetPolicyTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -232,7 +232,7 @@ func (s *PackagePolicyServer) GetPolicyType(ctx context.Context, req *pb.GetPoli
 }
 
 func (s *PackagePolicyServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -246,13 +246,13 @@ func (s *PackagePolicyServer) HashCode(ctx context.Context, req *pb.HashCodeRequ
 }
 
 func (s *PackagePolicyServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.PackagePolicy{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -285,7 +285,7 @@ func (s *DevicePolicyManagerServer) AddCrossProfileIntentFilter(ctx context.Cont
 	}
 	defer mgr.Close()
 
-	if err := mgr.AddCrossProfileIntentFilter(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2()); err != nil {
+	if err := mgr.AddCrossProfileIntentFilter(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddCrossProfileIntentFilterResponse{}, nil
@@ -298,7 +298,7 @@ func (s *DevicePolicyManagerServer) AddCrossProfileWidgetProvider(ctx context.Co
 	}
 	defer mgr.Close()
 
-	result, err := mgr.AddCrossProfileWidgetProvider(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.AddCrossProfileWidgetProvider(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -312,7 +312,7 @@ func (s *DevicePolicyManagerServer) AddOverrideApn(ctx context.Context, req *pb.
 	}
 	defer mgr.Close()
 
-	result, err := mgr.AddOverrideApn(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.AddOverrideApn(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -326,7 +326,7 @@ func (s *DevicePolicyManagerServer) AddPersistentPreferredActivity(ctx context.C
 	}
 	defer mgr.Close()
 
-	if err := mgr.AddPersistentPreferredActivity(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.AddPersistentPreferredActivity(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddPersistentPreferredActivityResponse{}, nil
@@ -339,7 +339,7 @@ func (s *DevicePolicyManagerServer) AddUserRestriction(ctx context.Context, req 
 	}
 	defer mgr.Close()
 
-	if err := mgr.AddUserRestriction(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.AddUserRestriction(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.AddUserRestrictionResponse{}, nil
@@ -365,7 +365,7 @@ func (s *DevicePolicyManagerServer) BindDeviceAdminServiceAsUser5(ctx context.Co
 	}
 	defer mgr.Close()
 
-	result, err := mgr.BindDeviceAdminServiceAsUser5(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()), s.Handles.Get(req.GetArg3()), s.Handles.Get(req.GetArg4()))
+	result, err := mgr.BindDeviceAdminServiceAsUser5(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg4(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -379,7 +379,7 @@ func (s *DevicePolicyManagerServer) BindDeviceAdminServiceAsUser5_1(ctx context.
 	}
 	defer mgr.Close()
 
-	result, err := mgr.BindDeviceAdminServiceAsUser5_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()), req.GetArg3(), s.Handles.Get(req.GetArg4()))
+	result, err := mgr.BindDeviceAdminServiceAsUser5_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), s.Handles.Get(req.GetArg4(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -421,7 +421,7 @@ func (s *DevicePolicyManagerServer) ClearApplicationUserData(ctx context.Context
 	}
 	defer mgr.Close()
 
-	if err := mgr.ClearApplicationUserData(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()), s.Handles.Get(req.GetArg3())); err != nil {
+	if err := mgr.ClearApplicationUserData(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ClearApplicationUserDataResponse{}, nil
@@ -434,7 +434,7 @@ func (s *DevicePolicyManagerServer) ClearCrossProfileIntentFilters(ctx context.C
 	}
 	defer mgr.Close()
 
-	if err := mgr.ClearCrossProfileIntentFilters(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.ClearCrossProfileIntentFilters(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ClearCrossProfileIntentFiltersResponse{}, nil
@@ -460,7 +460,7 @@ func (s *DevicePolicyManagerServer) ClearPackagePersistentPreferredActivities(ct
 	}
 	defer mgr.Close()
 
-	if err := mgr.ClearPackagePersistentPreferredActivities(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.ClearPackagePersistentPreferredActivities(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ClearPackagePersistentPreferredActivitiesResponse{}, nil
@@ -473,7 +473,7 @@ func (s *DevicePolicyManagerServer) ClearProfileOwner(ctx context.Context, req *
 	}
 	defer mgr.Close()
 
-	if err := mgr.ClearProfileOwner(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.ClearProfileOwner(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ClearProfileOwnerResponse{}, nil
@@ -486,7 +486,7 @@ func (s *DevicePolicyManagerServer) ClearResetPasswordToken(ctx context.Context,
 	}
 	defer mgr.Close()
 
-	result, err := mgr.ClearResetPasswordToken(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.ClearResetPasswordToken(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -500,7 +500,7 @@ func (s *DevicePolicyManagerServer) ClearUserRestriction(ctx context.Context, re
 	}
 	defer mgr.Close()
 
-	if err := mgr.ClearUserRestriction(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.ClearUserRestriction(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.ClearUserRestrictionResponse{}, nil
@@ -536,7 +536,7 @@ func (s *DevicePolicyManagerServer) CreateAndManageUser(ctx context.Context, req
 	}
 	defer mgr.Close()
 
-	result, err := mgr.CreateAndManageUser(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()), s.Handles.Get(req.GetArg3()), req.GetArg4())
+	result, err := mgr.CreateAndManageUser(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -559,7 +559,7 @@ func (s *DevicePolicyManagerServer) EnableSystemApp2(ctx context.Context, req *p
 	}
 	defer mgr.Close()
 
-	result, err := mgr.EnableSystemApp2(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.EnableSystemApp2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -573,7 +573,7 @@ func (s *DevicePolicyManagerServer) EnableSystemApp2_1(ctx context.Context, req 
 	}
 	defer mgr.Close()
 
-	if err := mgr.EnableSystemApp2_1(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.EnableSystemApp2_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.EnableSystemApp2_1Response{}, nil
@@ -586,7 +586,7 @@ func (s *DevicePolicyManagerServer) GenerateKeyPair(ctx context.Context, req *pb
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GenerateKeyPair(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()), req.GetArg3())
+	result, err := mgr.GenerateKeyPair(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -655,7 +655,7 @@ func (s *DevicePolicyManagerServer) GetAffiliationIds(ctx context.Context, req *
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetAffiliationIds(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetAffiliationIds(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -678,7 +678,7 @@ func (s *DevicePolicyManagerServer) GetAlwaysOnVpnLockdownWhitelist(ctx context.
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetAlwaysOnVpnLockdownWhitelist(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetAlwaysOnVpnLockdownWhitelist(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -701,7 +701,7 @@ func (s *DevicePolicyManagerServer) GetAlwaysOnVpnPackage(ctx context.Context, r
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetAlwaysOnVpnPackage(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetAlwaysOnVpnPackage(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -729,7 +729,7 @@ func (s *DevicePolicyManagerServer) GetApplicationRestrictions(ctx context.Conte
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetApplicationRestrictions(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.GetApplicationRestrictions(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -752,7 +752,7 @@ func (s *DevicePolicyManagerServer) GetApplicationRestrictionsManagingPackage(ct
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetApplicationRestrictionsManagingPackage(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetApplicationRestrictionsManagingPackage(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -766,7 +766,7 @@ func (s *DevicePolicyManagerServer) GetAutoTimeEnabled(ctx context.Context, req 
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetAutoTimeEnabled(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetAutoTimeEnabled(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -808,7 +808,7 @@ func (s *DevicePolicyManagerServer) GetAutoTimeZoneEnabled(ctx context.Context, 
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetAutoTimeZoneEnabled(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetAutoTimeZoneEnabled(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -836,7 +836,7 @@ func (s *DevicePolicyManagerServer) GetBindDeviceAdminTargetUsers(ctx context.Co
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetBindDeviceAdminTargetUsers(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetBindDeviceAdminTargetUsers(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -859,7 +859,7 @@ func (s *DevicePolicyManagerServer) GetBluetoothContactSharingDisabled(ctx conte
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetBluetoothContactSharingDisabled(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetBluetoothContactSharingDisabled(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -873,7 +873,7 @@ func (s *DevicePolicyManagerServer) GetCameraDisabled(ctx context.Context, req *
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetCameraDisabled(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetCameraDisabled(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -887,7 +887,7 @@ func (s *DevicePolicyManagerServer) GetCertInstallerPackage(ctx context.Context,
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetCertInstallerPackage(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetCertInstallerPackage(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -901,7 +901,7 @@ func (s *DevicePolicyManagerServer) GetContentProtectionPolicy(ctx context.Conte
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetContentProtectionPolicy(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetContentProtectionPolicy(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -938,7 +938,7 @@ func (s *DevicePolicyManagerServer) GetCrossProfileCalendarPackages(ctx context.
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetCrossProfileCalendarPackages(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetCrossProfileCalendarPackages(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -961,7 +961,7 @@ func (s *DevicePolicyManagerServer) GetCrossProfileCallerIdDisabled(ctx context.
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetCrossProfileCallerIdDisabled(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetCrossProfileCallerIdDisabled(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -975,7 +975,7 @@ func (s *DevicePolicyManagerServer) GetCrossProfileContactsSearchDisabled(ctx co
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetCrossProfileContactsSearchDisabled(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetCrossProfileContactsSearchDisabled(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -989,7 +989,7 @@ func (s *DevicePolicyManagerServer) GetCrossProfilePackages(ctx context.Context,
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetCrossProfilePackages(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetCrossProfilePackages(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1012,7 +1012,7 @@ func (s *DevicePolicyManagerServer) GetCrossProfileWidgetProviders(ctx context.C
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetCrossProfileWidgetProviders(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetCrossProfileWidgetProviders(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1049,7 +1049,7 @@ func (s *DevicePolicyManagerServer) GetDelegatePackages(ctx context.Context, req
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetDelegatePackages(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.GetDelegatePackages(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1072,7 +1072,7 @@ func (s *DevicePolicyManagerServer) GetDelegatedScopes(ctx context.Context, req 
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetDelegatedScopes(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.GetDelegatedScopes(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1132,7 +1132,7 @@ func (s *DevicePolicyManagerServer) GetEndUserSessionMessage(ctx context.Context
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetEndUserSessionMessage(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetEndUserSessionMessage(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1169,7 +1169,7 @@ func (s *DevicePolicyManagerServer) GetFactoryResetProtectionPolicy(ctx context.
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetFactoryResetProtectionPolicy(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetFactoryResetProtectionPolicy(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1192,7 +1192,7 @@ func (s *DevicePolicyManagerServer) GetGlobalPrivateDnsHost(ctx context.Context,
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetGlobalPrivateDnsHost(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetGlobalPrivateDnsHost(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1206,7 +1206,7 @@ func (s *DevicePolicyManagerServer) GetGlobalPrivateDnsMode(ctx context.Context,
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetGlobalPrivateDnsMode(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetGlobalPrivateDnsMode(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1220,7 +1220,7 @@ func (s *DevicePolicyManagerServer) GetInstalledCaCerts(ctx context.Context, req
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetInstalledCaCerts(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetInstalledCaCerts(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1243,7 +1243,7 @@ func (s *DevicePolicyManagerServer) GetKeepUninstalledPackages(ctx context.Conte
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetKeepUninstalledPackages(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetKeepUninstalledPackages(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1266,7 +1266,7 @@ func (s *DevicePolicyManagerServer) GetKeyguardDisabledFeatures(ctx context.Cont
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetKeyguardDisabledFeatures(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetKeyguardDisabledFeatures(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1280,7 +1280,7 @@ func (s *DevicePolicyManagerServer) GetLockTaskFeatures(ctx context.Context, req
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetLockTaskFeatures(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetLockTaskFeatures(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1294,7 +1294,7 @@ func (s *DevicePolicyManagerServer) GetLockTaskPackages(ctx context.Context, req
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetLockTaskPackages(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetLockTaskPackages(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1317,7 +1317,7 @@ func (s *DevicePolicyManagerServer) GetLongSupportMessage(ctx context.Context, r
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetLongSupportMessage(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetLongSupportMessage(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1386,7 +1386,7 @@ func (s *DevicePolicyManagerServer) GetManagedProfileMaximumTimeOff(ctx context.
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetManagedProfileMaximumTimeOff(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetManagedProfileMaximumTimeOff(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1423,7 +1423,7 @@ func (s *DevicePolicyManagerServer) GetMaximumFailedPasswordsForWipe(ctx context
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetMaximumFailedPasswordsForWipe(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetMaximumFailedPasswordsForWipe(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1437,7 +1437,7 @@ func (s *DevicePolicyManagerServer) GetMaximumTimeToLock(ctx context.Context, re
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetMaximumTimeToLock(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetMaximumTimeToLock(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1451,7 +1451,7 @@ func (s *DevicePolicyManagerServer) GetMeteredDataDisabledPackages(ctx context.C
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetMeteredDataDisabledPackages(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetMeteredDataDisabledPackages(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1530,7 +1530,7 @@ func (s *DevicePolicyManagerServer) GetOrganizationColor(ctx context.Context, re
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetOrganizationColor(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetOrganizationColor(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1544,7 +1544,7 @@ func (s *DevicePolicyManagerServer) GetOrganizationName(ctx context.Context, req
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetOrganizationName(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetOrganizationName(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1567,7 +1567,7 @@ func (s *DevicePolicyManagerServer) GetOverrideApns(ctx context.Context, req *pb
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetOverrideApns(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetOverrideApns(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1590,7 +1590,7 @@ func (s *DevicePolicyManagerServer) GetParentProfileInstance(ctx context.Context
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetParentProfileInstance(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetParentProfileInstance(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1627,7 +1627,7 @@ func (s *DevicePolicyManagerServer) GetPasswordExpiration(ctx context.Context, r
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetPasswordExpiration(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetPasswordExpiration(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1641,7 +1641,7 @@ func (s *DevicePolicyManagerServer) GetPasswordExpirationTimeout(ctx context.Con
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetPasswordExpirationTimeout(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetPasswordExpirationTimeout(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1655,7 +1655,7 @@ func (s *DevicePolicyManagerServer) GetPasswordHistoryLength(ctx context.Context
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetPasswordHistoryLength(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetPasswordHistoryLength(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1683,7 +1683,7 @@ func (s *DevicePolicyManagerServer) GetPasswordMinimumLength(ctx context.Context
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetPasswordMinimumLength(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetPasswordMinimumLength(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1697,7 +1697,7 @@ func (s *DevicePolicyManagerServer) GetPasswordMinimumLetters(ctx context.Contex
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetPasswordMinimumLetters(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetPasswordMinimumLetters(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1711,7 +1711,7 @@ func (s *DevicePolicyManagerServer) GetPasswordMinimumLowerCase(ctx context.Cont
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetPasswordMinimumLowerCase(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetPasswordMinimumLowerCase(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1725,7 +1725,7 @@ func (s *DevicePolicyManagerServer) GetPasswordMinimumNonLetter(ctx context.Cont
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetPasswordMinimumNonLetter(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetPasswordMinimumNonLetter(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1739,7 +1739,7 @@ func (s *DevicePolicyManagerServer) GetPasswordMinimumNumeric(ctx context.Contex
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetPasswordMinimumNumeric(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetPasswordMinimumNumeric(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1753,7 +1753,7 @@ func (s *DevicePolicyManagerServer) GetPasswordMinimumSymbols(ctx context.Contex
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetPasswordMinimumSymbols(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetPasswordMinimumSymbols(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1767,7 +1767,7 @@ func (s *DevicePolicyManagerServer) GetPasswordMinimumUpperCase(ctx context.Cont
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetPasswordMinimumUpperCase(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetPasswordMinimumUpperCase(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1781,7 +1781,7 @@ func (s *DevicePolicyManagerServer) GetPasswordQuality(ctx context.Context, req 
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetPasswordQuality(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetPasswordQuality(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1795,7 +1795,7 @@ func (s *DevicePolicyManagerServer) GetPendingSystemUpdate(ctx context.Context, 
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetPendingSystemUpdate(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetPendingSystemUpdate(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1818,7 +1818,7 @@ func (s *DevicePolicyManagerServer) GetPermissionGrantState(ctx context.Context,
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetPermissionGrantState(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2())
+	result, err := mgr.GetPermissionGrantState(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1832,7 +1832,7 @@ func (s *DevicePolicyManagerServer) GetPermissionPolicy(ctx context.Context, req
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetPermissionPolicy(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetPermissionPolicy(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1846,7 +1846,7 @@ func (s *DevicePolicyManagerServer) GetPermittedAccessibilityServices(ctx contex
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetPermittedAccessibilityServices(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetPermittedAccessibilityServices(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1869,7 +1869,7 @@ func (s *DevicePolicyManagerServer) GetPermittedCrossProfileNotificationListener
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetPermittedCrossProfileNotificationListeners(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetPermittedCrossProfileNotificationListeners(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1892,7 +1892,7 @@ func (s *DevicePolicyManagerServer) GetPermittedInputMethods(ctx context.Context
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetPermittedInputMethods(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetPermittedInputMethods(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1915,7 +1915,7 @@ func (s *DevicePolicyManagerServer) GetPersonalAppsSuspendedReasons(ctx context.
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetPersonalAppsSuspendedReasons(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetPersonalAppsSuspendedReasons(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -1966,7 +1966,7 @@ func (s *DevicePolicyManagerServer) GetRequiredStrongAuthTimeout(ctx context.Con
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetRequiredStrongAuthTimeout(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetRequiredStrongAuthTimeout(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2003,7 +2003,7 @@ func (s *DevicePolicyManagerServer) GetScreenCaptureDisabled(ctx context.Context
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetScreenCaptureDisabled(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetScreenCaptureDisabled(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2017,7 +2017,7 @@ func (s *DevicePolicyManagerServer) GetSecondaryUsers(ctx context.Context, req *
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetSecondaryUsers(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetSecondaryUsers(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2040,7 +2040,7 @@ func (s *DevicePolicyManagerServer) GetShortSupportMessage(ctx context.Context, 
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetShortSupportMessage(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetShortSupportMessage(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2063,7 +2063,7 @@ func (s *DevicePolicyManagerServer) GetStartUserSessionMessage(ctx context.Conte
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetStartUserSessionMessage(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetStartUserSessionMessage(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2086,7 +2086,7 @@ func (s *DevicePolicyManagerServer) GetStorageEncryption(ctx context.Context, re
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetStorageEncryption(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetStorageEncryption(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2183,7 +2183,7 @@ func (s *DevicePolicyManagerServer) GetTrustAgentConfiguration(ctx context.Conte
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetTrustAgentConfiguration(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.GetTrustAgentConfiguration(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2206,7 +2206,7 @@ func (s *DevicePolicyManagerServer) GetUserControlDisabledPackages(ctx context.C
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetUserControlDisabledPackages(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetUserControlDisabledPackages(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2229,7 +2229,7 @@ func (s *DevicePolicyManagerServer) GetUserRestrictions(ctx context.Context, req
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetUserRestrictions(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetUserRestrictions(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2275,7 +2275,7 @@ func (s *DevicePolicyManagerServer) GetWifiMacAddress(ctx context.Context, req *
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GetWifiMacAddress(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.GetWifiMacAddress(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2312,7 +2312,7 @@ func (s *DevicePolicyManagerServer) GrantKeyPairToApp(ctx context.Context, req *
 	}
 	defer mgr.Close()
 
-	result, err := mgr.GrantKeyPairToApp(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2())
+	result, err := mgr.GrantKeyPairToApp(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2340,7 +2340,7 @@ func (s *DevicePolicyManagerServer) HasCaCertInstalled(ctx context.Context, req 
 	}
 	defer mgr.Close()
 
-	result, err := mgr.HasCaCertInstalled(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.HasCaCertInstalled(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2354,7 +2354,7 @@ func (s *DevicePolicyManagerServer) HasGrantedPolicy(ctx context.Context, req *p
 	}
 	defer mgr.Close()
 
-	result, err := mgr.HasGrantedPolicy(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.HasGrantedPolicy(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2382,7 +2382,7 @@ func (s *DevicePolicyManagerServer) HasLockdownAdminConfiguredNetworks(ctx conte
 	}
 	defer mgr.Close()
 
-	result, err := mgr.HasLockdownAdminConfiguredNetworks(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.HasLockdownAdminConfiguredNetworks(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2396,7 +2396,7 @@ func (s *DevicePolicyManagerServer) InstallCaCert(ctx context.Context, req *pb.I
 	}
 	defer mgr.Close()
 
-	result, err := mgr.InstallCaCert(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.InstallCaCert(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2410,7 +2410,7 @@ func (s *DevicePolicyManagerServer) InstallExistingPackage(ctx context.Context, 
 	}
 	defer mgr.Close()
 
-	result, err := mgr.InstallExistingPackage(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.InstallExistingPackage(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2424,7 +2424,7 @@ func (s *DevicePolicyManagerServer) InstallKeyPair4(ctx context.Context, req *pb
 	}
 	defer mgr.Close()
 
-	result, err := mgr.InstallKeyPair4(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()), req.GetArg3())
+	result, err := mgr.InstallKeyPair4(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2438,7 +2438,7 @@ func (s *DevicePolicyManagerServer) InstallKeyPair5_1(ctx context.Context, req *
 	}
 	defer mgr.Close()
 
-	result, err := mgr.InstallKeyPair5_1(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()), req.GetArg3(), req.GetArg4())
+	result, err := mgr.InstallKeyPair5_1(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), req.GetArg4())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2452,7 +2452,7 @@ func (s *DevicePolicyManagerServer) InstallKeyPair5_2(ctx context.Context, req *
 	}
 	defer mgr.Close()
 
-	result, err := mgr.InstallKeyPair5_2(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()), req.GetArg3(), req.GetArg4())
+	result, err := mgr.InstallKeyPair5_2(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3(), req.GetArg4())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2466,7 +2466,7 @@ func (s *DevicePolicyManagerServer) InstallSystemUpdate(ctx context.Context, req
 	}
 	defer mgr.Close()
 
-	if err := mgr.InstallSystemUpdate(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2()), s.Handles.Get(req.GetArg3())); err != nil {
+	if err := mgr.InstallSystemUpdate(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.InstallSystemUpdateResponse{}, nil
@@ -2507,7 +2507,7 @@ func (s *DevicePolicyManagerServer) IsAdminActive(ctx context.Context, req *pb.I
 	}
 	defer mgr.Close()
 
-	result, err := mgr.IsAdminActive(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.IsAdminActive(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2535,7 +2535,7 @@ func (s *DevicePolicyManagerServer) IsAlwaysOnVpnLockdownEnabled(ctx context.Con
 	}
 	defer mgr.Close()
 
-	result, err := mgr.IsAlwaysOnVpnLockdownEnabled(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.IsAlwaysOnVpnLockdownEnabled(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2549,7 +2549,7 @@ func (s *DevicePolicyManagerServer) IsApplicationHidden(ctx context.Context, req
 	}
 	defer mgr.Close()
 
-	result, err := mgr.IsApplicationHidden(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.IsApplicationHidden(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2563,7 +2563,7 @@ func (s *DevicePolicyManagerServer) IsBackupServiceEnabled(ctx context.Context, 
 	}
 	defer mgr.Close()
 
-	result, err := mgr.IsBackupServiceEnabled(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.IsBackupServiceEnabled(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2591,7 +2591,7 @@ func (s *DevicePolicyManagerServer) IsCommonCriteriaModeEnabled(ctx context.Cont
 	}
 	defer mgr.Close()
 
-	result, err := mgr.IsCommonCriteriaModeEnabled(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.IsCommonCriteriaModeEnabled(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2661,7 +2661,7 @@ func (s *DevicePolicyManagerServer) IsEphemeralUser(ctx context.Context, req *pb
 	}
 	defer mgr.Close()
 
-	result, err := mgr.IsEphemeralUser(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.IsEphemeralUser(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2717,7 +2717,7 @@ func (s *DevicePolicyManagerServer) IsManagedProfile(ctx context.Context, req *p
 	}
 	defer mgr.Close()
 
-	result, err := mgr.IsManagedProfile(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.IsManagedProfile(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2731,7 +2731,7 @@ func (s *DevicePolicyManagerServer) IsMasterVolumeMuted(ctx context.Context, req
 	}
 	defer mgr.Close()
 
-	result, err := mgr.IsMasterVolumeMuted(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.IsMasterVolumeMuted(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2745,7 +2745,7 @@ func (s *DevicePolicyManagerServer) IsNetworkLoggingEnabled(ctx context.Context,
 	}
 	defer mgr.Close()
 
-	result, err := mgr.IsNetworkLoggingEnabled(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.IsNetworkLoggingEnabled(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2773,7 +2773,7 @@ func (s *DevicePolicyManagerServer) IsOverrideApnEnabled(ctx context.Context, re
 	}
 	defer mgr.Close()
 
-	result, err := mgr.IsOverrideApnEnabled(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.IsOverrideApnEnabled(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2787,7 +2787,7 @@ func (s *DevicePolicyManagerServer) IsPackageSuspended(ctx context.Context, req 
 	}
 	defer mgr.Close()
 
-	result, err := mgr.IsPackageSuspended(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.IsPackageSuspended(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2843,7 +2843,7 @@ func (s *DevicePolicyManagerServer) IsResetPasswordTokenActive(ctx context.Conte
 	}
 	defer mgr.Close()
 
-	result, err := mgr.IsResetPasswordTokenActive(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.IsResetPasswordTokenActive(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2871,7 +2871,7 @@ func (s *DevicePolicyManagerServer) IsSecurityLoggingEnabled(ctx context.Context
 	}
 	defer mgr.Close()
 
-	result, err := mgr.IsSecurityLoggingEnabled(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.IsSecurityLoggingEnabled(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2899,7 +2899,7 @@ func (s *DevicePolicyManagerServer) IsUninstallBlocked(ctx context.Context, req 
 	}
 	defer mgr.Close()
 
-	result, err := mgr.IsUninstallBlocked(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.IsUninstallBlocked(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -2941,7 +2941,7 @@ func (s *DevicePolicyManagerServer) IsUsingUnifiedPassword(ctx context.Context, 
 	}
 	defer mgr.Close()
 
-	result, err := mgr.IsUsingUnifiedPassword(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.IsUsingUnifiedPassword(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3004,7 +3004,7 @@ func (s *DevicePolicyManagerServer) LogoutUser(ctx context.Context, req *pb.Logo
 	}
 	defer mgr.Close()
 
-	result, err := mgr.LogoutUser(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.LogoutUser(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3018,7 +3018,7 @@ func (s *DevicePolicyManagerServer) Reboot(ctx context.Context, req *pb.RebootRe
 	}
 	defer mgr.Close()
 
-	if err := mgr.Reboot(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.Reboot(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RebootResponse{}, nil
@@ -3031,7 +3031,7 @@ func (s *DevicePolicyManagerServer) RemoveActiveAdmin(ctx context.Context, req *
 	}
 	defer mgr.Close()
 
-	if err := mgr.RemoveActiveAdmin(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.RemoveActiveAdmin(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.RemoveActiveAdminResponse{}, nil
@@ -3044,7 +3044,7 @@ func (s *DevicePolicyManagerServer) RemoveCrossProfileWidgetProvider(ctx context
 	}
 	defer mgr.Close()
 
-	result, err := mgr.RemoveCrossProfileWidgetProvider(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.RemoveCrossProfileWidgetProvider(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3058,7 +3058,7 @@ func (s *DevicePolicyManagerServer) RemoveKeyPair(ctx context.Context, req *pb.R
 	}
 	defer mgr.Close()
 
-	result, err := mgr.RemoveKeyPair(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.RemoveKeyPair(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3072,7 +3072,7 @@ func (s *DevicePolicyManagerServer) RemoveOverrideApn(ctx context.Context, req *
 	}
 	defer mgr.Close()
 
-	result, err := mgr.RemoveOverrideApn(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.RemoveOverrideApn(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3086,7 +3086,7 @@ func (s *DevicePolicyManagerServer) RemoveUser(ctx context.Context, req *pb.Remo
 	}
 	defer mgr.Close()
 
-	result, err := mgr.RemoveUser(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.RemoveUser(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3100,7 +3100,7 @@ func (s *DevicePolicyManagerServer) RequestBugreport(ctx context.Context, req *p
 	}
 	defer mgr.Close()
 
-	result, err := mgr.RequestBugreport(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.RequestBugreport(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3128,7 +3128,7 @@ func (s *DevicePolicyManagerServer) ResetPasswordWithToken(ctx context.Context, 
 	}
 	defer mgr.Close()
 
-	result, err := mgr.ResetPasswordWithToken(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()), req.GetArg3())
+	result, err := mgr.ResetPasswordWithToken(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)), req.GetArg3())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3142,7 +3142,7 @@ func (s *DevicePolicyManagerServer) RetrieveNetworkLogs(ctx context.Context, req
 	}
 	defer mgr.Close()
 
-	result, err := mgr.RetrieveNetworkLogs(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.RetrieveNetworkLogs(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3165,7 +3165,7 @@ func (s *DevicePolicyManagerServer) RetrievePreRebootSecurityLogs(ctx context.Co
 	}
 	defer mgr.Close()
 
-	result, err := mgr.RetrievePreRebootSecurityLogs(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.RetrievePreRebootSecurityLogs(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3188,7 +3188,7 @@ func (s *DevicePolicyManagerServer) RetrieveSecurityLogs(ctx context.Context, re
 	}
 	defer mgr.Close()
 
-	result, err := mgr.RetrieveSecurityLogs(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.RetrieveSecurityLogs(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3211,7 +3211,7 @@ func (s *DevicePolicyManagerServer) RevokeKeyPairFromApp(ctx context.Context, re
 	}
 	defer mgr.Close()
 
-	result, err := mgr.RevokeKeyPairFromApp(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2())
+	result, err := mgr.RevokeKeyPairFromApp(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3239,7 +3239,7 @@ func (s *DevicePolicyManagerServer) SetAccountManagementDisabled(ctx context.Con
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetAccountManagementDisabled(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2()); err != nil {
+	if err := mgr.SetAccountManagementDisabled(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetAccountManagementDisabledResponse{}, nil
@@ -3252,7 +3252,7 @@ func (s *DevicePolicyManagerServer) SetAlwaysOnVpnPackage(ctx context.Context, r
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetAlwaysOnVpnPackage(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2()); err != nil {
+	if err := mgr.SetAlwaysOnVpnPackage(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetAlwaysOnVpnPackageResponse{}, nil
@@ -3278,7 +3278,7 @@ func (s *DevicePolicyManagerServer) SetApplicationHidden(ctx context.Context, re
 	}
 	defer mgr.Close()
 
-	result, err := mgr.SetApplicationHidden(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2())
+	result, err := mgr.SetApplicationHidden(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3292,7 +3292,7 @@ func (s *DevicePolicyManagerServer) SetApplicationRestrictions(ctx context.Conte
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetApplicationRestrictions(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.SetApplicationRestrictions(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetApplicationRestrictionsResponse{}, nil
@@ -3305,7 +3305,7 @@ func (s *DevicePolicyManagerServer) SetApplicationRestrictionsManagingPackage(ct
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetApplicationRestrictionsManagingPackage(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetApplicationRestrictionsManagingPackage(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetApplicationRestrictionsManagingPackageResponse{}, nil
@@ -3318,7 +3318,7 @@ func (s *DevicePolicyManagerServer) SetAutoTimeEnabled(ctx context.Context, req 
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetAutoTimeEnabled(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetAutoTimeEnabled(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetAutoTimeEnabledResponse{}, nil
@@ -3344,7 +3344,7 @@ func (s *DevicePolicyManagerServer) SetAutoTimeRequired(ctx context.Context, req
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetAutoTimeRequired(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetAutoTimeRequired(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetAutoTimeRequiredResponse{}, nil
@@ -3357,7 +3357,7 @@ func (s *DevicePolicyManagerServer) SetAutoTimeZoneEnabled(ctx context.Context, 
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetAutoTimeZoneEnabled(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetAutoTimeZoneEnabled(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetAutoTimeZoneEnabledResponse{}, nil
@@ -3383,7 +3383,7 @@ func (s *DevicePolicyManagerServer) SetBackupServiceEnabled(ctx context.Context,
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetBackupServiceEnabled(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetBackupServiceEnabled(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetBackupServiceEnabledResponse{}, nil
@@ -3396,7 +3396,7 @@ func (s *DevicePolicyManagerServer) SetBluetoothContactSharingDisabled(ctx conte
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetBluetoothContactSharingDisabled(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetBluetoothContactSharingDisabled(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetBluetoothContactSharingDisabledResponse{}, nil
@@ -3409,7 +3409,7 @@ func (s *DevicePolicyManagerServer) SetCameraDisabled(ctx context.Context, req *
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetCameraDisabled(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetCameraDisabled(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCameraDisabledResponse{}, nil
@@ -3422,7 +3422,7 @@ func (s *DevicePolicyManagerServer) SetCertInstallerPackage(ctx context.Context,
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetCertInstallerPackage(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetCertInstallerPackage(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCertInstallerPackageResponse{}, nil
@@ -3435,7 +3435,7 @@ func (s *DevicePolicyManagerServer) SetCommonCriteriaModeEnabled(ctx context.Con
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetCommonCriteriaModeEnabled(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetCommonCriteriaModeEnabled(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCommonCriteriaModeEnabledResponse{}, nil
@@ -3448,7 +3448,7 @@ func (s *DevicePolicyManagerServer) SetConfiguredNetworksLockdownState(ctx conte
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetConfiguredNetworksLockdownState(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetConfiguredNetworksLockdownState(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetConfiguredNetworksLockdownStateResponse{}, nil
@@ -3461,7 +3461,7 @@ func (s *DevicePolicyManagerServer) SetContentProtectionPolicy(ctx context.Conte
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetContentProtectionPolicy(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetContentProtectionPolicy(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetContentProtectionPolicyResponse{}, nil
@@ -3474,7 +3474,7 @@ func (s *DevicePolicyManagerServer) SetCredentialManagerPolicy(ctx context.Conte
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetCredentialManagerPolicy(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetCredentialManagerPolicy(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCredentialManagerPolicyResponse{}, nil
@@ -3487,7 +3487,7 @@ func (s *DevicePolicyManagerServer) SetCrossProfileCallerIdDisabled(ctx context.
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetCrossProfileCallerIdDisabled(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetCrossProfileCallerIdDisabled(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCrossProfileCallerIdDisabledResponse{}, nil
@@ -3500,7 +3500,7 @@ func (s *DevicePolicyManagerServer) SetCrossProfileContactsSearchDisabled(ctx co
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetCrossProfileContactsSearchDisabled(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetCrossProfileContactsSearchDisabled(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetCrossProfileContactsSearchDisabledResponse{}, nil
@@ -3526,7 +3526,7 @@ func (s *DevicePolicyManagerServer) SetDefaultSmsApplication(ctx context.Context
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetDefaultSmsApplication(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetDefaultSmsApplication(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetDefaultSmsApplicationResponse{}, nil
@@ -3539,7 +3539,7 @@ func (s *DevicePolicyManagerServer) SetDeviceOwnerLockScreenInfo(ctx context.Con
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetDeviceOwnerLockScreenInfo(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetDeviceOwnerLockScreenInfo(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetDeviceOwnerLockScreenInfoResponse{}, nil
@@ -3552,7 +3552,7 @@ func (s *DevicePolicyManagerServer) SetEndUserSessionMessage(ctx context.Context
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetEndUserSessionMessage(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetEndUserSessionMessage(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetEndUserSessionMessageResponse{}, nil
@@ -3565,7 +3565,7 @@ func (s *DevicePolicyManagerServer) SetFactoryResetProtectionPolicy(ctx context.
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetFactoryResetProtectionPolicy(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.SetFactoryResetProtectionPolicy(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetFactoryResetProtectionPolicyResponse{}, nil
@@ -3578,7 +3578,7 @@ func (s *DevicePolicyManagerServer) SetGlobalPrivateDnsModeOpportunistic(ctx con
 	}
 	defer mgr.Close()
 
-	result, err := mgr.SetGlobalPrivateDnsModeOpportunistic(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.SetGlobalPrivateDnsModeOpportunistic(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3592,7 +3592,7 @@ func (s *DevicePolicyManagerServer) SetGlobalPrivateDnsModeSpecifiedHost(ctx con
 	}
 	defer mgr.Close()
 
-	result, err := mgr.SetGlobalPrivateDnsModeSpecifiedHost(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.SetGlobalPrivateDnsModeSpecifiedHost(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3606,7 +3606,7 @@ func (s *DevicePolicyManagerServer) SetGlobalSetting(ctx context.Context, req *p
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetGlobalSetting(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2()); err != nil {
+	if err := mgr.SetGlobalSetting(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetGlobalSettingResponse{}, nil
@@ -3619,7 +3619,7 @@ func (s *DevicePolicyManagerServer) SetKeyguardDisabled(ctx context.Context, req
 	}
 	defer mgr.Close()
 
-	result, err := mgr.SetKeyguardDisabled(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.SetKeyguardDisabled(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3633,7 +3633,7 @@ func (s *DevicePolicyManagerServer) SetKeyguardDisabledFeatures(ctx context.Cont
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetKeyguardDisabledFeatures(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetKeyguardDisabledFeatures(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetKeyguardDisabledFeaturesResponse{}, nil
@@ -3646,7 +3646,7 @@ func (s *DevicePolicyManagerServer) SetLocationEnabled(ctx context.Context, req 
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetLocationEnabled(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetLocationEnabled(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetLocationEnabledResponse{}, nil
@@ -3659,7 +3659,7 @@ func (s *DevicePolicyManagerServer) SetLockTaskFeatures(ctx context.Context, req
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetLockTaskFeatures(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetLockTaskFeatures(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetLockTaskFeaturesResponse{}, nil
@@ -3672,7 +3672,7 @@ func (s *DevicePolicyManagerServer) SetLockTaskPackages(ctx context.Context, req
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetLockTaskPackages(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.SetLockTaskPackages(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetLockTaskPackagesResponse{}, nil
@@ -3685,7 +3685,7 @@ func (s *DevicePolicyManagerServer) SetLogoutEnabled(ctx context.Context, req *p
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetLogoutEnabled(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetLogoutEnabled(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetLogoutEnabledResponse{}, nil
@@ -3698,7 +3698,7 @@ func (s *DevicePolicyManagerServer) SetLongSupportMessage(ctx context.Context, r
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetLongSupportMessage(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetLongSupportMessage(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetLongSupportMessageResponse{}, nil
@@ -3711,7 +3711,7 @@ func (s *DevicePolicyManagerServer) SetManagedProfileCallerIdAccessPolicy(ctx co
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetManagedProfileCallerIdAccessPolicy(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetManagedProfileCallerIdAccessPolicy(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetManagedProfileCallerIdAccessPolicyResponse{}, nil
@@ -3724,7 +3724,7 @@ func (s *DevicePolicyManagerServer) SetManagedProfileContactsAccessPolicy(ctx co
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetManagedProfileContactsAccessPolicy(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetManagedProfileContactsAccessPolicy(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetManagedProfileContactsAccessPolicyResponse{}, nil
@@ -3737,7 +3737,7 @@ func (s *DevicePolicyManagerServer) SetManagedProfileMaximumTimeOff(ctx context.
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetManagedProfileMaximumTimeOff(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetManagedProfileMaximumTimeOff(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetManagedProfileMaximumTimeOffResponse{}, nil
@@ -3750,7 +3750,7 @@ func (s *DevicePolicyManagerServer) SetManagedSubscriptionsPolicy(ctx context.Co
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetManagedSubscriptionsPolicy(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetManagedSubscriptionsPolicy(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetManagedSubscriptionsPolicyResponse{}, nil
@@ -3763,7 +3763,7 @@ func (s *DevicePolicyManagerServer) SetMasterVolumeMuted(ctx context.Context, re
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetMasterVolumeMuted(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetMasterVolumeMuted(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetMasterVolumeMutedResponse{}, nil
@@ -3776,7 +3776,7 @@ func (s *DevicePolicyManagerServer) SetMaximumFailedPasswordsForWipe(ctx context
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetMaximumFailedPasswordsForWipe(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetMaximumFailedPasswordsForWipe(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetMaximumFailedPasswordsForWipeResponse{}, nil
@@ -3789,7 +3789,7 @@ func (s *DevicePolicyManagerServer) SetMaximumTimeToLock(ctx context.Context, re
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetMaximumTimeToLock(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetMaximumTimeToLock(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetMaximumTimeToLockResponse{}, nil
@@ -3854,7 +3854,7 @@ func (s *DevicePolicyManagerServer) SetNetworkLoggingEnabled(ctx context.Context
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetNetworkLoggingEnabled(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetNetworkLoggingEnabled(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetNetworkLoggingEnabledResponse{}, nil
@@ -3867,7 +3867,7 @@ func (s *DevicePolicyManagerServer) SetOrganizationColor(ctx context.Context, re
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetOrganizationColor(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetOrganizationColor(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetOrganizationColorResponse{}, nil
@@ -3893,7 +3893,7 @@ func (s *DevicePolicyManagerServer) SetOrganizationName(ctx context.Context, req
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetOrganizationName(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetOrganizationName(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetOrganizationNameResponse{}, nil
@@ -3906,7 +3906,7 @@ func (s *DevicePolicyManagerServer) SetOverrideApnsEnabled(ctx context.Context, 
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetOverrideApnsEnabled(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetOverrideApnsEnabled(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetOverrideApnsEnabledResponse{}, nil
@@ -3919,7 +3919,7 @@ func (s *DevicePolicyManagerServer) SetPackagesSuspended(ctx context.Context, re
 	}
 	defer mgr.Close()
 
-	result, err := mgr.SetPackagesSuspended(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), req.GetArg2())
+	result, err := mgr.SetPackagesSuspended(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -3942,7 +3942,7 @@ func (s *DevicePolicyManagerServer) SetPasswordExpirationTimeout(ctx context.Con
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetPasswordExpirationTimeout(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetPasswordExpirationTimeout(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPasswordExpirationTimeoutResponse{}, nil
@@ -3955,7 +3955,7 @@ func (s *DevicePolicyManagerServer) SetPasswordHistoryLength(ctx context.Context
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetPasswordHistoryLength(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetPasswordHistoryLength(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPasswordHistoryLengthResponse{}, nil
@@ -3968,7 +3968,7 @@ func (s *DevicePolicyManagerServer) SetPasswordMinimumLength(ctx context.Context
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetPasswordMinimumLength(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetPasswordMinimumLength(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPasswordMinimumLengthResponse{}, nil
@@ -3981,7 +3981,7 @@ func (s *DevicePolicyManagerServer) SetPasswordMinimumLetters(ctx context.Contex
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetPasswordMinimumLetters(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetPasswordMinimumLetters(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPasswordMinimumLettersResponse{}, nil
@@ -3994,7 +3994,7 @@ func (s *DevicePolicyManagerServer) SetPasswordMinimumLowerCase(ctx context.Cont
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetPasswordMinimumLowerCase(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetPasswordMinimumLowerCase(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPasswordMinimumLowerCaseResponse{}, nil
@@ -4007,7 +4007,7 @@ func (s *DevicePolicyManagerServer) SetPasswordMinimumNonLetter(ctx context.Cont
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetPasswordMinimumNonLetter(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetPasswordMinimumNonLetter(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPasswordMinimumNonLetterResponse{}, nil
@@ -4020,7 +4020,7 @@ func (s *DevicePolicyManagerServer) SetPasswordMinimumNumeric(ctx context.Contex
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetPasswordMinimumNumeric(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetPasswordMinimumNumeric(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPasswordMinimumNumericResponse{}, nil
@@ -4033,7 +4033,7 @@ func (s *DevicePolicyManagerServer) SetPasswordMinimumSymbols(ctx context.Contex
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetPasswordMinimumSymbols(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetPasswordMinimumSymbols(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPasswordMinimumSymbolsResponse{}, nil
@@ -4046,7 +4046,7 @@ func (s *DevicePolicyManagerServer) SetPasswordMinimumUpperCase(ctx context.Cont
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetPasswordMinimumUpperCase(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetPasswordMinimumUpperCase(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPasswordMinimumUpperCaseResponse{}, nil
@@ -4059,7 +4059,7 @@ func (s *DevicePolicyManagerServer) SetPasswordQuality(ctx context.Context, req 
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetPasswordQuality(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetPasswordQuality(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPasswordQualityResponse{}, nil
@@ -4072,7 +4072,7 @@ func (s *DevicePolicyManagerServer) SetPermissionGrantState(ctx context.Context,
 	}
 	defer mgr.Close()
 
-	result, err := mgr.SetPermissionGrantState(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2(), req.GetArg3())
+	result, err := mgr.SetPermissionGrantState(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2(), req.GetArg3())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -4086,7 +4086,7 @@ func (s *DevicePolicyManagerServer) SetPermissionPolicy(ctx context.Context, req
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetPermissionPolicy(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetPermissionPolicy(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPermissionPolicyResponse{}, nil
@@ -4099,7 +4099,7 @@ func (s *DevicePolicyManagerServer) SetPersonalAppsSuspended(ctx context.Context
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetPersonalAppsSuspended(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetPersonalAppsSuspended(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetPersonalAppsSuspendedResponse{}, nil
@@ -4125,7 +4125,7 @@ func (s *DevicePolicyManagerServer) SetProfileEnabled(ctx context.Context, req *
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetProfileEnabled(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetProfileEnabled(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetProfileEnabledResponse{}, nil
@@ -4138,7 +4138,7 @@ func (s *DevicePolicyManagerServer) SetProfileName(ctx context.Context, req *pb.
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetProfileName(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetProfileName(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetProfileNameResponse{}, nil
@@ -4151,7 +4151,7 @@ func (s *DevicePolicyManagerServer) SetRecommendedGlobalProxy(ctx context.Contex
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetRecommendedGlobalProxy(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.SetRecommendedGlobalProxy(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetRecommendedGlobalProxyResponse{}, nil
@@ -4177,7 +4177,7 @@ func (s *DevicePolicyManagerServer) SetRequiredStrongAuthTimeout(ctx context.Con
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetRequiredStrongAuthTimeout(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetRequiredStrongAuthTimeout(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetRequiredStrongAuthTimeoutResponse{}, nil
@@ -4190,7 +4190,7 @@ func (s *DevicePolicyManagerServer) SetResetPasswordToken(ctx context.Context, r
 	}
 	defer mgr.Close()
 
-	result, err := mgr.SetResetPasswordToken(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.SetResetPasswordToken(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -4204,7 +4204,7 @@ func (s *DevicePolicyManagerServer) SetRestrictionsProvider(ctx context.Context,
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetRestrictionsProvider(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.SetRestrictionsProvider(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetRestrictionsProviderResponse{}, nil
@@ -4217,7 +4217,7 @@ func (s *DevicePolicyManagerServer) SetScreenCaptureDisabled(ctx context.Context
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetScreenCaptureDisabled(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetScreenCaptureDisabled(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetScreenCaptureDisabledResponse{}, nil
@@ -4230,7 +4230,7 @@ func (s *DevicePolicyManagerServer) SetSecureSetting(ctx context.Context, req *p
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetSecureSetting(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2()); err != nil {
+	if err := mgr.SetSecureSetting(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetSecureSettingResponse{}, nil
@@ -4243,7 +4243,7 @@ func (s *DevicePolicyManagerServer) SetSecurityLoggingEnabled(ctx context.Contex
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetSecurityLoggingEnabled(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetSecurityLoggingEnabled(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetSecurityLoggingEnabledResponse{}, nil
@@ -4256,7 +4256,7 @@ func (s *DevicePolicyManagerServer) SetShortSupportMessage(ctx context.Context, 
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetShortSupportMessage(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetShortSupportMessage(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetShortSupportMessageResponse{}, nil
@@ -4269,7 +4269,7 @@ func (s *DevicePolicyManagerServer) SetStartUserSessionMessage(ctx context.Conte
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetStartUserSessionMessage(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.SetStartUserSessionMessage(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetStartUserSessionMessageResponse{}, nil
@@ -4282,7 +4282,7 @@ func (s *DevicePolicyManagerServer) SetStatusBarDisabled(ctx context.Context, re
 	}
 	defer mgr.Close()
 
-	result, err := mgr.SetStatusBarDisabled(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.SetStatusBarDisabled(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -4296,7 +4296,7 @@ func (s *DevicePolicyManagerServer) SetStorageEncryption(ctx context.Context, re
 	}
 	defer mgr.Close()
 
-	result, err := mgr.SetStorageEncryption(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.SetStorageEncryption(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -4310,7 +4310,7 @@ func (s *DevicePolicyManagerServer) SetSystemSetting(ctx context.Context, req *p
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetSystemSetting(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2()); err != nil {
+	if err := mgr.SetSystemSetting(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetSystemSettingResponse{}, nil
@@ -4323,7 +4323,7 @@ func (s *DevicePolicyManagerServer) SetSystemUpdatePolicy(ctx context.Context, r
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetSystemUpdatePolicy(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.SetSystemUpdatePolicy(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetSystemUpdatePolicyResponse{}, nil
@@ -4336,7 +4336,7 @@ func (s *DevicePolicyManagerServer) SetTime(ctx context.Context, req *pb.SetTime
 	}
 	defer mgr.Close()
 
-	result, err := mgr.SetTime(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.SetTime(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -4350,7 +4350,7 @@ func (s *DevicePolicyManagerServer) SetTimeZone(ctx context.Context, req *pb.Set
 	}
 	defer mgr.Close()
 
-	result, err := mgr.SetTimeZone(s.Handles.Get(req.GetArg0()), req.GetArg1())
+	result, err := mgr.SetTimeZone(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -4364,7 +4364,7 @@ func (s *DevicePolicyManagerServer) SetTrustAgentConfiguration(ctx context.Conte
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetTrustAgentConfiguration(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.SetTrustAgentConfiguration(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetTrustAgentConfigurationResponse{}, nil
@@ -4377,7 +4377,7 @@ func (s *DevicePolicyManagerServer) SetUninstallBlocked(ctx context.Context, req
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetUninstallBlocked(s.Handles.Get(req.GetArg0()), req.GetArg1(), req.GetArg2()); err != nil {
+	if err := mgr.SetUninstallBlocked(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetUninstallBlockedResponse{}, nil
@@ -4403,7 +4403,7 @@ func (s *DevicePolicyManagerServer) SetUserIcon(ctx context.Context, req *pb.Set
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetUserIcon(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.SetUserIcon(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetUserIconResponse{}, nil
@@ -4416,7 +4416,7 @@ func (s *DevicePolicyManagerServer) SetWifiSsidPolicy(ctx context.Context, req *
 	}
 	defer mgr.Close()
 
-	if err := mgr.SetWifiSsidPolicy(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.SetWifiSsidPolicy(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.SetWifiSsidPolicyResponse{}, nil
@@ -4429,7 +4429,7 @@ func (s *DevicePolicyManagerServer) StartUserInBackground(ctx context.Context, r
 	}
 	defer mgr.Close()
 
-	result, err := mgr.StartUserInBackground(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.StartUserInBackground(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -4443,7 +4443,7 @@ func (s *DevicePolicyManagerServer) StopUser(ctx context.Context, req *pb.StopUs
 	}
 	defer mgr.Close()
 
-	result, err := mgr.StopUser(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.StopUser(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -4457,7 +4457,7 @@ func (s *DevicePolicyManagerServer) SwitchUser(ctx context.Context, req *pb.Swit
 	}
 	defer mgr.Close()
 
-	result, err := mgr.SwitchUser(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()))
+	result, err := mgr.SwitchUser(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -4471,7 +4471,7 @@ func (s *DevicePolicyManagerServer) TransferOwnership(ctx context.Context, req *
 	}
 	defer mgr.Close()
 
-	if err := mgr.TransferOwnership(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.TransferOwnership(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.TransferOwnershipResponse{}, nil
@@ -4484,7 +4484,7 @@ func (s *DevicePolicyManagerServer) UninstallAllUserCaCerts(ctx context.Context,
 	}
 	defer mgr.Close()
 
-	if err := mgr.UninstallAllUserCaCerts(s.Handles.Get(req.GetArg0())); err != nil {
+	if err := mgr.UninstallAllUserCaCerts(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UninstallAllUserCaCertsResponse{}, nil
@@ -4497,7 +4497,7 @@ func (s *DevicePolicyManagerServer) UninstallCaCert(ctx context.Context, req *pb
 	}
 	defer mgr.Close()
 
-	if err := mgr.UninstallCaCert(s.Handles.Get(req.GetArg0()), s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.UninstallCaCert(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.UninstallCaCertResponse{}, nil
@@ -4510,7 +4510,7 @@ func (s *DevicePolicyManagerServer) UpdateOverrideApn(ctx context.Context, req *
 	}
 	defer mgr.Close()
 
-	result, err := mgr.UpdateOverrideApn(s.Handles.Get(req.GetArg0()), req.GetArg1(), s.Handles.Get(req.GetArg2()))
+	result, err := mgr.UpdateOverrideApn(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1(), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -4593,7 +4593,7 @@ func (s *ManagedSubscriptionsPolicyServer) NewManagedSubscriptionsPolicy(ctx con
 }
 
 func (s *ManagedSubscriptionsPolicyServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4607,13 +4607,13 @@ func (s *ManagedSubscriptionsPolicyServer) DescribeContents(ctx context.Context,
 }
 
 func (s *ManagedSubscriptionsPolicyServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ManagedSubscriptionsPolicy{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -4621,7 +4621,7 @@ func (s *ManagedSubscriptionsPolicyServer) Equals(ctx context.Context, req *pb.E
 }
 
 func (s *ManagedSubscriptionsPolicyServer) GetPolicyType(ctx context.Context, req *pb.GetPolicyTypeRequest) (*pb.GetPolicyTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4635,7 +4635,7 @@ func (s *ManagedSubscriptionsPolicyServer) GetPolicyType(ctx context.Context, re
 }
 
 func (s *ManagedSubscriptionsPolicyServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4649,7 +4649,7 @@ func (s *ManagedSubscriptionsPolicyServer) HashCode(ctx context.Context, req *pb
 }
 
 func (s *ManagedSubscriptionsPolicyServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4663,13 +4663,13 @@ func (s *ManagedSubscriptionsPolicyServer) ToString(ctx context.Context, req *pb
 }
 
 func (s *ManagedSubscriptionsPolicyServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.ManagedSubscriptionsPolicy{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -4698,7 +4698,7 @@ func (s *PolicyUpdateResultServer) NewPolicyUpdateResult(ctx context.Context, re
 }
 
 func (s *PolicyUpdateResultServer) GetResultCode(ctx context.Context, req *pb.GetResultCodeRequest) (*pb.GetResultCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4734,7 +4734,7 @@ func (s *DeviceAdminReceiverServer) NewDeviceAdminReceiver(ctx context.Context, 
 }
 
 func (s *DeviceAdminReceiverServer) GetManager(ctx context.Context, req *pb.GetManagerRequest) (*pb.GetManagerResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4757,7 +4757,7 @@ func (s *DeviceAdminReceiverServer) GetManager(ctx context.Context, req *pb.GetM
 }
 
 func (s *DeviceAdminReceiverServer) GetWho(ctx context.Context, req *pb.GetWhoRequest) (*pb.GetWhoResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4780,52 +4780,52 @@ func (s *DeviceAdminReceiverServer) GetWho(ctx context.Context, req *pb.GetWhoRe
 }
 
 func (s *DeviceAdminReceiverServer) OnBugreportFailed(ctx context.Context, req *pb.OnBugreportFailedRequest) (*pb.OnBugreportFailedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnBugreportFailed(s.Ctx.Obj, s.Handles.Get(req.GetArg1()), req.GetArg2()); err != nil {
+	if err := mgr.OnBugreportFailed(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnBugreportFailedResponse{}, nil
 }
 
 func (s *DeviceAdminReceiverServer) OnBugreportShared(ctx context.Context, req *pb.OnBugreportSharedRequest) (*pb.OnBugreportSharedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnBugreportShared(s.Ctx.Obj, s.Handles.Get(req.GetArg1()), req.GetArg2()); err != nil {
+	if err := mgr.OnBugreportShared(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnBugreportSharedResponse{}, nil
 }
 
 func (s *DeviceAdminReceiverServer) OnBugreportSharingDeclined(ctx context.Context, req *pb.OnBugreportSharingDeclinedRequest) (*pb.OnBugreportSharingDeclinedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnBugreportSharingDeclined(s.Ctx.Obj, s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.OnBugreportSharingDeclined(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnBugreportSharingDeclinedResponse{}, nil
 }
 
 func (s *DeviceAdminReceiverServer) OnChoosePrivateKeyAlias(ctx context.Context, req *pb.OnChoosePrivateKeyAliasRequest) (*pb.OnChoosePrivateKeyAliasResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnChoosePrivateKeyAlias(s.Ctx.Obj, s.Handles.Get(req.GetArg1()), req.GetArg2(), s.Handles.Get(req.GetArg3()), req.GetArg4())
+	result, err := mgr.OnChoosePrivateKeyAlias(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -4833,26 +4833,26 @@ func (s *DeviceAdminReceiverServer) OnChoosePrivateKeyAlias(ctx context.Context,
 }
 
 func (s *DeviceAdminReceiverServer) OnComplianceAcknowledgementRequired(ctx context.Context, req *pb.OnComplianceAcknowledgementRequiredRequest) (*pb.OnComplianceAcknowledgementRequiredResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnComplianceAcknowledgementRequired(s.Ctx.Obj, s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.OnComplianceAcknowledgementRequired(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnComplianceAcknowledgementRequiredResponse{}, nil
 }
 
 func (s *DeviceAdminReceiverServer) OnDisableRequested(ctx context.Context, req *pb.OnDisableRequestedRequest) (*pb.OnDisableRequestedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnDisableRequested(s.Ctx.Obj, s.Handles.Get(req.GetArg1()))
+	result, err := mgr.OnDisableRequested(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -4869,72 +4869,72 @@ func (s *DeviceAdminReceiverServer) OnDisableRequested(ctx context.Context, req 
 }
 
 func (s *DeviceAdminReceiverServer) OnDisabled(ctx context.Context, req *pb.OnDisabledRequest) (*pb.OnDisabledResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnDisabled(s.Ctx.Obj, s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.OnDisabled(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnDisabledResponse{}, nil
 }
 
 func (s *DeviceAdminReceiverServer) OnEnabled(ctx context.Context, req *pb.OnEnabledRequest) (*pb.OnEnabledResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnEnabled(s.Ctx.Obj, s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.OnEnabled(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnEnabledResponse{}, nil
 }
 
 func (s *DeviceAdminReceiverServer) OnLockTaskModeEntering(ctx context.Context, req *pb.OnLockTaskModeEnteringRequest) (*pb.OnLockTaskModeEnteringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnLockTaskModeEntering(s.Ctx.Obj, s.Handles.Get(req.GetArg1()), req.GetArg2()); err != nil {
+	if err := mgr.OnLockTaskModeEntering(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnLockTaskModeEnteringResponse{}, nil
 }
 
 func (s *DeviceAdminReceiverServer) OnLockTaskModeExiting(ctx context.Context, req *pb.OnLockTaskModeExitingRequest) (*pb.OnLockTaskModeExitingResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnLockTaskModeExiting(s.Ctx.Obj, s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.OnLockTaskModeExiting(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnLockTaskModeExitingResponse{}, nil
 }
 
 func (s *DeviceAdminReceiverServer) OnNetworkLogsAvailable(ctx context.Context, req *pb.OnNetworkLogsAvailableRequest) (*pb.OnNetworkLogsAvailableResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnNetworkLogsAvailable(s.Ctx.Obj, s.Handles.Get(req.GetArg1()), req.GetArg2(), req.GetArg3()); err != nil {
+	if err := mgr.OnNetworkLogsAvailable(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnNetworkLogsAvailableResponse{}, nil
 }
 
 func (s *DeviceAdminReceiverServer) OnOperationSafetyStateChanged(ctx context.Context, req *pb.OnOperationSafetyStateChangedRequest) (*pb.OnOperationSafetyStateChangedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -4947,260 +4947,260 @@ func (s *DeviceAdminReceiverServer) OnOperationSafetyStateChanged(ctx context.Co
 }
 
 func (s *DeviceAdminReceiverServer) OnPasswordChanged2(ctx context.Context, req *pb.OnPasswordChanged2Request) (*pb.OnPasswordChanged2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnPasswordChanged2(s.Ctx.Obj, s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.OnPasswordChanged2(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnPasswordChanged2Response{}, nil
 }
 
 func (s *DeviceAdminReceiverServer) OnPasswordChanged3_1(ctx context.Context, req *pb.OnPasswordChanged3_1Request) (*pb.OnPasswordChanged3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnPasswordChanged3_1(s.Ctx.Obj, s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.OnPasswordChanged3_1(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnPasswordChanged3_1Response{}, nil
 }
 
 func (s *DeviceAdminReceiverServer) OnPasswordExpiring2(ctx context.Context, req *pb.OnPasswordExpiring2Request) (*pb.OnPasswordExpiring2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnPasswordExpiring2(s.Ctx.Obj, s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.OnPasswordExpiring2(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnPasswordExpiring2Response{}, nil
 }
 
 func (s *DeviceAdminReceiverServer) OnPasswordExpiring3_1(ctx context.Context, req *pb.OnPasswordExpiring3_1Request) (*pb.OnPasswordExpiring3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnPasswordExpiring3_1(s.Ctx.Obj, s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.OnPasswordExpiring3_1(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnPasswordExpiring3_1Response{}, nil
 }
 
 func (s *DeviceAdminReceiverServer) OnPasswordFailed2(ctx context.Context, req *pb.OnPasswordFailed2Request) (*pb.OnPasswordFailed2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnPasswordFailed2(s.Ctx.Obj, s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.OnPasswordFailed2(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnPasswordFailed2Response{}, nil
 }
 
 func (s *DeviceAdminReceiverServer) OnPasswordFailed3_1(ctx context.Context, req *pb.OnPasswordFailed3_1Request) (*pb.OnPasswordFailed3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnPasswordFailed3_1(s.Ctx.Obj, s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.OnPasswordFailed3_1(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnPasswordFailed3_1Response{}, nil
 }
 
 func (s *DeviceAdminReceiverServer) OnPasswordSucceeded2(ctx context.Context, req *pb.OnPasswordSucceeded2Request) (*pb.OnPasswordSucceeded2Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnPasswordSucceeded2(s.Ctx.Obj, s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.OnPasswordSucceeded2(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnPasswordSucceeded2Response{}, nil
 }
 
 func (s *DeviceAdminReceiverServer) OnPasswordSucceeded3_1(ctx context.Context, req *pb.OnPasswordSucceeded3_1Request) (*pb.OnPasswordSucceeded3_1Response, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnPasswordSucceeded3_1(s.Ctx.Obj, s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.OnPasswordSucceeded3_1(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnPasswordSucceeded3_1Response{}, nil
 }
 
 func (s *DeviceAdminReceiverServer) OnProfileProvisioningComplete(ctx context.Context, req *pb.OnProfileProvisioningCompleteRequest) (*pb.OnProfileProvisioningCompleteResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnProfileProvisioningComplete(s.Ctx.Obj, s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.OnProfileProvisioningComplete(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnProfileProvisioningCompleteResponse{}, nil
 }
 
 func (s *DeviceAdminReceiverServer) OnReadyForUserInitialization(ctx context.Context, req *pb.OnReadyForUserInitializationRequest) (*pb.OnReadyForUserInitializationResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnReadyForUserInitialization(s.Ctx.Obj, s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.OnReadyForUserInitialization(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnReadyForUserInitializationResponse{}, nil
 }
 
 func (s *DeviceAdminReceiverServer) OnReceive(ctx context.Context, req *pb.DeviceAdminReceiverOnReceiveRequest) (*pb.OnReceiveResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnReceive(s.Ctx.Obj, s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.OnReceive(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnReceiveResponse{}, nil
 }
 
 func (s *DeviceAdminReceiverServer) OnSecurityLogsAvailable(ctx context.Context, req *pb.OnSecurityLogsAvailableRequest) (*pb.OnSecurityLogsAvailableResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnSecurityLogsAvailable(s.Ctx.Obj, s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.OnSecurityLogsAvailable(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnSecurityLogsAvailableResponse{}, nil
 }
 
 func (s *DeviceAdminReceiverServer) OnSystemUpdatePending(ctx context.Context, req *pb.OnSystemUpdatePendingRequest) (*pb.OnSystemUpdatePendingResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnSystemUpdatePending(s.Ctx.Obj, s.Handles.Get(req.GetArg1()), req.GetArg2()); err != nil {
+	if err := mgr.OnSystemUpdatePending(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnSystemUpdatePendingResponse{}, nil
 }
 
 func (s *DeviceAdminReceiverServer) OnTransferAffiliatedProfileOwnershipComplete(ctx context.Context, req *pb.OnTransferAffiliatedProfileOwnershipCompleteRequest) (*pb.OnTransferAffiliatedProfileOwnershipCompleteResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnTransferAffiliatedProfileOwnershipComplete(s.Ctx.Obj, s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.OnTransferAffiliatedProfileOwnershipComplete(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnTransferAffiliatedProfileOwnershipCompleteResponse{}, nil
 }
 
 func (s *DeviceAdminReceiverServer) OnTransferOwnershipComplete(ctx context.Context, req *pb.OnTransferOwnershipCompleteRequest) (*pb.OnTransferOwnershipCompleteResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnTransferOwnershipComplete(s.Ctx.Obj, s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.OnTransferOwnershipComplete(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnTransferOwnershipCompleteResponse{}, nil
 }
 
 func (s *DeviceAdminReceiverServer) OnUserAdded(ctx context.Context, req *pb.OnUserAddedRequest) (*pb.OnUserAddedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnUserAdded(s.Ctx.Obj, s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.OnUserAdded(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnUserAddedResponse{}, nil
 }
 
 func (s *DeviceAdminReceiverServer) OnUserRemoved(ctx context.Context, req *pb.OnUserRemovedRequest) (*pb.OnUserRemovedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnUserRemoved(s.Ctx.Obj, s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.OnUserRemoved(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnUserRemovedResponse{}, nil
 }
 
 func (s *DeviceAdminReceiverServer) OnUserStarted(ctx context.Context, req *pb.OnUserStartedRequest) (*pb.OnUserStartedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnUserStarted(s.Ctx.Obj, s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.OnUserStarted(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnUserStartedResponse{}, nil
 }
 
 func (s *DeviceAdminReceiverServer) OnUserStopped(ctx context.Context, req *pb.OnUserStoppedRequest) (*pb.OnUserStoppedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnUserStopped(s.Ctx.Obj, s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.OnUserStopped(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnUserStoppedResponse{}, nil
 }
 
 func (s *DeviceAdminReceiverServer) OnUserSwitched(ctx context.Context, req *pb.OnUserSwitchedRequest) (*pb.OnUserSwitchedResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DeviceAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnUserSwitched(s.Ctx.Obj, s.Handles.Get(req.GetArg1()), s.Handles.Get(req.GetArg2())); err != nil {
+	if err := mgr.OnUserSwitched(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), s.Handles.Get(req.GetArg2(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnUserSwitchedResponse{}, nil
@@ -5229,13 +5229,13 @@ func (s *DelegatedAdminReceiverServer) NewDelegatedAdminReceiver(ctx context.Con
 }
 
 func (s *DelegatedAdminReceiverServer) OnChoosePrivateKeyAlias(ctx context.Context, req *pb.OnChoosePrivateKeyAliasRequest) (*pb.OnChoosePrivateKeyAliasResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DelegatedAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.OnChoosePrivateKeyAlias(s.Ctx.Obj, s.Handles.Get(req.GetArg1()), req.GetArg2(), s.Handles.Get(req.GetArg3()), req.GetArg4())
+	result, err := mgr.OnChoosePrivateKeyAlias(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), s.Handles.Get(req.GetArg3(), handlestore.ScopeFrom(ctx)), req.GetArg4())
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -5243,39 +5243,39 @@ func (s *DelegatedAdminReceiverServer) OnChoosePrivateKeyAlias(ctx context.Conte
 }
 
 func (s *DelegatedAdminReceiverServer) OnNetworkLogsAvailable(ctx context.Context, req *pb.OnNetworkLogsAvailableRequest) (*pb.OnNetworkLogsAvailableResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DelegatedAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnNetworkLogsAvailable(s.Ctx.Obj, s.Handles.Get(req.GetArg1()), req.GetArg2(), req.GetArg3()); err != nil {
+	if err := mgr.OnNetworkLogsAvailable(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)), req.GetArg2(), req.GetArg3()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnNetworkLogsAvailableResponse{}, nil
 }
 
 func (s *DelegatedAdminReceiverServer) OnReceive(ctx context.Context, req *pb.DelegatedAdminReceiverOnReceiveRequest) (*pb.OnReceiveResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DelegatedAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnReceive(s.Ctx.Obj, s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.OnReceive(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnReceiveResponse{}, nil
 }
 
 func (s *DelegatedAdminReceiverServer) OnSecurityLogsAvailable(ctx context.Context, req *pb.OnSecurityLogsAvailableRequest) (*pb.OnSecurityLogsAvailableResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DelegatedAdminReceiver{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.OnSecurityLogsAvailable(s.Ctx.Obj, s.Handles.Get(req.GetArg1())); err != nil {
+	if err := mgr.OnSecurityLogsAvailable(s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx))); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.OnSecurityLogsAvailableResponse{}, nil
@@ -5289,7 +5289,7 @@ type WifiSsidPolicyServer struct {
 }
 
 func (s *WifiSsidPolicyServer) NewWifiSsidPolicy(ctx context.Context, req *pb.NewWifiSsidPolicyRequest) (*pb.NewWifiSsidPolicyResponse, error) {
-	obj, err := jnipkg.NewWifiSsidPolicy(s.Ctx.VM, req.GetArg0(), s.Handles.Get(req.GetArg1()))
+	obj, err := jnipkg.NewWifiSsidPolicy(s.Ctx.VM, req.GetArg0(), s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -5304,7 +5304,7 @@ func (s *WifiSsidPolicyServer) NewWifiSsidPolicy(ctx context.Context, req *pb.Ne
 }
 
 func (s *WifiSsidPolicyServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5318,13 +5318,13 @@ func (s *WifiSsidPolicyServer) DescribeContents(ctx context.Context, req *pb.Des
 }
 
 func (s *WifiSsidPolicyServer) Equals(ctx context.Context, req *pb.EqualsRequest) (*pb.EqualsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.WifiSsidPolicy{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.Equals(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.Equals(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -5332,7 +5332,7 @@ func (s *WifiSsidPolicyServer) Equals(ctx context.Context, req *pb.EqualsRequest
 }
 
 func (s *WifiSsidPolicyServer) GetPolicyType(ctx context.Context, req *pb.GetPolicyTypeRequest) (*pb.GetPolicyTypeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5346,7 +5346,7 @@ func (s *WifiSsidPolicyServer) GetPolicyType(ctx context.Context, req *pb.GetPol
 }
 
 func (s *WifiSsidPolicyServer) GetSsids(ctx context.Context, req *pb.GetSsidsRequest) (*pb.GetSsidsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5369,7 +5369,7 @@ func (s *WifiSsidPolicyServer) GetSsids(ctx context.Context, req *pb.GetSsidsReq
 }
 
 func (s *WifiSsidPolicyServer) HashCode(ctx context.Context, req *pb.HashCodeRequest) (*pb.HashCodeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5383,13 +5383,13 @@ func (s *WifiSsidPolicyServer) HashCode(ctx context.Context, req *pb.HashCodeReq
 }
 
 func (s *WifiSsidPolicyServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.WifiSsidPolicy{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
@@ -5403,7 +5403,7 @@ type DeviceAdminInfoServer struct {
 }
 
 func (s *DeviceAdminInfoServer) NewDeviceAdminInfo(ctx context.Context, req *pb.NewDeviceAdminInfoRequest) (*pb.NewDeviceAdminInfoResponse, error) {
-	obj, err := jnipkg.NewDeviceAdminInfo(s.Ctx.VM, s.Ctx.Obj, s.Handles.Get(req.GetArg1()))
+	obj, err := jnipkg.NewDeviceAdminInfo(s.Ctx.VM, s.Ctx.Obj, s.Handles.Get(req.GetArg1(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("create object: %w", err))
 	}
@@ -5418,7 +5418,7 @@ func (s *DeviceAdminInfoServer) NewDeviceAdminInfo(ctx context.Context, req *pb.
 }
 
 func (s *DeviceAdminInfoServer) DescribeContents(ctx context.Context, req *pb.DescribeContentsRequest) (*pb.DescribeContentsResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5432,20 +5432,20 @@ func (s *DeviceAdminInfoServer) DescribeContents(ctx context.Context, req *pb.De
 }
 
 func (s *DeviceAdminInfoServer) Dump(ctx context.Context, req *pb.DumpRequest) (*pb.DumpResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DeviceAdminInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.Dump(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.Dump(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.DumpResponse{}, nil
 }
 
 func (s *DeviceAdminInfoServer) GetActivityInfo(ctx context.Context, req *pb.GetActivityInfoRequest) (*pb.GetActivityInfoResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5468,7 +5468,7 @@ func (s *DeviceAdminInfoServer) GetActivityInfo(ctx context.Context, req *pb.Get
 }
 
 func (s *DeviceAdminInfoServer) GetComponent(ctx context.Context, req *pb.GetComponentRequest) (*pb.GetComponentResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5491,7 +5491,7 @@ func (s *DeviceAdminInfoServer) GetComponent(ctx context.Context, req *pb.GetCom
 }
 
 func (s *DeviceAdminInfoServer) GetHeadlessDeviceOwnerMode(ctx context.Context, req *pb.GetHeadlessDeviceOwnerModeRequest) (*pb.GetHeadlessDeviceOwnerModeResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5505,7 +5505,7 @@ func (s *DeviceAdminInfoServer) GetHeadlessDeviceOwnerMode(ctx context.Context, 
 }
 
 func (s *DeviceAdminInfoServer) GetPackageName(ctx context.Context, req *pb.GetPackageNameRequest) (*pb.GetPackageNameResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5519,7 +5519,7 @@ func (s *DeviceAdminInfoServer) GetPackageName(ctx context.Context, req *pb.GetP
 }
 
 func (s *DeviceAdminInfoServer) GetReceiverName(ctx context.Context, req *pb.GetReceiverNameRequest) (*pb.GetReceiverNameResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5533,7 +5533,7 @@ func (s *DeviceAdminInfoServer) GetReceiverName(ctx context.Context, req *pb.Get
 }
 
 func (s *DeviceAdminInfoServer) GetTagForPolicy(ctx context.Context, req *pb.GetTagForPolicyRequest) (*pb.GetTagForPolicyResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5547,7 +5547,7 @@ func (s *DeviceAdminInfoServer) GetTagForPolicy(ctx context.Context, req *pb.Get
 }
 
 func (s *DeviceAdminInfoServer) IsVisible(ctx context.Context, req *pb.IsVisibleRequest) (*pb.IsVisibleResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5561,13 +5561,13 @@ func (s *DeviceAdminInfoServer) IsVisible(ctx context.Context, req *pb.IsVisible
 }
 
 func (s *DeviceAdminInfoServer) LoadDescription(ctx context.Context, req *pb.LoadDescriptionRequest) (*pb.LoadDescriptionResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DeviceAdminInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.LoadDescription(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.LoadDescription(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -5584,13 +5584,13 @@ func (s *DeviceAdminInfoServer) LoadDescription(ctx context.Context, req *pb.Loa
 }
 
 func (s *DeviceAdminInfoServer) LoadIcon(ctx context.Context, req *pb.LoadIconRequest) (*pb.LoadIconResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DeviceAdminInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.LoadIcon(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.LoadIcon(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -5607,13 +5607,13 @@ func (s *DeviceAdminInfoServer) LoadIcon(ctx context.Context, req *pb.LoadIconRe
 }
 
 func (s *DeviceAdminInfoServer) LoadLabel(ctx context.Context, req *pb.LoadLabelRequest) (*pb.LoadLabelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DeviceAdminInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	result, err := mgr.LoadLabel(s.Handles.Get(req.GetArg0()))
+	result, err := mgr.LoadLabel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)))
 	if err != nil {
 		return nil, jnistatus.FromError(err)
 	}
@@ -5630,7 +5630,7 @@ func (s *DeviceAdminInfoServer) LoadLabel(ctx context.Context, req *pb.LoadLabel
 }
 
 func (s *DeviceAdminInfoServer) SupportsTransferOwnership(ctx context.Context, req *pb.SupportsTransferOwnershipRequest) (*pb.SupportsTransferOwnershipResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5644,7 +5644,7 @@ func (s *DeviceAdminInfoServer) SupportsTransferOwnership(ctx context.Context, r
 }
 
 func (s *DeviceAdminInfoServer) ToString(ctx context.Context, req *pb.ToStringRequest) (*pb.ToStringResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5658,7 +5658,7 @@ func (s *DeviceAdminInfoServer) ToString(ctx context.Context, req *pb.ToStringRe
 }
 
 func (s *DeviceAdminInfoServer) UsesPolicy(ctx context.Context, req *pb.UsesPolicyRequest) (*pb.UsesPolicyResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
@@ -5672,13 +5672,13 @@ func (s *DeviceAdminInfoServer) UsesPolicy(ctx context.Context, req *pb.UsesPoli
 }
 
 func (s *DeviceAdminInfoServer) WriteToParcel(ctx context.Context, req *pb.WriteToParcelRequest) (*pb.WriteToParcelResponse, error) {
-	rawObj := s.Handles.Get(req.GetHandle())
+	rawObj := s.Handles.Get(req.GetHandle(), handlestore.ScopeFrom(ctx))
 	if rawObj == nil {
 		return nil, status.Errorf(codes.InvalidArgument, "invalid handle")
 	}
 	mgr := &jnipkg.DeviceAdminInfo{VM: s.Ctx.VM, Obj: rawObj}
 
-	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0()), req.GetArg1()); err != nil {
+	if err := mgr.WriteToParcel(s.Handles.Get(req.GetArg0(), handlestore.ScopeFrom(ctx)), req.GetArg1()); err != nil {
 		return nil, jnistatus.FromError(err)
 	}
 	return &pb.WriteToParcelResponse{}, nil
