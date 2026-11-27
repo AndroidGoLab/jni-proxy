@@ -13,6 +13,7 @@ import (
 	"github.com/AndroidGoLab/jni"
 	"github.com/AndroidGoLab/jni-proxy/handlestore"
 	"github.com/AndroidGoLab/jni-proxy/jnistatus"
+	handlepb "github.com/AndroidGoLab/jni-proxy/proto/handlestore"
 	pb "github.com/AndroidGoLab/jni-proxy/proto/jni_raw"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
@@ -35,7 +36,7 @@ type Server struct {
 	AppClassLoader int64
 	// Authorizer checks each Batch operation against its own method's
 	// grant; Batch fails with FailedPrecondition when it is nil.
-	Authorizer server.Authorizer
+	Authorizer Authorizer
 	// HandleStoreService runs Batch release_handle operations.
 	HandleStoreService handlepb.HandleStoreServiceServer
 }

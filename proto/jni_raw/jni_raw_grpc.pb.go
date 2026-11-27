@@ -74,6 +74,7 @@ const (
 	JNIService_ToReflectedField_FullMethodName      = "/jni_raw.JNIService/ToReflectedField"
 	JNIService_GetAppContext_FullMethodName         = "/jni_raw.JNIService/GetAppContext"
 	JNIService_Proxy_FullMethodName                 = "/jni_raw.JNIService/Proxy"
+	JNIService_Batch_FullMethodName                 = "/jni_raw.JNIService/Batch"
 )
 
 // JNIServiceClient is the client API for JNIService service.
@@ -162,6 +163,14 @@ type JNIServiceClient interface {
 	GetAppContext(ctx context.Context, in *GetAppContextRequest, opts ...grpc.CallOption) (*GetAppContextResponse, error)
 	// Bidirectional stream for creating Java interface proxies with remote callbacks.
 	Proxy(ctx context.Context, opts ...grpc.CallOption) (grpc.BidiStreamingClient[ProxyClientMessage, ProxyServerMessage], error)
+	// Batch runs independent operations in request order and returns one
+	// result per operation. Each operation behaves exactly as its standalone
+	// unary call: it is authorized against that method's own grant, runs in
+	// its own call scope, and a failed or denied operation leaves no handles
+	// behind and does not stop the ones after it. Operations cannot refer to
+	// each other's results. Batch itself needs its own grant, which grants
+	// no operation.
+	Batch(ctx context.Context, in *BatchRequest, opts ...grpc.CallOption) (*BatchResponse, error)
 }
 
 type jNIServiceClient struct {
@@ -725,6 +734,16 @@ func (c *jNIServiceClient) Proxy(ctx context.Context, opts ...grpc.CallOption) (
 // This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
 type JNIService_ProxyClient = grpc.BidiStreamingClient[ProxyClientMessage, ProxyServerMessage]
 
+func (c *jNIServiceClient) Batch(ctx context.Context, in *BatchRequest, opts ...grpc.CallOption) (*BatchResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BatchResponse)
+	err := c.cc.Invoke(ctx, JNIService_Batch_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // JNIServiceServer is the server API for JNIService service.
 // All implementations must embed UnimplementedJNIServiceServer
 // for forward compatibility.
@@ -811,6 +830,14 @@ type JNIServiceServer interface {
 	GetAppContext(context.Context, *GetAppContextRequest) (*GetAppContextResponse, error)
 	// Bidirectional stream for creating Java interface proxies with remote callbacks.
 	Proxy(grpc.BidiStreamingServer[ProxyClientMessage, ProxyServerMessage]) error
+	// Batch runs independent operations in request order and returns one
+	// result per operation. Each operation behaves exactly as its standalone
+	// unary call: it is authorized against that method's own grant, runs in
+	// its own call scope, and a failed or denied operation leaves no handles
+	// behind and does not stop the ones after it. Operations cannot refer to
+	// each other's results. Batch itself needs its own grant, which grants
+	// no operation.
+	Batch(context.Context, *BatchRequest) (*BatchResponse, error)
 	mustEmbedUnimplementedJNIServiceServer()
 }
 
@@ -985,6 +1012,9 @@ func (UnimplementedJNIServiceServer) GetAppContext(context.Context, *GetAppConte
 }
 func (UnimplementedJNIServiceServer) Proxy(grpc.BidiStreamingServer[ProxyClientMessage, ProxyServerMessage]) error {
 	return status.Error(codes.Unimplemented, "method Proxy not implemented")
+}
+func (UnimplementedJNIServiceServer) Batch(context.Context, *BatchRequest) (*BatchResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method Batch not implemented")
 }
 func (UnimplementedJNIServiceServer) mustEmbedUnimplementedJNIServiceServer() {}
 func (UnimplementedJNIServiceServer) testEmbeddedByValue()                    {}
@@ -1986,6 +2016,24 @@ func _JNIService_Proxy_Handler(srv interface{}, stream grpc.ServerStream) error 
 // This type alias is provided for backwards compatibility with existing code that references the prior non-generic stream type by name.
 type JNIService_ProxyServer = grpc.BidiStreamingServer[ProxyClientMessage, ProxyServerMessage]
 
+func _JNIService_Batch_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BatchRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(JNIServiceServer).Batch(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: JNIService_Batch_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(JNIServiceServer).Batch(ctx, req.(*BatchRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // JNIService_ServiceDesc is the grpc.ServiceDesc for JNIService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -2208,6 +2256,10 @@ var JNIService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetAppContext",
 			Handler:    _JNIService_GetAppContext_Handler,
+		},
+		{
+			MethodName: "Batch",
+			Handler:    _JNIService_Batch_Handler,
 		},
 	},
 	Streams: []grpc.StreamDesc{

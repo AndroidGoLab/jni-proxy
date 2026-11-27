@@ -26,7 +26,7 @@ protoc: proto
 	@command -v protoc >/dev/null 2>&1 || { echo "protoc not found. Install: https://grpc.io/docs/protoc-installation/"; exit 1; }
 	@for dir in proto/*/; do \
 		pkg=$$(basename "$$dir"); \
-		protoc -I. --go_out=. --go_opt=paths=source_relative \
+		protoc -I. -Ithird_party/googleapis --go_out=. --go_opt=paths=source_relative \
 			--go-grpc_out=. --go-grpc_opt=paths=source_relative \
 			"$$dir$$pkg.proto"; \
 	done

@@ -2,6 +2,9 @@ syntax = "proto3";
 package jni_raw;
 option go_package = "github.com/AndroidGoLab/jni-proxy/proto/jni_raw";
 
+import "google/rpc/status.proto";
+import "proto/handlestore/handlestore.proto";
+
 // JType identifies a JNI primitive type for typed dispatch.
 enum JType {
   VOID    = 0;
@@ -132,6 +135,158 @@ service JNIService {
   // Bidirectional stream for creating Java interface proxies with remote callbacks.
   rpc Proxy(stream ProxyClientMessage) returns (stream ProxyServerMessage);
 
+  // Batch runs independent operations in request order and returns one
+  // result per operation. Each operation behaves exactly as its standalone
+  // unary call: it is authorized against that method's own grant, runs in
+  // its own call scope, and a failed or denied operation leaves no handles
+  // behind and does not stop the ones after it. Operations cannot refer to
+  // each other's results. Batch itself needs its own grant, which grants
+  // no operation.
+  rpc Batch(BatchRequest) returns (BatchResponse);
+
+}
+
+// ---- Batch ----
+
+// BatchRequest lists the operations of one Batch call, run in order.
+// Example: [get_string_utf_chars{string_handle: 5}, release_handle{handle: 5}].
+message BatchRequest {
+  repeated BatchOperation operations = 1;
+}
+
+// BatchResponse holds one result per operation, in request order.
+message BatchResponse {
+  repeated BatchResult results = 1;
+}
+
+// BatchOperation is one operation of a Batch call: the request of one
+// unary JNIService method, or a HandleStoreService.ReleaseHandle. Each
+// field is named after its method.
+// Example: {call_method: {object_handle: 7, method_id: 3, return_type: INT}}.
+message BatchOperation {
+  oneof op {
+    GetVersionRequest get_version = 1;
+    FindClassRequest find_class = 2;
+    GetSuperclassRequest get_superclass = 3;
+    IsAssignableFromRequest is_assignable_from = 4;
+    AllocObjectRequest alloc_object = 5;
+    NewObjectRequest new_object = 6;
+    GetObjectClassRequest get_object_class = 7;
+    IsInstanceOfRequest is_instance_of = 8;
+    IsSameObjectRequest is_same_object = 9;
+    GetObjectRefTypeRequest get_object_ref_type = 10;
+    GetMethodIDRequest get_method_id = 11;
+    GetStaticMethodIDRequest get_static_method_id = 12;
+    GetFieldIDRequest get_field_id = 13;
+    GetStaticFieldIDRequest get_static_field_id = 14;
+    CallMethodRequest call_method = 15;
+    CallStaticMethodRequest call_static_method = 16;
+    CallNonvirtualMethodRequest call_nonvirtual_method = 17;
+    GetFieldValueRequest get_field = 18;
+    SetFieldValueRequest set_field = 19;
+    GetStaticFieldValueRequest get_static_field = 20;
+    SetStaticFieldValueRequest set_static_field = 21;
+    NewStringUTFRequest new_string_utf = 22;
+    GetStringUTFCharsRequest get_string_utf_chars = 23;
+    GetStringLengthRequest get_string_length = 24;
+    NewPrimitiveArrayRequest new_primitive_array = 25;
+    NewObjectArrayRequest new_object_array = 26;
+    GetArrayLengthRequest get_array_length = 27;
+    GetObjectArrayElementRequest get_object_array_element = 28;
+    SetObjectArrayElementRequest set_object_array_element = 29;
+    GetArrayRegionRequest get_array_region = 30;
+    SetArrayRegionRequest set_array_region = 31;
+    GetByteArrayDataRequest get_byte_array_data = 32;
+    NewGlobalRefRequest new_global_ref = 33;
+    DeleteGlobalRefRequest delete_global_ref = 34;
+    NewLocalRefRequest new_local_ref = 35;
+    DeleteLocalRefRequest delete_local_ref = 36;
+    NewWeakGlobalRefRequest new_weak_global_ref = 37;
+    DeleteWeakGlobalRefRequest delete_weak_global_ref = 38;
+    ExceptionCheckRequest exception_check = 39;
+    ExceptionClearRequest exception_clear = 40;
+    ExceptionDescribeRequest exception_describe = 41;
+    ExceptionOccurredRequest exception_occurred = 42;
+    ThrowRequest throw = 43;
+    ThrowNewRequest throw_new = 44;
+    MonitorEnterRequest monitor_enter = 45;
+    MonitorExitRequest monitor_exit = 46;
+    PushLocalFrameRequest push_local_frame = 47;
+    PopLocalFrameRequest pop_local_frame = 48;
+    EnsureLocalCapacityRequest ensure_local_capacity = 49;
+    FromReflectedMethodRequest from_reflected_method = 50;
+    FromReflectedFieldRequest from_reflected_field = 51;
+    ToReflectedMethodRequest to_reflected_method = 52;
+    ToReflectedFieldRequest to_reflected_field = 53;
+    GetAppContextRequest get_app_context = 54;
+    handlestore.ReleaseHandleRequest release_handle = 55;
+  }
+}
+
+// BatchResult is the outcome of one BatchOperation: the matching response
+// in the field of the same name, or error.
+// Example: {error: {code: 7, message: "permission denied"}}.
+message BatchResult {
+  oneof result {
+    GetVersionResponse get_version = 1;
+    FindClassResponse find_class = 2;
+    GetSuperclassResponse get_superclass = 3;
+    IsAssignableFromResponse is_assignable_from = 4;
+    AllocObjectResponse alloc_object = 5;
+    NewObjectResponse new_object = 6;
+    GetObjectClassResponse get_object_class = 7;
+    IsInstanceOfResponse is_instance_of = 8;
+    IsSameObjectResponse is_same_object = 9;
+    GetObjectRefTypeResponse get_object_ref_type = 10;
+    GetMethodIDResponse get_method_id = 11;
+    GetStaticMethodIDResponse get_static_method_id = 12;
+    GetFieldIDResponse get_field_id = 13;
+    GetStaticFieldIDResponse get_static_field_id = 14;
+    CallMethodResponse call_method = 15;
+    CallStaticMethodResponse call_static_method = 16;
+    CallNonvirtualMethodResponse call_nonvirtual_method = 17;
+    GetFieldValueResponse get_field = 18;
+    SetFieldValueResponse set_field = 19;
+    GetStaticFieldValueResponse get_static_field = 20;
+    SetStaticFieldValueResponse set_static_field = 21;
+    NewStringUTFResponse new_string_utf = 22;
+    GetStringUTFCharsResponse get_string_utf_chars = 23;
+    GetStringLengthResponse get_string_length = 24;
+    NewPrimitiveArrayResponse new_primitive_array = 25;
+    NewObjectArrayResponse new_object_array = 26;
+    GetArrayLengthResponse get_array_length = 27;
+    GetObjectArrayElementResponse get_object_array_element = 28;
+    SetObjectArrayElementResponse set_object_array_element = 29;
+    GetArrayRegionResponse get_array_region = 30;
+    SetArrayRegionResponse set_array_region = 31;
+    GetByteArrayDataResponse get_byte_array_data = 32;
+    NewGlobalRefResponse new_global_ref = 33;
+    DeleteGlobalRefResponse delete_global_ref = 34;
+    NewLocalRefResponse new_local_ref = 35;
+    DeleteLocalRefResponse delete_local_ref = 36;
+    NewWeakGlobalRefResponse new_weak_global_ref = 37;
+    DeleteWeakGlobalRefResponse delete_weak_global_ref = 38;
+    ExceptionCheckResponse exception_check = 39;
+    ExceptionClearResponse exception_clear = 40;
+    ExceptionDescribeResponse exception_describe = 41;
+    ExceptionOccurredResponse exception_occurred = 42;
+    ThrowResponse throw = 43;
+    ThrowNewResponse throw_new = 44;
+    MonitorEnterResponse monitor_enter = 45;
+    MonitorExitResponse monitor_exit = 46;
+    PushLocalFrameResponse push_local_frame = 47;
+    PopLocalFrameResponse pop_local_frame = 48;
+    EnsureLocalCapacityResponse ensure_local_capacity = 49;
+    FromReflectedMethodResponse from_reflected_method = 50;
+    FromReflectedFieldResponse from_reflected_field = 51;
+    ToReflectedMethodResponse to_reflected_method = 52;
+    ToReflectedFieldResponse to_reflected_field = 53;
+    GetAppContextResponse get_app_context = 54;
+    handlestore.ReleaseHandleResponse release_handle = 55;
+    // The operation failed or was denied: the status its standalone call
+    // returns, details included (e.g. a javaexception.ErrorInfo).
+    google.rpc.Status error = 100;
+  }
 }
 
 // ---- Version ----

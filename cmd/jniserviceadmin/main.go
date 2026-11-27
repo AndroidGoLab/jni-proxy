@@ -112,6 +112,11 @@ var grantsListCmd = &cobra.Command{
 var grantsApproveCmd = &cobra.Command{
 	Use:   "approve <client-id> <method-pattern>",
 	Short: "Grant a client access to a method pattern",
+	Long: "Grant a client access to a method pattern, e.g. /jni_raw.JNIService/CallMethod.\n\n" +
+		"A /jni_raw.JNIService/Batch grant allows only the Batch call itself: each\n" +
+		"operation inside a batch is checked against its own method's grant\n" +
+		"(e.g. /jni_raw.JNIService/CallMethod, /handlestore.HandleStoreService/ReleaseHandle),\n" +
+		"so a client needs both.",
 	Args:  cobra.ExactArgs(2),
 	RunE: func(_ *cobra.Command, args []string) error {
 		clientID := args[0]

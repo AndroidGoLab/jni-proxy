@@ -394,6 +394,11 @@ func runServer(cvm *C.JavaVM) {
 		VM:               vm,
 		Handles:          handles,
 		AppContextHandle: appContextHandle,
+		Authorizer:       auth,
+		HandleStoreService: &handlestore.Server{
+			VM:      vm,
+			Handles: handles,
+		},
 	}
 	jnirawpb.RegisterJNIServiceServer(grpcServer, globalJNIServer)
 	fmt.Fprintf(os.Stderr, "jniservice: registered jni_raw service\n")

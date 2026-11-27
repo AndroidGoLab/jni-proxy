@@ -7,6 +7,8 @@
 package jni_raw
 
 import (
+	handlestore "github.com/AndroidGoLab/jni-proxy/proto/handlestore"
+	status "google.golang.org/genproto/googleapis/rpc/status"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -290,6 +292,1982 @@ func (*JValue_D) isJValue_Value() {}
 
 func (*JValue_L) isJValue_Value() {}
 
+// BatchRequest lists the operations of one Batch call, run in order.
+// Example: [get_string_utf_chars{string_handle: 5}, release_handle{handle: 5}].
+type BatchRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Operations    []*BatchOperation      `protobuf:"bytes,1,rep,name=operations,proto3" json:"operations,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BatchRequest) Reset() {
+	*x = BatchRequest{}
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BatchRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BatchRequest) ProtoMessage() {}
+
+func (x *BatchRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BatchRequest.ProtoReflect.Descriptor instead.
+func (*BatchRequest) Descriptor() ([]byte, []int) {
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *BatchRequest) GetOperations() []*BatchOperation {
+	if x != nil {
+		return x.Operations
+	}
+	return nil
+}
+
+// BatchResponse holds one result per operation, in request order.
+type BatchResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Results       []*BatchResult         `protobuf:"bytes,1,rep,name=results,proto3" json:"results,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BatchResponse) Reset() {
+	*x = BatchResponse{}
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BatchResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BatchResponse) ProtoMessage() {}
+
+func (x *BatchResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BatchResponse.ProtoReflect.Descriptor instead.
+func (*BatchResponse) Descriptor() ([]byte, []int) {
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *BatchResponse) GetResults() []*BatchResult {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
+// BatchOperation is one operation of a Batch call: the request of one
+// unary JNIService method, or a HandleStoreService.ReleaseHandle. Each
+// field is named after its method.
+// Example: {call_method: {object_handle: 7, method_id: 3, return_type: INT}}.
+type BatchOperation struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Types that are valid to be assigned to Op:
+	//
+	//	*BatchOperation_GetVersion
+	//	*BatchOperation_FindClass
+	//	*BatchOperation_GetSuperclass
+	//	*BatchOperation_IsAssignableFrom
+	//	*BatchOperation_AllocObject
+	//	*BatchOperation_NewObject
+	//	*BatchOperation_GetObjectClass
+	//	*BatchOperation_IsInstanceOf
+	//	*BatchOperation_IsSameObject
+	//	*BatchOperation_GetObjectRefType
+	//	*BatchOperation_GetMethodId
+	//	*BatchOperation_GetStaticMethodId
+	//	*BatchOperation_GetFieldId
+	//	*BatchOperation_GetStaticFieldId
+	//	*BatchOperation_CallMethod
+	//	*BatchOperation_CallStaticMethod
+	//	*BatchOperation_CallNonvirtualMethod
+	//	*BatchOperation_GetField
+	//	*BatchOperation_SetField
+	//	*BatchOperation_GetStaticField
+	//	*BatchOperation_SetStaticField
+	//	*BatchOperation_NewStringUtf
+	//	*BatchOperation_GetStringUtfChars
+	//	*BatchOperation_GetStringLength
+	//	*BatchOperation_NewPrimitiveArray
+	//	*BatchOperation_NewObjectArray
+	//	*BatchOperation_GetArrayLength
+	//	*BatchOperation_GetObjectArrayElement
+	//	*BatchOperation_SetObjectArrayElement
+	//	*BatchOperation_GetArrayRegion
+	//	*BatchOperation_SetArrayRegion
+	//	*BatchOperation_GetByteArrayData
+	//	*BatchOperation_NewGlobalRef
+	//	*BatchOperation_DeleteGlobalRef
+	//	*BatchOperation_NewLocalRef
+	//	*BatchOperation_DeleteLocalRef
+	//	*BatchOperation_NewWeakGlobalRef
+	//	*BatchOperation_DeleteWeakGlobalRef
+	//	*BatchOperation_ExceptionCheck
+	//	*BatchOperation_ExceptionClear
+	//	*BatchOperation_ExceptionDescribe
+	//	*BatchOperation_ExceptionOccurred
+	//	*BatchOperation_Throw
+	//	*BatchOperation_ThrowNew
+	//	*BatchOperation_MonitorEnter
+	//	*BatchOperation_MonitorExit
+	//	*BatchOperation_PushLocalFrame
+	//	*BatchOperation_PopLocalFrame
+	//	*BatchOperation_EnsureLocalCapacity
+	//	*BatchOperation_FromReflectedMethod
+	//	*BatchOperation_FromReflectedField
+	//	*BatchOperation_ToReflectedMethod
+	//	*BatchOperation_ToReflectedField
+	//	*BatchOperation_GetAppContext
+	//	*BatchOperation_ReleaseHandle
+	Op            isBatchOperation_Op `protobuf_oneof:"op"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BatchOperation) Reset() {
+	*x = BatchOperation{}
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BatchOperation) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BatchOperation) ProtoMessage() {}
+
+func (x *BatchOperation) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BatchOperation.ProtoReflect.Descriptor instead.
+func (*BatchOperation) Descriptor() ([]byte, []int) {
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *BatchOperation) GetOp() isBatchOperation_Op {
+	if x != nil {
+		return x.Op
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetGetVersion() *GetVersionRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_GetVersion); ok {
+			return x.GetVersion
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetFindClass() *FindClassRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_FindClass); ok {
+			return x.FindClass
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetGetSuperclass() *GetSuperclassRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_GetSuperclass); ok {
+			return x.GetSuperclass
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetIsAssignableFrom() *IsAssignableFromRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_IsAssignableFrom); ok {
+			return x.IsAssignableFrom
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetAllocObject() *AllocObjectRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_AllocObject); ok {
+			return x.AllocObject
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetNewObject() *NewObjectRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_NewObject); ok {
+			return x.NewObject
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetGetObjectClass() *GetObjectClassRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_GetObjectClass); ok {
+			return x.GetObjectClass
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetIsInstanceOf() *IsInstanceOfRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_IsInstanceOf); ok {
+			return x.IsInstanceOf
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetIsSameObject() *IsSameObjectRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_IsSameObject); ok {
+			return x.IsSameObject
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetGetObjectRefType() *GetObjectRefTypeRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_GetObjectRefType); ok {
+			return x.GetObjectRefType
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetGetMethodId() *GetMethodIDRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_GetMethodId); ok {
+			return x.GetMethodId
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetGetStaticMethodId() *GetStaticMethodIDRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_GetStaticMethodId); ok {
+			return x.GetStaticMethodId
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetGetFieldId() *GetFieldIDRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_GetFieldId); ok {
+			return x.GetFieldId
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetGetStaticFieldId() *GetStaticFieldIDRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_GetStaticFieldId); ok {
+			return x.GetStaticFieldId
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetCallMethod() *CallMethodRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_CallMethod); ok {
+			return x.CallMethod
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetCallStaticMethod() *CallStaticMethodRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_CallStaticMethod); ok {
+			return x.CallStaticMethod
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetCallNonvirtualMethod() *CallNonvirtualMethodRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_CallNonvirtualMethod); ok {
+			return x.CallNonvirtualMethod
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetGetField() *GetFieldValueRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_GetField); ok {
+			return x.GetField
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetSetField() *SetFieldValueRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_SetField); ok {
+			return x.SetField
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetGetStaticField() *GetStaticFieldValueRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_GetStaticField); ok {
+			return x.GetStaticField
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetSetStaticField() *SetStaticFieldValueRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_SetStaticField); ok {
+			return x.SetStaticField
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetNewStringUtf() *NewStringUTFRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_NewStringUtf); ok {
+			return x.NewStringUtf
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetGetStringUtfChars() *GetStringUTFCharsRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_GetStringUtfChars); ok {
+			return x.GetStringUtfChars
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetGetStringLength() *GetStringLengthRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_GetStringLength); ok {
+			return x.GetStringLength
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetNewPrimitiveArray() *NewPrimitiveArrayRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_NewPrimitiveArray); ok {
+			return x.NewPrimitiveArray
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetNewObjectArray() *NewObjectArrayRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_NewObjectArray); ok {
+			return x.NewObjectArray
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetGetArrayLength() *GetArrayLengthRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_GetArrayLength); ok {
+			return x.GetArrayLength
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetGetObjectArrayElement() *GetObjectArrayElementRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_GetObjectArrayElement); ok {
+			return x.GetObjectArrayElement
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetSetObjectArrayElement() *SetObjectArrayElementRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_SetObjectArrayElement); ok {
+			return x.SetObjectArrayElement
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetGetArrayRegion() *GetArrayRegionRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_GetArrayRegion); ok {
+			return x.GetArrayRegion
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetSetArrayRegion() *SetArrayRegionRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_SetArrayRegion); ok {
+			return x.SetArrayRegion
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetGetByteArrayData() *GetByteArrayDataRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_GetByteArrayData); ok {
+			return x.GetByteArrayData
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetNewGlobalRef() *NewGlobalRefRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_NewGlobalRef); ok {
+			return x.NewGlobalRef
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetDeleteGlobalRef() *DeleteGlobalRefRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_DeleteGlobalRef); ok {
+			return x.DeleteGlobalRef
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetNewLocalRef() *NewLocalRefRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_NewLocalRef); ok {
+			return x.NewLocalRef
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetDeleteLocalRef() *DeleteLocalRefRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_DeleteLocalRef); ok {
+			return x.DeleteLocalRef
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetNewWeakGlobalRef() *NewWeakGlobalRefRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_NewWeakGlobalRef); ok {
+			return x.NewWeakGlobalRef
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetDeleteWeakGlobalRef() *DeleteWeakGlobalRefRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_DeleteWeakGlobalRef); ok {
+			return x.DeleteWeakGlobalRef
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetExceptionCheck() *ExceptionCheckRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_ExceptionCheck); ok {
+			return x.ExceptionCheck
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetExceptionClear() *ExceptionClearRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_ExceptionClear); ok {
+			return x.ExceptionClear
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetExceptionDescribe() *ExceptionDescribeRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_ExceptionDescribe); ok {
+			return x.ExceptionDescribe
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetExceptionOccurred() *ExceptionOccurredRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_ExceptionOccurred); ok {
+			return x.ExceptionOccurred
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetThrow() *ThrowRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_Throw); ok {
+			return x.Throw
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetThrowNew() *ThrowNewRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_ThrowNew); ok {
+			return x.ThrowNew
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetMonitorEnter() *MonitorEnterRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_MonitorEnter); ok {
+			return x.MonitorEnter
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetMonitorExit() *MonitorExitRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_MonitorExit); ok {
+			return x.MonitorExit
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetPushLocalFrame() *PushLocalFrameRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_PushLocalFrame); ok {
+			return x.PushLocalFrame
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetPopLocalFrame() *PopLocalFrameRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_PopLocalFrame); ok {
+			return x.PopLocalFrame
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetEnsureLocalCapacity() *EnsureLocalCapacityRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_EnsureLocalCapacity); ok {
+			return x.EnsureLocalCapacity
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetFromReflectedMethod() *FromReflectedMethodRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_FromReflectedMethod); ok {
+			return x.FromReflectedMethod
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetFromReflectedField() *FromReflectedFieldRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_FromReflectedField); ok {
+			return x.FromReflectedField
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetToReflectedMethod() *ToReflectedMethodRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_ToReflectedMethod); ok {
+			return x.ToReflectedMethod
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetToReflectedField() *ToReflectedFieldRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_ToReflectedField); ok {
+			return x.ToReflectedField
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetGetAppContext() *GetAppContextRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_GetAppContext); ok {
+			return x.GetAppContext
+		}
+	}
+	return nil
+}
+
+func (x *BatchOperation) GetReleaseHandle() *handlestore.ReleaseHandleRequest {
+	if x != nil {
+		if x, ok := x.Op.(*BatchOperation_ReleaseHandle); ok {
+			return x.ReleaseHandle
+		}
+	}
+	return nil
+}
+
+type isBatchOperation_Op interface {
+	isBatchOperation_Op()
+}
+
+type BatchOperation_GetVersion struct {
+	GetVersion *GetVersionRequest `protobuf:"bytes,1,opt,name=get_version,json=getVersion,proto3,oneof"`
+}
+
+type BatchOperation_FindClass struct {
+	FindClass *FindClassRequest `protobuf:"bytes,2,opt,name=find_class,json=findClass,proto3,oneof"`
+}
+
+type BatchOperation_GetSuperclass struct {
+	GetSuperclass *GetSuperclassRequest `protobuf:"bytes,3,opt,name=get_superclass,json=getSuperclass,proto3,oneof"`
+}
+
+type BatchOperation_IsAssignableFrom struct {
+	IsAssignableFrom *IsAssignableFromRequest `protobuf:"bytes,4,opt,name=is_assignable_from,json=isAssignableFrom,proto3,oneof"`
+}
+
+type BatchOperation_AllocObject struct {
+	AllocObject *AllocObjectRequest `protobuf:"bytes,5,opt,name=alloc_object,json=allocObject,proto3,oneof"`
+}
+
+type BatchOperation_NewObject struct {
+	NewObject *NewObjectRequest `protobuf:"bytes,6,opt,name=new_object,json=newObject,proto3,oneof"`
+}
+
+type BatchOperation_GetObjectClass struct {
+	GetObjectClass *GetObjectClassRequest `protobuf:"bytes,7,opt,name=get_object_class,json=getObjectClass,proto3,oneof"`
+}
+
+type BatchOperation_IsInstanceOf struct {
+	IsInstanceOf *IsInstanceOfRequest `protobuf:"bytes,8,opt,name=is_instance_of,json=isInstanceOf,proto3,oneof"`
+}
+
+type BatchOperation_IsSameObject struct {
+	IsSameObject *IsSameObjectRequest `protobuf:"bytes,9,opt,name=is_same_object,json=isSameObject,proto3,oneof"`
+}
+
+type BatchOperation_GetObjectRefType struct {
+	GetObjectRefType *GetObjectRefTypeRequest `protobuf:"bytes,10,opt,name=get_object_ref_type,json=getObjectRefType,proto3,oneof"`
+}
+
+type BatchOperation_GetMethodId struct {
+	GetMethodId *GetMethodIDRequest `protobuf:"bytes,11,opt,name=get_method_id,json=getMethodId,proto3,oneof"`
+}
+
+type BatchOperation_GetStaticMethodId struct {
+	GetStaticMethodId *GetStaticMethodIDRequest `protobuf:"bytes,12,opt,name=get_static_method_id,json=getStaticMethodId,proto3,oneof"`
+}
+
+type BatchOperation_GetFieldId struct {
+	GetFieldId *GetFieldIDRequest `protobuf:"bytes,13,opt,name=get_field_id,json=getFieldId,proto3,oneof"`
+}
+
+type BatchOperation_GetStaticFieldId struct {
+	GetStaticFieldId *GetStaticFieldIDRequest `protobuf:"bytes,14,opt,name=get_static_field_id,json=getStaticFieldId,proto3,oneof"`
+}
+
+type BatchOperation_CallMethod struct {
+	CallMethod *CallMethodRequest `protobuf:"bytes,15,opt,name=call_method,json=callMethod,proto3,oneof"`
+}
+
+type BatchOperation_CallStaticMethod struct {
+	CallStaticMethod *CallStaticMethodRequest `protobuf:"bytes,16,opt,name=call_static_method,json=callStaticMethod,proto3,oneof"`
+}
+
+type BatchOperation_CallNonvirtualMethod struct {
+	CallNonvirtualMethod *CallNonvirtualMethodRequest `protobuf:"bytes,17,opt,name=call_nonvirtual_method,json=callNonvirtualMethod,proto3,oneof"`
+}
+
+type BatchOperation_GetField struct {
+	GetField *GetFieldValueRequest `protobuf:"bytes,18,opt,name=get_field,json=getField,proto3,oneof"`
+}
+
+type BatchOperation_SetField struct {
+	SetField *SetFieldValueRequest `protobuf:"bytes,19,opt,name=set_field,json=setField,proto3,oneof"`
+}
+
+type BatchOperation_GetStaticField struct {
+	GetStaticField *GetStaticFieldValueRequest `protobuf:"bytes,20,opt,name=get_static_field,json=getStaticField,proto3,oneof"`
+}
+
+type BatchOperation_SetStaticField struct {
+	SetStaticField *SetStaticFieldValueRequest `protobuf:"bytes,21,opt,name=set_static_field,json=setStaticField,proto3,oneof"`
+}
+
+type BatchOperation_NewStringUtf struct {
+	NewStringUtf *NewStringUTFRequest `protobuf:"bytes,22,opt,name=new_string_utf,json=newStringUtf,proto3,oneof"`
+}
+
+type BatchOperation_GetStringUtfChars struct {
+	GetStringUtfChars *GetStringUTFCharsRequest `protobuf:"bytes,23,opt,name=get_string_utf_chars,json=getStringUtfChars,proto3,oneof"`
+}
+
+type BatchOperation_GetStringLength struct {
+	GetStringLength *GetStringLengthRequest `protobuf:"bytes,24,opt,name=get_string_length,json=getStringLength,proto3,oneof"`
+}
+
+type BatchOperation_NewPrimitiveArray struct {
+	NewPrimitiveArray *NewPrimitiveArrayRequest `protobuf:"bytes,25,opt,name=new_primitive_array,json=newPrimitiveArray,proto3,oneof"`
+}
+
+type BatchOperation_NewObjectArray struct {
+	NewObjectArray *NewObjectArrayRequest `protobuf:"bytes,26,opt,name=new_object_array,json=newObjectArray,proto3,oneof"`
+}
+
+type BatchOperation_GetArrayLength struct {
+	GetArrayLength *GetArrayLengthRequest `protobuf:"bytes,27,opt,name=get_array_length,json=getArrayLength,proto3,oneof"`
+}
+
+type BatchOperation_GetObjectArrayElement struct {
+	GetObjectArrayElement *GetObjectArrayElementRequest `protobuf:"bytes,28,opt,name=get_object_array_element,json=getObjectArrayElement,proto3,oneof"`
+}
+
+type BatchOperation_SetObjectArrayElement struct {
+	SetObjectArrayElement *SetObjectArrayElementRequest `protobuf:"bytes,29,opt,name=set_object_array_element,json=setObjectArrayElement,proto3,oneof"`
+}
+
+type BatchOperation_GetArrayRegion struct {
+	GetArrayRegion *GetArrayRegionRequest `protobuf:"bytes,30,opt,name=get_array_region,json=getArrayRegion,proto3,oneof"`
+}
+
+type BatchOperation_SetArrayRegion struct {
+	SetArrayRegion *SetArrayRegionRequest `protobuf:"bytes,31,opt,name=set_array_region,json=setArrayRegion,proto3,oneof"`
+}
+
+type BatchOperation_GetByteArrayData struct {
+	GetByteArrayData *GetByteArrayDataRequest `protobuf:"bytes,32,opt,name=get_byte_array_data,json=getByteArrayData,proto3,oneof"`
+}
+
+type BatchOperation_NewGlobalRef struct {
+	NewGlobalRef *NewGlobalRefRequest `protobuf:"bytes,33,opt,name=new_global_ref,json=newGlobalRef,proto3,oneof"`
+}
+
+type BatchOperation_DeleteGlobalRef struct {
+	DeleteGlobalRef *DeleteGlobalRefRequest `protobuf:"bytes,34,opt,name=delete_global_ref,json=deleteGlobalRef,proto3,oneof"`
+}
+
+type BatchOperation_NewLocalRef struct {
+	NewLocalRef *NewLocalRefRequest `protobuf:"bytes,35,opt,name=new_local_ref,json=newLocalRef,proto3,oneof"`
+}
+
+type BatchOperation_DeleteLocalRef struct {
+	DeleteLocalRef *DeleteLocalRefRequest `protobuf:"bytes,36,opt,name=delete_local_ref,json=deleteLocalRef,proto3,oneof"`
+}
+
+type BatchOperation_NewWeakGlobalRef struct {
+	NewWeakGlobalRef *NewWeakGlobalRefRequest `protobuf:"bytes,37,opt,name=new_weak_global_ref,json=newWeakGlobalRef,proto3,oneof"`
+}
+
+type BatchOperation_DeleteWeakGlobalRef struct {
+	DeleteWeakGlobalRef *DeleteWeakGlobalRefRequest `protobuf:"bytes,38,opt,name=delete_weak_global_ref,json=deleteWeakGlobalRef,proto3,oneof"`
+}
+
+type BatchOperation_ExceptionCheck struct {
+	ExceptionCheck *ExceptionCheckRequest `protobuf:"bytes,39,opt,name=exception_check,json=exceptionCheck,proto3,oneof"`
+}
+
+type BatchOperation_ExceptionClear struct {
+	ExceptionClear *ExceptionClearRequest `protobuf:"bytes,40,opt,name=exception_clear,json=exceptionClear,proto3,oneof"`
+}
+
+type BatchOperation_ExceptionDescribe struct {
+	ExceptionDescribe *ExceptionDescribeRequest `protobuf:"bytes,41,opt,name=exception_describe,json=exceptionDescribe,proto3,oneof"`
+}
+
+type BatchOperation_ExceptionOccurred struct {
+	ExceptionOccurred *ExceptionOccurredRequest `protobuf:"bytes,42,opt,name=exception_occurred,json=exceptionOccurred,proto3,oneof"`
+}
+
+type BatchOperation_Throw struct {
+	Throw *ThrowRequest `protobuf:"bytes,43,opt,name=throw,proto3,oneof"`
+}
+
+type BatchOperation_ThrowNew struct {
+	ThrowNew *ThrowNewRequest `protobuf:"bytes,44,opt,name=throw_new,json=throwNew,proto3,oneof"`
+}
+
+type BatchOperation_MonitorEnter struct {
+	MonitorEnter *MonitorEnterRequest `protobuf:"bytes,45,opt,name=monitor_enter,json=monitorEnter,proto3,oneof"`
+}
+
+type BatchOperation_MonitorExit struct {
+	MonitorExit *MonitorExitRequest `protobuf:"bytes,46,opt,name=monitor_exit,json=monitorExit,proto3,oneof"`
+}
+
+type BatchOperation_PushLocalFrame struct {
+	PushLocalFrame *PushLocalFrameRequest `protobuf:"bytes,47,opt,name=push_local_frame,json=pushLocalFrame,proto3,oneof"`
+}
+
+type BatchOperation_PopLocalFrame struct {
+	PopLocalFrame *PopLocalFrameRequest `protobuf:"bytes,48,opt,name=pop_local_frame,json=popLocalFrame,proto3,oneof"`
+}
+
+type BatchOperation_EnsureLocalCapacity struct {
+	EnsureLocalCapacity *EnsureLocalCapacityRequest `protobuf:"bytes,49,opt,name=ensure_local_capacity,json=ensureLocalCapacity,proto3,oneof"`
+}
+
+type BatchOperation_FromReflectedMethod struct {
+	FromReflectedMethod *FromReflectedMethodRequest `protobuf:"bytes,50,opt,name=from_reflected_method,json=fromReflectedMethod,proto3,oneof"`
+}
+
+type BatchOperation_FromReflectedField struct {
+	FromReflectedField *FromReflectedFieldRequest `protobuf:"bytes,51,opt,name=from_reflected_field,json=fromReflectedField,proto3,oneof"`
+}
+
+type BatchOperation_ToReflectedMethod struct {
+	ToReflectedMethod *ToReflectedMethodRequest `protobuf:"bytes,52,opt,name=to_reflected_method,json=toReflectedMethod,proto3,oneof"`
+}
+
+type BatchOperation_ToReflectedField struct {
+	ToReflectedField *ToReflectedFieldRequest `protobuf:"bytes,53,opt,name=to_reflected_field,json=toReflectedField,proto3,oneof"`
+}
+
+type BatchOperation_GetAppContext struct {
+	GetAppContext *GetAppContextRequest `protobuf:"bytes,54,opt,name=get_app_context,json=getAppContext,proto3,oneof"`
+}
+
+type BatchOperation_ReleaseHandle struct {
+	ReleaseHandle *handlestore.ReleaseHandleRequest `protobuf:"bytes,55,opt,name=release_handle,json=releaseHandle,proto3,oneof"`
+}
+
+func (*BatchOperation_GetVersion) isBatchOperation_Op() {}
+
+func (*BatchOperation_FindClass) isBatchOperation_Op() {}
+
+func (*BatchOperation_GetSuperclass) isBatchOperation_Op() {}
+
+func (*BatchOperation_IsAssignableFrom) isBatchOperation_Op() {}
+
+func (*BatchOperation_AllocObject) isBatchOperation_Op() {}
+
+func (*BatchOperation_NewObject) isBatchOperation_Op() {}
+
+func (*BatchOperation_GetObjectClass) isBatchOperation_Op() {}
+
+func (*BatchOperation_IsInstanceOf) isBatchOperation_Op() {}
+
+func (*BatchOperation_IsSameObject) isBatchOperation_Op() {}
+
+func (*BatchOperation_GetObjectRefType) isBatchOperation_Op() {}
+
+func (*BatchOperation_GetMethodId) isBatchOperation_Op() {}
+
+func (*BatchOperation_GetStaticMethodId) isBatchOperation_Op() {}
+
+func (*BatchOperation_GetFieldId) isBatchOperation_Op() {}
+
+func (*BatchOperation_GetStaticFieldId) isBatchOperation_Op() {}
+
+func (*BatchOperation_CallMethod) isBatchOperation_Op() {}
+
+func (*BatchOperation_CallStaticMethod) isBatchOperation_Op() {}
+
+func (*BatchOperation_CallNonvirtualMethod) isBatchOperation_Op() {}
+
+func (*BatchOperation_GetField) isBatchOperation_Op() {}
+
+func (*BatchOperation_SetField) isBatchOperation_Op() {}
+
+func (*BatchOperation_GetStaticField) isBatchOperation_Op() {}
+
+func (*BatchOperation_SetStaticField) isBatchOperation_Op() {}
+
+func (*BatchOperation_NewStringUtf) isBatchOperation_Op() {}
+
+func (*BatchOperation_GetStringUtfChars) isBatchOperation_Op() {}
+
+func (*BatchOperation_GetStringLength) isBatchOperation_Op() {}
+
+func (*BatchOperation_NewPrimitiveArray) isBatchOperation_Op() {}
+
+func (*BatchOperation_NewObjectArray) isBatchOperation_Op() {}
+
+func (*BatchOperation_GetArrayLength) isBatchOperation_Op() {}
+
+func (*BatchOperation_GetObjectArrayElement) isBatchOperation_Op() {}
+
+func (*BatchOperation_SetObjectArrayElement) isBatchOperation_Op() {}
+
+func (*BatchOperation_GetArrayRegion) isBatchOperation_Op() {}
+
+func (*BatchOperation_SetArrayRegion) isBatchOperation_Op() {}
+
+func (*BatchOperation_GetByteArrayData) isBatchOperation_Op() {}
+
+func (*BatchOperation_NewGlobalRef) isBatchOperation_Op() {}
+
+func (*BatchOperation_DeleteGlobalRef) isBatchOperation_Op() {}
+
+func (*BatchOperation_NewLocalRef) isBatchOperation_Op() {}
+
+func (*BatchOperation_DeleteLocalRef) isBatchOperation_Op() {}
+
+func (*BatchOperation_NewWeakGlobalRef) isBatchOperation_Op() {}
+
+func (*BatchOperation_DeleteWeakGlobalRef) isBatchOperation_Op() {}
+
+func (*BatchOperation_ExceptionCheck) isBatchOperation_Op() {}
+
+func (*BatchOperation_ExceptionClear) isBatchOperation_Op() {}
+
+func (*BatchOperation_ExceptionDescribe) isBatchOperation_Op() {}
+
+func (*BatchOperation_ExceptionOccurred) isBatchOperation_Op() {}
+
+func (*BatchOperation_Throw) isBatchOperation_Op() {}
+
+func (*BatchOperation_ThrowNew) isBatchOperation_Op() {}
+
+func (*BatchOperation_MonitorEnter) isBatchOperation_Op() {}
+
+func (*BatchOperation_MonitorExit) isBatchOperation_Op() {}
+
+func (*BatchOperation_PushLocalFrame) isBatchOperation_Op() {}
+
+func (*BatchOperation_PopLocalFrame) isBatchOperation_Op() {}
+
+func (*BatchOperation_EnsureLocalCapacity) isBatchOperation_Op() {}
+
+func (*BatchOperation_FromReflectedMethod) isBatchOperation_Op() {}
+
+func (*BatchOperation_FromReflectedField) isBatchOperation_Op() {}
+
+func (*BatchOperation_ToReflectedMethod) isBatchOperation_Op() {}
+
+func (*BatchOperation_ToReflectedField) isBatchOperation_Op() {}
+
+func (*BatchOperation_GetAppContext) isBatchOperation_Op() {}
+
+func (*BatchOperation_ReleaseHandle) isBatchOperation_Op() {}
+
+// BatchResult is the outcome of one BatchOperation: the matching response
+// in the field of the same name, or error.
+// Example: {error: {code: 7, message: "permission denied"}}.
+type BatchResult struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Types that are valid to be assigned to Result:
+	//
+	//	*BatchResult_GetVersion
+	//	*BatchResult_FindClass
+	//	*BatchResult_GetSuperclass
+	//	*BatchResult_IsAssignableFrom
+	//	*BatchResult_AllocObject
+	//	*BatchResult_NewObject
+	//	*BatchResult_GetObjectClass
+	//	*BatchResult_IsInstanceOf
+	//	*BatchResult_IsSameObject
+	//	*BatchResult_GetObjectRefType
+	//	*BatchResult_GetMethodId
+	//	*BatchResult_GetStaticMethodId
+	//	*BatchResult_GetFieldId
+	//	*BatchResult_GetStaticFieldId
+	//	*BatchResult_CallMethod
+	//	*BatchResult_CallStaticMethod
+	//	*BatchResult_CallNonvirtualMethod
+	//	*BatchResult_GetField
+	//	*BatchResult_SetField
+	//	*BatchResult_GetStaticField
+	//	*BatchResult_SetStaticField
+	//	*BatchResult_NewStringUtf
+	//	*BatchResult_GetStringUtfChars
+	//	*BatchResult_GetStringLength
+	//	*BatchResult_NewPrimitiveArray
+	//	*BatchResult_NewObjectArray
+	//	*BatchResult_GetArrayLength
+	//	*BatchResult_GetObjectArrayElement
+	//	*BatchResult_SetObjectArrayElement
+	//	*BatchResult_GetArrayRegion
+	//	*BatchResult_SetArrayRegion
+	//	*BatchResult_GetByteArrayData
+	//	*BatchResult_NewGlobalRef
+	//	*BatchResult_DeleteGlobalRef
+	//	*BatchResult_NewLocalRef
+	//	*BatchResult_DeleteLocalRef
+	//	*BatchResult_NewWeakGlobalRef
+	//	*BatchResult_DeleteWeakGlobalRef
+	//	*BatchResult_ExceptionCheck
+	//	*BatchResult_ExceptionClear
+	//	*BatchResult_ExceptionDescribe
+	//	*BatchResult_ExceptionOccurred
+	//	*BatchResult_Throw
+	//	*BatchResult_ThrowNew
+	//	*BatchResult_MonitorEnter
+	//	*BatchResult_MonitorExit
+	//	*BatchResult_PushLocalFrame
+	//	*BatchResult_PopLocalFrame
+	//	*BatchResult_EnsureLocalCapacity
+	//	*BatchResult_FromReflectedMethod
+	//	*BatchResult_FromReflectedField
+	//	*BatchResult_ToReflectedMethod
+	//	*BatchResult_ToReflectedField
+	//	*BatchResult_GetAppContext
+	//	*BatchResult_ReleaseHandle
+	//	*BatchResult_Error
+	Result        isBatchResult_Result `protobuf_oneof:"result"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BatchResult) Reset() {
+	*x = BatchResult{}
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BatchResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BatchResult) ProtoMessage() {}
+
+func (x *BatchResult) ProtoReflect() protoreflect.Message {
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BatchResult.ProtoReflect.Descriptor instead.
+func (*BatchResult) Descriptor() ([]byte, []int) {
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *BatchResult) GetResult() isBatchResult_Result {
+	if x != nil {
+		return x.Result
+	}
+	return nil
+}
+
+func (x *BatchResult) GetGetVersion() *GetVersionResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_GetVersion); ok {
+			return x.GetVersion
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetFindClass() *FindClassResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_FindClass); ok {
+			return x.FindClass
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetGetSuperclass() *GetSuperclassResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_GetSuperclass); ok {
+			return x.GetSuperclass
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetIsAssignableFrom() *IsAssignableFromResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_IsAssignableFrom); ok {
+			return x.IsAssignableFrom
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetAllocObject() *AllocObjectResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_AllocObject); ok {
+			return x.AllocObject
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetNewObject() *NewObjectResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_NewObject); ok {
+			return x.NewObject
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetGetObjectClass() *GetObjectClassResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_GetObjectClass); ok {
+			return x.GetObjectClass
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetIsInstanceOf() *IsInstanceOfResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_IsInstanceOf); ok {
+			return x.IsInstanceOf
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetIsSameObject() *IsSameObjectResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_IsSameObject); ok {
+			return x.IsSameObject
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetGetObjectRefType() *GetObjectRefTypeResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_GetObjectRefType); ok {
+			return x.GetObjectRefType
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetGetMethodId() *GetMethodIDResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_GetMethodId); ok {
+			return x.GetMethodId
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetGetStaticMethodId() *GetStaticMethodIDResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_GetStaticMethodId); ok {
+			return x.GetStaticMethodId
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetGetFieldId() *GetFieldIDResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_GetFieldId); ok {
+			return x.GetFieldId
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetGetStaticFieldId() *GetStaticFieldIDResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_GetStaticFieldId); ok {
+			return x.GetStaticFieldId
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetCallMethod() *CallMethodResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_CallMethod); ok {
+			return x.CallMethod
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetCallStaticMethod() *CallStaticMethodResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_CallStaticMethod); ok {
+			return x.CallStaticMethod
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetCallNonvirtualMethod() *CallNonvirtualMethodResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_CallNonvirtualMethod); ok {
+			return x.CallNonvirtualMethod
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetGetField() *GetFieldValueResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_GetField); ok {
+			return x.GetField
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetSetField() *SetFieldValueResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_SetField); ok {
+			return x.SetField
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetGetStaticField() *GetStaticFieldValueResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_GetStaticField); ok {
+			return x.GetStaticField
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetSetStaticField() *SetStaticFieldValueResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_SetStaticField); ok {
+			return x.SetStaticField
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetNewStringUtf() *NewStringUTFResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_NewStringUtf); ok {
+			return x.NewStringUtf
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetGetStringUtfChars() *GetStringUTFCharsResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_GetStringUtfChars); ok {
+			return x.GetStringUtfChars
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetGetStringLength() *GetStringLengthResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_GetStringLength); ok {
+			return x.GetStringLength
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetNewPrimitiveArray() *NewPrimitiveArrayResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_NewPrimitiveArray); ok {
+			return x.NewPrimitiveArray
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetNewObjectArray() *NewObjectArrayResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_NewObjectArray); ok {
+			return x.NewObjectArray
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetGetArrayLength() *GetArrayLengthResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_GetArrayLength); ok {
+			return x.GetArrayLength
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetGetObjectArrayElement() *GetObjectArrayElementResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_GetObjectArrayElement); ok {
+			return x.GetObjectArrayElement
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetSetObjectArrayElement() *SetObjectArrayElementResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_SetObjectArrayElement); ok {
+			return x.SetObjectArrayElement
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetGetArrayRegion() *GetArrayRegionResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_GetArrayRegion); ok {
+			return x.GetArrayRegion
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetSetArrayRegion() *SetArrayRegionResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_SetArrayRegion); ok {
+			return x.SetArrayRegion
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetGetByteArrayData() *GetByteArrayDataResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_GetByteArrayData); ok {
+			return x.GetByteArrayData
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetNewGlobalRef() *NewGlobalRefResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_NewGlobalRef); ok {
+			return x.NewGlobalRef
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetDeleteGlobalRef() *DeleteGlobalRefResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_DeleteGlobalRef); ok {
+			return x.DeleteGlobalRef
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetNewLocalRef() *NewLocalRefResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_NewLocalRef); ok {
+			return x.NewLocalRef
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetDeleteLocalRef() *DeleteLocalRefResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_DeleteLocalRef); ok {
+			return x.DeleteLocalRef
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetNewWeakGlobalRef() *NewWeakGlobalRefResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_NewWeakGlobalRef); ok {
+			return x.NewWeakGlobalRef
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetDeleteWeakGlobalRef() *DeleteWeakGlobalRefResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_DeleteWeakGlobalRef); ok {
+			return x.DeleteWeakGlobalRef
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetExceptionCheck() *ExceptionCheckResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_ExceptionCheck); ok {
+			return x.ExceptionCheck
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetExceptionClear() *ExceptionClearResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_ExceptionClear); ok {
+			return x.ExceptionClear
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetExceptionDescribe() *ExceptionDescribeResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_ExceptionDescribe); ok {
+			return x.ExceptionDescribe
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetExceptionOccurred() *ExceptionOccurredResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_ExceptionOccurred); ok {
+			return x.ExceptionOccurred
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetThrow() *ThrowResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_Throw); ok {
+			return x.Throw
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetThrowNew() *ThrowNewResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_ThrowNew); ok {
+			return x.ThrowNew
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetMonitorEnter() *MonitorEnterResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_MonitorEnter); ok {
+			return x.MonitorEnter
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetMonitorExit() *MonitorExitResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_MonitorExit); ok {
+			return x.MonitorExit
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetPushLocalFrame() *PushLocalFrameResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_PushLocalFrame); ok {
+			return x.PushLocalFrame
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetPopLocalFrame() *PopLocalFrameResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_PopLocalFrame); ok {
+			return x.PopLocalFrame
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetEnsureLocalCapacity() *EnsureLocalCapacityResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_EnsureLocalCapacity); ok {
+			return x.EnsureLocalCapacity
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetFromReflectedMethod() *FromReflectedMethodResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_FromReflectedMethod); ok {
+			return x.FromReflectedMethod
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetFromReflectedField() *FromReflectedFieldResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_FromReflectedField); ok {
+			return x.FromReflectedField
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetToReflectedMethod() *ToReflectedMethodResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_ToReflectedMethod); ok {
+			return x.ToReflectedMethod
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetToReflectedField() *ToReflectedFieldResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_ToReflectedField); ok {
+			return x.ToReflectedField
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetGetAppContext() *GetAppContextResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_GetAppContext); ok {
+			return x.GetAppContext
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetReleaseHandle() *handlestore.ReleaseHandleResponse {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_ReleaseHandle); ok {
+			return x.ReleaseHandle
+		}
+	}
+	return nil
+}
+
+func (x *BatchResult) GetError() *status.Status {
+	if x != nil {
+		if x, ok := x.Result.(*BatchResult_Error); ok {
+			return x.Error
+		}
+	}
+	return nil
+}
+
+type isBatchResult_Result interface {
+	isBatchResult_Result()
+}
+
+type BatchResult_GetVersion struct {
+	GetVersion *GetVersionResponse `protobuf:"bytes,1,opt,name=get_version,json=getVersion,proto3,oneof"`
+}
+
+type BatchResult_FindClass struct {
+	FindClass *FindClassResponse `protobuf:"bytes,2,opt,name=find_class,json=findClass,proto3,oneof"`
+}
+
+type BatchResult_GetSuperclass struct {
+	GetSuperclass *GetSuperclassResponse `protobuf:"bytes,3,opt,name=get_superclass,json=getSuperclass,proto3,oneof"`
+}
+
+type BatchResult_IsAssignableFrom struct {
+	IsAssignableFrom *IsAssignableFromResponse `protobuf:"bytes,4,opt,name=is_assignable_from,json=isAssignableFrom,proto3,oneof"`
+}
+
+type BatchResult_AllocObject struct {
+	AllocObject *AllocObjectResponse `protobuf:"bytes,5,opt,name=alloc_object,json=allocObject,proto3,oneof"`
+}
+
+type BatchResult_NewObject struct {
+	NewObject *NewObjectResponse `protobuf:"bytes,6,opt,name=new_object,json=newObject,proto3,oneof"`
+}
+
+type BatchResult_GetObjectClass struct {
+	GetObjectClass *GetObjectClassResponse `protobuf:"bytes,7,opt,name=get_object_class,json=getObjectClass,proto3,oneof"`
+}
+
+type BatchResult_IsInstanceOf struct {
+	IsInstanceOf *IsInstanceOfResponse `protobuf:"bytes,8,opt,name=is_instance_of,json=isInstanceOf,proto3,oneof"`
+}
+
+type BatchResult_IsSameObject struct {
+	IsSameObject *IsSameObjectResponse `protobuf:"bytes,9,opt,name=is_same_object,json=isSameObject,proto3,oneof"`
+}
+
+type BatchResult_GetObjectRefType struct {
+	GetObjectRefType *GetObjectRefTypeResponse `protobuf:"bytes,10,opt,name=get_object_ref_type,json=getObjectRefType,proto3,oneof"`
+}
+
+type BatchResult_GetMethodId struct {
+	GetMethodId *GetMethodIDResponse `protobuf:"bytes,11,opt,name=get_method_id,json=getMethodId,proto3,oneof"`
+}
+
+type BatchResult_GetStaticMethodId struct {
+	GetStaticMethodId *GetStaticMethodIDResponse `protobuf:"bytes,12,opt,name=get_static_method_id,json=getStaticMethodId,proto3,oneof"`
+}
+
+type BatchResult_GetFieldId struct {
+	GetFieldId *GetFieldIDResponse `protobuf:"bytes,13,opt,name=get_field_id,json=getFieldId,proto3,oneof"`
+}
+
+type BatchResult_GetStaticFieldId struct {
+	GetStaticFieldId *GetStaticFieldIDResponse `protobuf:"bytes,14,opt,name=get_static_field_id,json=getStaticFieldId,proto3,oneof"`
+}
+
+type BatchResult_CallMethod struct {
+	CallMethod *CallMethodResponse `protobuf:"bytes,15,opt,name=call_method,json=callMethod,proto3,oneof"`
+}
+
+type BatchResult_CallStaticMethod struct {
+	CallStaticMethod *CallStaticMethodResponse `protobuf:"bytes,16,opt,name=call_static_method,json=callStaticMethod,proto3,oneof"`
+}
+
+type BatchResult_CallNonvirtualMethod struct {
+	CallNonvirtualMethod *CallNonvirtualMethodResponse `protobuf:"bytes,17,opt,name=call_nonvirtual_method,json=callNonvirtualMethod,proto3,oneof"`
+}
+
+type BatchResult_GetField struct {
+	GetField *GetFieldValueResponse `protobuf:"bytes,18,opt,name=get_field,json=getField,proto3,oneof"`
+}
+
+type BatchResult_SetField struct {
+	SetField *SetFieldValueResponse `protobuf:"bytes,19,opt,name=set_field,json=setField,proto3,oneof"`
+}
+
+type BatchResult_GetStaticField struct {
+	GetStaticField *GetStaticFieldValueResponse `protobuf:"bytes,20,opt,name=get_static_field,json=getStaticField,proto3,oneof"`
+}
+
+type BatchResult_SetStaticField struct {
+	SetStaticField *SetStaticFieldValueResponse `protobuf:"bytes,21,opt,name=set_static_field,json=setStaticField,proto3,oneof"`
+}
+
+type BatchResult_NewStringUtf struct {
+	NewStringUtf *NewStringUTFResponse `protobuf:"bytes,22,opt,name=new_string_utf,json=newStringUtf,proto3,oneof"`
+}
+
+type BatchResult_GetStringUtfChars struct {
+	GetStringUtfChars *GetStringUTFCharsResponse `protobuf:"bytes,23,opt,name=get_string_utf_chars,json=getStringUtfChars,proto3,oneof"`
+}
+
+type BatchResult_GetStringLength struct {
+	GetStringLength *GetStringLengthResponse `protobuf:"bytes,24,opt,name=get_string_length,json=getStringLength,proto3,oneof"`
+}
+
+type BatchResult_NewPrimitiveArray struct {
+	NewPrimitiveArray *NewPrimitiveArrayResponse `protobuf:"bytes,25,opt,name=new_primitive_array,json=newPrimitiveArray,proto3,oneof"`
+}
+
+type BatchResult_NewObjectArray struct {
+	NewObjectArray *NewObjectArrayResponse `protobuf:"bytes,26,opt,name=new_object_array,json=newObjectArray,proto3,oneof"`
+}
+
+type BatchResult_GetArrayLength struct {
+	GetArrayLength *GetArrayLengthResponse `protobuf:"bytes,27,opt,name=get_array_length,json=getArrayLength,proto3,oneof"`
+}
+
+type BatchResult_GetObjectArrayElement struct {
+	GetObjectArrayElement *GetObjectArrayElementResponse `protobuf:"bytes,28,opt,name=get_object_array_element,json=getObjectArrayElement,proto3,oneof"`
+}
+
+type BatchResult_SetObjectArrayElement struct {
+	SetObjectArrayElement *SetObjectArrayElementResponse `protobuf:"bytes,29,opt,name=set_object_array_element,json=setObjectArrayElement,proto3,oneof"`
+}
+
+type BatchResult_GetArrayRegion struct {
+	GetArrayRegion *GetArrayRegionResponse `protobuf:"bytes,30,opt,name=get_array_region,json=getArrayRegion,proto3,oneof"`
+}
+
+type BatchResult_SetArrayRegion struct {
+	SetArrayRegion *SetArrayRegionResponse `protobuf:"bytes,31,opt,name=set_array_region,json=setArrayRegion,proto3,oneof"`
+}
+
+type BatchResult_GetByteArrayData struct {
+	GetByteArrayData *GetByteArrayDataResponse `protobuf:"bytes,32,opt,name=get_byte_array_data,json=getByteArrayData,proto3,oneof"`
+}
+
+type BatchResult_NewGlobalRef struct {
+	NewGlobalRef *NewGlobalRefResponse `protobuf:"bytes,33,opt,name=new_global_ref,json=newGlobalRef,proto3,oneof"`
+}
+
+type BatchResult_DeleteGlobalRef struct {
+	DeleteGlobalRef *DeleteGlobalRefResponse `protobuf:"bytes,34,opt,name=delete_global_ref,json=deleteGlobalRef,proto3,oneof"`
+}
+
+type BatchResult_NewLocalRef struct {
+	NewLocalRef *NewLocalRefResponse `protobuf:"bytes,35,opt,name=new_local_ref,json=newLocalRef,proto3,oneof"`
+}
+
+type BatchResult_DeleteLocalRef struct {
+	DeleteLocalRef *DeleteLocalRefResponse `protobuf:"bytes,36,opt,name=delete_local_ref,json=deleteLocalRef,proto3,oneof"`
+}
+
+type BatchResult_NewWeakGlobalRef struct {
+	NewWeakGlobalRef *NewWeakGlobalRefResponse `protobuf:"bytes,37,opt,name=new_weak_global_ref,json=newWeakGlobalRef,proto3,oneof"`
+}
+
+type BatchResult_DeleteWeakGlobalRef struct {
+	DeleteWeakGlobalRef *DeleteWeakGlobalRefResponse `protobuf:"bytes,38,opt,name=delete_weak_global_ref,json=deleteWeakGlobalRef,proto3,oneof"`
+}
+
+type BatchResult_ExceptionCheck struct {
+	ExceptionCheck *ExceptionCheckResponse `protobuf:"bytes,39,opt,name=exception_check,json=exceptionCheck,proto3,oneof"`
+}
+
+type BatchResult_ExceptionClear struct {
+	ExceptionClear *ExceptionClearResponse `protobuf:"bytes,40,opt,name=exception_clear,json=exceptionClear,proto3,oneof"`
+}
+
+type BatchResult_ExceptionDescribe struct {
+	ExceptionDescribe *ExceptionDescribeResponse `protobuf:"bytes,41,opt,name=exception_describe,json=exceptionDescribe,proto3,oneof"`
+}
+
+type BatchResult_ExceptionOccurred struct {
+	ExceptionOccurred *ExceptionOccurredResponse `protobuf:"bytes,42,opt,name=exception_occurred,json=exceptionOccurred,proto3,oneof"`
+}
+
+type BatchResult_Throw struct {
+	Throw *ThrowResponse `protobuf:"bytes,43,opt,name=throw,proto3,oneof"`
+}
+
+type BatchResult_ThrowNew struct {
+	ThrowNew *ThrowNewResponse `protobuf:"bytes,44,opt,name=throw_new,json=throwNew,proto3,oneof"`
+}
+
+type BatchResult_MonitorEnter struct {
+	MonitorEnter *MonitorEnterResponse `protobuf:"bytes,45,opt,name=monitor_enter,json=monitorEnter,proto3,oneof"`
+}
+
+type BatchResult_MonitorExit struct {
+	MonitorExit *MonitorExitResponse `protobuf:"bytes,46,opt,name=monitor_exit,json=monitorExit,proto3,oneof"`
+}
+
+type BatchResult_PushLocalFrame struct {
+	PushLocalFrame *PushLocalFrameResponse `protobuf:"bytes,47,opt,name=push_local_frame,json=pushLocalFrame,proto3,oneof"`
+}
+
+type BatchResult_PopLocalFrame struct {
+	PopLocalFrame *PopLocalFrameResponse `protobuf:"bytes,48,opt,name=pop_local_frame,json=popLocalFrame,proto3,oneof"`
+}
+
+type BatchResult_EnsureLocalCapacity struct {
+	EnsureLocalCapacity *EnsureLocalCapacityResponse `protobuf:"bytes,49,opt,name=ensure_local_capacity,json=ensureLocalCapacity,proto3,oneof"`
+}
+
+type BatchResult_FromReflectedMethod struct {
+	FromReflectedMethod *FromReflectedMethodResponse `protobuf:"bytes,50,opt,name=from_reflected_method,json=fromReflectedMethod,proto3,oneof"`
+}
+
+type BatchResult_FromReflectedField struct {
+	FromReflectedField *FromReflectedFieldResponse `protobuf:"bytes,51,opt,name=from_reflected_field,json=fromReflectedField,proto3,oneof"`
+}
+
+type BatchResult_ToReflectedMethod struct {
+	ToReflectedMethod *ToReflectedMethodResponse `protobuf:"bytes,52,opt,name=to_reflected_method,json=toReflectedMethod,proto3,oneof"`
+}
+
+type BatchResult_ToReflectedField struct {
+	ToReflectedField *ToReflectedFieldResponse `protobuf:"bytes,53,opt,name=to_reflected_field,json=toReflectedField,proto3,oneof"`
+}
+
+type BatchResult_GetAppContext struct {
+	GetAppContext *GetAppContextResponse `protobuf:"bytes,54,opt,name=get_app_context,json=getAppContext,proto3,oneof"`
+}
+
+type BatchResult_ReleaseHandle struct {
+	ReleaseHandle *handlestore.ReleaseHandleResponse `protobuf:"bytes,55,opt,name=release_handle,json=releaseHandle,proto3,oneof"`
+}
+
+type BatchResult_Error struct {
+	// The operation failed or was denied: the status its standalone call
+	// returns, details included (e.g. a javaexception.ErrorInfo).
+	Error *status.Status `protobuf:"bytes,100,opt,name=error,proto3,oneof"`
+}
+
+func (*BatchResult_GetVersion) isBatchResult_Result() {}
+
+func (*BatchResult_FindClass) isBatchResult_Result() {}
+
+func (*BatchResult_GetSuperclass) isBatchResult_Result() {}
+
+func (*BatchResult_IsAssignableFrom) isBatchResult_Result() {}
+
+func (*BatchResult_AllocObject) isBatchResult_Result() {}
+
+func (*BatchResult_NewObject) isBatchResult_Result() {}
+
+func (*BatchResult_GetObjectClass) isBatchResult_Result() {}
+
+func (*BatchResult_IsInstanceOf) isBatchResult_Result() {}
+
+func (*BatchResult_IsSameObject) isBatchResult_Result() {}
+
+func (*BatchResult_GetObjectRefType) isBatchResult_Result() {}
+
+func (*BatchResult_GetMethodId) isBatchResult_Result() {}
+
+func (*BatchResult_GetStaticMethodId) isBatchResult_Result() {}
+
+func (*BatchResult_GetFieldId) isBatchResult_Result() {}
+
+func (*BatchResult_GetStaticFieldId) isBatchResult_Result() {}
+
+func (*BatchResult_CallMethod) isBatchResult_Result() {}
+
+func (*BatchResult_CallStaticMethod) isBatchResult_Result() {}
+
+func (*BatchResult_CallNonvirtualMethod) isBatchResult_Result() {}
+
+func (*BatchResult_GetField) isBatchResult_Result() {}
+
+func (*BatchResult_SetField) isBatchResult_Result() {}
+
+func (*BatchResult_GetStaticField) isBatchResult_Result() {}
+
+func (*BatchResult_SetStaticField) isBatchResult_Result() {}
+
+func (*BatchResult_NewStringUtf) isBatchResult_Result() {}
+
+func (*BatchResult_GetStringUtfChars) isBatchResult_Result() {}
+
+func (*BatchResult_GetStringLength) isBatchResult_Result() {}
+
+func (*BatchResult_NewPrimitiveArray) isBatchResult_Result() {}
+
+func (*BatchResult_NewObjectArray) isBatchResult_Result() {}
+
+func (*BatchResult_GetArrayLength) isBatchResult_Result() {}
+
+func (*BatchResult_GetObjectArrayElement) isBatchResult_Result() {}
+
+func (*BatchResult_SetObjectArrayElement) isBatchResult_Result() {}
+
+func (*BatchResult_GetArrayRegion) isBatchResult_Result() {}
+
+func (*BatchResult_SetArrayRegion) isBatchResult_Result() {}
+
+func (*BatchResult_GetByteArrayData) isBatchResult_Result() {}
+
+func (*BatchResult_NewGlobalRef) isBatchResult_Result() {}
+
+func (*BatchResult_DeleteGlobalRef) isBatchResult_Result() {}
+
+func (*BatchResult_NewLocalRef) isBatchResult_Result() {}
+
+func (*BatchResult_DeleteLocalRef) isBatchResult_Result() {}
+
+func (*BatchResult_NewWeakGlobalRef) isBatchResult_Result() {}
+
+func (*BatchResult_DeleteWeakGlobalRef) isBatchResult_Result() {}
+
+func (*BatchResult_ExceptionCheck) isBatchResult_Result() {}
+
+func (*BatchResult_ExceptionClear) isBatchResult_Result() {}
+
+func (*BatchResult_ExceptionDescribe) isBatchResult_Result() {}
+
+func (*BatchResult_ExceptionOccurred) isBatchResult_Result() {}
+
+func (*BatchResult_Throw) isBatchResult_Result() {}
+
+func (*BatchResult_ThrowNew) isBatchResult_Result() {}
+
+func (*BatchResult_MonitorEnter) isBatchResult_Result() {}
+
+func (*BatchResult_MonitorExit) isBatchResult_Result() {}
+
+func (*BatchResult_PushLocalFrame) isBatchResult_Result() {}
+
+func (*BatchResult_PopLocalFrame) isBatchResult_Result() {}
+
+func (*BatchResult_EnsureLocalCapacity) isBatchResult_Result() {}
+
+func (*BatchResult_FromReflectedMethod) isBatchResult_Result() {}
+
+func (*BatchResult_FromReflectedField) isBatchResult_Result() {}
+
+func (*BatchResult_ToReflectedMethod) isBatchResult_Result() {}
+
+func (*BatchResult_ToReflectedField) isBatchResult_Result() {}
+
+func (*BatchResult_GetAppContext) isBatchResult_Result() {}
+
+func (*BatchResult_ReleaseHandle) isBatchResult_Result() {}
+
+func (*BatchResult_Error) isBatchResult_Result() {}
+
 // ---- Version ----
 type GetVersionRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -299,7 +2277,7 @@ type GetVersionRequest struct {
 
 func (x *GetVersionRequest) Reset() {
 	*x = GetVersionRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[1]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -311,7 +2289,7 @@ func (x *GetVersionRequest) String() string {
 func (*GetVersionRequest) ProtoMessage() {}
 
 func (x *GetVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[1]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -324,7 +2302,7 @@ func (x *GetVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetVersionRequest.ProtoReflect.Descriptor instead.
 func (*GetVersionRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{1}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{5}
 }
 
 type GetVersionResponse struct {
@@ -336,7 +2314,7 @@ type GetVersionResponse struct {
 
 func (x *GetVersionResponse) Reset() {
 	*x = GetVersionResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[2]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -348,7 +2326,7 @@ func (x *GetVersionResponse) String() string {
 func (*GetVersionResponse) ProtoMessage() {}
 
 func (x *GetVersionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[2]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -361,7 +2339,7 @@ func (x *GetVersionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetVersionResponse.ProtoReflect.Descriptor instead.
 func (*GetVersionResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{2}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *GetVersionResponse) GetVersion() int32 {
@@ -381,7 +2359,7 @@ type FindClassRequest struct {
 
 func (x *FindClassRequest) Reset() {
 	*x = FindClassRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[3]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -393,7 +2371,7 @@ func (x *FindClassRequest) String() string {
 func (*FindClassRequest) ProtoMessage() {}
 
 func (x *FindClassRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[3]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -406,7 +2384,7 @@ func (x *FindClassRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FindClassRequest.ProtoReflect.Descriptor instead.
 func (*FindClassRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{3}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *FindClassRequest) GetName() string {
@@ -425,7 +2403,7 @@ type FindClassResponse struct {
 
 func (x *FindClassResponse) Reset() {
 	*x = FindClassResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[4]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -437,7 +2415,7 @@ func (x *FindClassResponse) String() string {
 func (*FindClassResponse) ProtoMessage() {}
 
 func (x *FindClassResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[4]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -450,7 +2428,7 @@ func (x *FindClassResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FindClassResponse.ProtoReflect.Descriptor instead.
 func (*FindClassResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{4}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *FindClassResponse) GetClassHandle() int64 {
@@ -469,7 +2447,7 @@ type GetSuperclassRequest struct {
 
 func (x *GetSuperclassRequest) Reset() {
 	*x = GetSuperclassRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[5]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -481,7 +2459,7 @@ func (x *GetSuperclassRequest) String() string {
 func (*GetSuperclassRequest) ProtoMessage() {}
 
 func (x *GetSuperclassRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[5]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -494,7 +2472,7 @@ func (x *GetSuperclassRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSuperclassRequest.ProtoReflect.Descriptor instead.
 func (*GetSuperclassRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{5}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *GetSuperclassRequest) GetClassHandle() int64 {
@@ -513,7 +2491,7 @@ type GetSuperclassResponse struct {
 
 func (x *GetSuperclassResponse) Reset() {
 	*x = GetSuperclassResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[6]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -525,7 +2503,7 @@ func (x *GetSuperclassResponse) String() string {
 func (*GetSuperclassResponse) ProtoMessage() {}
 
 func (x *GetSuperclassResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[6]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -538,7 +2516,7 @@ func (x *GetSuperclassResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSuperclassResponse.ProtoReflect.Descriptor instead.
 func (*GetSuperclassResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{6}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *GetSuperclassResponse) GetClassHandle() int64 {
@@ -558,7 +2536,7 @@ type IsAssignableFromRequest struct {
 
 func (x *IsAssignableFromRequest) Reset() {
 	*x = IsAssignableFromRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[7]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -570,7 +2548,7 @@ func (x *IsAssignableFromRequest) String() string {
 func (*IsAssignableFromRequest) ProtoMessage() {}
 
 func (x *IsAssignableFromRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[7]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -583,7 +2561,7 @@ func (x *IsAssignableFromRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IsAssignableFromRequest.ProtoReflect.Descriptor instead.
 func (*IsAssignableFromRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{7}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *IsAssignableFromRequest) GetClass1() int64 {
@@ -609,7 +2587,7 @@ type IsAssignableFromResponse struct {
 
 func (x *IsAssignableFromResponse) Reset() {
 	*x = IsAssignableFromResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[8]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -621,7 +2599,7 @@ func (x *IsAssignableFromResponse) String() string {
 func (*IsAssignableFromResponse) ProtoMessage() {}
 
 func (x *IsAssignableFromResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[8]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -634,7 +2612,7 @@ func (x *IsAssignableFromResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IsAssignableFromResponse.ProtoReflect.Descriptor instead.
 func (*IsAssignableFromResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{8}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *IsAssignableFromResponse) GetResult() bool {
@@ -654,7 +2632,7 @@ type AllocObjectRequest struct {
 
 func (x *AllocObjectRequest) Reset() {
 	*x = AllocObjectRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[9]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -666,7 +2644,7 @@ func (x *AllocObjectRequest) String() string {
 func (*AllocObjectRequest) ProtoMessage() {}
 
 func (x *AllocObjectRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[9]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -679,7 +2657,7 @@ func (x *AllocObjectRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AllocObjectRequest.ProtoReflect.Descriptor instead.
 func (*AllocObjectRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{9}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *AllocObjectRequest) GetClassHandle() int64 {
@@ -698,7 +2676,7 @@ type AllocObjectResponse struct {
 
 func (x *AllocObjectResponse) Reset() {
 	*x = AllocObjectResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[10]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -710,7 +2688,7 @@ func (x *AllocObjectResponse) String() string {
 func (*AllocObjectResponse) ProtoMessage() {}
 
 func (x *AllocObjectResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[10]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -723,7 +2701,7 @@ func (x *AllocObjectResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AllocObjectResponse.ProtoReflect.Descriptor instead.
 func (*AllocObjectResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{10}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *AllocObjectResponse) GetObjectHandle() int64 {
@@ -744,7 +2722,7 @@ type NewObjectRequest struct {
 
 func (x *NewObjectRequest) Reset() {
 	*x = NewObjectRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[11]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -756,7 +2734,7 @@ func (x *NewObjectRequest) String() string {
 func (*NewObjectRequest) ProtoMessage() {}
 
 func (x *NewObjectRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[11]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -769,7 +2747,7 @@ func (x *NewObjectRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NewObjectRequest.ProtoReflect.Descriptor instead.
 func (*NewObjectRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{11}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *NewObjectRequest) GetClassHandle() int64 {
@@ -802,7 +2780,7 @@ type NewObjectResponse struct {
 
 func (x *NewObjectResponse) Reset() {
 	*x = NewObjectResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[12]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -814,7 +2792,7 @@ func (x *NewObjectResponse) String() string {
 func (*NewObjectResponse) ProtoMessage() {}
 
 func (x *NewObjectResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[12]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -827,7 +2805,7 @@ func (x *NewObjectResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NewObjectResponse.ProtoReflect.Descriptor instead.
 func (*NewObjectResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{12}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *NewObjectResponse) GetObjectHandle() int64 {
@@ -846,7 +2824,7 @@ type GetObjectClassRequest struct {
 
 func (x *GetObjectClassRequest) Reset() {
 	*x = GetObjectClassRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[13]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -858,7 +2836,7 @@ func (x *GetObjectClassRequest) String() string {
 func (*GetObjectClassRequest) ProtoMessage() {}
 
 func (x *GetObjectClassRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[13]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -871,7 +2849,7 @@ func (x *GetObjectClassRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetObjectClassRequest.ProtoReflect.Descriptor instead.
 func (*GetObjectClassRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{13}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *GetObjectClassRequest) GetObjectHandle() int64 {
@@ -890,7 +2868,7 @@ type GetObjectClassResponse struct {
 
 func (x *GetObjectClassResponse) Reset() {
 	*x = GetObjectClassResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[14]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -902,7 +2880,7 @@ func (x *GetObjectClassResponse) String() string {
 func (*GetObjectClassResponse) ProtoMessage() {}
 
 func (x *GetObjectClassResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[14]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -915,7 +2893,7 @@ func (x *GetObjectClassResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetObjectClassResponse.ProtoReflect.Descriptor instead.
 func (*GetObjectClassResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{14}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *GetObjectClassResponse) GetClassHandle() int64 {
@@ -935,7 +2913,7 @@ type IsInstanceOfRequest struct {
 
 func (x *IsInstanceOfRequest) Reset() {
 	*x = IsInstanceOfRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[15]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -947,7 +2925,7 @@ func (x *IsInstanceOfRequest) String() string {
 func (*IsInstanceOfRequest) ProtoMessage() {}
 
 func (x *IsInstanceOfRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[15]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -960,7 +2938,7 @@ func (x *IsInstanceOfRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IsInstanceOfRequest.ProtoReflect.Descriptor instead.
 func (*IsInstanceOfRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{15}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *IsInstanceOfRequest) GetObjectHandle() int64 {
@@ -986,7 +2964,7 @@ type IsInstanceOfResponse struct {
 
 func (x *IsInstanceOfResponse) Reset() {
 	*x = IsInstanceOfResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[16]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -998,7 +2976,7 @@ func (x *IsInstanceOfResponse) String() string {
 func (*IsInstanceOfResponse) ProtoMessage() {}
 
 func (x *IsInstanceOfResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[16]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1011,7 +2989,7 @@ func (x *IsInstanceOfResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IsInstanceOfResponse.ProtoReflect.Descriptor instead.
 func (*IsInstanceOfResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{16}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *IsInstanceOfResponse) GetResult() bool {
@@ -1031,7 +3009,7 @@ type IsSameObjectRequest struct {
 
 func (x *IsSameObjectRequest) Reset() {
 	*x = IsSameObjectRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[17]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1043,7 +3021,7 @@ func (x *IsSameObjectRequest) String() string {
 func (*IsSameObjectRequest) ProtoMessage() {}
 
 func (x *IsSameObjectRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[17]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1056,7 +3034,7 @@ func (x *IsSameObjectRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IsSameObjectRequest.ProtoReflect.Descriptor instead.
 func (*IsSameObjectRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{17}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *IsSameObjectRequest) GetObject1() int64 {
@@ -1082,7 +3060,7 @@ type IsSameObjectResponse struct {
 
 func (x *IsSameObjectResponse) Reset() {
 	*x = IsSameObjectResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[18]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1094,7 +3072,7 @@ func (x *IsSameObjectResponse) String() string {
 func (*IsSameObjectResponse) ProtoMessage() {}
 
 func (x *IsSameObjectResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[18]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1107,7 +3085,7 @@ func (x *IsSameObjectResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IsSameObjectResponse.ProtoReflect.Descriptor instead.
 func (*IsSameObjectResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{18}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *IsSameObjectResponse) GetResult() bool {
@@ -1126,7 +3104,7 @@ type GetObjectRefTypeRequest struct {
 
 func (x *GetObjectRefTypeRequest) Reset() {
 	*x = GetObjectRefTypeRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[19]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1138,7 +3116,7 @@ func (x *GetObjectRefTypeRequest) String() string {
 func (*GetObjectRefTypeRequest) ProtoMessage() {}
 
 func (x *GetObjectRefTypeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[19]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1151,7 +3129,7 @@ func (x *GetObjectRefTypeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetObjectRefTypeRequest.ProtoReflect.Descriptor instead.
 func (*GetObjectRefTypeRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{19}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *GetObjectRefTypeRequest) GetObjectHandle() int64 {
@@ -1170,7 +3148,7 @@ type GetObjectRefTypeResponse struct {
 
 func (x *GetObjectRefTypeResponse) Reset() {
 	*x = GetObjectRefTypeResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[20]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1182,7 +3160,7 @@ func (x *GetObjectRefTypeResponse) String() string {
 func (*GetObjectRefTypeResponse) ProtoMessage() {}
 
 func (x *GetObjectRefTypeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[20]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1195,7 +3173,7 @@ func (x *GetObjectRefTypeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetObjectRefTypeResponse.ProtoReflect.Descriptor instead.
 func (*GetObjectRefTypeResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{20}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *GetObjectRefTypeResponse) GetRefType() int32 {
@@ -1217,7 +3195,7 @@ type GetMethodIDRequest struct {
 
 func (x *GetMethodIDRequest) Reset() {
 	*x = GetMethodIDRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[21]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1229,7 +3207,7 @@ func (x *GetMethodIDRequest) String() string {
 func (*GetMethodIDRequest) ProtoMessage() {}
 
 func (x *GetMethodIDRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[21]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1242,7 +3220,7 @@ func (x *GetMethodIDRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMethodIDRequest.ProtoReflect.Descriptor instead.
 func (*GetMethodIDRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{21}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *GetMethodIDRequest) GetClassHandle() int64 {
@@ -1275,7 +3253,7 @@ type GetMethodIDResponse struct {
 
 func (x *GetMethodIDResponse) Reset() {
 	*x = GetMethodIDResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[22]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1287,7 +3265,7 @@ func (x *GetMethodIDResponse) String() string {
 func (*GetMethodIDResponse) ProtoMessage() {}
 
 func (x *GetMethodIDResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[22]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1300,7 +3278,7 @@ func (x *GetMethodIDResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMethodIDResponse.ProtoReflect.Descriptor instead.
 func (*GetMethodIDResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{22}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *GetMethodIDResponse) GetMethodId() int64 {
@@ -1321,7 +3299,7 @@ type GetStaticMethodIDRequest struct {
 
 func (x *GetStaticMethodIDRequest) Reset() {
 	*x = GetStaticMethodIDRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[23]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1333,7 +3311,7 @@ func (x *GetStaticMethodIDRequest) String() string {
 func (*GetStaticMethodIDRequest) ProtoMessage() {}
 
 func (x *GetStaticMethodIDRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[23]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1346,7 +3324,7 @@ func (x *GetStaticMethodIDRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetStaticMethodIDRequest.ProtoReflect.Descriptor instead.
 func (*GetStaticMethodIDRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{23}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *GetStaticMethodIDRequest) GetClassHandle() int64 {
@@ -1379,7 +3357,7 @@ type GetStaticMethodIDResponse struct {
 
 func (x *GetStaticMethodIDResponse) Reset() {
 	*x = GetStaticMethodIDResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[24]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1391,7 +3369,7 @@ func (x *GetStaticMethodIDResponse) String() string {
 func (*GetStaticMethodIDResponse) ProtoMessage() {}
 
 func (x *GetStaticMethodIDResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[24]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1404,7 +3382,7 @@ func (x *GetStaticMethodIDResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetStaticMethodIDResponse.ProtoReflect.Descriptor instead.
 func (*GetStaticMethodIDResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{24}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *GetStaticMethodIDResponse) GetMethodId() int64 {
@@ -1425,7 +3403,7 @@ type GetFieldIDRequest struct {
 
 func (x *GetFieldIDRequest) Reset() {
 	*x = GetFieldIDRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[25]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1437,7 +3415,7 @@ func (x *GetFieldIDRequest) String() string {
 func (*GetFieldIDRequest) ProtoMessage() {}
 
 func (x *GetFieldIDRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[25]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1450,7 +3428,7 @@ func (x *GetFieldIDRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetFieldIDRequest.ProtoReflect.Descriptor instead.
 func (*GetFieldIDRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{25}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *GetFieldIDRequest) GetClassHandle() int64 {
@@ -1483,7 +3461,7 @@ type GetFieldIDResponse struct {
 
 func (x *GetFieldIDResponse) Reset() {
 	*x = GetFieldIDResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[26]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1495,7 +3473,7 @@ func (x *GetFieldIDResponse) String() string {
 func (*GetFieldIDResponse) ProtoMessage() {}
 
 func (x *GetFieldIDResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[26]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1508,7 +3486,7 @@ func (x *GetFieldIDResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetFieldIDResponse.ProtoReflect.Descriptor instead.
 func (*GetFieldIDResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{26}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *GetFieldIDResponse) GetFieldId() int64 {
@@ -1529,7 +3507,7 @@ type GetStaticFieldIDRequest struct {
 
 func (x *GetStaticFieldIDRequest) Reset() {
 	*x = GetStaticFieldIDRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[27]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1541,7 +3519,7 @@ func (x *GetStaticFieldIDRequest) String() string {
 func (*GetStaticFieldIDRequest) ProtoMessage() {}
 
 func (x *GetStaticFieldIDRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[27]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1554,7 +3532,7 @@ func (x *GetStaticFieldIDRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetStaticFieldIDRequest.ProtoReflect.Descriptor instead.
 func (*GetStaticFieldIDRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{27}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *GetStaticFieldIDRequest) GetClassHandle() int64 {
@@ -1587,7 +3565,7 @@ type GetStaticFieldIDResponse struct {
 
 func (x *GetStaticFieldIDResponse) Reset() {
 	*x = GetStaticFieldIDResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[28]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1599,7 +3577,7 @@ func (x *GetStaticFieldIDResponse) String() string {
 func (*GetStaticFieldIDResponse) ProtoMessage() {}
 
 func (x *GetStaticFieldIDResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[28]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1612,7 +3590,7 @@ func (x *GetStaticFieldIDResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetStaticFieldIDResponse.ProtoReflect.Descriptor instead.
 func (*GetStaticFieldIDResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{28}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *GetStaticFieldIDResponse) GetFieldId() int64 {
@@ -1635,7 +3613,7 @@ type CallMethodRequest struct {
 
 func (x *CallMethodRequest) Reset() {
 	*x = CallMethodRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[29]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1647,7 +3625,7 @@ func (x *CallMethodRequest) String() string {
 func (*CallMethodRequest) ProtoMessage() {}
 
 func (x *CallMethodRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[29]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1660,7 +3638,7 @@ func (x *CallMethodRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CallMethodRequest.ProtoReflect.Descriptor instead.
 func (*CallMethodRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{29}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *CallMethodRequest) GetObjectHandle() int64 {
@@ -1700,7 +3678,7 @@ type CallMethodResponse struct {
 
 func (x *CallMethodResponse) Reset() {
 	*x = CallMethodResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[30]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1712,7 +3690,7 @@ func (x *CallMethodResponse) String() string {
 func (*CallMethodResponse) ProtoMessage() {}
 
 func (x *CallMethodResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[30]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1725,7 +3703,7 @@ func (x *CallMethodResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CallMethodResponse.ProtoReflect.Descriptor instead.
 func (*CallMethodResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{30}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *CallMethodResponse) GetResult() *JValue {
@@ -1747,7 +3725,7 @@ type CallStaticMethodRequest struct {
 
 func (x *CallStaticMethodRequest) Reset() {
 	*x = CallStaticMethodRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[31]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1759,7 +3737,7 @@ func (x *CallStaticMethodRequest) String() string {
 func (*CallStaticMethodRequest) ProtoMessage() {}
 
 func (x *CallStaticMethodRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[31]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1772,7 +3750,7 @@ func (x *CallStaticMethodRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CallStaticMethodRequest.ProtoReflect.Descriptor instead.
 func (*CallStaticMethodRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{31}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *CallStaticMethodRequest) GetClassHandle() int64 {
@@ -1812,7 +3790,7 @@ type CallStaticMethodResponse struct {
 
 func (x *CallStaticMethodResponse) Reset() {
 	*x = CallStaticMethodResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[32]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1824,7 +3802,7 @@ func (x *CallStaticMethodResponse) String() string {
 func (*CallStaticMethodResponse) ProtoMessage() {}
 
 func (x *CallStaticMethodResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[32]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1837,7 +3815,7 @@ func (x *CallStaticMethodResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CallStaticMethodResponse.ProtoReflect.Descriptor instead.
 func (*CallStaticMethodResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{32}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *CallStaticMethodResponse) GetResult() *JValue {
@@ -1860,7 +3838,7 @@ type CallNonvirtualMethodRequest struct {
 
 func (x *CallNonvirtualMethodRequest) Reset() {
 	*x = CallNonvirtualMethodRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[33]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1872,7 +3850,7 @@ func (x *CallNonvirtualMethodRequest) String() string {
 func (*CallNonvirtualMethodRequest) ProtoMessage() {}
 
 func (x *CallNonvirtualMethodRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[33]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1885,7 +3863,7 @@ func (x *CallNonvirtualMethodRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CallNonvirtualMethodRequest.ProtoReflect.Descriptor instead.
 func (*CallNonvirtualMethodRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{33}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *CallNonvirtualMethodRequest) GetObjectHandle() int64 {
@@ -1932,7 +3910,7 @@ type CallNonvirtualMethodResponse struct {
 
 func (x *CallNonvirtualMethodResponse) Reset() {
 	*x = CallNonvirtualMethodResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[34]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1944,7 +3922,7 @@ func (x *CallNonvirtualMethodResponse) String() string {
 func (*CallNonvirtualMethodResponse) ProtoMessage() {}
 
 func (x *CallNonvirtualMethodResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[34]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1957,7 +3935,7 @@ func (x *CallNonvirtualMethodResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CallNonvirtualMethodResponse.ProtoReflect.Descriptor instead.
 func (*CallNonvirtualMethodResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{34}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *CallNonvirtualMethodResponse) GetResult() *JValue {
@@ -1979,7 +3957,7 @@ type GetFieldValueRequest struct {
 
 func (x *GetFieldValueRequest) Reset() {
 	*x = GetFieldValueRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[35]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1991,7 +3969,7 @@ func (x *GetFieldValueRequest) String() string {
 func (*GetFieldValueRequest) ProtoMessage() {}
 
 func (x *GetFieldValueRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[35]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2004,7 +3982,7 @@ func (x *GetFieldValueRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetFieldValueRequest.ProtoReflect.Descriptor instead.
 func (*GetFieldValueRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{35}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *GetFieldValueRequest) GetObjectHandle() int64 {
@@ -2037,7 +4015,7 @@ type GetFieldValueResponse struct {
 
 func (x *GetFieldValueResponse) Reset() {
 	*x = GetFieldValueResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[36]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2049,7 +4027,7 @@ func (x *GetFieldValueResponse) String() string {
 func (*GetFieldValueResponse) ProtoMessage() {}
 
 func (x *GetFieldValueResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[36]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2062,7 +4040,7 @@ func (x *GetFieldValueResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetFieldValueResponse.ProtoReflect.Descriptor instead.
 func (*GetFieldValueResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{36}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *GetFieldValueResponse) GetResult() *JValue {
@@ -2083,7 +4061,7 @@ type SetFieldValueRequest struct {
 
 func (x *SetFieldValueRequest) Reset() {
 	*x = SetFieldValueRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[37]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2095,7 +4073,7 @@ func (x *SetFieldValueRequest) String() string {
 func (*SetFieldValueRequest) ProtoMessage() {}
 
 func (x *SetFieldValueRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[37]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2108,7 +4086,7 @@ func (x *SetFieldValueRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetFieldValueRequest.ProtoReflect.Descriptor instead.
 func (*SetFieldValueRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{37}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *SetFieldValueRequest) GetObjectHandle() int64 {
@@ -2140,7 +4118,7 @@ type SetFieldValueResponse struct {
 
 func (x *SetFieldValueResponse) Reset() {
 	*x = SetFieldValueResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[38]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2152,7 +4130,7 @@ func (x *SetFieldValueResponse) String() string {
 func (*SetFieldValueResponse) ProtoMessage() {}
 
 func (x *SetFieldValueResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[38]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2165,7 +4143,7 @@ func (x *SetFieldValueResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetFieldValueResponse.ProtoReflect.Descriptor instead.
 func (*SetFieldValueResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{38}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{42}
 }
 
 type GetStaticFieldValueRequest struct {
@@ -2179,7 +4157,7 @@ type GetStaticFieldValueRequest struct {
 
 func (x *GetStaticFieldValueRequest) Reset() {
 	*x = GetStaticFieldValueRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[39]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2191,7 +4169,7 @@ func (x *GetStaticFieldValueRequest) String() string {
 func (*GetStaticFieldValueRequest) ProtoMessage() {}
 
 func (x *GetStaticFieldValueRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[39]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2204,7 +4182,7 @@ func (x *GetStaticFieldValueRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetStaticFieldValueRequest.ProtoReflect.Descriptor instead.
 func (*GetStaticFieldValueRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{39}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *GetStaticFieldValueRequest) GetClassHandle() int64 {
@@ -2237,7 +4215,7 @@ type GetStaticFieldValueResponse struct {
 
 func (x *GetStaticFieldValueResponse) Reset() {
 	*x = GetStaticFieldValueResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[40]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2249,7 +4227,7 @@ func (x *GetStaticFieldValueResponse) String() string {
 func (*GetStaticFieldValueResponse) ProtoMessage() {}
 
 func (x *GetStaticFieldValueResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[40]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2262,7 +4240,7 @@ func (x *GetStaticFieldValueResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetStaticFieldValueResponse.ProtoReflect.Descriptor instead.
 func (*GetStaticFieldValueResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{40}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *GetStaticFieldValueResponse) GetResult() *JValue {
@@ -2283,7 +4261,7 @@ type SetStaticFieldValueRequest struct {
 
 func (x *SetStaticFieldValueRequest) Reset() {
 	*x = SetStaticFieldValueRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[41]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2295,7 +4273,7 @@ func (x *SetStaticFieldValueRequest) String() string {
 func (*SetStaticFieldValueRequest) ProtoMessage() {}
 
 func (x *SetStaticFieldValueRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[41]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2308,7 +4286,7 @@ func (x *SetStaticFieldValueRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetStaticFieldValueRequest.ProtoReflect.Descriptor instead.
 func (*SetStaticFieldValueRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{41}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *SetStaticFieldValueRequest) GetClassHandle() int64 {
@@ -2340,7 +4318,7 @@ type SetStaticFieldValueResponse struct {
 
 func (x *SetStaticFieldValueResponse) Reset() {
 	*x = SetStaticFieldValueResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[42]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2352,7 +4330,7 @@ func (x *SetStaticFieldValueResponse) String() string {
 func (*SetStaticFieldValueResponse) ProtoMessage() {}
 
 func (x *SetStaticFieldValueResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[42]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2365,7 +4343,7 @@ func (x *SetStaticFieldValueResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetStaticFieldValueResponse.ProtoReflect.Descriptor instead.
 func (*SetStaticFieldValueResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{42}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{46}
 }
 
 // ---- String ----
@@ -2378,7 +4356,7 @@ type NewStringUTFRequest struct {
 
 func (x *NewStringUTFRequest) Reset() {
 	*x = NewStringUTFRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[43]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2390,7 +4368,7 @@ func (x *NewStringUTFRequest) String() string {
 func (*NewStringUTFRequest) ProtoMessage() {}
 
 func (x *NewStringUTFRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[43]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2403,7 +4381,7 @@ func (x *NewStringUTFRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NewStringUTFRequest.ProtoReflect.Descriptor instead.
 func (*NewStringUTFRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{43}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *NewStringUTFRequest) GetValue() string {
@@ -2422,7 +4400,7 @@ type NewStringUTFResponse struct {
 
 func (x *NewStringUTFResponse) Reset() {
 	*x = NewStringUTFResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[44]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2434,7 +4412,7 @@ func (x *NewStringUTFResponse) String() string {
 func (*NewStringUTFResponse) ProtoMessage() {}
 
 func (x *NewStringUTFResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[44]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2447,7 +4425,7 @@ func (x *NewStringUTFResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NewStringUTFResponse.ProtoReflect.Descriptor instead.
 func (*NewStringUTFResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{44}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *NewStringUTFResponse) GetStringHandle() int64 {
@@ -2466,7 +4444,7 @@ type GetStringUTFCharsRequest struct {
 
 func (x *GetStringUTFCharsRequest) Reset() {
 	*x = GetStringUTFCharsRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[45]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2478,7 +4456,7 @@ func (x *GetStringUTFCharsRequest) String() string {
 func (*GetStringUTFCharsRequest) ProtoMessage() {}
 
 func (x *GetStringUTFCharsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[45]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2491,7 +4469,7 @@ func (x *GetStringUTFCharsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetStringUTFCharsRequest.ProtoReflect.Descriptor instead.
 func (*GetStringUTFCharsRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{45}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *GetStringUTFCharsRequest) GetStringHandle() int64 {
@@ -2510,7 +4488,7 @@ type GetStringUTFCharsResponse struct {
 
 func (x *GetStringUTFCharsResponse) Reset() {
 	*x = GetStringUTFCharsResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[46]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2522,7 +4500,7 @@ func (x *GetStringUTFCharsResponse) String() string {
 func (*GetStringUTFCharsResponse) ProtoMessage() {}
 
 func (x *GetStringUTFCharsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[46]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2535,7 +4513,7 @@ func (x *GetStringUTFCharsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetStringUTFCharsResponse.ProtoReflect.Descriptor instead.
 func (*GetStringUTFCharsResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{46}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *GetStringUTFCharsResponse) GetValue() string {
@@ -2554,7 +4532,7 @@ type GetStringLengthRequest struct {
 
 func (x *GetStringLengthRequest) Reset() {
 	*x = GetStringLengthRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[47]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2566,7 +4544,7 @@ func (x *GetStringLengthRequest) String() string {
 func (*GetStringLengthRequest) ProtoMessage() {}
 
 func (x *GetStringLengthRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[47]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2579,7 +4557,7 @@ func (x *GetStringLengthRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetStringLengthRequest.ProtoReflect.Descriptor instead.
 func (*GetStringLengthRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{47}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *GetStringLengthRequest) GetStringHandle() int64 {
@@ -2598,7 +4576,7 @@ type GetStringLengthResponse struct {
 
 func (x *GetStringLengthResponse) Reset() {
 	*x = GetStringLengthResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[48]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2610,7 +4588,7 @@ func (x *GetStringLengthResponse) String() string {
 func (*GetStringLengthResponse) ProtoMessage() {}
 
 func (x *GetStringLengthResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[48]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2623,7 +4601,7 @@ func (x *GetStringLengthResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetStringLengthResponse.ProtoReflect.Descriptor instead.
 func (*GetStringLengthResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{48}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *GetStringLengthResponse) GetLength() int32 {
@@ -2644,7 +4622,7 @@ type NewPrimitiveArrayRequest struct {
 
 func (x *NewPrimitiveArrayRequest) Reset() {
 	*x = NewPrimitiveArrayRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[49]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2656,7 +4634,7 @@ func (x *NewPrimitiveArrayRequest) String() string {
 func (*NewPrimitiveArrayRequest) ProtoMessage() {}
 
 func (x *NewPrimitiveArrayRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[49]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2669,7 +4647,7 @@ func (x *NewPrimitiveArrayRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NewPrimitiveArrayRequest.ProtoReflect.Descriptor instead.
 func (*NewPrimitiveArrayRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{49}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *NewPrimitiveArrayRequest) GetElementType() JType {
@@ -2695,7 +4673,7 @@ type NewPrimitiveArrayResponse struct {
 
 func (x *NewPrimitiveArrayResponse) Reset() {
 	*x = NewPrimitiveArrayResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[50]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2707,7 +4685,7 @@ func (x *NewPrimitiveArrayResponse) String() string {
 func (*NewPrimitiveArrayResponse) ProtoMessage() {}
 
 func (x *NewPrimitiveArrayResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[50]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2720,7 +4698,7 @@ func (x *NewPrimitiveArrayResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NewPrimitiveArrayResponse.ProtoReflect.Descriptor instead.
 func (*NewPrimitiveArrayResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{50}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *NewPrimitiveArrayResponse) GetArrayHandle() int64 {
@@ -2741,7 +4719,7 @@ type NewObjectArrayRequest struct {
 
 func (x *NewObjectArrayRequest) Reset() {
 	*x = NewObjectArrayRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[51]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2753,7 +4731,7 @@ func (x *NewObjectArrayRequest) String() string {
 func (*NewObjectArrayRequest) ProtoMessage() {}
 
 func (x *NewObjectArrayRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[51]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2766,7 +4744,7 @@ func (x *NewObjectArrayRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NewObjectArrayRequest.ProtoReflect.Descriptor instead.
 func (*NewObjectArrayRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{51}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *NewObjectArrayRequest) GetLength() int32 {
@@ -2799,7 +4777,7 @@ type NewObjectArrayResponse struct {
 
 func (x *NewObjectArrayResponse) Reset() {
 	*x = NewObjectArrayResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[52]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2811,7 +4789,7 @@ func (x *NewObjectArrayResponse) String() string {
 func (*NewObjectArrayResponse) ProtoMessage() {}
 
 func (x *NewObjectArrayResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[52]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2824,7 +4802,7 @@ func (x *NewObjectArrayResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NewObjectArrayResponse.ProtoReflect.Descriptor instead.
 func (*NewObjectArrayResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{52}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *NewObjectArrayResponse) GetArrayHandle() int64 {
@@ -2843,7 +4821,7 @@ type GetArrayLengthRequest struct {
 
 func (x *GetArrayLengthRequest) Reset() {
 	*x = GetArrayLengthRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[53]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2855,7 +4833,7 @@ func (x *GetArrayLengthRequest) String() string {
 func (*GetArrayLengthRequest) ProtoMessage() {}
 
 func (x *GetArrayLengthRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[53]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2868,7 +4846,7 @@ func (x *GetArrayLengthRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetArrayLengthRequest.ProtoReflect.Descriptor instead.
 func (*GetArrayLengthRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{53}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *GetArrayLengthRequest) GetArrayHandle() int64 {
@@ -2887,7 +4865,7 @@ type GetArrayLengthResponse struct {
 
 func (x *GetArrayLengthResponse) Reset() {
 	*x = GetArrayLengthResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[54]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2899,7 +4877,7 @@ func (x *GetArrayLengthResponse) String() string {
 func (*GetArrayLengthResponse) ProtoMessage() {}
 
 func (x *GetArrayLengthResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[54]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2912,7 +4890,7 @@ func (x *GetArrayLengthResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetArrayLengthResponse.ProtoReflect.Descriptor instead.
 func (*GetArrayLengthResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{54}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *GetArrayLengthResponse) GetLength() int32 {
@@ -2932,7 +4910,7 @@ type GetObjectArrayElementRequest struct {
 
 func (x *GetObjectArrayElementRequest) Reset() {
 	*x = GetObjectArrayElementRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[55]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2944,7 +4922,7 @@ func (x *GetObjectArrayElementRequest) String() string {
 func (*GetObjectArrayElementRequest) ProtoMessage() {}
 
 func (x *GetObjectArrayElementRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[55]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2957,7 +4935,7 @@ func (x *GetObjectArrayElementRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetObjectArrayElementRequest.ProtoReflect.Descriptor instead.
 func (*GetObjectArrayElementRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{55}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *GetObjectArrayElementRequest) GetArrayHandle() int64 {
@@ -2983,7 +4961,7 @@ type GetObjectArrayElementResponse struct {
 
 func (x *GetObjectArrayElementResponse) Reset() {
 	*x = GetObjectArrayElementResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[56]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2995,7 +4973,7 @@ func (x *GetObjectArrayElementResponse) String() string {
 func (*GetObjectArrayElementResponse) ProtoMessage() {}
 
 func (x *GetObjectArrayElementResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[56]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3008,7 +4986,7 @@ func (x *GetObjectArrayElementResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetObjectArrayElementResponse.ProtoReflect.Descriptor instead.
 func (*GetObjectArrayElementResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{56}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *GetObjectArrayElementResponse) GetElementHandle() int64 {
@@ -3029,7 +5007,7 @@ type SetObjectArrayElementRequest struct {
 
 func (x *SetObjectArrayElementRequest) Reset() {
 	*x = SetObjectArrayElementRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[57]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3041,7 +5019,7 @@ func (x *SetObjectArrayElementRequest) String() string {
 func (*SetObjectArrayElementRequest) ProtoMessage() {}
 
 func (x *SetObjectArrayElementRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[57]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3054,7 +5032,7 @@ func (x *SetObjectArrayElementRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetObjectArrayElementRequest.ProtoReflect.Descriptor instead.
 func (*SetObjectArrayElementRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{57}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *SetObjectArrayElementRequest) GetArrayHandle() int64 {
@@ -3086,7 +5064,7 @@ type SetObjectArrayElementResponse struct {
 
 func (x *SetObjectArrayElementResponse) Reset() {
 	*x = SetObjectArrayElementResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[58]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3098,7 +5076,7 @@ func (x *SetObjectArrayElementResponse) String() string {
 func (*SetObjectArrayElementResponse) ProtoMessage() {}
 
 func (x *SetObjectArrayElementResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[58]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3111,7 +5089,7 @@ func (x *SetObjectArrayElementResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetObjectArrayElementResponse.ProtoReflect.Descriptor instead.
 func (*SetObjectArrayElementResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{58}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{62}
 }
 
 type GetArrayRegionRequest struct {
@@ -3126,7 +5104,7 @@ type GetArrayRegionRequest struct {
 
 func (x *GetArrayRegionRequest) Reset() {
 	*x = GetArrayRegionRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[59]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3138,7 +5116,7 @@ func (x *GetArrayRegionRequest) String() string {
 func (*GetArrayRegionRequest) ProtoMessage() {}
 
 func (x *GetArrayRegionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[59]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3151,7 +5129,7 @@ func (x *GetArrayRegionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetArrayRegionRequest.ProtoReflect.Descriptor instead.
 func (*GetArrayRegionRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{59}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *GetArrayRegionRequest) GetArrayHandle() int64 {
@@ -3191,7 +5169,7 @@ type GetArrayRegionResponse struct {
 
 func (x *GetArrayRegionResponse) Reset() {
 	*x = GetArrayRegionResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[60]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3203,7 +5181,7 @@ func (x *GetArrayRegionResponse) String() string {
 func (*GetArrayRegionResponse) ProtoMessage() {}
 
 func (x *GetArrayRegionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[60]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3216,7 +5194,7 @@ func (x *GetArrayRegionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetArrayRegionResponse.ProtoReflect.Descriptor instead.
 func (*GetArrayRegionResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{60}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *GetArrayRegionResponse) GetElements() []*JValue {
@@ -3238,7 +5216,7 @@ type SetArrayRegionRequest struct {
 
 func (x *SetArrayRegionRequest) Reset() {
 	*x = SetArrayRegionRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[61]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3250,7 +5228,7 @@ func (x *SetArrayRegionRequest) String() string {
 func (*SetArrayRegionRequest) ProtoMessage() {}
 
 func (x *SetArrayRegionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[61]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3263,7 +5241,7 @@ func (x *SetArrayRegionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetArrayRegionRequest.ProtoReflect.Descriptor instead.
 func (*SetArrayRegionRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{61}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *SetArrayRegionRequest) GetArrayHandle() int64 {
@@ -3302,7 +5280,7 @@ type SetArrayRegionResponse struct {
 
 func (x *SetArrayRegionResponse) Reset() {
 	*x = SetArrayRegionResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[62]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3314,7 +5292,7 @@ func (x *SetArrayRegionResponse) String() string {
 func (*SetArrayRegionResponse) ProtoMessage() {}
 
 func (x *SetArrayRegionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[62]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3327,7 +5305,7 @@ func (x *SetArrayRegionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetArrayRegionResponse.ProtoReflect.Descriptor instead.
 func (*SetArrayRegionResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{62}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{66}
 }
 
 // Bulk byte array transfer.
@@ -3340,7 +5318,7 @@ type GetByteArrayDataRequest struct {
 
 func (x *GetByteArrayDataRequest) Reset() {
 	*x = GetByteArrayDataRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[63]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3352,7 +5330,7 @@ func (x *GetByteArrayDataRequest) String() string {
 func (*GetByteArrayDataRequest) ProtoMessage() {}
 
 func (x *GetByteArrayDataRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[63]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3365,7 +5343,7 @@ func (x *GetByteArrayDataRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetByteArrayDataRequest.ProtoReflect.Descriptor instead.
 func (*GetByteArrayDataRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{63}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *GetByteArrayDataRequest) GetArrayHandle() int64 {
@@ -3384,7 +5362,7 @@ type GetByteArrayDataResponse struct {
 
 func (x *GetByteArrayDataResponse) Reset() {
 	*x = GetByteArrayDataResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[64]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3396,7 +5374,7 @@ func (x *GetByteArrayDataResponse) String() string {
 func (*GetByteArrayDataResponse) ProtoMessage() {}
 
 func (x *GetByteArrayDataResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[64]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3409,7 +5387,7 @@ func (x *GetByteArrayDataResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetByteArrayDataResponse.ProtoReflect.Descriptor instead.
 func (*GetByteArrayDataResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{64}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *GetByteArrayDataResponse) GetData() []byte {
@@ -3429,7 +5407,7 @@ type NewGlobalRefRequest struct {
 
 func (x *NewGlobalRefRequest) Reset() {
 	*x = NewGlobalRefRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[65]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3441,7 +5419,7 @@ func (x *NewGlobalRefRequest) String() string {
 func (*NewGlobalRefRequest) ProtoMessage() {}
 
 func (x *NewGlobalRefRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[65]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3454,7 +5432,7 @@ func (x *NewGlobalRefRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NewGlobalRefRequest.ProtoReflect.Descriptor instead.
 func (*NewGlobalRefRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{65}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *NewGlobalRefRequest) GetObjectHandle() int64 {
@@ -3473,7 +5451,7 @@ type NewGlobalRefResponse struct {
 
 func (x *NewGlobalRefResponse) Reset() {
 	*x = NewGlobalRefResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[66]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3485,7 +5463,7 @@ func (x *NewGlobalRefResponse) String() string {
 func (*NewGlobalRefResponse) ProtoMessage() {}
 
 func (x *NewGlobalRefResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[66]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3498,7 +5476,7 @@ func (x *NewGlobalRefResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NewGlobalRefResponse.ProtoReflect.Descriptor instead.
 func (*NewGlobalRefResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{66}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *NewGlobalRefResponse) GetRefHandle() int64 {
@@ -3517,7 +5495,7 @@ type DeleteGlobalRefRequest struct {
 
 func (x *DeleteGlobalRefRequest) Reset() {
 	*x = DeleteGlobalRefRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[67]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3529,7 +5507,7 @@ func (x *DeleteGlobalRefRequest) String() string {
 func (*DeleteGlobalRefRequest) ProtoMessage() {}
 
 func (x *DeleteGlobalRefRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[67]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3542,7 +5520,7 @@ func (x *DeleteGlobalRefRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteGlobalRefRequest.ProtoReflect.Descriptor instead.
 func (*DeleteGlobalRefRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{67}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *DeleteGlobalRefRequest) GetRefHandle() int64 {
@@ -3560,7 +5538,7 @@ type DeleteGlobalRefResponse struct {
 
 func (x *DeleteGlobalRefResponse) Reset() {
 	*x = DeleteGlobalRefResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[68]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3572,7 +5550,7 @@ func (x *DeleteGlobalRefResponse) String() string {
 func (*DeleteGlobalRefResponse) ProtoMessage() {}
 
 func (x *DeleteGlobalRefResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[68]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3585,7 +5563,7 @@ func (x *DeleteGlobalRefResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteGlobalRefResponse.ProtoReflect.Descriptor instead.
 func (*DeleteGlobalRefResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{68}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{72}
 }
 
 type NewLocalRefRequest struct {
@@ -3597,7 +5575,7 @@ type NewLocalRefRequest struct {
 
 func (x *NewLocalRefRequest) Reset() {
 	*x = NewLocalRefRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[69]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3609,7 +5587,7 @@ func (x *NewLocalRefRequest) String() string {
 func (*NewLocalRefRequest) ProtoMessage() {}
 
 func (x *NewLocalRefRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[69]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3622,7 +5600,7 @@ func (x *NewLocalRefRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NewLocalRefRequest.ProtoReflect.Descriptor instead.
 func (*NewLocalRefRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{69}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *NewLocalRefRequest) GetObjectHandle() int64 {
@@ -3641,7 +5619,7 @@ type NewLocalRefResponse struct {
 
 func (x *NewLocalRefResponse) Reset() {
 	*x = NewLocalRefResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[70]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3653,7 +5631,7 @@ func (x *NewLocalRefResponse) String() string {
 func (*NewLocalRefResponse) ProtoMessage() {}
 
 func (x *NewLocalRefResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[70]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3666,7 +5644,7 @@ func (x *NewLocalRefResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NewLocalRefResponse.ProtoReflect.Descriptor instead.
 func (*NewLocalRefResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{70}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *NewLocalRefResponse) GetRefHandle() int64 {
@@ -3685,7 +5663,7 @@ type DeleteLocalRefRequest struct {
 
 func (x *DeleteLocalRefRequest) Reset() {
 	*x = DeleteLocalRefRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[71]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3697,7 +5675,7 @@ func (x *DeleteLocalRefRequest) String() string {
 func (*DeleteLocalRefRequest) ProtoMessage() {}
 
 func (x *DeleteLocalRefRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[71]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3710,7 +5688,7 @@ func (x *DeleteLocalRefRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteLocalRefRequest.ProtoReflect.Descriptor instead.
 func (*DeleteLocalRefRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{71}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *DeleteLocalRefRequest) GetRefHandle() int64 {
@@ -3728,7 +5706,7 @@ type DeleteLocalRefResponse struct {
 
 func (x *DeleteLocalRefResponse) Reset() {
 	*x = DeleteLocalRefResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[72]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3740,7 +5718,7 @@ func (x *DeleteLocalRefResponse) String() string {
 func (*DeleteLocalRefResponse) ProtoMessage() {}
 
 func (x *DeleteLocalRefResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[72]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3753,7 +5731,7 @@ func (x *DeleteLocalRefResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteLocalRefResponse.ProtoReflect.Descriptor instead.
 func (*DeleteLocalRefResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{72}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{76}
 }
 
 type NewWeakGlobalRefRequest struct {
@@ -3765,7 +5743,7 @@ type NewWeakGlobalRefRequest struct {
 
 func (x *NewWeakGlobalRefRequest) Reset() {
 	*x = NewWeakGlobalRefRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[73]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3777,7 +5755,7 @@ func (x *NewWeakGlobalRefRequest) String() string {
 func (*NewWeakGlobalRefRequest) ProtoMessage() {}
 
 func (x *NewWeakGlobalRefRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[73]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3790,7 +5768,7 @@ func (x *NewWeakGlobalRefRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NewWeakGlobalRefRequest.ProtoReflect.Descriptor instead.
 func (*NewWeakGlobalRefRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{73}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *NewWeakGlobalRefRequest) GetObjectHandle() int64 {
@@ -3809,7 +5787,7 @@ type NewWeakGlobalRefResponse struct {
 
 func (x *NewWeakGlobalRefResponse) Reset() {
 	*x = NewWeakGlobalRefResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[74]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3821,7 +5799,7 @@ func (x *NewWeakGlobalRefResponse) String() string {
 func (*NewWeakGlobalRefResponse) ProtoMessage() {}
 
 func (x *NewWeakGlobalRefResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[74]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3834,7 +5812,7 @@ func (x *NewWeakGlobalRefResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NewWeakGlobalRefResponse.ProtoReflect.Descriptor instead.
 func (*NewWeakGlobalRefResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{74}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *NewWeakGlobalRefResponse) GetRefHandle() int64 {
@@ -3853,7 +5831,7 @@ type DeleteWeakGlobalRefRequest struct {
 
 func (x *DeleteWeakGlobalRefRequest) Reset() {
 	*x = DeleteWeakGlobalRefRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[75]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3865,7 +5843,7 @@ func (x *DeleteWeakGlobalRefRequest) String() string {
 func (*DeleteWeakGlobalRefRequest) ProtoMessage() {}
 
 func (x *DeleteWeakGlobalRefRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[75]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3878,7 +5856,7 @@ func (x *DeleteWeakGlobalRefRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteWeakGlobalRefRequest.ProtoReflect.Descriptor instead.
 func (*DeleteWeakGlobalRefRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{75}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *DeleteWeakGlobalRefRequest) GetRefHandle() int64 {
@@ -3896,7 +5874,7 @@ type DeleteWeakGlobalRefResponse struct {
 
 func (x *DeleteWeakGlobalRefResponse) Reset() {
 	*x = DeleteWeakGlobalRefResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[76]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3908,7 +5886,7 @@ func (x *DeleteWeakGlobalRefResponse) String() string {
 func (*DeleteWeakGlobalRefResponse) ProtoMessage() {}
 
 func (x *DeleteWeakGlobalRefResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[76]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3921,7 +5899,7 @@ func (x *DeleteWeakGlobalRefResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteWeakGlobalRefResponse.ProtoReflect.Descriptor instead.
 func (*DeleteWeakGlobalRefResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{76}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{80}
 }
 
 // ---- Exception handling ----
@@ -3933,7 +5911,7 @@ type ExceptionCheckRequest struct {
 
 func (x *ExceptionCheckRequest) Reset() {
 	*x = ExceptionCheckRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[77]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3945,7 +5923,7 @@ func (x *ExceptionCheckRequest) String() string {
 func (*ExceptionCheckRequest) ProtoMessage() {}
 
 func (x *ExceptionCheckRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[77]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3958,7 +5936,7 @@ func (x *ExceptionCheckRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExceptionCheckRequest.ProtoReflect.Descriptor instead.
 func (*ExceptionCheckRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{77}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{81}
 }
 
 type ExceptionCheckResponse struct {
@@ -3970,7 +5948,7 @@ type ExceptionCheckResponse struct {
 
 func (x *ExceptionCheckResponse) Reset() {
 	*x = ExceptionCheckResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[78]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3982,7 +5960,7 @@ func (x *ExceptionCheckResponse) String() string {
 func (*ExceptionCheckResponse) ProtoMessage() {}
 
 func (x *ExceptionCheckResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[78]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3995,7 +5973,7 @@ func (x *ExceptionCheckResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExceptionCheckResponse.ProtoReflect.Descriptor instead.
 func (*ExceptionCheckResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{78}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *ExceptionCheckResponse) GetHasException() bool {
@@ -4013,7 +5991,7 @@ type ExceptionClearRequest struct {
 
 func (x *ExceptionClearRequest) Reset() {
 	*x = ExceptionClearRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[79]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4025,7 +6003,7 @@ func (x *ExceptionClearRequest) String() string {
 func (*ExceptionClearRequest) ProtoMessage() {}
 
 func (x *ExceptionClearRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[79]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4038,7 +6016,7 @@ func (x *ExceptionClearRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExceptionClearRequest.ProtoReflect.Descriptor instead.
 func (*ExceptionClearRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{79}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{83}
 }
 
 type ExceptionClearResponse struct {
@@ -4049,7 +6027,7 @@ type ExceptionClearResponse struct {
 
 func (x *ExceptionClearResponse) Reset() {
 	*x = ExceptionClearResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[80]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4061,7 +6039,7 @@ func (x *ExceptionClearResponse) String() string {
 func (*ExceptionClearResponse) ProtoMessage() {}
 
 func (x *ExceptionClearResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[80]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4074,7 +6052,7 @@ func (x *ExceptionClearResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExceptionClearResponse.ProtoReflect.Descriptor instead.
 func (*ExceptionClearResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{80}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{84}
 }
 
 type ExceptionDescribeRequest struct {
@@ -4085,7 +6063,7 @@ type ExceptionDescribeRequest struct {
 
 func (x *ExceptionDescribeRequest) Reset() {
 	*x = ExceptionDescribeRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[81]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4097,7 +6075,7 @@ func (x *ExceptionDescribeRequest) String() string {
 func (*ExceptionDescribeRequest) ProtoMessage() {}
 
 func (x *ExceptionDescribeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[81]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4110,7 +6088,7 @@ func (x *ExceptionDescribeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExceptionDescribeRequest.ProtoReflect.Descriptor instead.
 func (*ExceptionDescribeRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{81}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{85}
 }
 
 type ExceptionDescribeResponse struct {
@@ -4121,7 +6099,7 @@ type ExceptionDescribeResponse struct {
 
 func (x *ExceptionDescribeResponse) Reset() {
 	*x = ExceptionDescribeResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[82]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4133,7 +6111,7 @@ func (x *ExceptionDescribeResponse) String() string {
 func (*ExceptionDescribeResponse) ProtoMessage() {}
 
 func (x *ExceptionDescribeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[82]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4146,7 +6124,7 @@ func (x *ExceptionDescribeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExceptionDescribeResponse.ProtoReflect.Descriptor instead.
 func (*ExceptionDescribeResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{82}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{86}
 }
 
 type ExceptionOccurredRequest struct {
@@ -4157,7 +6135,7 @@ type ExceptionOccurredRequest struct {
 
 func (x *ExceptionOccurredRequest) Reset() {
 	*x = ExceptionOccurredRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[83]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4169,7 +6147,7 @@ func (x *ExceptionOccurredRequest) String() string {
 func (*ExceptionOccurredRequest) ProtoMessage() {}
 
 func (x *ExceptionOccurredRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[83]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4182,7 +6160,7 @@ func (x *ExceptionOccurredRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExceptionOccurredRequest.ProtoReflect.Descriptor instead.
 func (*ExceptionOccurredRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{83}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{87}
 }
 
 type ExceptionOccurredResponse struct {
@@ -4194,7 +6172,7 @@ type ExceptionOccurredResponse struct {
 
 func (x *ExceptionOccurredResponse) Reset() {
 	*x = ExceptionOccurredResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[84]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4206,7 +6184,7 @@ func (x *ExceptionOccurredResponse) String() string {
 func (*ExceptionOccurredResponse) ProtoMessage() {}
 
 func (x *ExceptionOccurredResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[84]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4219,7 +6197,7 @@ func (x *ExceptionOccurredResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExceptionOccurredResponse.ProtoReflect.Descriptor instead.
 func (*ExceptionOccurredResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{84}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *ExceptionOccurredResponse) GetThrowableHandle() int64 {
@@ -4238,7 +6216,7 @@ type ThrowRequest struct {
 
 func (x *ThrowRequest) Reset() {
 	*x = ThrowRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[85]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4250,7 +6228,7 @@ func (x *ThrowRequest) String() string {
 func (*ThrowRequest) ProtoMessage() {}
 
 func (x *ThrowRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[85]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4263,7 +6241,7 @@ func (x *ThrowRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ThrowRequest.ProtoReflect.Descriptor instead.
 func (*ThrowRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{85}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *ThrowRequest) GetThrowableHandle() int64 {
@@ -4281,7 +6259,7 @@ type ThrowResponse struct {
 
 func (x *ThrowResponse) Reset() {
 	*x = ThrowResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[86]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4293,7 +6271,7 @@ func (x *ThrowResponse) String() string {
 func (*ThrowResponse) ProtoMessage() {}
 
 func (x *ThrowResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[86]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4306,7 +6284,7 @@ func (x *ThrowResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ThrowResponse.ProtoReflect.Descriptor instead.
 func (*ThrowResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{86}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{90}
 }
 
 type ThrowNewRequest struct {
@@ -4319,7 +6297,7 @@ type ThrowNewRequest struct {
 
 func (x *ThrowNewRequest) Reset() {
 	*x = ThrowNewRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[87]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4331,7 +6309,7 @@ func (x *ThrowNewRequest) String() string {
 func (*ThrowNewRequest) ProtoMessage() {}
 
 func (x *ThrowNewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[87]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4344,7 +6322,7 @@ func (x *ThrowNewRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ThrowNewRequest.ProtoReflect.Descriptor instead.
 func (*ThrowNewRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{87}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *ThrowNewRequest) GetClassHandle() int64 {
@@ -4369,7 +6347,7 @@ type ThrowNewResponse struct {
 
 func (x *ThrowNewResponse) Reset() {
 	*x = ThrowNewResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[88]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4381,7 +6359,7 @@ func (x *ThrowNewResponse) String() string {
 func (*ThrowNewResponse) ProtoMessage() {}
 
 func (x *ThrowNewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[88]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4394,7 +6372,7 @@ func (x *ThrowNewResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ThrowNewResponse.ProtoReflect.Descriptor instead.
 func (*ThrowNewResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{88}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{92}
 }
 
 // ---- Monitor ----
@@ -4407,7 +6385,7 @@ type MonitorEnterRequest struct {
 
 func (x *MonitorEnterRequest) Reset() {
 	*x = MonitorEnterRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[89]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4419,7 +6397,7 @@ func (x *MonitorEnterRequest) String() string {
 func (*MonitorEnterRequest) ProtoMessage() {}
 
 func (x *MonitorEnterRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[89]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4432,7 +6410,7 @@ func (x *MonitorEnterRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MonitorEnterRequest.ProtoReflect.Descriptor instead.
 func (*MonitorEnterRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{89}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *MonitorEnterRequest) GetObjectHandle() int64 {
@@ -4450,7 +6428,7 @@ type MonitorEnterResponse struct {
 
 func (x *MonitorEnterResponse) Reset() {
 	*x = MonitorEnterResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[90]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4462,7 +6440,7 @@ func (x *MonitorEnterResponse) String() string {
 func (*MonitorEnterResponse) ProtoMessage() {}
 
 func (x *MonitorEnterResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[90]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4475,7 +6453,7 @@ func (x *MonitorEnterResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MonitorEnterResponse.ProtoReflect.Descriptor instead.
 func (*MonitorEnterResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{90}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{94}
 }
 
 type MonitorExitRequest struct {
@@ -4487,7 +6465,7 @@ type MonitorExitRequest struct {
 
 func (x *MonitorExitRequest) Reset() {
 	*x = MonitorExitRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[91]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4499,7 +6477,7 @@ func (x *MonitorExitRequest) String() string {
 func (*MonitorExitRequest) ProtoMessage() {}
 
 func (x *MonitorExitRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[91]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4512,7 +6490,7 @@ func (x *MonitorExitRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MonitorExitRequest.ProtoReflect.Descriptor instead.
 func (*MonitorExitRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{91}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *MonitorExitRequest) GetObjectHandle() int64 {
@@ -4530,7 +6508,7 @@ type MonitorExitResponse struct {
 
 func (x *MonitorExitResponse) Reset() {
 	*x = MonitorExitResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[92]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4542,7 +6520,7 @@ func (x *MonitorExitResponse) String() string {
 func (*MonitorExitResponse) ProtoMessage() {}
 
 func (x *MonitorExitResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[92]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4555,7 +6533,7 @@ func (x *MonitorExitResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MonitorExitResponse.ProtoReflect.Descriptor instead.
 func (*MonitorExitResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{92}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{96}
 }
 
 // ---- Local frame ----
@@ -4568,7 +6546,7 @@ type PushLocalFrameRequest struct {
 
 func (x *PushLocalFrameRequest) Reset() {
 	*x = PushLocalFrameRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[93]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4580,7 +6558,7 @@ func (x *PushLocalFrameRequest) String() string {
 func (*PushLocalFrameRequest) ProtoMessage() {}
 
 func (x *PushLocalFrameRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[93]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4593,7 +6571,7 @@ func (x *PushLocalFrameRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PushLocalFrameRequest.ProtoReflect.Descriptor instead.
 func (*PushLocalFrameRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{93}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *PushLocalFrameRequest) GetCapacity() int32 {
@@ -4611,7 +6589,7 @@ type PushLocalFrameResponse struct {
 
 func (x *PushLocalFrameResponse) Reset() {
 	*x = PushLocalFrameResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[94]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4623,7 +6601,7 @@ func (x *PushLocalFrameResponse) String() string {
 func (*PushLocalFrameResponse) ProtoMessage() {}
 
 func (x *PushLocalFrameResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[94]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4636,7 +6614,7 @@ func (x *PushLocalFrameResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PushLocalFrameResponse.ProtoReflect.Descriptor instead.
 func (*PushLocalFrameResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{94}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{98}
 }
 
 type PopLocalFrameRequest struct {
@@ -4648,7 +6626,7 @@ type PopLocalFrameRequest struct {
 
 func (x *PopLocalFrameRequest) Reset() {
 	*x = PopLocalFrameRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[95]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4660,7 +6638,7 @@ func (x *PopLocalFrameRequest) String() string {
 func (*PopLocalFrameRequest) ProtoMessage() {}
 
 func (x *PopLocalFrameRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[95]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4673,7 +6651,7 @@ func (x *PopLocalFrameRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PopLocalFrameRequest.ProtoReflect.Descriptor instead.
 func (*PopLocalFrameRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{95}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *PopLocalFrameRequest) GetResultHandle() int64 {
@@ -4692,7 +6670,7 @@ type PopLocalFrameResponse struct {
 
 func (x *PopLocalFrameResponse) Reset() {
 	*x = PopLocalFrameResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[96]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4704,7 +6682,7 @@ func (x *PopLocalFrameResponse) String() string {
 func (*PopLocalFrameResponse) ProtoMessage() {}
 
 func (x *PopLocalFrameResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[96]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4717,7 +6695,7 @@ func (x *PopLocalFrameResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PopLocalFrameResponse.ProtoReflect.Descriptor instead.
 func (*PopLocalFrameResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{96}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *PopLocalFrameResponse) GetResultHandle() int64 {
@@ -4736,7 +6714,7 @@ type EnsureLocalCapacityRequest struct {
 
 func (x *EnsureLocalCapacityRequest) Reset() {
 	*x = EnsureLocalCapacityRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[97]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4748,7 +6726,7 @@ func (x *EnsureLocalCapacityRequest) String() string {
 func (*EnsureLocalCapacityRequest) ProtoMessage() {}
 
 func (x *EnsureLocalCapacityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[97]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4761,7 +6739,7 @@ func (x *EnsureLocalCapacityRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnsureLocalCapacityRequest.ProtoReflect.Descriptor instead.
 func (*EnsureLocalCapacityRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{97}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *EnsureLocalCapacityRequest) GetCapacity() int32 {
@@ -4779,7 +6757,7 @@ type EnsureLocalCapacityResponse struct {
 
 func (x *EnsureLocalCapacityResponse) Reset() {
 	*x = EnsureLocalCapacityResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[98]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4791,7 +6769,7 @@ func (x *EnsureLocalCapacityResponse) String() string {
 func (*EnsureLocalCapacityResponse) ProtoMessage() {}
 
 func (x *EnsureLocalCapacityResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[98]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4804,7 +6782,7 @@ func (x *EnsureLocalCapacityResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnsureLocalCapacityResponse.ProtoReflect.Descriptor instead.
 func (*EnsureLocalCapacityResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{98}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{102}
 }
 
 // ---- Reflection ----
@@ -4817,7 +6795,7 @@ type FromReflectedMethodRequest struct {
 
 func (x *FromReflectedMethodRequest) Reset() {
 	*x = FromReflectedMethodRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[99]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4829,7 +6807,7 @@ func (x *FromReflectedMethodRequest) String() string {
 func (*FromReflectedMethodRequest) ProtoMessage() {}
 
 func (x *FromReflectedMethodRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[99]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4842,7 +6820,7 @@ func (x *FromReflectedMethodRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FromReflectedMethodRequest.ProtoReflect.Descriptor instead.
 func (*FromReflectedMethodRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{99}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{103}
 }
 
 func (x *FromReflectedMethodRequest) GetMethodObject() int64 {
@@ -4861,7 +6839,7 @@ type FromReflectedMethodResponse struct {
 
 func (x *FromReflectedMethodResponse) Reset() {
 	*x = FromReflectedMethodResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[100]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4873,7 +6851,7 @@ func (x *FromReflectedMethodResponse) String() string {
 func (*FromReflectedMethodResponse) ProtoMessage() {}
 
 func (x *FromReflectedMethodResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[100]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4886,7 +6864,7 @@ func (x *FromReflectedMethodResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FromReflectedMethodResponse.ProtoReflect.Descriptor instead.
 func (*FromReflectedMethodResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{100}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{104}
 }
 
 func (x *FromReflectedMethodResponse) GetMethodId() int64 {
@@ -4905,7 +6883,7 @@ type FromReflectedFieldRequest struct {
 
 func (x *FromReflectedFieldRequest) Reset() {
 	*x = FromReflectedFieldRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[101]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4917,7 +6895,7 @@ func (x *FromReflectedFieldRequest) String() string {
 func (*FromReflectedFieldRequest) ProtoMessage() {}
 
 func (x *FromReflectedFieldRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[101]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4930,7 +6908,7 @@ func (x *FromReflectedFieldRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FromReflectedFieldRequest.ProtoReflect.Descriptor instead.
 func (*FromReflectedFieldRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{101}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{105}
 }
 
 func (x *FromReflectedFieldRequest) GetFieldObject() int64 {
@@ -4949,7 +6927,7 @@ type FromReflectedFieldResponse struct {
 
 func (x *FromReflectedFieldResponse) Reset() {
 	*x = FromReflectedFieldResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[102]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4961,7 +6939,7 @@ func (x *FromReflectedFieldResponse) String() string {
 func (*FromReflectedFieldResponse) ProtoMessage() {}
 
 func (x *FromReflectedFieldResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[102]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4974,7 +6952,7 @@ func (x *FromReflectedFieldResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FromReflectedFieldResponse.ProtoReflect.Descriptor instead.
 func (*FromReflectedFieldResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{102}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{106}
 }
 
 func (x *FromReflectedFieldResponse) GetFieldId() int64 {
@@ -4995,7 +6973,7 @@ type ToReflectedMethodRequest struct {
 
 func (x *ToReflectedMethodRequest) Reset() {
 	*x = ToReflectedMethodRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[103]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5007,7 +6985,7 @@ func (x *ToReflectedMethodRequest) String() string {
 func (*ToReflectedMethodRequest) ProtoMessage() {}
 
 func (x *ToReflectedMethodRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[103]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5020,7 +6998,7 @@ func (x *ToReflectedMethodRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ToReflectedMethodRequest.ProtoReflect.Descriptor instead.
 func (*ToReflectedMethodRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{103}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{107}
 }
 
 func (x *ToReflectedMethodRequest) GetClassHandle() int64 {
@@ -5053,7 +7031,7 @@ type ToReflectedMethodResponse struct {
 
 func (x *ToReflectedMethodResponse) Reset() {
 	*x = ToReflectedMethodResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[104]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5065,7 +7043,7 @@ func (x *ToReflectedMethodResponse) String() string {
 func (*ToReflectedMethodResponse) ProtoMessage() {}
 
 func (x *ToReflectedMethodResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[104]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5078,7 +7056,7 @@ func (x *ToReflectedMethodResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ToReflectedMethodResponse.ProtoReflect.Descriptor instead.
 func (*ToReflectedMethodResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{104}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{108}
 }
 
 func (x *ToReflectedMethodResponse) GetMethodObject() int64 {
@@ -5099,7 +7077,7 @@ type ToReflectedFieldRequest struct {
 
 func (x *ToReflectedFieldRequest) Reset() {
 	*x = ToReflectedFieldRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[105]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5111,7 +7089,7 @@ func (x *ToReflectedFieldRequest) String() string {
 func (*ToReflectedFieldRequest) ProtoMessage() {}
 
 func (x *ToReflectedFieldRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[105]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5124,7 +7102,7 @@ func (x *ToReflectedFieldRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ToReflectedFieldRequest.ProtoReflect.Descriptor instead.
 func (*ToReflectedFieldRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{105}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{109}
 }
 
 func (x *ToReflectedFieldRequest) GetClassHandle() int64 {
@@ -5157,7 +7135,7 @@ type ToReflectedFieldResponse struct {
 
 func (x *ToReflectedFieldResponse) Reset() {
 	*x = ToReflectedFieldResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[106]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5169,7 +7147,7 @@ func (x *ToReflectedFieldResponse) String() string {
 func (*ToReflectedFieldResponse) ProtoMessage() {}
 
 func (x *ToReflectedFieldResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[106]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5182,7 +7160,7 @@ func (x *ToReflectedFieldResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ToReflectedFieldResponse.ProtoReflect.Descriptor instead.
 func (*ToReflectedFieldResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{106}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{110}
 }
 
 func (x *ToReflectedFieldResponse) GetFieldObject() int64 {
@@ -5201,7 +7179,7 @@ type GetAppContextRequest struct {
 
 func (x *GetAppContextRequest) Reset() {
 	*x = GetAppContextRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[107]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5213,7 +7191,7 @@ func (x *GetAppContextRequest) String() string {
 func (*GetAppContextRequest) ProtoMessage() {}
 
 func (x *GetAppContextRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[107]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5226,7 +7204,7 @@ func (x *GetAppContextRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAppContextRequest.ProtoReflect.Descriptor instead.
 func (*GetAppContextRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{107}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{111}
 }
 
 type GetAppContextResponse struct {
@@ -5239,7 +7217,7 @@ type GetAppContextResponse struct {
 
 func (x *GetAppContextResponse) Reset() {
 	*x = GetAppContextResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[108]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5251,7 +7229,7 @@ func (x *GetAppContextResponse) String() string {
 func (*GetAppContextResponse) ProtoMessage() {}
 
 func (x *GetAppContextResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[108]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5264,7 +7242,7 @@ func (x *GetAppContextResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAppContextResponse.ProtoReflect.Descriptor instead.
 func (*GetAppContextResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{108}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{112}
 }
 
 func (x *GetAppContextResponse) GetContextHandle() int64 {
@@ -5289,7 +7267,7 @@ type ProxyClientMessage struct {
 
 func (x *ProxyClientMessage) Reset() {
 	*x = ProxyClientMessage{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[109]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5301,7 +7279,7 @@ func (x *ProxyClientMessage) String() string {
 func (*ProxyClientMessage) ProtoMessage() {}
 
 func (x *ProxyClientMessage) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[109]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5314,7 +7292,7 @@ func (x *ProxyClientMessage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProxyClientMessage.ProtoReflect.Descriptor instead.
 func (*ProxyClientMessage) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{109}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{113}
 }
 
 func (x *ProxyClientMessage) GetMsg() isProxyClientMessage_Msg {
@@ -5387,7 +7365,7 @@ type ProxyServerMessage struct {
 
 func (x *ProxyServerMessage) Reset() {
 	*x = ProxyServerMessage{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[110]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5399,7 +7377,7 @@ func (x *ProxyServerMessage) String() string {
 func (*ProxyServerMessage) ProtoMessage() {}
 
 func (x *ProxyServerMessage) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[110]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5412,7 +7390,7 @@ func (x *ProxyServerMessage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProxyServerMessage.ProtoReflect.Descriptor instead.
 func (*ProxyServerMessage) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{110}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{114}
 }
 
 func (x *ProxyServerMessage) GetMsg() isProxyServerMessage_Msg {
@@ -5480,7 +7458,7 @@ type CreateProxyRequest struct {
 
 func (x *CreateProxyRequest) Reset() {
 	*x = CreateProxyRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[111]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5492,7 +7470,7 @@ func (x *CreateProxyRequest) String() string {
 func (*CreateProxyRequest) ProtoMessage() {}
 
 func (x *CreateProxyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[111]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5505,7 +7483,7 @@ func (x *CreateProxyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateProxyRequest.ProtoReflect.Descriptor instead.
 func (*CreateProxyRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{111}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{115}
 }
 
 func (x *CreateProxyRequest) GetInterfaceClassHandles() []int64 {
@@ -5526,7 +7504,7 @@ type CreateProxyResponse struct {
 
 func (x *CreateProxyResponse) Reset() {
 	*x = CreateProxyResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[112]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5538,7 +7516,7 @@ func (x *CreateProxyResponse) String() string {
 func (*CreateProxyResponse) ProtoMessage() {}
 
 func (x *CreateProxyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[112]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5551,7 +7529,7 @@ func (x *CreateProxyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateProxyResponse.ProtoReflect.Descriptor instead.
 func (*CreateProxyResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{112}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{116}
 }
 
 func (x *CreateProxyResponse) GetProxyHandle() int64 {
@@ -5574,7 +7552,7 @@ type CallbackEvent struct {
 
 func (x *CallbackEvent) Reset() {
 	*x = CallbackEvent{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[113]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5586,7 +7564,7 @@ func (x *CallbackEvent) String() string {
 func (*CallbackEvent) ProtoMessage() {}
 
 func (x *CallbackEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[113]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5599,7 +7577,7 @@ func (x *CallbackEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CallbackEvent.ProtoReflect.Descriptor instead.
 func (*CallbackEvent) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{113}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{117}
 }
 
 func (x *CallbackEvent) GetCallbackId() int64 {
@@ -5641,7 +7619,7 @@ type CallbackResponse struct {
 
 func (x *CallbackResponse) Reset() {
 	*x = CallbackResponse{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[114]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[118]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5653,7 +7631,7 @@ func (x *CallbackResponse) String() string {
 func (*CallbackResponse) ProtoMessage() {}
 
 func (x *CallbackResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[114]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[118]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5666,7 +7644,7 @@ func (x *CallbackResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CallbackResponse.ProtoReflect.Descriptor instead.
 func (*CallbackResponse) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{114}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{118}
 }
 
 func (x *CallbackResponse) GetCallbackId() int64 {
@@ -5708,7 +7686,7 @@ type RegisterCleanupRequest struct {
 
 func (x *RegisterCleanupRequest) Reset() {
 	*x = RegisterCleanupRequest{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[115]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[119]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5720,7 +7698,7 @@ func (x *RegisterCleanupRequest) String() string {
 func (*RegisterCleanupRequest) ProtoMessage() {}
 
 func (x *RegisterCleanupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[115]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[119]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5733,7 +7711,7 @@ func (x *RegisterCleanupRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegisterCleanupRequest.ProtoReflect.Descriptor instead.
 func (*RegisterCleanupRequest) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{115}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{119}
 }
 
 func (x *RegisterCleanupRequest) GetObjectHandle() int64 {
@@ -5776,7 +7754,7 @@ type CleanupRegistered struct {
 
 func (x *CleanupRegistered) Reset() {
 	*x = CleanupRegistered{}
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[116]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[120]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5788,7 +7766,7 @@ func (x *CleanupRegistered) String() string {
 func (*CleanupRegistered) ProtoMessage() {}
 
 func (x *CleanupRegistered) ProtoReflect() protoreflect.Message {
-	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[116]
+	mi := &file_proto_jni_raw_jni_raw_proto_msgTypes[120]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5801,7 +7779,7 @@ func (x *CleanupRegistered) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CleanupRegistered.ProtoReflect.Descriptor instead.
 func (*CleanupRegistered) Descriptor() ([]byte, []int) {
-	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{116}
+	return file_proto_jni_raw_jni_raw_proto_rawDescGZIP(), []int{120}
 }
 
 func (x *CleanupRegistered) GetError() string {
@@ -5815,7 +7793,7 @@ var File_proto_jni_raw_jni_raw_proto protoreflect.FileDescriptor
 
 const file_proto_jni_raw_jni_raw_proto_rawDesc = "" +
 	"\n" +
-	"\x1bproto/jni_raw/jni_raw.proto\x12\ajni_raw\"\xa1\x01\n" +
+	"\x1bproto/jni_raw/jni_raw.proto\x12\ajni_raw\x1a\x17google/rpc/status.proto\x1a#proto/handlestore/handlestore.proto\"\xa1\x01\n" +
 	"\x06JValue\x12\x0e\n" +
 	"\x01z\x18\x01 \x01(\bH\x00R\x01z\x12\x0e\n" +
 	"\x01b\x18\x02 \x01(\x05H\x00R\x01b\x12\x0e\n" +
@@ -5826,7 +7804,140 @@ const file_proto_jni_raw_jni_raw_proto_rawDesc = "" +
 	"\x01f\x18\a \x01(\x02H\x00R\x01f\x12\x0e\n" +
 	"\x01d\x18\b \x01(\x01H\x00R\x01d\x12\x0e\n" +
 	"\x01l\x18\t \x01(\x03H\x00R\x01lB\a\n" +
-	"\x05value\"\x13\n" +
+	"\x05value\"G\n" +
+	"\fBatchRequest\x127\n" +
+	"\n" +
+	"operations\x18\x01 \x03(\v2\x17.jni_raw.BatchOperationR\n" +
+	"operations\"?\n" +
+	"\rBatchResponse\x12.\n" +
+	"\aresults\x18\x01 \x03(\v2\x14.jni_raw.BatchResultR\aresults\"\xf3 \n" +
+	"\x0eBatchOperation\x12=\n" +
+	"\vget_version\x18\x01 \x01(\v2\x1a.jni_raw.GetVersionRequestH\x00R\n" +
+	"getVersion\x12:\n" +
+	"\n" +
+	"find_class\x18\x02 \x01(\v2\x19.jni_raw.FindClassRequestH\x00R\tfindClass\x12F\n" +
+	"\x0eget_superclass\x18\x03 \x01(\v2\x1d.jni_raw.GetSuperclassRequestH\x00R\rgetSuperclass\x12P\n" +
+	"\x12is_assignable_from\x18\x04 \x01(\v2 .jni_raw.IsAssignableFromRequestH\x00R\x10isAssignableFrom\x12@\n" +
+	"\falloc_object\x18\x05 \x01(\v2\x1b.jni_raw.AllocObjectRequestH\x00R\vallocObject\x12:\n" +
+	"\n" +
+	"new_object\x18\x06 \x01(\v2\x19.jni_raw.NewObjectRequestH\x00R\tnewObject\x12J\n" +
+	"\x10get_object_class\x18\a \x01(\v2\x1e.jni_raw.GetObjectClassRequestH\x00R\x0egetObjectClass\x12D\n" +
+	"\x0eis_instance_of\x18\b \x01(\v2\x1c.jni_raw.IsInstanceOfRequestH\x00R\fisInstanceOf\x12D\n" +
+	"\x0eis_same_object\x18\t \x01(\v2\x1c.jni_raw.IsSameObjectRequestH\x00R\fisSameObject\x12Q\n" +
+	"\x13get_object_ref_type\x18\n" +
+	" \x01(\v2 .jni_raw.GetObjectRefTypeRequestH\x00R\x10getObjectRefType\x12A\n" +
+	"\rget_method_id\x18\v \x01(\v2\x1b.jni_raw.GetMethodIDRequestH\x00R\vgetMethodId\x12T\n" +
+	"\x14get_static_method_id\x18\f \x01(\v2!.jni_raw.GetStaticMethodIDRequestH\x00R\x11getStaticMethodId\x12>\n" +
+	"\fget_field_id\x18\r \x01(\v2\x1a.jni_raw.GetFieldIDRequestH\x00R\n" +
+	"getFieldId\x12Q\n" +
+	"\x13get_static_field_id\x18\x0e \x01(\v2 .jni_raw.GetStaticFieldIDRequestH\x00R\x10getStaticFieldId\x12=\n" +
+	"\vcall_method\x18\x0f \x01(\v2\x1a.jni_raw.CallMethodRequestH\x00R\n" +
+	"callMethod\x12P\n" +
+	"\x12call_static_method\x18\x10 \x01(\v2 .jni_raw.CallStaticMethodRequestH\x00R\x10callStaticMethod\x12\\\n" +
+	"\x16call_nonvirtual_method\x18\x11 \x01(\v2$.jni_raw.CallNonvirtualMethodRequestH\x00R\x14callNonvirtualMethod\x12<\n" +
+	"\tget_field\x18\x12 \x01(\v2\x1d.jni_raw.GetFieldValueRequestH\x00R\bgetField\x12<\n" +
+	"\tset_field\x18\x13 \x01(\v2\x1d.jni_raw.SetFieldValueRequestH\x00R\bsetField\x12O\n" +
+	"\x10get_static_field\x18\x14 \x01(\v2#.jni_raw.GetStaticFieldValueRequestH\x00R\x0egetStaticField\x12O\n" +
+	"\x10set_static_field\x18\x15 \x01(\v2#.jni_raw.SetStaticFieldValueRequestH\x00R\x0esetStaticField\x12D\n" +
+	"\x0enew_string_utf\x18\x16 \x01(\v2\x1c.jni_raw.NewStringUTFRequestH\x00R\fnewStringUtf\x12T\n" +
+	"\x14get_string_utf_chars\x18\x17 \x01(\v2!.jni_raw.GetStringUTFCharsRequestH\x00R\x11getStringUtfChars\x12M\n" +
+	"\x11get_string_length\x18\x18 \x01(\v2\x1f.jni_raw.GetStringLengthRequestH\x00R\x0fgetStringLength\x12S\n" +
+	"\x13new_primitive_array\x18\x19 \x01(\v2!.jni_raw.NewPrimitiveArrayRequestH\x00R\x11newPrimitiveArray\x12J\n" +
+	"\x10new_object_array\x18\x1a \x01(\v2\x1e.jni_raw.NewObjectArrayRequestH\x00R\x0enewObjectArray\x12J\n" +
+	"\x10get_array_length\x18\x1b \x01(\v2\x1e.jni_raw.GetArrayLengthRequestH\x00R\x0egetArrayLength\x12`\n" +
+	"\x18get_object_array_element\x18\x1c \x01(\v2%.jni_raw.GetObjectArrayElementRequestH\x00R\x15getObjectArrayElement\x12`\n" +
+	"\x18set_object_array_element\x18\x1d \x01(\v2%.jni_raw.SetObjectArrayElementRequestH\x00R\x15setObjectArrayElement\x12J\n" +
+	"\x10get_array_region\x18\x1e \x01(\v2\x1e.jni_raw.GetArrayRegionRequestH\x00R\x0egetArrayRegion\x12J\n" +
+	"\x10set_array_region\x18\x1f \x01(\v2\x1e.jni_raw.SetArrayRegionRequestH\x00R\x0esetArrayRegion\x12Q\n" +
+	"\x13get_byte_array_data\x18  \x01(\v2 .jni_raw.GetByteArrayDataRequestH\x00R\x10getByteArrayData\x12D\n" +
+	"\x0enew_global_ref\x18! \x01(\v2\x1c.jni_raw.NewGlobalRefRequestH\x00R\fnewGlobalRef\x12M\n" +
+	"\x11delete_global_ref\x18\" \x01(\v2\x1f.jni_raw.DeleteGlobalRefRequestH\x00R\x0fdeleteGlobalRef\x12A\n" +
+	"\rnew_local_ref\x18# \x01(\v2\x1b.jni_raw.NewLocalRefRequestH\x00R\vnewLocalRef\x12J\n" +
+	"\x10delete_local_ref\x18$ \x01(\v2\x1e.jni_raw.DeleteLocalRefRequestH\x00R\x0edeleteLocalRef\x12Q\n" +
+	"\x13new_weak_global_ref\x18% \x01(\v2 .jni_raw.NewWeakGlobalRefRequestH\x00R\x10newWeakGlobalRef\x12Z\n" +
+	"\x16delete_weak_global_ref\x18& \x01(\v2#.jni_raw.DeleteWeakGlobalRefRequestH\x00R\x13deleteWeakGlobalRef\x12I\n" +
+	"\x0fexception_check\x18' \x01(\v2\x1e.jni_raw.ExceptionCheckRequestH\x00R\x0eexceptionCheck\x12I\n" +
+	"\x0fexception_clear\x18( \x01(\v2\x1e.jni_raw.ExceptionClearRequestH\x00R\x0eexceptionClear\x12R\n" +
+	"\x12exception_describe\x18) \x01(\v2!.jni_raw.ExceptionDescribeRequestH\x00R\x11exceptionDescribe\x12R\n" +
+	"\x12exception_occurred\x18* \x01(\v2!.jni_raw.ExceptionOccurredRequestH\x00R\x11exceptionOccurred\x12-\n" +
+	"\x05throw\x18+ \x01(\v2\x15.jni_raw.ThrowRequestH\x00R\x05throw\x127\n" +
+	"\tthrow_new\x18, \x01(\v2\x18.jni_raw.ThrowNewRequestH\x00R\bthrowNew\x12C\n" +
+	"\rmonitor_enter\x18- \x01(\v2\x1c.jni_raw.MonitorEnterRequestH\x00R\fmonitorEnter\x12@\n" +
+	"\fmonitor_exit\x18. \x01(\v2\x1b.jni_raw.MonitorExitRequestH\x00R\vmonitorExit\x12J\n" +
+	"\x10push_local_frame\x18/ \x01(\v2\x1e.jni_raw.PushLocalFrameRequestH\x00R\x0epushLocalFrame\x12G\n" +
+	"\x0fpop_local_frame\x180 \x01(\v2\x1d.jni_raw.PopLocalFrameRequestH\x00R\rpopLocalFrame\x12Y\n" +
+	"\x15ensure_local_capacity\x181 \x01(\v2#.jni_raw.EnsureLocalCapacityRequestH\x00R\x13ensureLocalCapacity\x12Y\n" +
+	"\x15from_reflected_method\x182 \x01(\v2#.jni_raw.FromReflectedMethodRequestH\x00R\x13fromReflectedMethod\x12V\n" +
+	"\x14from_reflected_field\x183 \x01(\v2\".jni_raw.FromReflectedFieldRequestH\x00R\x12fromReflectedField\x12S\n" +
+	"\x13to_reflected_method\x184 \x01(\v2!.jni_raw.ToReflectedMethodRequestH\x00R\x11toReflectedMethod\x12P\n" +
+	"\x12to_reflected_field\x185 \x01(\v2 .jni_raw.ToReflectedFieldRequestH\x00R\x10toReflectedField\x12G\n" +
+	"\x0fget_app_context\x186 \x01(\v2\x1d.jni_raw.GetAppContextRequestH\x00R\rgetAppContext\x12J\n" +
+	"\x0erelease_handle\x187 \x01(\v2!.handlestore.ReleaseHandleRequestH\x00R\rreleaseHandleB\x04\n" +
+	"\x02op\"\xd7!\n" +
+	"\vBatchResult\x12>\n" +
+	"\vget_version\x18\x01 \x01(\v2\x1b.jni_raw.GetVersionResponseH\x00R\n" +
+	"getVersion\x12;\n" +
+	"\n" +
+	"find_class\x18\x02 \x01(\v2\x1a.jni_raw.FindClassResponseH\x00R\tfindClass\x12G\n" +
+	"\x0eget_superclass\x18\x03 \x01(\v2\x1e.jni_raw.GetSuperclassResponseH\x00R\rgetSuperclass\x12Q\n" +
+	"\x12is_assignable_from\x18\x04 \x01(\v2!.jni_raw.IsAssignableFromResponseH\x00R\x10isAssignableFrom\x12A\n" +
+	"\falloc_object\x18\x05 \x01(\v2\x1c.jni_raw.AllocObjectResponseH\x00R\vallocObject\x12;\n" +
+	"\n" +
+	"new_object\x18\x06 \x01(\v2\x1a.jni_raw.NewObjectResponseH\x00R\tnewObject\x12K\n" +
+	"\x10get_object_class\x18\a \x01(\v2\x1f.jni_raw.GetObjectClassResponseH\x00R\x0egetObjectClass\x12E\n" +
+	"\x0eis_instance_of\x18\b \x01(\v2\x1d.jni_raw.IsInstanceOfResponseH\x00R\fisInstanceOf\x12E\n" +
+	"\x0eis_same_object\x18\t \x01(\v2\x1d.jni_raw.IsSameObjectResponseH\x00R\fisSameObject\x12R\n" +
+	"\x13get_object_ref_type\x18\n" +
+	" \x01(\v2!.jni_raw.GetObjectRefTypeResponseH\x00R\x10getObjectRefType\x12B\n" +
+	"\rget_method_id\x18\v \x01(\v2\x1c.jni_raw.GetMethodIDResponseH\x00R\vgetMethodId\x12U\n" +
+	"\x14get_static_method_id\x18\f \x01(\v2\".jni_raw.GetStaticMethodIDResponseH\x00R\x11getStaticMethodId\x12?\n" +
+	"\fget_field_id\x18\r \x01(\v2\x1b.jni_raw.GetFieldIDResponseH\x00R\n" +
+	"getFieldId\x12R\n" +
+	"\x13get_static_field_id\x18\x0e \x01(\v2!.jni_raw.GetStaticFieldIDResponseH\x00R\x10getStaticFieldId\x12>\n" +
+	"\vcall_method\x18\x0f \x01(\v2\x1b.jni_raw.CallMethodResponseH\x00R\n" +
+	"callMethod\x12Q\n" +
+	"\x12call_static_method\x18\x10 \x01(\v2!.jni_raw.CallStaticMethodResponseH\x00R\x10callStaticMethod\x12]\n" +
+	"\x16call_nonvirtual_method\x18\x11 \x01(\v2%.jni_raw.CallNonvirtualMethodResponseH\x00R\x14callNonvirtualMethod\x12=\n" +
+	"\tget_field\x18\x12 \x01(\v2\x1e.jni_raw.GetFieldValueResponseH\x00R\bgetField\x12=\n" +
+	"\tset_field\x18\x13 \x01(\v2\x1e.jni_raw.SetFieldValueResponseH\x00R\bsetField\x12P\n" +
+	"\x10get_static_field\x18\x14 \x01(\v2$.jni_raw.GetStaticFieldValueResponseH\x00R\x0egetStaticField\x12P\n" +
+	"\x10set_static_field\x18\x15 \x01(\v2$.jni_raw.SetStaticFieldValueResponseH\x00R\x0esetStaticField\x12E\n" +
+	"\x0enew_string_utf\x18\x16 \x01(\v2\x1d.jni_raw.NewStringUTFResponseH\x00R\fnewStringUtf\x12U\n" +
+	"\x14get_string_utf_chars\x18\x17 \x01(\v2\".jni_raw.GetStringUTFCharsResponseH\x00R\x11getStringUtfChars\x12N\n" +
+	"\x11get_string_length\x18\x18 \x01(\v2 .jni_raw.GetStringLengthResponseH\x00R\x0fgetStringLength\x12T\n" +
+	"\x13new_primitive_array\x18\x19 \x01(\v2\".jni_raw.NewPrimitiveArrayResponseH\x00R\x11newPrimitiveArray\x12K\n" +
+	"\x10new_object_array\x18\x1a \x01(\v2\x1f.jni_raw.NewObjectArrayResponseH\x00R\x0enewObjectArray\x12K\n" +
+	"\x10get_array_length\x18\x1b \x01(\v2\x1f.jni_raw.GetArrayLengthResponseH\x00R\x0egetArrayLength\x12a\n" +
+	"\x18get_object_array_element\x18\x1c \x01(\v2&.jni_raw.GetObjectArrayElementResponseH\x00R\x15getObjectArrayElement\x12a\n" +
+	"\x18set_object_array_element\x18\x1d \x01(\v2&.jni_raw.SetObjectArrayElementResponseH\x00R\x15setObjectArrayElement\x12K\n" +
+	"\x10get_array_region\x18\x1e \x01(\v2\x1f.jni_raw.GetArrayRegionResponseH\x00R\x0egetArrayRegion\x12K\n" +
+	"\x10set_array_region\x18\x1f \x01(\v2\x1f.jni_raw.SetArrayRegionResponseH\x00R\x0esetArrayRegion\x12R\n" +
+	"\x13get_byte_array_data\x18  \x01(\v2!.jni_raw.GetByteArrayDataResponseH\x00R\x10getByteArrayData\x12E\n" +
+	"\x0enew_global_ref\x18! \x01(\v2\x1d.jni_raw.NewGlobalRefResponseH\x00R\fnewGlobalRef\x12N\n" +
+	"\x11delete_global_ref\x18\" \x01(\v2 .jni_raw.DeleteGlobalRefResponseH\x00R\x0fdeleteGlobalRef\x12B\n" +
+	"\rnew_local_ref\x18# \x01(\v2\x1c.jni_raw.NewLocalRefResponseH\x00R\vnewLocalRef\x12K\n" +
+	"\x10delete_local_ref\x18$ \x01(\v2\x1f.jni_raw.DeleteLocalRefResponseH\x00R\x0edeleteLocalRef\x12R\n" +
+	"\x13new_weak_global_ref\x18% \x01(\v2!.jni_raw.NewWeakGlobalRefResponseH\x00R\x10newWeakGlobalRef\x12[\n" +
+	"\x16delete_weak_global_ref\x18& \x01(\v2$.jni_raw.DeleteWeakGlobalRefResponseH\x00R\x13deleteWeakGlobalRef\x12J\n" +
+	"\x0fexception_check\x18' \x01(\v2\x1f.jni_raw.ExceptionCheckResponseH\x00R\x0eexceptionCheck\x12J\n" +
+	"\x0fexception_clear\x18( \x01(\v2\x1f.jni_raw.ExceptionClearResponseH\x00R\x0eexceptionClear\x12S\n" +
+	"\x12exception_describe\x18) \x01(\v2\".jni_raw.ExceptionDescribeResponseH\x00R\x11exceptionDescribe\x12S\n" +
+	"\x12exception_occurred\x18* \x01(\v2\".jni_raw.ExceptionOccurredResponseH\x00R\x11exceptionOccurred\x12.\n" +
+	"\x05throw\x18+ \x01(\v2\x16.jni_raw.ThrowResponseH\x00R\x05throw\x128\n" +
+	"\tthrow_new\x18, \x01(\v2\x19.jni_raw.ThrowNewResponseH\x00R\bthrowNew\x12D\n" +
+	"\rmonitor_enter\x18- \x01(\v2\x1d.jni_raw.MonitorEnterResponseH\x00R\fmonitorEnter\x12A\n" +
+	"\fmonitor_exit\x18. \x01(\v2\x1c.jni_raw.MonitorExitResponseH\x00R\vmonitorExit\x12K\n" +
+	"\x10push_local_frame\x18/ \x01(\v2\x1f.jni_raw.PushLocalFrameResponseH\x00R\x0epushLocalFrame\x12H\n" +
+	"\x0fpop_local_frame\x180 \x01(\v2\x1e.jni_raw.PopLocalFrameResponseH\x00R\rpopLocalFrame\x12Z\n" +
+	"\x15ensure_local_capacity\x181 \x01(\v2$.jni_raw.EnsureLocalCapacityResponseH\x00R\x13ensureLocalCapacity\x12Z\n" +
+	"\x15from_reflected_method\x182 \x01(\v2$.jni_raw.FromReflectedMethodResponseH\x00R\x13fromReflectedMethod\x12W\n" +
+	"\x14from_reflected_field\x183 \x01(\v2#.jni_raw.FromReflectedFieldResponseH\x00R\x12fromReflectedField\x12T\n" +
+	"\x13to_reflected_method\x184 \x01(\v2\".jni_raw.ToReflectedMethodResponseH\x00R\x11toReflectedMethod\x12Q\n" +
+	"\x12to_reflected_field\x185 \x01(\v2!.jni_raw.ToReflectedFieldResponseH\x00R\x10toReflectedField\x12H\n" +
+	"\x0fget_app_context\x186 \x01(\v2\x1e.jni_raw.GetAppContextResponseH\x00R\rgetAppContext\x12K\n" +
+	"\x0erelease_handle\x187 \x01(\v2\".handlestore.ReleaseHandleResponseH\x00R\rreleaseHandle\x12*\n" +
+	"\x05error\x18d \x01(\v2\x12.google.rpc.StatusH\x00R\x05errorB\b\n" +
+	"\x06result\"\x13\n" +
 	"\x11GetVersionRequest\".\n" +
 	"\x12GetVersionResponse\x12\x18\n" +
 	"\aversion\x18\x01 \x01(\x05R\aversion\"&\n" +
@@ -6128,7 +8239,7 @@ const file_proto_jni_raw_jni_raw_proto_rawDesc = "" +
 	"\n" +
 	"\x06DOUBLE\x10\b\x12\n" +
 	"\n" +
-	"\x06OBJECT\x10\t2\xfa#\n" +
+	"\x06OBJECT\x10\t2\xb2$\n" +
 	"\n" +
 	"JNIService\x12E\n" +
 	"\n" +
@@ -6188,7 +8299,8 @@ const file_proto_jni_raw_jni_raw_proto_rawDesc = "" +
 	"\x11ToReflectedMethod\x12!.jni_raw.ToReflectedMethodRequest\x1a\".jni_raw.ToReflectedMethodResponse\x12W\n" +
 	"\x10ToReflectedField\x12 .jni_raw.ToReflectedFieldRequest\x1a!.jni_raw.ToReflectedFieldResponse\x12N\n" +
 	"\rGetAppContext\x12\x1d.jni_raw.GetAppContextRequest\x1a\x1e.jni_raw.GetAppContextResponse\x12E\n" +
-	"\x05Proxy\x12\x1b.jni_raw.ProxyClientMessage\x1a\x1b.jni_raw.ProxyServerMessage(\x010\x01B1Z/github.com/AndroidGoLab/jni-proxy/proto/jni_rawb\x06proto3"
+	"\x05Proxy\x12\x1b.jni_raw.ProxyClientMessage\x1a\x1b.jni_raw.ProxyServerMessage(\x010\x01\x126\n" +
+	"\x05Batch\x12\x15.jni_raw.BatchRequest\x1a\x16.jni_raw.BatchResponseB1Z/github.com/AndroidGoLab/jni-proxy/proto/jni_rawb\x06proto3"
 
 var (
 	file_proto_jni_raw_jni_raw_proto_rawDescOnce sync.Once
@@ -6203,272 +8315,394 @@ func file_proto_jni_raw_jni_raw_proto_rawDescGZIP() []byte {
 }
 
 var file_proto_jni_raw_jni_raw_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_proto_jni_raw_jni_raw_proto_msgTypes = make([]protoimpl.MessageInfo, 117)
+var file_proto_jni_raw_jni_raw_proto_msgTypes = make([]protoimpl.MessageInfo, 121)
 var file_proto_jni_raw_jni_raw_proto_goTypes = []any{
-	(JType)(0),                            // 0: jni_raw.JType
-	(*JValue)(nil),                        // 1: jni_raw.JValue
-	(*GetVersionRequest)(nil),             // 2: jni_raw.GetVersionRequest
-	(*GetVersionResponse)(nil),            // 3: jni_raw.GetVersionResponse
-	(*FindClassRequest)(nil),              // 4: jni_raw.FindClassRequest
-	(*FindClassResponse)(nil),             // 5: jni_raw.FindClassResponse
-	(*GetSuperclassRequest)(nil),          // 6: jni_raw.GetSuperclassRequest
-	(*GetSuperclassResponse)(nil),         // 7: jni_raw.GetSuperclassResponse
-	(*IsAssignableFromRequest)(nil),       // 8: jni_raw.IsAssignableFromRequest
-	(*IsAssignableFromResponse)(nil),      // 9: jni_raw.IsAssignableFromResponse
-	(*AllocObjectRequest)(nil),            // 10: jni_raw.AllocObjectRequest
-	(*AllocObjectResponse)(nil),           // 11: jni_raw.AllocObjectResponse
-	(*NewObjectRequest)(nil),              // 12: jni_raw.NewObjectRequest
-	(*NewObjectResponse)(nil),             // 13: jni_raw.NewObjectResponse
-	(*GetObjectClassRequest)(nil),         // 14: jni_raw.GetObjectClassRequest
-	(*GetObjectClassResponse)(nil),        // 15: jni_raw.GetObjectClassResponse
-	(*IsInstanceOfRequest)(nil),           // 16: jni_raw.IsInstanceOfRequest
-	(*IsInstanceOfResponse)(nil),          // 17: jni_raw.IsInstanceOfResponse
-	(*IsSameObjectRequest)(nil),           // 18: jni_raw.IsSameObjectRequest
-	(*IsSameObjectResponse)(nil),          // 19: jni_raw.IsSameObjectResponse
-	(*GetObjectRefTypeRequest)(nil),       // 20: jni_raw.GetObjectRefTypeRequest
-	(*GetObjectRefTypeResponse)(nil),      // 21: jni_raw.GetObjectRefTypeResponse
-	(*GetMethodIDRequest)(nil),            // 22: jni_raw.GetMethodIDRequest
-	(*GetMethodIDResponse)(nil),           // 23: jni_raw.GetMethodIDResponse
-	(*GetStaticMethodIDRequest)(nil),      // 24: jni_raw.GetStaticMethodIDRequest
-	(*GetStaticMethodIDResponse)(nil),     // 25: jni_raw.GetStaticMethodIDResponse
-	(*GetFieldIDRequest)(nil),             // 26: jni_raw.GetFieldIDRequest
-	(*GetFieldIDResponse)(nil),            // 27: jni_raw.GetFieldIDResponse
-	(*GetStaticFieldIDRequest)(nil),       // 28: jni_raw.GetStaticFieldIDRequest
-	(*GetStaticFieldIDResponse)(nil),      // 29: jni_raw.GetStaticFieldIDResponse
-	(*CallMethodRequest)(nil),             // 30: jni_raw.CallMethodRequest
-	(*CallMethodResponse)(nil),            // 31: jni_raw.CallMethodResponse
-	(*CallStaticMethodRequest)(nil),       // 32: jni_raw.CallStaticMethodRequest
-	(*CallStaticMethodResponse)(nil),      // 33: jni_raw.CallStaticMethodResponse
-	(*CallNonvirtualMethodRequest)(nil),   // 34: jni_raw.CallNonvirtualMethodRequest
-	(*CallNonvirtualMethodResponse)(nil),  // 35: jni_raw.CallNonvirtualMethodResponse
-	(*GetFieldValueRequest)(nil),          // 36: jni_raw.GetFieldValueRequest
-	(*GetFieldValueResponse)(nil),         // 37: jni_raw.GetFieldValueResponse
-	(*SetFieldValueRequest)(nil),          // 38: jni_raw.SetFieldValueRequest
-	(*SetFieldValueResponse)(nil),         // 39: jni_raw.SetFieldValueResponse
-	(*GetStaticFieldValueRequest)(nil),    // 40: jni_raw.GetStaticFieldValueRequest
-	(*GetStaticFieldValueResponse)(nil),   // 41: jni_raw.GetStaticFieldValueResponse
-	(*SetStaticFieldValueRequest)(nil),    // 42: jni_raw.SetStaticFieldValueRequest
-	(*SetStaticFieldValueResponse)(nil),   // 43: jni_raw.SetStaticFieldValueResponse
-	(*NewStringUTFRequest)(nil),           // 44: jni_raw.NewStringUTFRequest
-	(*NewStringUTFResponse)(nil),          // 45: jni_raw.NewStringUTFResponse
-	(*GetStringUTFCharsRequest)(nil),      // 46: jni_raw.GetStringUTFCharsRequest
-	(*GetStringUTFCharsResponse)(nil),     // 47: jni_raw.GetStringUTFCharsResponse
-	(*GetStringLengthRequest)(nil),        // 48: jni_raw.GetStringLengthRequest
-	(*GetStringLengthResponse)(nil),       // 49: jni_raw.GetStringLengthResponse
-	(*NewPrimitiveArrayRequest)(nil),      // 50: jni_raw.NewPrimitiveArrayRequest
-	(*NewPrimitiveArrayResponse)(nil),     // 51: jni_raw.NewPrimitiveArrayResponse
-	(*NewObjectArrayRequest)(nil),         // 52: jni_raw.NewObjectArrayRequest
-	(*NewObjectArrayResponse)(nil),        // 53: jni_raw.NewObjectArrayResponse
-	(*GetArrayLengthRequest)(nil),         // 54: jni_raw.GetArrayLengthRequest
-	(*GetArrayLengthResponse)(nil),        // 55: jni_raw.GetArrayLengthResponse
-	(*GetObjectArrayElementRequest)(nil),  // 56: jni_raw.GetObjectArrayElementRequest
-	(*GetObjectArrayElementResponse)(nil), // 57: jni_raw.GetObjectArrayElementResponse
-	(*SetObjectArrayElementRequest)(nil),  // 58: jni_raw.SetObjectArrayElementRequest
-	(*SetObjectArrayElementResponse)(nil), // 59: jni_raw.SetObjectArrayElementResponse
-	(*GetArrayRegionRequest)(nil),         // 60: jni_raw.GetArrayRegionRequest
-	(*GetArrayRegionResponse)(nil),        // 61: jni_raw.GetArrayRegionResponse
-	(*SetArrayRegionRequest)(nil),         // 62: jni_raw.SetArrayRegionRequest
-	(*SetArrayRegionResponse)(nil),        // 63: jni_raw.SetArrayRegionResponse
-	(*GetByteArrayDataRequest)(nil),       // 64: jni_raw.GetByteArrayDataRequest
-	(*GetByteArrayDataResponse)(nil),      // 65: jni_raw.GetByteArrayDataResponse
-	(*NewGlobalRefRequest)(nil),           // 66: jni_raw.NewGlobalRefRequest
-	(*NewGlobalRefResponse)(nil),          // 67: jni_raw.NewGlobalRefResponse
-	(*DeleteGlobalRefRequest)(nil),        // 68: jni_raw.DeleteGlobalRefRequest
-	(*DeleteGlobalRefResponse)(nil),       // 69: jni_raw.DeleteGlobalRefResponse
-	(*NewLocalRefRequest)(nil),            // 70: jni_raw.NewLocalRefRequest
-	(*NewLocalRefResponse)(nil),           // 71: jni_raw.NewLocalRefResponse
-	(*DeleteLocalRefRequest)(nil),         // 72: jni_raw.DeleteLocalRefRequest
-	(*DeleteLocalRefResponse)(nil),        // 73: jni_raw.DeleteLocalRefResponse
-	(*NewWeakGlobalRefRequest)(nil),       // 74: jni_raw.NewWeakGlobalRefRequest
-	(*NewWeakGlobalRefResponse)(nil),      // 75: jni_raw.NewWeakGlobalRefResponse
-	(*DeleteWeakGlobalRefRequest)(nil),    // 76: jni_raw.DeleteWeakGlobalRefRequest
-	(*DeleteWeakGlobalRefResponse)(nil),   // 77: jni_raw.DeleteWeakGlobalRefResponse
-	(*ExceptionCheckRequest)(nil),         // 78: jni_raw.ExceptionCheckRequest
-	(*ExceptionCheckResponse)(nil),        // 79: jni_raw.ExceptionCheckResponse
-	(*ExceptionClearRequest)(nil),         // 80: jni_raw.ExceptionClearRequest
-	(*ExceptionClearResponse)(nil),        // 81: jni_raw.ExceptionClearResponse
-	(*ExceptionDescribeRequest)(nil),      // 82: jni_raw.ExceptionDescribeRequest
-	(*ExceptionDescribeResponse)(nil),     // 83: jni_raw.ExceptionDescribeResponse
-	(*ExceptionOccurredRequest)(nil),      // 84: jni_raw.ExceptionOccurredRequest
-	(*ExceptionOccurredResponse)(nil),     // 85: jni_raw.ExceptionOccurredResponse
-	(*ThrowRequest)(nil),                  // 86: jni_raw.ThrowRequest
-	(*ThrowResponse)(nil),                 // 87: jni_raw.ThrowResponse
-	(*ThrowNewRequest)(nil),               // 88: jni_raw.ThrowNewRequest
-	(*ThrowNewResponse)(nil),              // 89: jni_raw.ThrowNewResponse
-	(*MonitorEnterRequest)(nil),           // 90: jni_raw.MonitorEnterRequest
-	(*MonitorEnterResponse)(nil),          // 91: jni_raw.MonitorEnterResponse
-	(*MonitorExitRequest)(nil),            // 92: jni_raw.MonitorExitRequest
-	(*MonitorExitResponse)(nil),           // 93: jni_raw.MonitorExitResponse
-	(*PushLocalFrameRequest)(nil),         // 94: jni_raw.PushLocalFrameRequest
-	(*PushLocalFrameResponse)(nil),        // 95: jni_raw.PushLocalFrameResponse
-	(*PopLocalFrameRequest)(nil),          // 96: jni_raw.PopLocalFrameRequest
-	(*PopLocalFrameResponse)(nil),         // 97: jni_raw.PopLocalFrameResponse
-	(*EnsureLocalCapacityRequest)(nil),    // 98: jni_raw.EnsureLocalCapacityRequest
-	(*EnsureLocalCapacityResponse)(nil),   // 99: jni_raw.EnsureLocalCapacityResponse
-	(*FromReflectedMethodRequest)(nil),    // 100: jni_raw.FromReflectedMethodRequest
-	(*FromReflectedMethodResponse)(nil),   // 101: jni_raw.FromReflectedMethodResponse
-	(*FromReflectedFieldRequest)(nil),     // 102: jni_raw.FromReflectedFieldRequest
-	(*FromReflectedFieldResponse)(nil),    // 103: jni_raw.FromReflectedFieldResponse
-	(*ToReflectedMethodRequest)(nil),      // 104: jni_raw.ToReflectedMethodRequest
-	(*ToReflectedMethodResponse)(nil),     // 105: jni_raw.ToReflectedMethodResponse
-	(*ToReflectedFieldRequest)(nil),       // 106: jni_raw.ToReflectedFieldRequest
-	(*ToReflectedFieldResponse)(nil),      // 107: jni_raw.ToReflectedFieldResponse
-	(*GetAppContextRequest)(nil),          // 108: jni_raw.GetAppContextRequest
-	(*GetAppContextResponse)(nil),         // 109: jni_raw.GetAppContextResponse
-	(*ProxyClientMessage)(nil),            // 110: jni_raw.ProxyClientMessage
-	(*ProxyServerMessage)(nil),            // 111: jni_raw.ProxyServerMessage
-	(*CreateProxyRequest)(nil),            // 112: jni_raw.CreateProxyRequest
-	(*CreateProxyResponse)(nil),           // 113: jni_raw.CreateProxyResponse
-	(*CallbackEvent)(nil),                 // 114: jni_raw.CallbackEvent
-	(*CallbackResponse)(nil),              // 115: jni_raw.CallbackResponse
-	(*RegisterCleanupRequest)(nil),        // 116: jni_raw.RegisterCleanupRequest
-	(*CleanupRegistered)(nil),             // 117: jni_raw.CleanupRegistered
+	(JType)(0),                                // 0: jni_raw.JType
+	(*JValue)(nil),                            // 1: jni_raw.JValue
+	(*BatchRequest)(nil),                      // 2: jni_raw.BatchRequest
+	(*BatchResponse)(nil),                     // 3: jni_raw.BatchResponse
+	(*BatchOperation)(nil),                    // 4: jni_raw.BatchOperation
+	(*BatchResult)(nil),                       // 5: jni_raw.BatchResult
+	(*GetVersionRequest)(nil),                 // 6: jni_raw.GetVersionRequest
+	(*GetVersionResponse)(nil),                // 7: jni_raw.GetVersionResponse
+	(*FindClassRequest)(nil),                  // 8: jni_raw.FindClassRequest
+	(*FindClassResponse)(nil),                 // 9: jni_raw.FindClassResponse
+	(*GetSuperclassRequest)(nil),              // 10: jni_raw.GetSuperclassRequest
+	(*GetSuperclassResponse)(nil),             // 11: jni_raw.GetSuperclassResponse
+	(*IsAssignableFromRequest)(nil),           // 12: jni_raw.IsAssignableFromRequest
+	(*IsAssignableFromResponse)(nil),          // 13: jni_raw.IsAssignableFromResponse
+	(*AllocObjectRequest)(nil),                // 14: jni_raw.AllocObjectRequest
+	(*AllocObjectResponse)(nil),               // 15: jni_raw.AllocObjectResponse
+	(*NewObjectRequest)(nil),                  // 16: jni_raw.NewObjectRequest
+	(*NewObjectResponse)(nil),                 // 17: jni_raw.NewObjectResponse
+	(*GetObjectClassRequest)(nil),             // 18: jni_raw.GetObjectClassRequest
+	(*GetObjectClassResponse)(nil),            // 19: jni_raw.GetObjectClassResponse
+	(*IsInstanceOfRequest)(nil),               // 20: jni_raw.IsInstanceOfRequest
+	(*IsInstanceOfResponse)(nil),              // 21: jni_raw.IsInstanceOfResponse
+	(*IsSameObjectRequest)(nil),               // 22: jni_raw.IsSameObjectRequest
+	(*IsSameObjectResponse)(nil),              // 23: jni_raw.IsSameObjectResponse
+	(*GetObjectRefTypeRequest)(nil),           // 24: jni_raw.GetObjectRefTypeRequest
+	(*GetObjectRefTypeResponse)(nil),          // 25: jni_raw.GetObjectRefTypeResponse
+	(*GetMethodIDRequest)(nil),                // 26: jni_raw.GetMethodIDRequest
+	(*GetMethodIDResponse)(nil),               // 27: jni_raw.GetMethodIDResponse
+	(*GetStaticMethodIDRequest)(nil),          // 28: jni_raw.GetStaticMethodIDRequest
+	(*GetStaticMethodIDResponse)(nil),         // 29: jni_raw.GetStaticMethodIDResponse
+	(*GetFieldIDRequest)(nil),                 // 30: jni_raw.GetFieldIDRequest
+	(*GetFieldIDResponse)(nil),                // 31: jni_raw.GetFieldIDResponse
+	(*GetStaticFieldIDRequest)(nil),           // 32: jni_raw.GetStaticFieldIDRequest
+	(*GetStaticFieldIDResponse)(nil),          // 33: jni_raw.GetStaticFieldIDResponse
+	(*CallMethodRequest)(nil),                 // 34: jni_raw.CallMethodRequest
+	(*CallMethodResponse)(nil),                // 35: jni_raw.CallMethodResponse
+	(*CallStaticMethodRequest)(nil),           // 36: jni_raw.CallStaticMethodRequest
+	(*CallStaticMethodResponse)(nil),          // 37: jni_raw.CallStaticMethodResponse
+	(*CallNonvirtualMethodRequest)(nil),       // 38: jni_raw.CallNonvirtualMethodRequest
+	(*CallNonvirtualMethodResponse)(nil),      // 39: jni_raw.CallNonvirtualMethodResponse
+	(*GetFieldValueRequest)(nil),              // 40: jni_raw.GetFieldValueRequest
+	(*GetFieldValueResponse)(nil),             // 41: jni_raw.GetFieldValueResponse
+	(*SetFieldValueRequest)(nil),              // 42: jni_raw.SetFieldValueRequest
+	(*SetFieldValueResponse)(nil),             // 43: jni_raw.SetFieldValueResponse
+	(*GetStaticFieldValueRequest)(nil),        // 44: jni_raw.GetStaticFieldValueRequest
+	(*GetStaticFieldValueResponse)(nil),       // 45: jni_raw.GetStaticFieldValueResponse
+	(*SetStaticFieldValueRequest)(nil),        // 46: jni_raw.SetStaticFieldValueRequest
+	(*SetStaticFieldValueResponse)(nil),       // 47: jni_raw.SetStaticFieldValueResponse
+	(*NewStringUTFRequest)(nil),               // 48: jni_raw.NewStringUTFRequest
+	(*NewStringUTFResponse)(nil),              // 49: jni_raw.NewStringUTFResponse
+	(*GetStringUTFCharsRequest)(nil),          // 50: jni_raw.GetStringUTFCharsRequest
+	(*GetStringUTFCharsResponse)(nil),         // 51: jni_raw.GetStringUTFCharsResponse
+	(*GetStringLengthRequest)(nil),            // 52: jni_raw.GetStringLengthRequest
+	(*GetStringLengthResponse)(nil),           // 53: jni_raw.GetStringLengthResponse
+	(*NewPrimitiveArrayRequest)(nil),          // 54: jni_raw.NewPrimitiveArrayRequest
+	(*NewPrimitiveArrayResponse)(nil),         // 55: jni_raw.NewPrimitiveArrayResponse
+	(*NewObjectArrayRequest)(nil),             // 56: jni_raw.NewObjectArrayRequest
+	(*NewObjectArrayResponse)(nil),            // 57: jni_raw.NewObjectArrayResponse
+	(*GetArrayLengthRequest)(nil),             // 58: jni_raw.GetArrayLengthRequest
+	(*GetArrayLengthResponse)(nil),            // 59: jni_raw.GetArrayLengthResponse
+	(*GetObjectArrayElementRequest)(nil),      // 60: jni_raw.GetObjectArrayElementRequest
+	(*GetObjectArrayElementResponse)(nil),     // 61: jni_raw.GetObjectArrayElementResponse
+	(*SetObjectArrayElementRequest)(nil),      // 62: jni_raw.SetObjectArrayElementRequest
+	(*SetObjectArrayElementResponse)(nil),     // 63: jni_raw.SetObjectArrayElementResponse
+	(*GetArrayRegionRequest)(nil),             // 64: jni_raw.GetArrayRegionRequest
+	(*GetArrayRegionResponse)(nil),            // 65: jni_raw.GetArrayRegionResponse
+	(*SetArrayRegionRequest)(nil),             // 66: jni_raw.SetArrayRegionRequest
+	(*SetArrayRegionResponse)(nil),            // 67: jni_raw.SetArrayRegionResponse
+	(*GetByteArrayDataRequest)(nil),           // 68: jni_raw.GetByteArrayDataRequest
+	(*GetByteArrayDataResponse)(nil),          // 69: jni_raw.GetByteArrayDataResponse
+	(*NewGlobalRefRequest)(nil),               // 70: jni_raw.NewGlobalRefRequest
+	(*NewGlobalRefResponse)(nil),              // 71: jni_raw.NewGlobalRefResponse
+	(*DeleteGlobalRefRequest)(nil),            // 72: jni_raw.DeleteGlobalRefRequest
+	(*DeleteGlobalRefResponse)(nil),           // 73: jni_raw.DeleteGlobalRefResponse
+	(*NewLocalRefRequest)(nil),                // 74: jni_raw.NewLocalRefRequest
+	(*NewLocalRefResponse)(nil),               // 75: jni_raw.NewLocalRefResponse
+	(*DeleteLocalRefRequest)(nil),             // 76: jni_raw.DeleteLocalRefRequest
+	(*DeleteLocalRefResponse)(nil),            // 77: jni_raw.DeleteLocalRefResponse
+	(*NewWeakGlobalRefRequest)(nil),           // 78: jni_raw.NewWeakGlobalRefRequest
+	(*NewWeakGlobalRefResponse)(nil),          // 79: jni_raw.NewWeakGlobalRefResponse
+	(*DeleteWeakGlobalRefRequest)(nil),        // 80: jni_raw.DeleteWeakGlobalRefRequest
+	(*DeleteWeakGlobalRefResponse)(nil),       // 81: jni_raw.DeleteWeakGlobalRefResponse
+	(*ExceptionCheckRequest)(nil),             // 82: jni_raw.ExceptionCheckRequest
+	(*ExceptionCheckResponse)(nil),            // 83: jni_raw.ExceptionCheckResponse
+	(*ExceptionClearRequest)(nil),             // 84: jni_raw.ExceptionClearRequest
+	(*ExceptionClearResponse)(nil),            // 85: jni_raw.ExceptionClearResponse
+	(*ExceptionDescribeRequest)(nil),          // 86: jni_raw.ExceptionDescribeRequest
+	(*ExceptionDescribeResponse)(nil),         // 87: jni_raw.ExceptionDescribeResponse
+	(*ExceptionOccurredRequest)(nil),          // 88: jni_raw.ExceptionOccurredRequest
+	(*ExceptionOccurredResponse)(nil),         // 89: jni_raw.ExceptionOccurredResponse
+	(*ThrowRequest)(nil),                      // 90: jni_raw.ThrowRequest
+	(*ThrowResponse)(nil),                     // 91: jni_raw.ThrowResponse
+	(*ThrowNewRequest)(nil),                   // 92: jni_raw.ThrowNewRequest
+	(*ThrowNewResponse)(nil),                  // 93: jni_raw.ThrowNewResponse
+	(*MonitorEnterRequest)(nil),               // 94: jni_raw.MonitorEnterRequest
+	(*MonitorEnterResponse)(nil),              // 95: jni_raw.MonitorEnterResponse
+	(*MonitorExitRequest)(nil),                // 96: jni_raw.MonitorExitRequest
+	(*MonitorExitResponse)(nil),               // 97: jni_raw.MonitorExitResponse
+	(*PushLocalFrameRequest)(nil),             // 98: jni_raw.PushLocalFrameRequest
+	(*PushLocalFrameResponse)(nil),            // 99: jni_raw.PushLocalFrameResponse
+	(*PopLocalFrameRequest)(nil),              // 100: jni_raw.PopLocalFrameRequest
+	(*PopLocalFrameResponse)(nil),             // 101: jni_raw.PopLocalFrameResponse
+	(*EnsureLocalCapacityRequest)(nil),        // 102: jni_raw.EnsureLocalCapacityRequest
+	(*EnsureLocalCapacityResponse)(nil),       // 103: jni_raw.EnsureLocalCapacityResponse
+	(*FromReflectedMethodRequest)(nil),        // 104: jni_raw.FromReflectedMethodRequest
+	(*FromReflectedMethodResponse)(nil),       // 105: jni_raw.FromReflectedMethodResponse
+	(*FromReflectedFieldRequest)(nil),         // 106: jni_raw.FromReflectedFieldRequest
+	(*FromReflectedFieldResponse)(nil),        // 107: jni_raw.FromReflectedFieldResponse
+	(*ToReflectedMethodRequest)(nil),          // 108: jni_raw.ToReflectedMethodRequest
+	(*ToReflectedMethodResponse)(nil),         // 109: jni_raw.ToReflectedMethodResponse
+	(*ToReflectedFieldRequest)(nil),           // 110: jni_raw.ToReflectedFieldRequest
+	(*ToReflectedFieldResponse)(nil),          // 111: jni_raw.ToReflectedFieldResponse
+	(*GetAppContextRequest)(nil),              // 112: jni_raw.GetAppContextRequest
+	(*GetAppContextResponse)(nil),             // 113: jni_raw.GetAppContextResponse
+	(*ProxyClientMessage)(nil),                // 114: jni_raw.ProxyClientMessage
+	(*ProxyServerMessage)(nil),                // 115: jni_raw.ProxyServerMessage
+	(*CreateProxyRequest)(nil),                // 116: jni_raw.CreateProxyRequest
+	(*CreateProxyResponse)(nil),               // 117: jni_raw.CreateProxyResponse
+	(*CallbackEvent)(nil),                     // 118: jni_raw.CallbackEvent
+	(*CallbackResponse)(nil),                  // 119: jni_raw.CallbackResponse
+	(*RegisterCleanupRequest)(nil),            // 120: jni_raw.RegisterCleanupRequest
+	(*CleanupRegistered)(nil),                 // 121: jni_raw.CleanupRegistered
+	(*handlestore.ReleaseHandleRequest)(nil),  // 122: handlestore.ReleaseHandleRequest
+	(*handlestore.ReleaseHandleResponse)(nil), // 123: handlestore.ReleaseHandleResponse
+	(*status.Status)(nil),                     // 124: google.rpc.Status
 }
 var file_proto_jni_raw_jni_raw_proto_depIdxs = []int32{
-	1,   // 0: jni_raw.NewObjectRequest.args:type_name -> jni_raw.JValue
-	0,   // 1: jni_raw.CallMethodRequest.return_type:type_name -> jni_raw.JType
-	1,   // 2: jni_raw.CallMethodRequest.args:type_name -> jni_raw.JValue
-	1,   // 3: jni_raw.CallMethodResponse.result:type_name -> jni_raw.JValue
-	0,   // 4: jni_raw.CallStaticMethodRequest.return_type:type_name -> jni_raw.JType
-	1,   // 5: jni_raw.CallStaticMethodRequest.args:type_name -> jni_raw.JValue
-	1,   // 6: jni_raw.CallStaticMethodResponse.result:type_name -> jni_raw.JValue
-	0,   // 7: jni_raw.CallNonvirtualMethodRequest.return_type:type_name -> jni_raw.JType
-	1,   // 8: jni_raw.CallNonvirtualMethodRequest.args:type_name -> jni_raw.JValue
-	1,   // 9: jni_raw.CallNonvirtualMethodResponse.result:type_name -> jni_raw.JValue
-	0,   // 10: jni_raw.GetFieldValueRequest.field_type:type_name -> jni_raw.JType
-	1,   // 11: jni_raw.GetFieldValueResponse.result:type_name -> jni_raw.JValue
-	1,   // 12: jni_raw.SetFieldValueRequest.value:type_name -> jni_raw.JValue
-	0,   // 13: jni_raw.GetStaticFieldValueRequest.field_type:type_name -> jni_raw.JType
-	1,   // 14: jni_raw.GetStaticFieldValueResponse.result:type_name -> jni_raw.JValue
-	1,   // 15: jni_raw.SetStaticFieldValueRequest.value:type_name -> jni_raw.JValue
-	0,   // 16: jni_raw.NewPrimitiveArrayRequest.element_type:type_name -> jni_raw.JType
-	0,   // 17: jni_raw.GetArrayRegionRequest.element_type:type_name -> jni_raw.JType
-	1,   // 18: jni_raw.GetArrayRegionResponse.elements:type_name -> jni_raw.JValue
-	0,   // 19: jni_raw.SetArrayRegionRequest.element_type:type_name -> jni_raw.JType
-	1,   // 20: jni_raw.SetArrayRegionRequest.elements:type_name -> jni_raw.JValue
-	112, // 21: jni_raw.ProxyClientMessage.create:type_name -> jni_raw.CreateProxyRequest
-	115, // 22: jni_raw.ProxyClientMessage.callback_response:type_name -> jni_raw.CallbackResponse
-	116, // 23: jni_raw.ProxyClientMessage.register_cleanup:type_name -> jni_raw.RegisterCleanupRequest
-	113, // 24: jni_raw.ProxyServerMessage.created:type_name -> jni_raw.CreateProxyResponse
-	114, // 25: jni_raw.ProxyServerMessage.callback:type_name -> jni_raw.CallbackEvent
-	117, // 26: jni_raw.ProxyServerMessage.cleanup_registered:type_name -> jni_raw.CleanupRegistered
-	0,   // 27: jni_raw.RegisterCleanupRequest.return_type:type_name -> jni_raw.JType
-	1,   // 28: jni_raw.RegisterCleanupRequest.args:type_name -> jni_raw.JValue
-	2,   // 29: jni_raw.JNIService.GetVersion:input_type -> jni_raw.GetVersionRequest
-	4,   // 30: jni_raw.JNIService.FindClass:input_type -> jni_raw.FindClassRequest
-	6,   // 31: jni_raw.JNIService.GetSuperclass:input_type -> jni_raw.GetSuperclassRequest
-	8,   // 32: jni_raw.JNIService.IsAssignableFrom:input_type -> jni_raw.IsAssignableFromRequest
-	10,  // 33: jni_raw.JNIService.AllocObject:input_type -> jni_raw.AllocObjectRequest
-	12,  // 34: jni_raw.JNIService.NewObject:input_type -> jni_raw.NewObjectRequest
-	14,  // 35: jni_raw.JNIService.GetObjectClass:input_type -> jni_raw.GetObjectClassRequest
-	16,  // 36: jni_raw.JNIService.IsInstanceOf:input_type -> jni_raw.IsInstanceOfRequest
-	18,  // 37: jni_raw.JNIService.IsSameObject:input_type -> jni_raw.IsSameObjectRequest
-	20,  // 38: jni_raw.JNIService.GetObjectRefType:input_type -> jni_raw.GetObjectRefTypeRequest
-	22,  // 39: jni_raw.JNIService.GetMethodID:input_type -> jni_raw.GetMethodIDRequest
-	24,  // 40: jni_raw.JNIService.GetStaticMethodID:input_type -> jni_raw.GetStaticMethodIDRequest
-	26,  // 41: jni_raw.JNIService.GetFieldID:input_type -> jni_raw.GetFieldIDRequest
-	28,  // 42: jni_raw.JNIService.GetStaticFieldID:input_type -> jni_raw.GetStaticFieldIDRequest
-	30,  // 43: jni_raw.JNIService.CallMethod:input_type -> jni_raw.CallMethodRequest
-	32,  // 44: jni_raw.JNIService.CallStaticMethod:input_type -> jni_raw.CallStaticMethodRequest
-	34,  // 45: jni_raw.JNIService.CallNonvirtualMethod:input_type -> jni_raw.CallNonvirtualMethodRequest
-	36,  // 46: jni_raw.JNIService.GetField:input_type -> jni_raw.GetFieldValueRequest
-	38,  // 47: jni_raw.JNIService.SetField:input_type -> jni_raw.SetFieldValueRequest
-	40,  // 48: jni_raw.JNIService.GetStaticField:input_type -> jni_raw.GetStaticFieldValueRequest
-	42,  // 49: jni_raw.JNIService.SetStaticField:input_type -> jni_raw.SetStaticFieldValueRequest
-	44,  // 50: jni_raw.JNIService.NewStringUTF:input_type -> jni_raw.NewStringUTFRequest
-	46,  // 51: jni_raw.JNIService.GetStringUTFChars:input_type -> jni_raw.GetStringUTFCharsRequest
-	48,  // 52: jni_raw.JNIService.GetStringLength:input_type -> jni_raw.GetStringLengthRequest
-	50,  // 53: jni_raw.JNIService.NewPrimitiveArray:input_type -> jni_raw.NewPrimitiveArrayRequest
-	52,  // 54: jni_raw.JNIService.NewObjectArray:input_type -> jni_raw.NewObjectArrayRequest
-	54,  // 55: jni_raw.JNIService.GetArrayLength:input_type -> jni_raw.GetArrayLengthRequest
-	56,  // 56: jni_raw.JNIService.GetObjectArrayElement:input_type -> jni_raw.GetObjectArrayElementRequest
-	58,  // 57: jni_raw.JNIService.SetObjectArrayElement:input_type -> jni_raw.SetObjectArrayElementRequest
-	60,  // 58: jni_raw.JNIService.GetArrayRegion:input_type -> jni_raw.GetArrayRegionRequest
-	62,  // 59: jni_raw.JNIService.SetArrayRegion:input_type -> jni_raw.SetArrayRegionRequest
-	64,  // 60: jni_raw.JNIService.GetByteArrayData:input_type -> jni_raw.GetByteArrayDataRequest
-	66,  // 61: jni_raw.JNIService.NewGlobalRef:input_type -> jni_raw.NewGlobalRefRequest
-	68,  // 62: jni_raw.JNIService.DeleteGlobalRef:input_type -> jni_raw.DeleteGlobalRefRequest
-	70,  // 63: jni_raw.JNIService.NewLocalRef:input_type -> jni_raw.NewLocalRefRequest
-	72,  // 64: jni_raw.JNIService.DeleteLocalRef:input_type -> jni_raw.DeleteLocalRefRequest
-	74,  // 65: jni_raw.JNIService.NewWeakGlobalRef:input_type -> jni_raw.NewWeakGlobalRefRequest
-	76,  // 66: jni_raw.JNIService.DeleteWeakGlobalRef:input_type -> jni_raw.DeleteWeakGlobalRefRequest
-	78,  // 67: jni_raw.JNIService.ExceptionCheck:input_type -> jni_raw.ExceptionCheckRequest
-	80,  // 68: jni_raw.JNIService.ExceptionClear:input_type -> jni_raw.ExceptionClearRequest
-	82,  // 69: jni_raw.JNIService.ExceptionDescribe:input_type -> jni_raw.ExceptionDescribeRequest
-	84,  // 70: jni_raw.JNIService.ExceptionOccurred:input_type -> jni_raw.ExceptionOccurredRequest
-	86,  // 71: jni_raw.JNIService.Throw:input_type -> jni_raw.ThrowRequest
-	88,  // 72: jni_raw.JNIService.ThrowNew:input_type -> jni_raw.ThrowNewRequest
-	90,  // 73: jni_raw.JNIService.MonitorEnter:input_type -> jni_raw.MonitorEnterRequest
-	92,  // 74: jni_raw.JNIService.MonitorExit:input_type -> jni_raw.MonitorExitRequest
-	94,  // 75: jni_raw.JNIService.PushLocalFrame:input_type -> jni_raw.PushLocalFrameRequest
-	96,  // 76: jni_raw.JNIService.PopLocalFrame:input_type -> jni_raw.PopLocalFrameRequest
-	98,  // 77: jni_raw.JNIService.EnsureLocalCapacity:input_type -> jni_raw.EnsureLocalCapacityRequest
-	100, // 78: jni_raw.JNIService.FromReflectedMethod:input_type -> jni_raw.FromReflectedMethodRequest
-	102, // 79: jni_raw.JNIService.FromReflectedField:input_type -> jni_raw.FromReflectedFieldRequest
-	104, // 80: jni_raw.JNIService.ToReflectedMethod:input_type -> jni_raw.ToReflectedMethodRequest
-	106, // 81: jni_raw.JNIService.ToReflectedField:input_type -> jni_raw.ToReflectedFieldRequest
-	108, // 82: jni_raw.JNIService.GetAppContext:input_type -> jni_raw.GetAppContextRequest
-	110, // 83: jni_raw.JNIService.Proxy:input_type -> jni_raw.ProxyClientMessage
-	3,   // 84: jni_raw.JNIService.GetVersion:output_type -> jni_raw.GetVersionResponse
-	5,   // 85: jni_raw.JNIService.FindClass:output_type -> jni_raw.FindClassResponse
-	7,   // 86: jni_raw.JNIService.GetSuperclass:output_type -> jni_raw.GetSuperclassResponse
-	9,   // 87: jni_raw.JNIService.IsAssignableFrom:output_type -> jni_raw.IsAssignableFromResponse
-	11,  // 88: jni_raw.JNIService.AllocObject:output_type -> jni_raw.AllocObjectResponse
-	13,  // 89: jni_raw.JNIService.NewObject:output_type -> jni_raw.NewObjectResponse
-	15,  // 90: jni_raw.JNIService.GetObjectClass:output_type -> jni_raw.GetObjectClassResponse
-	17,  // 91: jni_raw.JNIService.IsInstanceOf:output_type -> jni_raw.IsInstanceOfResponse
-	19,  // 92: jni_raw.JNIService.IsSameObject:output_type -> jni_raw.IsSameObjectResponse
-	21,  // 93: jni_raw.JNIService.GetObjectRefType:output_type -> jni_raw.GetObjectRefTypeResponse
-	23,  // 94: jni_raw.JNIService.GetMethodID:output_type -> jni_raw.GetMethodIDResponse
-	25,  // 95: jni_raw.JNIService.GetStaticMethodID:output_type -> jni_raw.GetStaticMethodIDResponse
-	27,  // 96: jni_raw.JNIService.GetFieldID:output_type -> jni_raw.GetFieldIDResponse
-	29,  // 97: jni_raw.JNIService.GetStaticFieldID:output_type -> jni_raw.GetStaticFieldIDResponse
-	31,  // 98: jni_raw.JNIService.CallMethod:output_type -> jni_raw.CallMethodResponse
-	33,  // 99: jni_raw.JNIService.CallStaticMethod:output_type -> jni_raw.CallStaticMethodResponse
-	35,  // 100: jni_raw.JNIService.CallNonvirtualMethod:output_type -> jni_raw.CallNonvirtualMethodResponse
-	37,  // 101: jni_raw.JNIService.GetField:output_type -> jni_raw.GetFieldValueResponse
-	39,  // 102: jni_raw.JNIService.SetField:output_type -> jni_raw.SetFieldValueResponse
-	41,  // 103: jni_raw.JNIService.GetStaticField:output_type -> jni_raw.GetStaticFieldValueResponse
-	43,  // 104: jni_raw.JNIService.SetStaticField:output_type -> jni_raw.SetStaticFieldValueResponse
-	45,  // 105: jni_raw.JNIService.NewStringUTF:output_type -> jni_raw.NewStringUTFResponse
-	47,  // 106: jni_raw.JNIService.GetStringUTFChars:output_type -> jni_raw.GetStringUTFCharsResponse
-	49,  // 107: jni_raw.JNIService.GetStringLength:output_type -> jni_raw.GetStringLengthResponse
-	51,  // 108: jni_raw.JNIService.NewPrimitiveArray:output_type -> jni_raw.NewPrimitiveArrayResponse
-	53,  // 109: jni_raw.JNIService.NewObjectArray:output_type -> jni_raw.NewObjectArrayResponse
-	55,  // 110: jni_raw.JNIService.GetArrayLength:output_type -> jni_raw.GetArrayLengthResponse
-	57,  // 111: jni_raw.JNIService.GetObjectArrayElement:output_type -> jni_raw.GetObjectArrayElementResponse
-	59,  // 112: jni_raw.JNIService.SetObjectArrayElement:output_type -> jni_raw.SetObjectArrayElementResponse
-	61,  // 113: jni_raw.JNIService.GetArrayRegion:output_type -> jni_raw.GetArrayRegionResponse
-	63,  // 114: jni_raw.JNIService.SetArrayRegion:output_type -> jni_raw.SetArrayRegionResponse
-	65,  // 115: jni_raw.JNIService.GetByteArrayData:output_type -> jni_raw.GetByteArrayDataResponse
-	67,  // 116: jni_raw.JNIService.NewGlobalRef:output_type -> jni_raw.NewGlobalRefResponse
-	69,  // 117: jni_raw.JNIService.DeleteGlobalRef:output_type -> jni_raw.DeleteGlobalRefResponse
-	71,  // 118: jni_raw.JNIService.NewLocalRef:output_type -> jni_raw.NewLocalRefResponse
-	73,  // 119: jni_raw.JNIService.DeleteLocalRef:output_type -> jni_raw.DeleteLocalRefResponse
-	75,  // 120: jni_raw.JNIService.NewWeakGlobalRef:output_type -> jni_raw.NewWeakGlobalRefResponse
-	77,  // 121: jni_raw.JNIService.DeleteWeakGlobalRef:output_type -> jni_raw.DeleteWeakGlobalRefResponse
-	79,  // 122: jni_raw.JNIService.ExceptionCheck:output_type -> jni_raw.ExceptionCheckResponse
-	81,  // 123: jni_raw.JNIService.ExceptionClear:output_type -> jni_raw.ExceptionClearResponse
-	83,  // 124: jni_raw.JNIService.ExceptionDescribe:output_type -> jni_raw.ExceptionDescribeResponse
-	85,  // 125: jni_raw.JNIService.ExceptionOccurred:output_type -> jni_raw.ExceptionOccurredResponse
-	87,  // 126: jni_raw.JNIService.Throw:output_type -> jni_raw.ThrowResponse
-	89,  // 127: jni_raw.JNIService.ThrowNew:output_type -> jni_raw.ThrowNewResponse
-	91,  // 128: jni_raw.JNIService.MonitorEnter:output_type -> jni_raw.MonitorEnterResponse
-	93,  // 129: jni_raw.JNIService.MonitorExit:output_type -> jni_raw.MonitorExitResponse
-	95,  // 130: jni_raw.JNIService.PushLocalFrame:output_type -> jni_raw.PushLocalFrameResponse
-	97,  // 131: jni_raw.JNIService.PopLocalFrame:output_type -> jni_raw.PopLocalFrameResponse
-	99,  // 132: jni_raw.JNIService.EnsureLocalCapacity:output_type -> jni_raw.EnsureLocalCapacityResponse
-	101, // 133: jni_raw.JNIService.FromReflectedMethod:output_type -> jni_raw.FromReflectedMethodResponse
-	103, // 134: jni_raw.JNIService.FromReflectedField:output_type -> jni_raw.FromReflectedFieldResponse
-	105, // 135: jni_raw.JNIService.ToReflectedMethod:output_type -> jni_raw.ToReflectedMethodResponse
-	107, // 136: jni_raw.JNIService.ToReflectedField:output_type -> jni_raw.ToReflectedFieldResponse
-	109, // 137: jni_raw.JNIService.GetAppContext:output_type -> jni_raw.GetAppContextResponse
-	111, // 138: jni_raw.JNIService.Proxy:output_type -> jni_raw.ProxyServerMessage
-	84,  // [84:139] is the sub-list for method output_type
-	29,  // [29:84] is the sub-list for method input_type
-	29,  // [29:29] is the sub-list for extension type_name
-	29,  // [29:29] is the sub-list for extension extendee
-	0,   // [0:29] is the sub-list for field type_name
+	4,   // 0: jni_raw.BatchRequest.operations:type_name -> jni_raw.BatchOperation
+	5,   // 1: jni_raw.BatchResponse.results:type_name -> jni_raw.BatchResult
+	6,   // 2: jni_raw.BatchOperation.get_version:type_name -> jni_raw.GetVersionRequest
+	8,   // 3: jni_raw.BatchOperation.find_class:type_name -> jni_raw.FindClassRequest
+	10,  // 4: jni_raw.BatchOperation.get_superclass:type_name -> jni_raw.GetSuperclassRequest
+	12,  // 5: jni_raw.BatchOperation.is_assignable_from:type_name -> jni_raw.IsAssignableFromRequest
+	14,  // 6: jni_raw.BatchOperation.alloc_object:type_name -> jni_raw.AllocObjectRequest
+	16,  // 7: jni_raw.BatchOperation.new_object:type_name -> jni_raw.NewObjectRequest
+	18,  // 8: jni_raw.BatchOperation.get_object_class:type_name -> jni_raw.GetObjectClassRequest
+	20,  // 9: jni_raw.BatchOperation.is_instance_of:type_name -> jni_raw.IsInstanceOfRequest
+	22,  // 10: jni_raw.BatchOperation.is_same_object:type_name -> jni_raw.IsSameObjectRequest
+	24,  // 11: jni_raw.BatchOperation.get_object_ref_type:type_name -> jni_raw.GetObjectRefTypeRequest
+	26,  // 12: jni_raw.BatchOperation.get_method_id:type_name -> jni_raw.GetMethodIDRequest
+	28,  // 13: jni_raw.BatchOperation.get_static_method_id:type_name -> jni_raw.GetStaticMethodIDRequest
+	30,  // 14: jni_raw.BatchOperation.get_field_id:type_name -> jni_raw.GetFieldIDRequest
+	32,  // 15: jni_raw.BatchOperation.get_static_field_id:type_name -> jni_raw.GetStaticFieldIDRequest
+	34,  // 16: jni_raw.BatchOperation.call_method:type_name -> jni_raw.CallMethodRequest
+	36,  // 17: jni_raw.BatchOperation.call_static_method:type_name -> jni_raw.CallStaticMethodRequest
+	38,  // 18: jni_raw.BatchOperation.call_nonvirtual_method:type_name -> jni_raw.CallNonvirtualMethodRequest
+	40,  // 19: jni_raw.BatchOperation.get_field:type_name -> jni_raw.GetFieldValueRequest
+	42,  // 20: jni_raw.BatchOperation.set_field:type_name -> jni_raw.SetFieldValueRequest
+	44,  // 21: jni_raw.BatchOperation.get_static_field:type_name -> jni_raw.GetStaticFieldValueRequest
+	46,  // 22: jni_raw.BatchOperation.set_static_field:type_name -> jni_raw.SetStaticFieldValueRequest
+	48,  // 23: jni_raw.BatchOperation.new_string_utf:type_name -> jni_raw.NewStringUTFRequest
+	50,  // 24: jni_raw.BatchOperation.get_string_utf_chars:type_name -> jni_raw.GetStringUTFCharsRequest
+	52,  // 25: jni_raw.BatchOperation.get_string_length:type_name -> jni_raw.GetStringLengthRequest
+	54,  // 26: jni_raw.BatchOperation.new_primitive_array:type_name -> jni_raw.NewPrimitiveArrayRequest
+	56,  // 27: jni_raw.BatchOperation.new_object_array:type_name -> jni_raw.NewObjectArrayRequest
+	58,  // 28: jni_raw.BatchOperation.get_array_length:type_name -> jni_raw.GetArrayLengthRequest
+	60,  // 29: jni_raw.BatchOperation.get_object_array_element:type_name -> jni_raw.GetObjectArrayElementRequest
+	62,  // 30: jni_raw.BatchOperation.set_object_array_element:type_name -> jni_raw.SetObjectArrayElementRequest
+	64,  // 31: jni_raw.BatchOperation.get_array_region:type_name -> jni_raw.GetArrayRegionRequest
+	66,  // 32: jni_raw.BatchOperation.set_array_region:type_name -> jni_raw.SetArrayRegionRequest
+	68,  // 33: jni_raw.BatchOperation.get_byte_array_data:type_name -> jni_raw.GetByteArrayDataRequest
+	70,  // 34: jni_raw.BatchOperation.new_global_ref:type_name -> jni_raw.NewGlobalRefRequest
+	72,  // 35: jni_raw.BatchOperation.delete_global_ref:type_name -> jni_raw.DeleteGlobalRefRequest
+	74,  // 36: jni_raw.BatchOperation.new_local_ref:type_name -> jni_raw.NewLocalRefRequest
+	76,  // 37: jni_raw.BatchOperation.delete_local_ref:type_name -> jni_raw.DeleteLocalRefRequest
+	78,  // 38: jni_raw.BatchOperation.new_weak_global_ref:type_name -> jni_raw.NewWeakGlobalRefRequest
+	80,  // 39: jni_raw.BatchOperation.delete_weak_global_ref:type_name -> jni_raw.DeleteWeakGlobalRefRequest
+	82,  // 40: jni_raw.BatchOperation.exception_check:type_name -> jni_raw.ExceptionCheckRequest
+	84,  // 41: jni_raw.BatchOperation.exception_clear:type_name -> jni_raw.ExceptionClearRequest
+	86,  // 42: jni_raw.BatchOperation.exception_describe:type_name -> jni_raw.ExceptionDescribeRequest
+	88,  // 43: jni_raw.BatchOperation.exception_occurred:type_name -> jni_raw.ExceptionOccurredRequest
+	90,  // 44: jni_raw.BatchOperation.throw:type_name -> jni_raw.ThrowRequest
+	92,  // 45: jni_raw.BatchOperation.throw_new:type_name -> jni_raw.ThrowNewRequest
+	94,  // 46: jni_raw.BatchOperation.monitor_enter:type_name -> jni_raw.MonitorEnterRequest
+	96,  // 47: jni_raw.BatchOperation.monitor_exit:type_name -> jni_raw.MonitorExitRequest
+	98,  // 48: jni_raw.BatchOperation.push_local_frame:type_name -> jni_raw.PushLocalFrameRequest
+	100, // 49: jni_raw.BatchOperation.pop_local_frame:type_name -> jni_raw.PopLocalFrameRequest
+	102, // 50: jni_raw.BatchOperation.ensure_local_capacity:type_name -> jni_raw.EnsureLocalCapacityRequest
+	104, // 51: jni_raw.BatchOperation.from_reflected_method:type_name -> jni_raw.FromReflectedMethodRequest
+	106, // 52: jni_raw.BatchOperation.from_reflected_field:type_name -> jni_raw.FromReflectedFieldRequest
+	108, // 53: jni_raw.BatchOperation.to_reflected_method:type_name -> jni_raw.ToReflectedMethodRequest
+	110, // 54: jni_raw.BatchOperation.to_reflected_field:type_name -> jni_raw.ToReflectedFieldRequest
+	112, // 55: jni_raw.BatchOperation.get_app_context:type_name -> jni_raw.GetAppContextRequest
+	122, // 56: jni_raw.BatchOperation.release_handle:type_name -> handlestore.ReleaseHandleRequest
+	7,   // 57: jni_raw.BatchResult.get_version:type_name -> jni_raw.GetVersionResponse
+	9,   // 58: jni_raw.BatchResult.find_class:type_name -> jni_raw.FindClassResponse
+	11,  // 59: jni_raw.BatchResult.get_superclass:type_name -> jni_raw.GetSuperclassResponse
+	13,  // 60: jni_raw.BatchResult.is_assignable_from:type_name -> jni_raw.IsAssignableFromResponse
+	15,  // 61: jni_raw.BatchResult.alloc_object:type_name -> jni_raw.AllocObjectResponse
+	17,  // 62: jni_raw.BatchResult.new_object:type_name -> jni_raw.NewObjectResponse
+	19,  // 63: jni_raw.BatchResult.get_object_class:type_name -> jni_raw.GetObjectClassResponse
+	21,  // 64: jni_raw.BatchResult.is_instance_of:type_name -> jni_raw.IsInstanceOfResponse
+	23,  // 65: jni_raw.BatchResult.is_same_object:type_name -> jni_raw.IsSameObjectResponse
+	25,  // 66: jni_raw.BatchResult.get_object_ref_type:type_name -> jni_raw.GetObjectRefTypeResponse
+	27,  // 67: jni_raw.BatchResult.get_method_id:type_name -> jni_raw.GetMethodIDResponse
+	29,  // 68: jni_raw.BatchResult.get_static_method_id:type_name -> jni_raw.GetStaticMethodIDResponse
+	31,  // 69: jni_raw.BatchResult.get_field_id:type_name -> jni_raw.GetFieldIDResponse
+	33,  // 70: jni_raw.BatchResult.get_static_field_id:type_name -> jni_raw.GetStaticFieldIDResponse
+	35,  // 71: jni_raw.BatchResult.call_method:type_name -> jni_raw.CallMethodResponse
+	37,  // 72: jni_raw.BatchResult.call_static_method:type_name -> jni_raw.CallStaticMethodResponse
+	39,  // 73: jni_raw.BatchResult.call_nonvirtual_method:type_name -> jni_raw.CallNonvirtualMethodResponse
+	41,  // 74: jni_raw.BatchResult.get_field:type_name -> jni_raw.GetFieldValueResponse
+	43,  // 75: jni_raw.BatchResult.set_field:type_name -> jni_raw.SetFieldValueResponse
+	45,  // 76: jni_raw.BatchResult.get_static_field:type_name -> jni_raw.GetStaticFieldValueResponse
+	47,  // 77: jni_raw.BatchResult.set_static_field:type_name -> jni_raw.SetStaticFieldValueResponse
+	49,  // 78: jni_raw.BatchResult.new_string_utf:type_name -> jni_raw.NewStringUTFResponse
+	51,  // 79: jni_raw.BatchResult.get_string_utf_chars:type_name -> jni_raw.GetStringUTFCharsResponse
+	53,  // 80: jni_raw.BatchResult.get_string_length:type_name -> jni_raw.GetStringLengthResponse
+	55,  // 81: jni_raw.BatchResult.new_primitive_array:type_name -> jni_raw.NewPrimitiveArrayResponse
+	57,  // 82: jni_raw.BatchResult.new_object_array:type_name -> jni_raw.NewObjectArrayResponse
+	59,  // 83: jni_raw.BatchResult.get_array_length:type_name -> jni_raw.GetArrayLengthResponse
+	61,  // 84: jni_raw.BatchResult.get_object_array_element:type_name -> jni_raw.GetObjectArrayElementResponse
+	63,  // 85: jni_raw.BatchResult.set_object_array_element:type_name -> jni_raw.SetObjectArrayElementResponse
+	65,  // 86: jni_raw.BatchResult.get_array_region:type_name -> jni_raw.GetArrayRegionResponse
+	67,  // 87: jni_raw.BatchResult.set_array_region:type_name -> jni_raw.SetArrayRegionResponse
+	69,  // 88: jni_raw.BatchResult.get_byte_array_data:type_name -> jni_raw.GetByteArrayDataResponse
+	71,  // 89: jni_raw.BatchResult.new_global_ref:type_name -> jni_raw.NewGlobalRefResponse
+	73,  // 90: jni_raw.BatchResult.delete_global_ref:type_name -> jni_raw.DeleteGlobalRefResponse
+	75,  // 91: jni_raw.BatchResult.new_local_ref:type_name -> jni_raw.NewLocalRefResponse
+	77,  // 92: jni_raw.BatchResult.delete_local_ref:type_name -> jni_raw.DeleteLocalRefResponse
+	79,  // 93: jni_raw.BatchResult.new_weak_global_ref:type_name -> jni_raw.NewWeakGlobalRefResponse
+	81,  // 94: jni_raw.BatchResult.delete_weak_global_ref:type_name -> jni_raw.DeleteWeakGlobalRefResponse
+	83,  // 95: jni_raw.BatchResult.exception_check:type_name -> jni_raw.ExceptionCheckResponse
+	85,  // 96: jni_raw.BatchResult.exception_clear:type_name -> jni_raw.ExceptionClearResponse
+	87,  // 97: jni_raw.BatchResult.exception_describe:type_name -> jni_raw.ExceptionDescribeResponse
+	89,  // 98: jni_raw.BatchResult.exception_occurred:type_name -> jni_raw.ExceptionOccurredResponse
+	91,  // 99: jni_raw.BatchResult.throw:type_name -> jni_raw.ThrowResponse
+	93,  // 100: jni_raw.BatchResult.throw_new:type_name -> jni_raw.ThrowNewResponse
+	95,  // 101: jni_raw.BatchResult.monitor_enter:type_name -> jni_raw.MonitorEnterResponse
+	97,  // 102: jni_raw.BatchResult.monitor_exit:type_name -> jni_raw.MonitorExitResponse
+	99,  // 103: jni_raw.BatchResult.push_local_frame:type_name -> jni_raw.PushLocalFrameResponse
+	101, // 104: jni_raw.BatchResult.pop_local_frame:type_name -> jni_raw.PopLocalFrameResponse
+	103, // 105: jni_raw.BatchResult.ensure_local_capacity:type_name -> jni_raw.EnsureLocalCapacityResponse
+	105, // 106: jni_raw.BatchResult.from_reflected_method:type_name -> jni_raw.FromReflectedMethodResponse
+	107, // 107: jni_raw.BatchResult.from_reflected_field:type_name -> jni_raw.FromReflectedFieldResponse
+	109, // 108: jni_raw.BatchResult.to_reflected_method:type_name -> jni_raw.ToReflectedMethodResponse
+	111, // 109: jni_raw.BatchResult.to_reflected_field:type_name -> jni_raw.ToReflectedFieldResponse
+	113, // 110: jni_raw.BatchResult.get_app_context:type_name -> jni_raw.GetAppContextResponse
+	123, // 111: jni_raw.BatchResult.release_handle:type_name -> handlestore.ReleaseHandleResponse
+	124, // 112: jni_raw.BatchResult.error:type_name -> google.rpc.Status
+	1,   // 113: jni_raw.NewObjectRequest.args:type_name -> jni_raw.JValue
+	0,   // 114: jni_raw.CallMethodRequest.return_type:type_name -> jni_raw.JType
+	1,   // 115: jni_raw.CallMethodRequest.args:type_name -> jni_raw.JValue
+	1,   // 116: jni_raw.CallMethodResponse.result:type_name -> jni_raw.JValue
+	0,   // 117: jni_raw.CallStaticMethodRequest.return_type:type_name -> jni_raw.JType
+	1,   // 118: jni_raw.CallStaticMethodRequest.args:type_name -> jni_raw.JValue
+	1,   // 119: jni_raw.CallStaticMethodResponse.result:type_name -> jni_raw.JValue
+	0,   // 120: jni_raw.CallNonvirtualMethodRequest.return_type:type_name -> jni_raw.JType
+	1,   // 121: jni_raw.CallNonvirtualMethodRequest.args:type_name -> jni_raw.JValue
+	1,   // 122: jni_raw.CallNonvirtualMethodResponse.result:type_name -> jni_raw.JValue
+	0,   // 123: jni_raw.GetFieldValueRequest.field_type:type_name -> jni_raw.JType
+	1,   // 124: jni_raw.GetFieldValueResponse.result:type_name -> jni_raw.JValue
+	1,   // 125: jni_raw.SetFieldValueRequest.value:type_name -> jni_raw.JValue
+	0,   // 126: jni_raw.GetStaticFieldValueRequest.field_type:type_name -> jni_raw.JType
+	1,   // 127: jni_raw.GetStaticFieldValueResponse.result:type_name -> jni_raw.JValue
+	1,   // 128: jni_raw.SetStaticFieldValueRequest.value:type_name -> jni_raw.JValue
+	0,   // 129: jni_raw.NewPrimitiveArrayRequest.element_type:type_name -> jni_raw.JType
+	0,   // 130: jni_raw.GetArrayRegionRequest.element_type:type_name -> jni_raw.JType
+	1,   // 131: jni_raw.GetArrayRegionResponse.elements:type_name -> jni_raw.JValue
+	0,   // 132: jni_raw.SetArrayRegionRequest.element_type:type_name -> jni_raw.JType
+	1,   // 133: jni_raw.SetArrayRegionRequest.elements:type_name -> jni_raw.JValue
+	116, // 134: jni_raw.ProxyClientMessage.create:type_name -> jni_raw.CreateProxyRequest
+	119, // 135: jni_raw.ProxyClientMessage.callback_response:type_name -> jni_raw.CallbackResponse
+	120, // 136: jni_raw.ProxyClientMessage.register_cleanup:type_name -> jni_raw.RegisterCleanupRequest
+	117, // 137: jni_raw.ProxyServerMessage.created:type_name -> jni_raw.CreateProxyResponse
+	118, // 138: jni_raw.ProxyServerMessage.callback:type_name -> jni_raw.CallbackEvent
+	121, // 139: jni_raw.ProxyServerMessage.cleanup_registered:type_name -> jni_raw.CleanupRegistered
+	0,   // 140: jni_raw.RegisterCleanupRequest.return_type:type_name -> jni_raw.JType
+	1,   // 141: jni_raw.RegisterCleanupRequest.args:type_name -> jni_raw.JValue
+	6,   // 142: jni_raw.JNIService.GetVersion:input_type -> jni_raw.GetVersionRequest
+	8,   // 143: jni_raw.JNIService.FindClass:input_type -> jni_raw.FindClassRequest
+	10,  // 144: jni_raw.JNIService.GetSuperclass:input_type -> jni_raw.GetSuperclassRequest
+	12,  // 145: jni_raw.JNIService.IsAssignableFrom:input_type -> jni_raw.IsAssignableFromRequest
+	14,  // 146: jni_raw.JNIService.AllocObject:input_type -> jni_raw.AllocObjectRequest
+	16,  // 147: jni_raw.JNIService.NewObject:input_type -> jni_raw.NewObjectRequest
+	18,  // 148: jni_raw.JNIService.GetObjectClass:input_type -> jni_raw.GetObjectClassRequest
+	20,  // 149: jni_raw.JNIService.IsInstanceOf:input_type -> jni_raw.IsInstanceOfRequest
+	22,  // 150: jni_raw.JNIService.IsSameObject:input_type -> jni_raw.IsSameObjectRequest
+	24,  // 151: jni_raw.JNIService.GetObjectRefType:input_type -> jni_raw.GetObjectRefTypeRequest
+	26,  // 152: jni_raw.JNIService.GetMethodID:input_type -> jni_raw.GetMethodIDRequest
+	28,  // 153: jni_raw.JNIService.GetStaticMethodID:input_type -> jni_raw.GetStaticMethodIDRequest
+	30,  // 154: jni_raw.JNIService.GetFieldID:input_type -> jni_raw.GetFieldIDRequest
+	32,  // 155: jni_raw.JNIService.GetStaticFieldID:input_type -> jni_raw.GetStaticFieldIDRequest
+	34,  // 156: jni_raw.JNIService.CallMethod:input_type -> jni_raw.CallMethodRequest
+	36,  // 157: jni_raw.JNIService.CallStaticMethod:input_type -> jni_raw.CallStaticMethodRequest
+	38,  // 158: jni_raw.JNIService.CallNonvirtualMethod:input_type -> jni_raw.CallNonvirtualMethodRequest
+	40,  // 159: jni_raw.JNIService.GetField:input_type -> jni_raw.GetFieldValueRequest
+	42,  // 160: jni_raw.JNIService.SetField:input_type -> jni_raw.SetFieldValueRequest
+	44,  // 161: jni_raw.JNIService.GetStaticField:input_type -> jni_raw.GetStaticFieldValueRequest
+	46,  // 162: jni_raw.JNIService.SetStaticField:input_type -> jni_raw.SetStaticFieldValueRequest
+	48,  // 163: jni_raw.JNIService.NewStringUTF:input_type -> jni_raw.NewStringUTFRequest
+	50,  // 164: jni_raw.JNIService.GetStringUTFChars:input_type -> jni_raw.GetStringUTFCharsRequest
+	52,  // 165: jni_raw.JNIService.GetStringLength:input_type -> jni_raw.GetStringLengthRequest
+	54,  // 166: jni_raw.JNIService.NewPrimitiveArray:input_type -> jni_raw.NewPrimitiveArrayRequest
+	56,  // 167: jni_raw.JNIService.NewObjectArray:input_type -> jni_raw.NewObjectArrayRequest
+	58,  // 168: jni_raw.JNIService.GetArrayLength:input_type -> jni_raw.GetArrayLengthRequest
+	60,  // 169: jni_raw.JNIService.GetObjectArrayElement:input_type -> jni_raw.GetObjectArrayElementRequest
+	62,  // 170: jni_raw.JNIService.SetObjectArrayElement:input_type -> jni_raw.SetObjectArrayElementRequest
+	64,  // 171: jni_raw.JNIService.GetArrayRegion:input_type -> jni_raw.GetArrayRegionRequest
+	66,  // 172: jni_raw.JNIService.SetArrayRegion:input_type -> jni_raw.SetArrayRegionRequest
+	68,  // 173: jni_raw.JNIService.GetByteArrayData:input_type -> jni_raw.GetByteArrayDataRequest
+	70,  // 174: jni_raw.JNIService.NewGlobalRef:input_type -> jni_raw.NewGlobalRefRequest
+	72,  // 175: jni_raw.JNIService.DeleteGlobalRef:input_type -> jni_raw.DeleteGlobalRefRequest
+	74,  // 176: jni_raw.JNIService.NewLocalRef:input_type -> jni_raw.NewLocalRefRequest
+	76,  // 177: jni_raw.JNIService.DeleteLocalRef:input_type -> jni_raw.DeleteLocalRefRequest
+	78,  // 178: jni_raw.JNIService.NewWeakGlobalRef:input_type -> jni_raw.NewWeakGlobalRefRequest
+	80,  // 179: jni_raw.JNIService.DeleteWeakGlobalRef:input_type -> jni_raw.DeleteWeakGlobalRefRequest
+	82,  // 180: jni_raw.JNIService.ExceptionCheck:input_type -> jni_raw.ExceptionCheckRequest
+	84,  // 181: jni_raw.JNIService.ExceptionClear:input_type -> jni_raw.ExceptionClearRequest
+	86,  // 182: jni_raw.JNIService.ExceptionDescribe:input_type -> jni_raw.ExceptionDescribeRequest
+	88,  // 183: jni_raw.JNIService.ExceptionOccurred:input_type -> jni_raw.ExceptionOccurredRequest
+	90,  // 184: jni_raw.JNIService.Throw:input_type -> jni_raw.ThrowRequest
+	92,  // 185: jni_raw.JNIService.ThrowNew:input_type -> jni_raw.ThrowNewRequest
+	94,  // 186: jni_raw.JNIService.MonitorEnter:input_type -> jni_raw.MonitorEnterRequest
+	96,  // 187: jni_raw.JNIService.MonitorExit:input_type -> jni_raw.MonitorExitRequest
+	98,  // 188: jni_raw.JNIService.PushLocalFrame:input_type -> jni_raw.PushLocalFrameRequest
+	100, // 189: jni_raw.JNIService.PopLocalFrame:input_type -> jni_raw.PopLocalFrameRequest
+	102, // 190: jni_raw.JNIService.EnsureLocalCapacity:input_type -> jni_raw.EnsureLocalCapacityRequest
+	104, // 191: jni_raw.JNIService.FromReflectedMethod:input_type -> jni_raw.FromReflectedMethodRequest
+	106, // 192: jni_raw.JNIService.FromReflectedField:input_type -> jni_raw.FromReflectedFieldRequest
+	108, // 193: jni_raw.JNIService.ToReflectedMethod:input_type -> jni_raw.ToReflectedMethodRequest
+	110, // 194: jni_raw.JNIService.ToReflectedField:input_type -> jni_raw.ToReflectedFieldRequest
+	112, // 195: jni_raw.JNIService.GetAppContext:input_type -> jni_raw.GetAppContextRequest
+	114, // 196: jni_raw.JNIService.Proxy:input_type -> jni_raw.ProxyClientMessage
+	2,   // 197: jni_raw.JNIService.Batch:input_type -> jni_raw.BatchRequest
+	7,   // 198: jni_raw.JNIService.GetVersion:output_type -> jni_raw.GetVersionResponse
+	9,   // 199: jni_raw.JNIService.FindClass:output_type -> jni_raw.FindClassResponse
+	11,  // 200: jni_raw.JNIService.GetSuperclass:output_type -> jni_raw.GetSuperclassResponse
+	13,  // 201: jni_raw.JNIService.IsAssignableFrom:output_type -> jni_raw.IsAssignableFromResponse
+	15,  // 202: jni_raw.JNIService.AllocObject:output_type -> jni_raw.AllocObjectResponse
+	17,  // 203: jni_raw.JNIService.NewObject:output_type -> jni_raw.NewObjectResponse
+	19,  // 204: jni_raw.JNIService.GetObjectClass:output_type -> jni_raw.GetObjectClassResponse
+	21,  // 205: jni_raw.JNIService.IsInstanceOf:output_type -> jni_raw.IsInstanceOfResponse
+	23,  // 206: jni_raw.JNIService.IsSameObject:output_type -> jni_raw.IsSameObjectResponse
+	25,  // 207: jni_raw.JNIService.GetObjectRefType:output_type -> jni_raw.GetObjectRefTypeResponse
+	27,  // 208: jni_raw.JNIService.GetMethodID:output_type -> jni_raw.GetMethodIDResponse
+	29,  // 209: jni_raw.JNIService.GetStaticMethodID:output_type -> jni_raw.GetStaticMethodIDResponse
+	31,  // 210: jni_raw.JNIService.GetFieldID:output_type -> jni_raw.GetFieldIDResponse
+	33,  // 211: jni_raw.JNIService.GetStaticFieldID:output_type -> jni_raw.GetStaticFieldIDResponse
+	35,  // 212: jni_raw.JNIService.CallMethod:output_type -> jni_raw.CallMethodResponse
+	37,  // 213: jni_raw.JNIService.CallStaticMethod:output_type -> jni_raw.CallStaticMethodResponse
+	39,  // 214: jni_raw.JNIService.CallNonvirtualMethod:output_type -> jni_raw.CallNonvirtualMethodResponse
+	41,  // 215: jni_raw.JNIService.GetField:output_type -> jni_raw.GetFieldValueResponse
+	43,  // 216: jni_raw.JNIService.SetField:output_type -> jni_raw.SetFieldValueResponse
+	45,  // 217: jni_raw.JNIService.GetStaticField:output_type -> jni_raw.GetStaticFieldValueResponse
+	47,  // 218: jni_raw.JNIService.SetStaticField:output_type -> jni_raw.SetStaticFieldValueResponse
+	49,  // 219: jni_raw.JNIService.NewStringUTF:output_type -> jni_raw.NewStringUTFResponse
+	51,  // 220: jni_raw.JNIService.GetStringUTFChars:output_type -> jni_raw.GetStringUTFCharsResponse
+	53,  // 221: jni_raw.JNIService.GetStringLength:output_type -> jni_raw.GetStringLengthResponse
+	55,  // 222: jni_raw.JNIService.NewPrimitiveArray:output_type -> jni_raw.NewPrimitiveArrayResponse
+	57,  // 223: jni_raw.JNIService.NewObjectArray:output_type -> jni_raw.NewObjectArrayResponse
+	59,  // 224: jni_raw.JNIService.GetArrayLength:output_type -> jni_raw.GetArrayLengthResponse
+	61,  // 225: jni_raw.JNIService.GetObjectArrayElement:output_type -> jni_raw.GetObjectArrayElementResponse
+	63,  // 226: jni_raw.JNIService.SetObjectArrayElement:output_type -> jni_raw.SetObjectArrayElementResponse
+	65,  // 227: jni_raw.JNIService.GetArrayRegion:output_type -> jni_raw.GetArrayRegionResponse
+	67,  // 228: jni_raw.JNIService.SetArrayRegion:output_type -> jni_raw.SetArrayRegionResponse
+	69,  // 229: jni_raw.JNIService.GetByteArrayData:output_type -> jni_raw.GetByteArrayDataResponse
+	71,  // 230: jni_raw.JNIService.NewGlobalRef:output_type -> jni_raw.NewGlobalRefResponse
+	73,  // 231: jni_raw.JNIService.DeleteGlobalRef:output_type -> jni_raw.DeleteGlobalRefResponse
+	75,  // 232: jni_raw.JNIService.NewLocalRef:output_type -> jni_raw.NewLocalRefResponse
+	77,  // 233: jni_raw.JNIService.DeleteLocalRef:output_type -> jni_raw.DeleteLocalRefResponse
+	79,  // 234: jni_raw.JNIService.NewWeakGlobalRef:output_type -> jni_raw.NewWeakGlobalRefResponse
+	81,  // 235: jni_raw.JNIService.DeleteWeakGlobalRef:output_type -> jni_raw.DeleteWeakGlobalRefResponse
+	83,  // 236: jni_raw.JNIService.ExceptionCheck:output_type -> jni_raw.ExceptionCheckResponse
+	85,  // 237: jni_raw.JNIService.ExceptionClear:output_type -> jni_raw.ExceptionClearResponse
+	87,  // 238: jni_raw.JNIService.ExceptionDescribe:output_type -> jni_raw.ExceptionDescribeResponse
+	89,  // 239: jni_raw.JNIService.ExceptionOccurred:output_type -> jni_raw.ExceptionOccurredResponse
+	91,  // 240: jni_raw.JNIService.Throw:output_type -> jni_raw.ThrowResponse
+	93,  // 241: jni_raw.JNIService.ThrowNew:output_type -> jni_raw.ThrowNewResponse
+	95,  // 242: jni_raw.JNIService.MonitorEnter:output_type -> jni_raw.MonitorEnterResponse
+	97,  // 243: jni_raw.JNIService.MonitorExit:output_type -> jni_raw.MonitorExitResponse
+	99,  // 244: jni_raw.JNIService.PushLocalFrame:output_type -> jni_raw.PushLocalFrameResponse
+	101, // 245: jni_raw.JNIService.PopLocalFrame:output_type -> jni_raw.PopLocalFrameResponse
+	103, // 246: jni_raw.JNIService.EnsureLocalCapacity:output_type -> jni_raw.EnsureLocalCapacityResponse
+	105, // 247: jni_raw.JNIService.FromReflectedMethod:output_type -> jni_raw.FromReflectedMethodResponse
+	107, // 248: jni_raw.JNIService.FromReflectedField:output_type -> jni_raw.FromReflectedFieldResponse
+	109, // 249: jni_raw.JNIService.ToReflectedMethod:output_type -> jni_raw.ToReflectedMethodResponse
+	111, // 250: jni_raw.JNIService.ToReflectedField:output_type -> jni_raw.ToReflectedFieldResponse
+	113, // 251: jni_raw.JNIService.GetAppContext:output_type -> jni_raw.GetAppContextResponse
+	115, // 252: jni_raw.JNIService.Proxy:output_type -> jni_raw.ProxyServerMessage
+	3,   // 253: jni_raw.JNIService.Batch:output_type -> jni_raw.BatchResponse
+	198, // [198:254] is the sub-list for method output_type
+	142, // [142:198] is the sub-list for method input_type
+	142, // [142:142] is the sub-list for extension type_name
+	142, // [142:142] is the sub-list for extension extendee
+	0,   // [0:142] is the sub-list for field type_name
 }
 
 func init() { file_proto_jni_raw_jni_raw_proto_init() }
@@ -6487,12 +8721,127 @@ func file_proto_jni_raw_jni_raw_proto_init() {
 		(*JValue_D)(nil),
 		(*JValue_L)(nil),
 	}
-	file_proto_jni_raw_jni_raw_proto_msgTypes[109].OneofWrappers = []any{
+	file_proto_jni_raw_jni_raw_proto_msgTypes[3].OneofWrappers = []any{
+		(*BatchOperation_GetVersion)(nil),
+		(*BatchOperation_FindClass)(nil),
+		(*BatchOperation_GetSuperclass)(nil),
+		(*BatchOperation_IsAssignableFrom)(nil),
+		(*BatchOperation_AllocObject)(nil),
+		(*BatchOperation_NewObject)(nil),
+		(*BatchOperation_GetObjectClass)(nil),
+		(*BatchOperation_IsInstanceOf)(nil),
+		(*BatchOperation_IsSameObject)(nil),
+		(*BatchOperation_GetObjectRefType)(nil),
+		(*BatchOperation_GetMethodId)(nil),
+		(*BatchOperation_GetStaticMethodId)(nil),
+		(*BatchOperation_GetFieldId)(nil),
+		(*BatchOperation_GetStaticFieldId)(nil),
+		(*BatchOperation_CallMethod)(nil),
+		(*BatchOperation_CallStaticMethod)(nil),
+		(*BatchOperation_CallNonvirtualMethod)(nil),
+		(*BatchOperation_GetField)(nil),
+		(*BatchOperation_SetField)(nil),
+		(*BatchOperation_GetStaticField)(nil),
+		(*BatchOperation_SetStaticField)(nil),
+		(*BatchOperation_NewStringUtf)(nil),
+		(*BatchOperation_GetStringUtfChars)(nil),
+		(*BatchOperation_GetStringLength)(nil),
+		(*BatchOperation_NewPrimitiveArray)(nil),
+		(*BatchOperation_NewObjectArray)(nil),
+		(*BatchOperation_GetArrayLength)(nil),
+		(*BatchOperation_GetObjectArrayElement)(nil),
+		(*BatchOperation_SetObjectArrayElement)(nil),
+		(*BatchOperation_GetArrayRegion)(nil),
+		(*BatchOperation_SetArrayRegion)(nil),
+		(*BatchOperation_GetByteArrayData)(nil),
+		(*BatchOperation_NewGlobalRef)(nil),
+		(*BatchOperation_DeleteGlobalRef)(nil),
+		(*BatchOperation_NewLocalRef)(nil),
+		(*BatchOperation_DeleteLocalRef)(nil),
+		(*BatchOperation_NewWeakGlobalRef)(nil),
+		(*BatchOperation_DeleteWeakGlobalRef)(nil),
+		(*BatchOperation_ExceptionCheck)(nil),
+		(*BatchOperation_ExceptionClear)(nil),
+		(*BatchOperation_ExceptionDescribe)(nil),
+		(*BatchOperation_ExceptionOccurred)(nil),
+		(*BatchOperation_Throw)(nil),
+		(*BatchOperation_ThrowNew)(nil),
+		(*BatchOperation_MonitorEnter)(nil),
+		(*BatchOperation_MonitorExit)(nil),
+		(*BatchOperation_PushLocalFrame)(nil),
+		(*BatchOperation_PopLocalFrame)(nil),
+		(*BatchOperation_EnsureLocalCapacity)(nil),
+		(*BatchOperation_FromReflectedMethod)(nil),
+		(*BatchOperation_FromReflectedField)(nil),
+		(*BatchOperation_ToReflectedMethod)(nil),
+		(*BatchOperation_ToReflectedField)(nil),
+		(*BatchOperation_GetAppContext)(nil),
+		(*BatchOperation_ReleaseHandle)(nil),
+	}
+	file_proto_jni_raw_jni_raw_proto_msgTypes[4].OneofWrappers = []any{
+		(*BatchResult_GetVersion)(nil),
+		(*BatchResult_FindClass)(nil),
+		(*BatchResult_GetSuperclass)(nil),
+		(*BatchResult_IsAssignableFrom)(nil),
+		(*BatchResult_AllocObject)(nil),
+		(*BatchResult_NewObject)(nil),
+		(*BatchResult_GetObjectClass)(nil),
+		(*BatchResult_IsInstanceOf)(nil),
+		(*BatchResult_IsSameObject)(nil),
+		(*BatchResult_GetObjectRefType)(nil),
+		(*BatchResult_GetMethodId)(nil),
+		(*BatchResult_GetStaticMethodId)(nil),
+		(*BatchResult_GetFieldId)(nil),
+		(*BatchResult_GetStaticFieldId)(nil),
+		(*BatchResult_CallMethod)(nil),
+		(*BatchResult_CallStaticMethod)(nil),
+		(*BatchResult_CallNonvirtualMethod)(nil),
+		(*BatchResult_GetField)(nil),
+		(*BatchResult_SetField)(nil),
+		(*BatchResult_GetStaticField)(nil),
+		(*BatchResult_SetStaticField)(nil),
+		(*BatchResult_NewStringUtf)(nil),
+		(*BatchResult_GetStringUtfChars)(nil),
+		(*BatchResult_GetStringLength)(nil),
+		(*BatchResult_NewPrimitiveArray)(nil),
+		(*BatchResult_NewObjectArray)(nil),
+		(*BatchResult_GetArrayLength)(nil),
+		(*BatchResult_GetObjectArrayElement)(nil),
+		(*BatchResult_SetObjectArrayElement)(nil),
+		(*BatchResult_GetArrayRegion)(nil),
+		(*BatchResult_SetArrayRegion)(nil),
+		(*BatchResult_GetByteArrayData)(nil),
+		(*BatchResult_NewGlobalRef)(nil),
+		(*BatchResult_DeleteGlobalRef)(nil),
+		(*BatchResult_NewLocalRef)(nil),
+		(*BatchResult_DeleteLocalRef)(nil),
+		(*BatchResult_NewWeakGlobalRef)(nil),
+		(*BatchResult_DeleteWeakGlobalRef)(nil),
+		(*BatchResult_ExceptionCheck)(nil),
+		(*BatchResult_ExceptionClear)(nil),
+		(*BatchResult_ExceptionDescribe)(nil),
+		(*BatchResult_ExceptionOccurred)(nil),
+		(*BatchResult_Throw)(nil),
+		(*BatchResult_ThrowNew)(nil),
+		(*BatchResult_MonitorEnter)(nil),
+		(*BatchResult_MonitorExit)(nil),
+		(*BatchResult_PushLocalFrame)(nil),
+		(*BatchResult_PopLocalFrame)(nil),
+		(*BatchResult_EnsureLocalCapacity)(nil),
+		(*BatchResult_FromReflectedMethod)(nil),
+		(*BatchResult_FromReflectedField)(nil),
+		(*BatchResult_ToReflectedMethod)(nil),
+		(*BatchResult_ToReflectedField)(nil),
+		(*BatchResult_GetAppContext)(nil),
+		(*BatchResult_ReleaseHandle)(nil),
+		(*BatchResult_Error)(nil),
+	}
+	file_proto_jni_raw_jni_raw_proto_msgTypes[113].OneofWrappers = []any{
 		(*ProxyClientMessage_Create)(nil),
 		(*ProxyClientMessage_CallbackResponse)(nil),
 		(*ProxyClientMessage_RegisterCleanup)(nil),
 	}
-	file_proto_jni_raw_jni_raw_proto_msgTypes[110].OneofWrappers = []any{
+	file_proto_jni_raw_jni_raw_proto_msgTypes[114].OneofWrappers = []any{
 		(*ProxyServerMessage_Created)(nil),
 		(*ProxyServerMessage_Callback)(nil),
 		(*ProxyServerMessage_CleanupRegistered)(nil),
@@ -6503,7 +8852,7 @@ func file_proto_jni_raw_jni_raw_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_proto_jni_raw_jni_raw_proto_rawDesc), len(file_proto_jni_raw_jni_raw_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   117,
+			NumMessages:   121,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
