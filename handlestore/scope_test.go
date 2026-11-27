@@ -16,9 +16,10 @@ import (
 
 // countingRefs tracks live fake global references without a JVM.
 type countingRefs struct {
-	live    map[*jni.Object]struct{}
-	deleted int
-	locals  int
+	live          map[*jni.Object]struct{}
+	deleted       int
+	locals        int
+	deletedLocals []*jni.Object
 }
 
 func (r *countingRefs) newGlobalRef(_ *jni.Env, _ *jni.Object) *jni.Object {
@@ -44,6 +45,43 @@ func (r *countingRefs) newLocalRef(_ *jni.Env, obj *jni.Object) *jni.Object {
 	}
 	r.locals++
 	return &jni.Object{}
+}
+
+func (r *countingRefs) deleteLocalRef(_ *jni.Env, obj *jni.Object) {
+	r.deletedLocals = append(r.deletedLocals, obj)
+}
+
+func TestPutLocalDeletesTheLocalAfterStoring(t *testing.T) {
+	store, refs := newTestStore()
+	scope := store.NewScope(nil)
+	local := &jni.Object{}
+
+	h := store.PutLocal(nil, local, scope)
+
+	require.NotZero(t, h)
+	assert.Equal(t, []*jni.Object{local}, refs.deletedLocals)
+	require.NotNil(t, store.Borrow(h, scope))
+	assert.Len(t, refs.live, 1)
+}
+
+func TestPutLocalIntoReleasedScopeStillDeletesTheLocal(t *testing.T) {
+	store, refs := newTestStore()
+	scope := store.NewScope(nil)
+	store.ReleaseScope(nil, scope)
+	local := &jni.Object{}
+
+	h := store.PutLocal(nil, local, scope)
+
+	assert.Zero(t, h)
+	assert.Equal(t, []*jni.Object{local}, refs.deletedLocals)
+	assert.Empty(t, refs.live)
+}
+
+func TestPutLocalNilDeletesNothing(t *testing.T) {
+	store, refs := newTestStore()
+
+	assert.Zero(t, store.PutLocal(nil, nil, store.NewScope(nil)))
+	assert.Empty(t, refs.deletedLocals)
 }
 
 // directRunner runs fn without a JVM.

@@ -78,6 +78,13 @@ type javaRefs interface {
 		env *jni.Env,
 		obj *jni.Object,
 	) *jni.Object
+	// deleteLocalRef deletes a local reference the caller owns.
+	//
+	// Example: PutLocal drops a JNI call's result once it is stored.
+	deleteLocalRef(
+		env *jni.Env,
+		obj *jni.Object,
+	)
 }
 
 // jniRefs creates and deletes references through the JNI env.
@@ -113,6 +120,16 @@ func (jniRefs) newLocalRef(
 	obj *jni.Object,
 ) *jni.Object {
 	return env.NewLocalRef(obj)
+}
+
+// deleteLocalRef calls env.DeleteLocalRef.
+//
+// Example: see javaRefs.deleteLocalRef.
+func (jniRefs) deleteLocalRef(
+	env *jni.Env,
+	obj *jni.Object,
+) {
+	env.DeleteLocalRef(obj)
 }
 
 // New creates a new empty HandleStore.
@@ -180,6 +197,26 @@ func (s *HandleStore) Put(
 		return 0
 	}
 	return id
+}
+
+// PutLocal stores local, a local reference the caller owns (typically a
+// JNI call's result), like Put, then deletes local, so the handle's global
+// reference is the only one left. A thread attached for good, like the
+// service's RPC threads, frees local references only when it detaches,
+// so each one kept would pin its object. Returns what Put returns; local
+// is deleted either way.
+//
+// Example: handle := handles.PutLocal(env, result, handlestore.ScopeFrom(ctx)).
+func (s *HandleStore) PutLocal(
+	env *jni.Env,
+	local *jni.Object,
+	scope *Scope,
+) int64 {
+	handle := s.Put(env, local, scope)
+	if local != nil {
+		s.refs.deleteLocalRef(env, local)
+	}
+	return handle
 }
 
 // insert stores obj under a new handle owned by scope, unless scope is

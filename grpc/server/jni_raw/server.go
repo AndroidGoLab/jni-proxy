@@ -96,15 +96,20 @@ func (s *Server) requireClass(
 	return (*jni.Class)(unsafe.Pointer(obj)), nil
 }
 
-// putObject stores obj in the handle scope of the RPC that ctx belongs to.
+// putLocal stores local, a local reference a JNI call just returned, in
+// the handle scope of the RPC that ctx belongs to, then deletes local
+// (handlestore.PutLocal): RPC threads stay attached, so a kept local
+// reference would pin its object for the life of the thread. Objects that
+// are not fresh local references, such as a borrowed handle's, go through
+// Handles.Put instead.
 //
-// Example: handle = s.putObject(ctx, env, &cls.Object) in FindClass.
-func (s *Server) putObject(
+// Example: handle = s.putLocal(ctx, env, &cls.Object) in FindClass.
+func (s *Server) putLocal(
 	ctx context.Context,
 	env *jni.Env,
-	obj *jni.Object,
+	local *jni.Object,
 ) int64 {
-	return s.Handles.Put(env, obj, handlestore.ScopeFrom(ctx))
+	return s.Handles.PutLocal(env, local, handlestore.ScopeFrom(ctx))
 }
 
 func methodID(id int64) jni.MethodID {
@@ -204,7 +209,8 @@ func (s *Server) GetAppContext(
 	}
 	var handle int64
 	if err := s.withEnv(func(env *jni.Env) error {
-		handle = s.putObject(ctx, env, obj)
+		// obj is borrowed from the store, not a local reference.
+		handle = s.Handles.Put(env, obj, handlestore.ScopeFrom(ctx))
 		return nil
 	}); err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("GetAppContext: %w", err))
@@ -227,7 +233,7 @@ func (s *Server) FindClass(
 	if err := s.withEnv(func(env *jni.Env) error {
 		cls, err := env.FindClass(req.GetName())
 		if err == nil {
-			handle = s.putObject(ctx, env, &cls.Object)
+			handle = s.putLocal(ctx, env, &cls.Object)
 			return nil
 		}
 
@@ -248,6 +254,7 @@ func (s *Server) FindClass(
 		if findErr != nil {
 			return err
 		}
+		defer env.DeleteLocalRef(&clCls.Object)
 		loadMID, findErr := env.GetMethodID(clCls, "loadClass", "(Ljava/lang/String;)Ljava/lang/Class;")
 		if findErr != nil {
 			return err
@@ -260,6 +267,7 @@ func (s *Server) FindClass(
 		if findErr != nil {
 			return err
 		}
+		defer env.DeleteLocalRef(&nameStr.Object)
 
 		classObj, findErr := env.CallObjectMethod(clObj, loadMID, jni.ObjectValue(&nameStr.Object))
 		if findErr != nil {
@@ -269,7 +277,7 @@ func (s *Server) FindClass(
 			return err
 		}
 
-		handle = s.putObject(ctx, env, classObj)
+		handle = s.putLocal(ctx, env, classObj)
 		return nil
 	}); err != nil {
 		return nil, jnistatus.FromError(fmt.Errorf("FindClass: %w", err))
@@ -294,7 +302,7 @@ func (s *Server) GetSuperclass(
 	if err := s.withEnv(func(env *jni.Env) error {
 		super := env.GetSuperclass(cls)
 		if super != nil {
-			handle = s.putObject(ctx, env, &super.Object)
+			handle = s.putLocal(ctx, env, &super.Object)
 		}
 		return nil
 	}); err != nil {
@@ -351,7 +359,7 @@ func (s *Server) AllocObject(
 		if err != nil {
 			return err
 		}
-		handle = s.putObject(ctx, env, obj)
+		handle = s.putLocal(ctx, env, obj)
 		return nil
 	}); err != nil {
 		return nil, jnistatus.FromError(err)
@@ -379,7 +387,7 @@ func (s *Server) NewObject(
 		if err != nil {
 			return err
 		}
-		handle = s.putObject(ctx, env, obj)
+		handle = s.putLocal(ctx, env, obj)
 		return nil
 	}); err != nil {
 		return nil, jnistatus.FromError(err)
@@ -403,7 +411,7 @@ func (s *Server) GetObjectClass(
 	var handle int64
 	if err := s.withEnv(func(env *jni.Env) error {
 		cls := env.GetObjectClass(obj)
-		handle = s.putObject(ctx, env, &cls.Object)
+		handle = s.putLocal(ctx, env, &cls.Object)
 		return nil
 	}); err != nil {
 		return nil, jnistatus.FromError(err)
@@ -746,7 +754,7 @@ func (s *Server) callMethod(
 		}
 		var h int64
 		if v != nil && v.Ref() != 0 {
-			h = s.putObject(ctx, env, v)
+			h = s.putLocal(ctx, env, v)
 		}
 		return &pb.JValue{Value: &pb.JValue_L{L: h}}, nil
 	default:
@@ -796,7 +804,7 @@ func (s *Server) callStaticMethod(
 		}
 		var h int64
 		if v != nil && v.Ref() != 0 {
-			h = s.putObject(ctx, env, v)
+			h = s.putLocal(ctx, env, v)
 		}
 		return &pb.JValue{Value: &pb.JValue_L{L: h}}, nil
 	default:
@@ -847,7 +855,7 @@ func (s *Server) callNonvirtualMethod(
 		}
 		var h int64
 		if v != nil && v.Ref() != 0 {
-			h = s.putObject(ctx, env, v)
+			h = s.putLocal(ctx, env, v)
 		}
 		return &pb.JValue{Value: &pb.JValue_L{L: h}}, nil
 	default:
@@ -872,7 +880,7 @@ func (s *Server) NewStringUTF(
 		if err != nil {
 			return err
 		}
-		handle = s.putObject(ctx, env, &str.Object)
+		handle = s.putLocal(ctx, env, &str.Object)
 		return nil
 	}); err != nil {
 		return nil, jnistatus.FromError(err)
@@ -974,7 +982,7 @@ func (s *Server) ExceptionOccurred(
 	if err := s.withEnv(func(env *jni.Env) error {
 		t := env.ExceptionOccurred()
 		if t != nil {
-			handle = s.putObject(ctx, env, &t.Object)
+			handle = s.putLocal(ctx, env, &t.Object)
 		}
 		return nil
 	}); err != nil {
@@ -1093,7 +1101,7 @@ func (s *Server) PopLocalFrame(
 	if err := s.withEnv(func(env *jni.Env) error {
 		result := env.PopLocalFrame(s.borrowObject(ctx, req.GetResultHandle()))
 		if result != nil {
-			handle = s.putObject(ctx, env, result)
+			handle = s.putLocal(ctx, env, result)
 		}
 		return nil
 	}); err != nil {
@@ -1178,7 +1186,7 @@ func (s *Server) ToReflectedMethod(
 	if err := s.withEnv(func(env *jni.Env) error {
 		obj := env.ToReflectedMethod(cls, methodID(req.GetMethodId()), req.GetIsStatic())
 		if obj != nil {
-			handle = s.putObject(ctx, env, obj)
+			handle = s.putLocal(ctx, env, obj)
 		}
 		return nil
 	}); err != nil {
@@ -1204,7 +1212,7 @@ func (s *Server) ToReflectedField(
 	if err := s.withEnv(func(env *jni.Env) error {
 		obj := env.ToReflectedField(cls, fieldID(req.GetFieldId()), req.GetIsStatic())
 		if obj != nil {
-			handle = s.putObject(ctx, env, obj)
+			handle = s.putLocal(ctx, env, obj)
 		}
 		return nil
 	}); err != nil {
@@ -1263,7 +1271,7 @@ func (s *Server) NewObjectArray(
 		if err != nil {
 			return err
 		}
-		handle = s.putObject(ctx, env, &arr.Object)
+		handle = s.putLocal(ctx, env, &arr.Object)
 		return nil
 	}); err != nil {
 		return nil, jnistatus.FromError(err)
@@ -1292,7 +1300,7 @@ func (s *Server) GetObjectArrayElement(
 			return err
 		}
 		if elem != nil && elem.Ref() != 0 {
-			handle = s.putObject(ctx, env, elem)
+			handle = s.putLocal(ctx, env, elem)
 		}
 		return nil
 	}); err != nil {
@@ -1341,28 +1349,28 @@ func (s *Server) NewPrimitiveArray(
 		switch req.GetElementType() {
 		case pb.JType_BOOLEAN:
 			arr := env.NewBooleanArray(req.GetLength())
-			handle = s.putObject(ctx, env, &arr.Object)
+			handle = s.putLocal(ctx, env, &arr.Object)
 		case pb.JType_BYTE:
 			arr := env.NewByteArray(req.GetLength())
-			handle = s.putObject(ctx, env, &arr.Object)
+			handle = s.putLocal(ctx, env, &arr.Object)
 		case pb.JType_CHAR:
 			arr := env.NewCharArray(req.GetLength())
-			handle = s.putObject(ctx, env, &arr.Object)
+			handle = s.putLocal(ctx, env, &arr.Object)
 		case pb.JType_SHORT:
 			arr := env.NewShortArray(req.GetLength())
-			handle = s.putObject(ctx, env, &arr.Object)
+			handle = s.putLocal(ctx, env, &arr.Object)
 		case pb.JType_INT:
 			arr := env.NewIntArray(req.GetLength())
-			handle = s.putObject(ctx, env, &arr.Object)
+			handle = s.putLocal(ctx, env, &arr.Object)
 		case pb.JType_LONG:
 			arr := env.NewLongArray(req.GetLength())
-			handle = s.putObject(ctx, env, &arr.Object)
+			handle = s.putLocal(ctx, env, &arr.Object)
 		case pb.JType_FLOAT:
 			arr := env.NewFloatArray(req.GetLength())
-			handle = s.putObject(ctx, env, &arr.Object)
+			handle = s.putLocal(ctx, env, &arr.Object)
 		case pb.JType_DOUBLE:
 			arr := env.NewDoubleArray(req.GetLength())
-			handle = s.putObject(ctx, env, &arr.Object)
+			handle = s.putLocal(ctx, env, &arr.Object)
 		default:
 			return fmt.Errorf("unsupported element type: %v", req.GetElementType())
 		}
@@ -1538,7 +1546,7 @@ func (s *Server) getFieldValue(
 		v := env.GetObjectField(obj, fid)
 		var h int64
 		if v != nil && v.Ref() != 0 {
-			h = s.putObject(ctx, env, v)
+			h = s.putLocal(ctx, env, v)
 		}
 		return &pb.JValue{Value: &pb.JValue_L{L: h}}, nil
 	default:
@@ -1615,7 +1623,7 @@ func (s *Server) getStaticFieldValue(
 		v := env.GetStaticObjectField(cls, fid)
 		var h int64
 		if v != nil && v.Ref() != 0 {
-			h = s.putObject(ctx, env, v)
+			h = s.putLocal(ctx, env, v)
 		}
 		return &pb.JValue{Value: &pb.JValue_L{L: h}}, nil
 	default:
