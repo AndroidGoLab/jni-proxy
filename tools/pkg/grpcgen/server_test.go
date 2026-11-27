@@ -50,7 +50,10 @@ func TestBuildServerData_Location(t *testing.T) {
 
 	goModule := "github.com/AndroidGoLab/jni"
 	protoData := protogen.BuildProtoData(merged, goModule)
-	data := buildServerData(merged, goModule, goModule, protoData, emptyGoNames())
+	data, err := buildServerData(merged, goModule, goModule, protoData, emptyGoNames())
+	if err != nil {
+		t.Fatalf("buildServerData: %v", err)
+	}
 
 	if data.Package != "location" {
 		t.Errorf("Package = %q, want %q", data.Package, "location")
@@ -108,7 +111,10 @@ func TestBuildServerData_LocationMethod_Object(t *testing.T) {
 
 	goModule := "github.com/AndroidGoLab/jni"
 	protoData := protogen.BuildProtoData(merged, goModule)
-	data := buildServerData(merged, goModule, goModule, protoData, emptyGoNames())
+	data, err := buildServerData(merged, goModule, goModule, protoData, emptyGoNames())
+	if err != nil {
+		t.Fatalf("buildServerData: %v", err)
+	}
 
 	// Find the Manager service.
 	var managerSvc *ServerService
@@ -160,7 +166,10 @@ func TestRenderServerToString_Location(t *testing.T) {
 
 	goModule := "github.com/AndroidGoLab/jni"
 	protoData := protogen.BuildProtoData(merged, goModule)
-	data := buildServerData(merged, goModule, goModule, protoData, emptyGoNames())
+	data, err := buildServerData(merged, goModule, goModule, protoData, emptyGoNames())
+	if err != nil {
+		t.Fatalf("buildServerData: %v", err)
+	}
 	output, err := renderServerToString(data)
 	if err != nil {
 		t.Fatalf("renderServerToString: %v", err)
@@ -315,7 +324,10 @@ func TestRenderServerToString_SeparateModules(t *testing.T) {
 	goModule := "github.com/AndroidGoLab/jni-proxy"
 	jniModule := "github.com/AndroidGoLab/jni"
 	protoData := protogen.BuildProtoData(merged, goModule)
-	data := buildServerData(merged, goModule, jniModule, protoData, emptyGoNames())
+	data, err := buildServerData(merged, goModule, jniModule, protoData, emptyGoNames())
+	if err != nil {
+		t.Fatalf("buildServerData: %v", err)
+	}
 	output, err := renderServerToString(data)
 	if err != nil {
 		t.Fatalf("renderServerToString: %v", err)

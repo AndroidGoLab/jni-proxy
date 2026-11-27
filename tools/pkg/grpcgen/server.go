@@ -58,7 +58,10 @@ func BuildServerFromSpec(specPath, overlayPath, goModule, jniModule, protoDir st
 	protoData := protogen.BuildProtoData(merged, goModule)
 	goNames := protoscan.Scan(filepath.Join(protoDir, merged.Package))
 
-	data := buildServerData(merged, goModule, jniModule, protoData, goNames)
+	data, err := buildServerData(merged, goModule, jniModule, protoData, goNames)
+	if err != nil {
+		return nil, err
+	}
 	if len(data.Services) == 0 {
 		return nil, nil
 	}
@@ -82,7 +85,10 @@ func BuildServerFromMergedProto(specPath, overlayPath, goModule, jniModule strin
 		return nil, fmt.Errorf("merge: %w", err)
 	}
 
-	data := buildServerData(merged, goModule, jniModule, mergedProto, goNames)
+	data, err := buildServerData(merged, goModule, jniModule, mergedProto, goNames)
+	if err != nil {
+		return nil, err
+	}
 	if len(data.Services) == 0 {
 		return nil, nil
 	}
@@ -186,14 +192,16 @@ func WriteServer(data *ServerData, outputDir string) error {
 	return renderServer(data, outputPath)
 }
 
-// buildServerData converts a MergedSpec into server template data.
+// buildServerData converts a MergedSpec into server template data. It
+// fails when the spec's Go package cannot be resolved, rather than
+// silently generating no constructor-kind servers.
 func buildServerData(
 	merged *javagen.MergedSpec,
 	goModule string,
 	jniModule string,
 	protoData *protogen.ProtoData,
 	goNames protoscan.GoNames,
-) *ServerData {
+) (*ServerData, error) {
 	data := &ServerData{
 		Package:   merged.Package,
 		GoModule:  goModule,
@@ -330,11 +338,19 @@ func buildServerData(
 		data.Services = append(data.Services, svc)
 	}
 
-	// Remove constructor services whose Go types don't exist in the jni package.
+	// Keep only constructor services whose Go type and New<Type> exist in
+	// the spec's jni package.
+	var constructible constructibleTypes
 	var validServices []ServerService
 	for _, svc := range data.Services {
 		if svc.InstantiationKind == "constructor" {
-			if !goTypeExistsInPackage(svc.GoImport, svc.GoType) {
+			if constructible == nil {
+				var err error
+				if constructible, err = loadConstructibleTypes(merged.GoImport); err != nil {
+					return nil, err
+				}
+			}
+			if _, ok := constructible[svc.GoType]; !ok {
 				continue
 			}
 		}
@@ -343,66 +359,7 @@ func buildServerData(
 	data.Services = validServices
 
 	assignImportAliases(data)
-	return data
-}
-
-// goTypeExistsInPackage checks if a Go type struct is defined in the
-// package at the given import path. It tries multiple resolution
-// strategies: GOPATH, go.work sibling directories, and module cache.
-func goTypeExistsInPackage(goImport, goType string) bool {
-	// Check for both the type definition and the constructor function.
-	typePattern := "type " + goType + " struct"
-	ctorPattern := "func New" + goType + "("
-
-	// Strategy 1: GOPATH/src resolution.
-	gopath := os.Getenv("GOPATH")
-	if gopath == "" {
-		gopath = filepath.Join(os.Getenv("HOME"), "go")
-	}
-	candidates := []string{
-		filepath.Join(gopath, "src", strings.ReplaceAll(goImport, "/", string(filepath.Separator))),
-	}
-
-	// Strategy 2: resolve via go.work — check sibling directories.
-	// If the import is "github.com/Org/mod/pkg", try "../mod/pkg" relative
-	// to the current working directory.
-	parts := strings.SplitN(goImport, "/", 4) // host/org/mod/pkg...
-	if len(parts) >= 3 {
-		modName := parts[2] // e.g., "jni"
-		subPath := ""
-		if len(parts) >= 4 {
-			subPath = parts[3]
-		}
-		if cwd, err := os.Getwd(); err == nil {
-			candidates = append(candidates,
-				filepath.Join(cwd, "..", modName, subPath),
-				filepath.Join(filepath.Dir(cwd), modName, subPath),
-			)
-		}
-	}
-
-	foundType := false
-	foundCtor := false
-	for _, dir := range candidates {
-		files, err := filepath.Glob(filepath.Join(dir, "*.go"))
-		if err != nil || len(files) == 0 {
-			continue
-		}
-		for _, f := range files {
-			content, err := os.ReadFile(f)
-			if err != nil {
-				continue
-			}
-			s := string(content)
-			if strings.Contains(s, typePattern) {
-				foundType = true
-			}
-			if strings.Contains(s, ctorPattern) {
-				foundCtor = true
-			}
-		}
-	}
-	return foundType && foundCtor
+	return data, nil
 }
 
 // buildServerMethod converts a MergedMethod to a ServerMethod with
