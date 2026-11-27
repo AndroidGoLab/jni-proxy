@@ -2,8 +2,9 @@
 	build build-server list-commands dist dist-jnicli-linux dist-jnicli-android dist-jnimcp-linux dist-jnimcp-android dist-jniserviceadmin dist-jniservice dist-dex \
 	magisk apk deploy push start-server stop-server require-listen
 
-# Path to the jni repo checkout (sibling directory by default).
-JNI_DIR ?= ../jni
+# The jni module the build compiles against (through go.work if present):
+# its specs are the single source the generated tree is derived from.
+JNI_DIR ?= $(shell go list -m -f '{{.Dir}}' github.com/AndroidGoLab/jni)
 
 # Android SDK platform JAR for specgen.
 ANDROID_JAR ?= $(ANDROID_HOME)/platforms/android-36/android.jar
