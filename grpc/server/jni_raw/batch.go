@@ -214,12 +214,14 @@ func mapBatchFields(
 }
 
 // Batch runs req's operations in order, each exactly as its standalone
-// unary call after the interceptors: authorized by Authorizer under that
-// method's own name, then run by the same generated handler in its own
-// call scope (handlestore.RunCallScope), so a failed or denied operation
-// leaves no handles behind. Every operation gets a result, and a failure
-// does not stop later ones. Once ctx is done, Batch stops and returns
-// ctx's status.
+// unary call after the interceptors: authorized under that method's own
+// name, then run by the same generated handler in its own call scope
+// (handlestore.RunCallScope), so a failed or denied operation leaves no
+// handles behind. Each distinct method is authorized once per batch and
+// the decision applies to all its operations, so a grant change made
+// mid-batch takes effect from the next call. Every operation gets a
+// result, and a failure does not stop later ones. Once ctx is done, Batch
+// stops and returns ctx's status.
 //
 // Example: Batch([get_string_utf_chars{string_handle: h}, release_handle{handle: h}]).
 func (s *Server) Batch(
@@ -237,22 +239,25 @@ func (s *Server) Batch(
 		return nil, status.Error(codes.FailedPrecondition, "JNI VM or handle store is not available")
 	}
 	results := make([]*pb.BatchResult, 0, len(ops))
+	decisions := make(map[protoreflect.FieldNumber]error, len(batchRoutes))
 	for _, op := range ops {
 		if err := ctx.Err(); err != nil {
 			return nil, status.FromContextError(err).Err()
 		}
-		results = append(results, s.runBatchOperation(ctx, op))
+		results = append(results, s.runBatchOperation(ctx, decisions, op))
 	}
 	return &pb.BatchResponse{Results: results}, nil
 }
 
 // runBatchOperation authorizes and runs one operation and returns its
 // result: the response in the field of the same name, or the error's
-// status with its details intact.
+// status with its details intact. decisions holds this batch's
+// authorization outcome per route; a route's first operation fills it.
 //
-// Example: s.runBatchOperation(ctx, &pb.BatchOperation{Op: &pb.BatchOperation_CallMethod{...}}).
+// Example: s.runBatchOperation(ctx, decisions, &pb.BatchOperation{Op: &pb.BatchOperation_CallMethod{...}}).
 func (s *Server) runBatchOperation(
 	ctx context.Context,
+	decisions map[protoreflect.FieldNumber]error,
 	op *pb.BatchOperation,
 ) *pb.BatchResult {
 	field := op.ProtoReflect().WhichOneof(batchOperationOneof)
@@ -260,8 +265,13 @@ func (s *Server) runBatchOperation(
 		return batchError(status.Error(codes.InvalidArgument, "batch operation has no request set"))
 	}
 	route := batchRoutes[field.Number()]
-	if err := s.Authorizer.Authorize(ctx, route.fullMethod); err != nil {
-		return batchError(err)
+	authErr, decided := decisions[field.Number()]
+	if !decided {
+		authErr = s.Authorizer.Authorize(ctx, route.fullMethod)
+		decisions[field.Number()] = authErr
+	}
+	if authErr != nil {
+		return batchError(authErr)
 	}
 	var srv any
 	switch route.service {

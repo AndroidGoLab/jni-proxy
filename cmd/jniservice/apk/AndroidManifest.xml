@@ -62,6 +62,11 @@
     <!-- Battery/power diagnostics (development permission; grant via `pm grant`) -->
     <uses-permission android:name="android.permission.BATTERY_STATS" />
 
+    <!-- Package visibility: PackageManager.getNameForUid returns null for
+         packages this app cannot see (Android 11+ package filtering), so
+         per-UID battery diagnostics need every package visible. -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+
     <!-- All hardware features optional -->
     <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
     <uses-feature android:name="android.hardware.bluetooth_le" android:required="false" />

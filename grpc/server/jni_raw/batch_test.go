@@ -265,3 +265,54 @@ func TestBatchCallNeedsItsOwnGrant(t *testing.T) {
 	require.Len(t, resp.GetResults(), 1)
 	assert.Equal(t, []int64{5}, release.calls)
 }
+
+// countingAuthorizer counts Authorize calls per method and denies the
+// methods in denied.
+type countingAuthorizer struct {
+	calls  map[string]int
+	denied map[string]bool
+}
+
+// Authorize counts the call, then denies a denied method.
+func (a *countingAuthorizer) Authorize(
+	_ context.Context,
+	fullMethod string,
+) error {
+	a.calls[fullMethod]++
+	if a.denied[fullMethod] {
+		return status.Errorf(codes.PermissionDenied, "not authorized for %s", fullMethod)
+	}
+	return nil
+}
+
+func TestBatchAuthorizesEachMethodOncePerBatch(t *testing.T) {
+	auth := &countingAuthorizer{
+		calls:  map[string]int{},
+		denied: map[string]bool{handlepb.HandleStoreService_ReleaseHandle_FullMethodName: true},
+	}
+	release := &recordingHandleStoreService{}
+	s, ctx := newBatchServer(auth, release)
+	deleteZero := &pb.BatchOperation{Op: &pb.BatchOperation_DeleteGlobalRef{DeleteGlobalRef: &pb.DeleteGlobalRefRequest{}}}
+
+	resp, err := s.Batch(ctx, &pb.BatchRequest{Operations: []*pb.BatchOperation{
+		releaseOp(1), deleteZero, releaseOp(2), deleteZero, releaseOp(3),
+	}})
+
+	require.NoError(t, err)
+	assert.Equal(t, map[string]int{
+		handlepb.HandleStoreService_ReleaseHandle_FullMethodName: 1,
+		pb.JNIService_DeleteGlobalRef_FullMethodName:             1,
+	}, auth.calls)
+	require.Len(t, resp.GetResults(), 5)
+	for _, i := range []int{0, 2, 4} {
+		assert.Equal(t, int32(codes.PermissionDenied), resp.GetResults()[i].GetError().GetCode())
+	}
+	for _, i := range []int{1, 3} {
+		assert.NotNil(t, resp.GetResults()[i].GetDeleteGlobalRef())
+	}
+	assert.Empty(t, release.calls)
+
+	_, err = s.Batch(ctx, &pb.BatchRequest{Operations: []*pb.BatchOperation{deleteZero}})
+	require.NoError(t, err)
+	assert.Equal(t, 2, auth.calls[pb.JNIService_DeleteGlobalRef_FullMethodName])
+}
