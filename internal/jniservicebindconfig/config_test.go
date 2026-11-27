@@ -99,7 +99,7 @@ func TestLoadEmptyLaunchConfigFallsBackToDurableConfigOrDefaults(t *testing.T) {
 		},
 		{
 			name: "defaults",
-			want: Config{Listen: "0.0.0.0", Port: "50051"},
+			want: Config{Listen: "127.0.0.1", Port: "50051"},
 		},
 	}
 	for _, testCase := range tests {
@@ -126,17 +126,17 @@ func TestLoadEmptyLaunchConfigFallsBackToDurableConfigOrDefaults(t *testing.T) {
 	}
 }
 
-// TestLoadUsesAllInterfacesDefaultWhenFileIsAbsent verifies the default
+// TestLoadUsesLoopbackDefaultWhenFileIsAbsent verifies the default
 // listener when nothing is configured.
 //
-// Example: a missing optional file resolves to 0.0.0.0:50051.
-func TestLoadUsesAllInterfacesDefaultWhenFileIsAbsent(t *testing.T) {
+// Example: a missing optional file resolves to 127.0.0.1:50051.
+func TestLoadUsesLoopbackDefaultWhenFileIsAbsent(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "missing.env")
 	got, err := Load(path, nil)
 	if err != nil {
 		t.Fatalf("load absent optional config: %v", err)
 	}
-	if want := (Config{Listen: "0.0.0.0", Port: "50051"}); got != want {
+	if want := (Config{Listen: "127.0.0.1", Port: "50051"}); got != want {
 		t.Fatalf("config = %+v, want %+v", got, want)
 	}
 }

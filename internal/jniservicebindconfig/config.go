@@ -15,7 +15,7 @@ import (
 
 // Config contains the jniservice listener host and port.
 //
-// Example: Config{Listen: "0.0.0.0", Port: "50051"} is the default.
+// Example: Config{Listen: "127.0.0.1", Port: "50051"} is the default.
 type Config struct {
 	Listen string
 	Port   string
@@ -105,17 +105,13 @@ func readOptionalConfigFile(path string) (Config, error) {
 	}
 }
 
-// Merge combines the defaults, file values, and nonempty environment
-// overrides in that order. Only listener keys are consulted. The default
-// listens on every interface: a non-debuggable phone without root has no
-// supported way to write the APK's private config files, so a default that
-// needs such a file to reach the service from the LAN cannot be changed on
-// it; every RPC is still gated by mTLS and the per-method ACL. Set
-// JNISERVICE_LISTEN (e.g. 127.0.0.1) to restrict it.
+// Merge combines the loopback defaults, file values, and nonempty environment
+// overrides in that order. Only listener keys are consulted. Any address may
+// be configured, including 0.0.0.0 or :: to listen on every interface.
 //
 // Example: Merge(env, Config{Port: "50052"}) applies the file port before environment overrides.
 func Merge(env map[string]string, file Config) Config {
-	result := Config{Listen: "0.0.0.0", Port: "50051"}
+	result := Config{Listen: "127.0.0.1", Port: "50051"}
 	if file.Listen != "" {
 		result.Listen = file.Listen
 	}

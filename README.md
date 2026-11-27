@@ -106,8 +106,8 @@ then nonempty process environment values. `app_process` resolves defaults,
 selected file, then its nonempty process environment. Only
 `JNISERVICE_LISTEN` and `JNISERVICE_PORT` are read from these files;
 `JNISERVICE_DATA_DIR` remains environment-only. The default is
-`0.0.0.0:50051` (every interface; access is gated by mTLS and the per-method
-ACL). Set `JNISERVICE_LISTEN=127.0.0.1` to restrict it to loopback.
+`127.0.0.1:50051`. Set `JNISERVICE_LISTEN=0.0.0.0` (or `::`) to listen on every
+interface, or the phone's Wi-Fi IPv4 address for one interface.
 The listener reads its settings when the app process starts.
 
 ### Non-rooted devices (APK)
@@ -157,8 +157,8 @@ using a dedicated paired wireless-ADB identity. It is disabled until configured.
 
 `jnicli` keeps client credentials in `~/.jnicli` by default. Use `--profile NAME`
 for separate devices; this loads `~/.jnicli/NAME/{client.crt,client.key,ca.crt}`.
-The `localhost:50051` examples below work with the default (every interface)
-or a loopback listener; if `JNISERVICE_LISTEN` is set to the phone's Wi-Fi IPv4 address,
+The `localhost:50051` examples below require jniservice to listen on loopback
+(the default) or every interface; if `JNISERVICE_LISTEN` is set to the phone's Wi-Fi IPv4 address,
 phone-local calls must use that address too.
 Phone-local invocation example (run `jnicli` on the phone); hosts should use the
 phone-IP direct-LAN example below:
