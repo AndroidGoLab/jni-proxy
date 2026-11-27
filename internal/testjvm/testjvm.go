@@ -9,17 +9,15 @@ package testjvm
 // #include <jni.h>
 // #include <stdlib.h>
 //
-// static int createJVM(JavaVM **vm, char **options, int n) {
+// static int createJVM(JavaVM **vm, char *option) {
 //     JNIEnv *env;
-//     JavaVMOption opts[8];
+//     JavaVMOption opts[1];
 //     JavaVMInitArgs args;
-//     for (int i = 0; i < n && i < 8; i++) {
-//         opts[i].optionString = options[i];
-//         opts[i].extraInfo = NULL;
-//     }
+//     opts[0].optionString = option;
+//     opts[0].extraInfo = NULL;
 //     args.version = JNI_VERSION_1_8;
 //     args.ignoreUnrecognized = JNI_FALSE;
-//     args.nOptions = n;
+//     args.nOptions = 1;
 //     args.options = opts;
 //     return JNI_CreateJavaVM(vm, (void**)&env, &args);
 // }
@@ -51,9 +49,8 @@ func VM() (*jni.VM, error) {
 	once.Do(func() {
 		opt := C.CString("-Xcheck:jni")
 		defer C.free(unsafe.Pointer(opt))
-		options := [1]*C.char{opt}
 		var cVM *C.JavaVM
-		if rc := C.createJVM(&cVM, &options[0], 1); rc != 0 {
+		if rc := C.createJVM(&cVM, opt); rc != 0 {
 			createErr = fmt.Errorf("JNI_CreateJavaVM: %d", rc)
 			return
 		}

@@ -121,6 +121,8 @@ type JNIServiceClient interface {
 	SetStaticField(ctx context.Context, in *SetStaticFieldValueRequest, opts ...grpc.CallOption) (*SetStaticFieldValueResponse, error)
 	// String operations
 	NewStringUTF(ctx context.Context, in *NewStringUTFRequest, opts ...grpc.CallOption) (*NewStringUTFResponse, error)
+	// GetStringUTFChars returns the String's text as standard UTF-8 (read from
+	// its UTF-16 chars, not JNI's modified UTF-8); a lone surrogate becomes U+FFFD.
 	GetStringUTFChars(ctx context.Context, in *GetStringUTFCharsRequest, opts ...grpc.CallOption) (*GetStringUTFCharsResponse, error)
 	GetStringLength(ctx context.Context, in *GetStringLengthRequest, opts ...grpc.CallOption) (*GetStringLengthResponse, error)
 	// Array operations
@@ -807,6 +809,8 @@ type JNIServiceServer interface {
 	SetStaticField(context.Context, *SetStaticFieldValueRequest) (*SetStaticFieldValueResponse, error)
 	// String operations
 	NewStringUTF(context.Context, *NewStringUTFRequest) (*NewStringUTFResponse, error)
+	// GetStringUTFChars returns the String's text as standard UTF-8 (read from
+	// its UTF-16 chars, not JNI's modified UTF-8); a lone surrogate becomes U+FFFD.
 	GetStringUTFChars(context.Context, *GetStringUTFCharsRequest) (*GetStringUTFCharsResponse, error)
 	GetStringLength(context.Context, *GetStringLengthRequest) (*GetStringLengthResponse, error)
 	// Array operations

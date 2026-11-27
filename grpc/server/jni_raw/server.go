@@ -912,9 +912,10 @@ func (s *Server) NewStringUTF(
 	return &pb.NewStringUTFResponse{StringHandle: handle}, nil
 }
 
-// GetStringUTFChars serves JNIService.GetStringUTFChars: the JNIEnv operation of the same
-// name, with request object handles borrowed by the call and any
-// returned object stored in the call scope.
+// GetStringUTFChars serves JNIService.GetStringUTFChars: it returns the
+// String's text as standard UTF-8 read from its UTF-16 chars
+// (javaStringText), not JNI's modified UTF-8, so a supplementary
+// character comes back intact and a lone surrogate as U+FFFD.
 //
 // Example: client.GetStringUTFChars(ctx, &pb.GetStringUTFCharsRequest{...}).
 func (s *Server) GetStringUTFChars(
@@ -936,10 +937,12 @@ func (s *Server) GetStringUTFChars(
 	return &pb.GetStringUTFCharsResponse{Value: value}, nil
 }
 
-// javaStringText returns str's text as UTF-8. It reads the UTF-16 chars
-// rather than JNI's modified UTF-8, which encodes a supplementary
-// character (e.g. an emoji) as two 3-byte surrogates: invalid UTF-8 that
-// fails proto3 marshalling of a string field.
+// javaStringText returns str's text as standard UTF-8. It reads the
+// UTF-16 chars rather than JNI's modified UTF-8, which encodes a
+// supplementary character (e.g. an emoji) as two 3-byte surrogates and NUL
+// as two bytes: invalid UTF-8 that fails proto3 marshalling of a string
+// field. NUL comes back as a 0 byte; a lone surrogate, which no UTF-8 can
+// encode, becomes U+FFFD.
 //
 // Example: text, err := javaStringText(env, str) gives "a😀" for that Java String.
 func javaStringText(

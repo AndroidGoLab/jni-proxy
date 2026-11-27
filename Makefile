@@ -1,4 +1,4 @@
-.PHONY: generate callbacks proto protoc grpc cli clean lint test test-tools test-e2e test-emulator \
+.PHONY: generate callbacks proto protoc grpc cli clean lint test test-tools test-jni test-e2e test-emulator \
 	build build-server list-commands dist dist-jnicli-linux dist-jnicli-android dist-jnimcp-linux dist-jnimcp-android dist-jniserviceadmin dist-jniservice dist-dex \
 	magisk apk deploy push start-server stop-server require-listen
 
@@ -61,6 +61,16 @@ cli: grpc
 # Run only tool tests (no JDK needed)
 test-tools:
 	go test ./tools/...
+
+# Run the JNI-backed host tests (handlestore, jni_raw, internal/testjvm).
+# They need cgo and a JDK: jni.h to build and libjvm to start the host
+# JVM that jni_raw's tests run real JNI calls on. JAVA_HOME must point at it.
+JAVA_HOME ?= $(shell dirname $$(dirname $$(readlink -f $$(command -v javac))))
+test-jni:
+	CGO_ENABLED=1 \
+	CGO_CFLAGS="-I$(JAVA_HOME)/include -I$(JAVA_HOME)/include/linux" \
+	CGO_LDFLAGS="-L$(JAVA_HOME)/lib/server -ljvm -Wl,-rpath,$(JAVA_HOME)/lib/server" \
+	go test ./handlestore/ ./grpc/server/jni_raw/ ./internal/testjvm/
 
 # List all jnicli leaf commands as full paths
 list-commands:

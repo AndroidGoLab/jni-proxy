@@ -82,6 +82,8 @@ service JNIService {
 
   // String operations
   rpc NewStringUTF      (NewStringUTFRequest)      returns (NewStringUTFResponse);
+  // GetStringUTFChars returns the String's text as standard UTF-8 (read from
+  // its UTF-16 chars, not JNI's modified UTF-8); a lone surrogate becomes U+FFFD.
   rpc GetStringUTFChars (GetStringUTFCharsRequest) returns (GetStringUTFCharsResponse);
   rpc GetStringLength   (GetStringLengthRequest)   returns (GetStringLengthResponse);
 

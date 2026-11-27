@@ -149,13 +149,20 @@ func TestJavaStringTextKeepsSupplementaryCharacters(t *testing.T) {
 	require.NoError(t, err)
 
 	require.NoError(t, vm.Do(func(env *jni.Env) error {
-		for _, want := range []string{"", "plain", "a😀b", "日本"} {
+		for _, want := range []string{"", "plain", "a😀b", "日本", "a\x00b"} {
 			str := newJavaString(t, env, want)
 			got, err := javaStringText(env, str)
 			env.DeleteLocalRef(&str.Object)
 			require.NoError(t, err)
 			assert.Equal(t, want, got)
 		}
+		// A lone high surrogate has no UTF-8 form: it becomes U+FFFD.
+		lone, err := env.NewString([]uint16{'a', 0xD83D, 'b'})
+		require.NoError(t, err)
+		got, err := javaStringText(env, lone)
+		env.DeleteLocalRef(&lone.Object)
+		require.NoError(t, err)
+		assert.Equal(t, "a\uFFFDb", got)
 		return nil
 	}))
 }
