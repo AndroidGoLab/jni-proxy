@@ -257,6 +257,19 @@ func (s *Server) Batch(
 // authorization outcome per route; a route's first operation fills it.
 //
 // Example: s.runBatchOperation(ctx, decisions, &pb.BatchOperation{Op: &pb.BatchOperation_CallMethod{...}}).
+//
+// TODO(batch-per-op-cost): the per-op path below is too slow for jnictl's
+// target of a default run in at most 17 s on a 2,390-UID device; that
+// target is waived for now by the user. Measured on a Pixel 8 Pro over
+// loopback (acceptance accept/6.0): 15.8–17.5 s per run in total, of which
+// getBatteryUsageStats is a fixed 13.7 s; the per-UID getters stage costs
+// about 61 µs per Batch op. Profile split of that per-op cost: Go
+// allocation and scheduling 34%, kernel 19%, reflection 16%, protobuf 15%,
+// ART/JNI 5%, SQLite (ACL) 2.5%, locks under 1%. Selected fixes, not yet
+// implemented: a process-wide ACL grant cache invalidated by watching
+// acl.db; Batch handing each op's request to its handler directly instead
+// of the protoreflect copy in batchCall.decode; and cutting the per-op
+// allocations (call scope, response wrapping).
 func (s *Server) runBatchOperation(
 	ctx context.Context,
 	decisions map[protoreflect.FieldNumber]error,
